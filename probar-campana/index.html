@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Funcionó tu campaña o fue suerte? · Taller</title>
+<meta name="description" content="Calcula si el resultado de tu campaña es real o casualidad, si alcanza para ganar dinero, cuántos clientes necesitas para probarla bien y cuándo lanzarla. Ocho pasos, con tus números y un Excel con las fórmulas para descargar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Cuaderno cuadriculado: índice lateral fijo (ruta de aprendizaje) + columna de lectura con laboratorios interactivos */
+:root{
+  --paper:#f4f6fa; --card:#ffffff; --ink:#172036; --muted:#56607a; --line:#d2d9e6; --grid:#e2e7f0;
+  --accent:#2a4fd6; --accent-soft:#e4eaff; --warm:#d4492f; --warm-soft:#fde7e1; --good:#16845a; --good-soft:#dff3ea;
+  --mark:rgba(255,206,46,.5);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+    --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+    --mark:rgba(240,196,40,.32); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+  --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+  --mark:rgba(240,196,40,.32); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font:400 17px/1.62 var(--f-body);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+var,.v{font-family:var(--f-body);font-style:italic}
+.bf{font-weight:700;font-style:normal}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code,pre,.mono{font-variant-ligatures:none}
+blockquote{margin:0;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .1em}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;gap:18px;padding-block:12px 34px}
+.hero .lede{font-size:1.15rem;color:var(--ink)}
+.eq-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin-top:8px;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eq-hero .op{font:400 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--muted);padding-top:2px}
+.tk{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:2px 6px 6px;border-radius:8px;transition:background .15s}
+.tk:hover{background:var(--accent-soft)}
+.tk .sym{font:italic 600 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--accent)}
+.tk .sym.bf{font-style:normal}
+.tk .lab{font:600 .72rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;border-top:2px solid var(--accent);padding-top:5px}
+.eq-hero .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px;font-family:var(--f-display)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.toc a:hover{background:var(--card)}
+.toc a.active{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.toc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}
+.toc a.done .ck{background:var(--good);border-color:var(--good)}
+.prog{display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .toc .ruta>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:4px 0}
+  .toc .ruta>summary .aqui{min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc .ruta>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+  .toc .ruta[open]>summary::after{content:"▴"}
+  .toc .ruta[open]{max-height:72vh;overflow-y:auto;padding-bottom:8px}
+}
+
+/* Secciones */
+main{display:grid;gap:30px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.prose{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.fact h3{font-size:1rem}
+.fact .ex{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.fact p{font-size:.94rem}
+.eq{font-size:1.25rem;padding:12px 16px;background:var(--paper);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.eq small{font-size:.8rem;color:var(--muted);font-family:var(--f-display);margin-left:10px;white-space:normal}
+.ml{border-left:4px solid var(--good);background:var(--good-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.ml>b{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td .sym{font-size:1.2rem}
+
+/* Laboratorios */
+.lab{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lab-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.lab-title h3{font-size:1.05rem}
+.lab canvas{width:100%;display:block;border-radius:8px;background:var(--card)}
+.lab .hint{font-size:.9rem;color:var(--muted)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font:500 .86rem var(--f-display)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 .86rem var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.readout{font-family:var(--f-mono);font-size:.88rem;background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:3px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.readout .big{font-size:1.05rem;color:var(--accent);font-weight:600}
+.readout .warn{color:var(--warm);font-weight:600}
+.readout .ok{color:var(--good);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Fracción */
+.fbar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);gap:2px;background:var(--line)}
+.fbar span{flex:1;background:var(--card)}
+.fbar span.on{background:var(--accent)}
+.trio{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--f-mono);font-size:1.25rem}
+.trio em{font-style:normal;font-family:var(--f-display);font-size:.75rem;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+
+/* Matriz de confusión */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-family:var(--f-display);font-size:.82rem;max-width:380px}
+.cm .h{color:var(--muted);text-align:center;align-self:end;padding:4px}
+.cm .rh{color:var(--muted);align-self:center;padding-right:6px;text-align:right}
+.cm label{display:grid;gap:2px;padding:8px;border-radius:8px;font-weight:600}
+.cm label.t{background:var(--good-soft)} .cm label.f{background:var(--warm-soft)}
+.cm input{width:100%;font:600 1rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;font-family:var(--f-display)}
+.meter .track{height:10px;background:var(--paper);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.meter .track i{display:block;height:100%;background:var(--accent)}
+.meter output{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Multiplicación de matrices */
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-mono);overflow-x:auto}
+.mat{display:grid;gap:3px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px}
+.mat span{min-width:36px;text-align:center;padding:5px 4px;border-radius:5px;font-variant-numeric:tabular-nums}
+.mat span.row{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mat span.col{background:var(--warm-soft);color:var(--warm);font-weight:600}
+.mat span.cell{background:var(--good-soft);color:var(--good);font-weight:600}
+.mat span.q{color:var(--muted)}
+.mm .x{font-size:1.3rem;color:var(--muted)}
+.mm .dim{display:block;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Cadena */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.chain .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--card);text-align:center}
+.chain .box small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.72rem}
+.chain .arr{color:var(--muted);text-align:center;font-size:.8rem}
+.chain .arr b{display:block;color:var(--warm);font-weight:600}
+
+/* Neurona */
+.neuron svg{width:100%;height:auto;display:block}
+.neuron text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.neuron .lbl{font-family:var(--f-display);font-size:11px;fill:var(--muted);letter-spacing:.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .82rem var(--f-display);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Softmax */
+.sm{display:grid;gap:8px}
+.sm-row{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font:500 .9rem var(--f-display)}
+.sm-row .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sm-row .track i{display:block;height:100%;background:var(--accent);transition:width .15s}
+.sm-row output{font-family:var(--f-mono);text-align:right}
+
+/* Pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 .9rem var(--f-mono);color:var(--card);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+
+/* Quiz */
+.quiz{display:grid;gap:8px}
+.quiz h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--good);font-family:var(--f-mono);font-size:.9rem}
+
+/* Videos */
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vids>span{font:600 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.vid{display:inline-flex;align-items:center;gap:7px;font:500 .86rem var(--f-display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;background:var(--paper)}
+.vid::before{content:"";width:0;height:0;border-left:8px solid var(--warm);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid:hover{border-color:var(--warm)}
+.vid small{color:var(--muted);font-size:.74rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.chan a{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}
+.chan a:hover{border-color:var(--warm)}
+.chan b{font-family:var(--f-display);font-size:1.02rem}
+.chan .lang{font:600 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.chan p{font-size:.9rem;color:var(--muted)}
+
+.got{display:flex;align-items:center;gap:10px;font:600 .92rem var(--f-display);border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.got input{width:20px;height:20px;accent-color:var(--good)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+/* ---- Sitio de varias páginas ---- */
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar .al-sitio{font:600 .8rem var(--f-display);color:var(--accent);text-decoration:none;white-space:nowrap}
+.topbar .al-sitio:hover{text-decoration:underline}
+.brand{font:800 1.3rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.layout{margin-top:26px}
+.toc ol{position:relative}
+.toc details{border:0;border-radius:0;padding:0;background:none}
+.toc summary{color:inherit;font-weight:inherit}
+.toc{grid-template-columns:minmax(0,1fr)}
+.toc .ruta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.toc summary{list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .ruta>summary{display:flex;align-items:baseline}
+@media (min-width:901px){.toc .ruta>summary{cursor:pointer;padding-bottom:4px;gap:8px}.toc .ruta>summary .aqui{display:none}.toc .ruta>summary::after{content:"«";color:var(--muted);font:600 .9rem var(--f-mono)}.toc .ruta:not([open])>summary::after{content:"»"}.toc .ruta>summary:hover .eyebrow{color:var(--accent)}.layout.toc-cerrada{grid-template-columns:auto minmax(0,1fr)}}
+.toc .etapa>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.toc .etapa>summary::before{content:"▸";display:inline-block;width:12px;transition:transform .15s}
+.toc .etapa[open]>summary::before{transform:rotate(90deg)}
+.toc .etapa>summary>span:first-child{flex:1}
+.toc .etapa>summary:hover{background:var(--card);color:var(--ink)}
+.toc .etapa[open]>summary{color:var(--ink)}
+.toc .etapa .cuenta{font:500 .72rem var(--f-mono);color:var(--muted)}
+.toc .etapa>ol{padding-left:6px;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){.toc .etapa>summary::before{transition:none}}
+.page-head{display:grid;gap:10px;padding-block:2px 4px}
+.page-head .num{font:600 .8rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.page-head .lede{font-size:1.12rem}
+/* Descargas en Markdown, para leer el curso con un asistente de IA */
+.descargas{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+.descargas a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;overflow-wrap:anywhere}
+.descargas a:hover{border-bottom-style:solid}
+.descargas.para-ia{margin-top:14px}
+main section>h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
+figure{margin:0}
+.fig{display:grid;gap:6px;min-width:0}
+.cap{font:600 .8rem/1.35 var(--f-display);letter-spacing:.02em;color:var(--muted)}
+.cap .fa{color:var(--accent)} .cap .fw{color:var(--warm)}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.twin{grid-template-columns:minmax(0,1fr)}}
+.got{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--card)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font:700 1rem var(--f-display)}
+.pager a small{font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.pager a.next{grid-column:2;text-align:right}
+.pager a:hover{border-color:var(--accent)}
+.stage{display:grid;gap:12px}
+details.stage{display:block;border:0;border-radius:0;padding:0;background:none}
+details.stage>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+details.stage>summary::-webkit-details-marker{display:none}
+details.stage>summary::before{content:"▸";color:var(--accent);font-size:1rem;transition:transform .15s}
+details.stage[open]>summary::before{transform:rotate(90deg)}
+details.stage>summary>h2{flex:1;min-width:0;font-size:1.25rem}
+details.stage>summary:hover h2{color:var(--accent)}
+details.stage .cuenta{font:500 .8rem var(--f-mono);color:var(--muted)}
+details.stage>.mods{margin-top:14px}
+details.stage+details.stage{margin-top:-20px}
+@media (prefers-reduced-motion: reduce){details.stage>summary::before{transition:none}}
+.stage>h2{font-size:1.25rem}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mod{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);position:relative}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font:600 .8rem var(--f-mono);color:var(--accent)}
+.mod b{font:700 1.08rem var(--f-display)}
+.mod p{font-size:.92rem;color:var(--muted)}
+.mod.done{border-color:var(--good)}
+.mod.done::after{content:"Lo tengo claro";position:absolute;top:15px;right:16px;font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.ref3b{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ref3b-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--accent-soft)}
+.ref3b-h b{font:700 .95rem var(--f-display);color:var(--accent)}
+.ref3b-h span{font:500 .78rem var(--f-display);color:var(--muted)}
+.ref3b ul{list-style:none;margin:0;padding:0}
+.ref3b li{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line)}
+.ref3b li a{font:600 .95rem var(--f-display);text-decoration:none}
+.ref3b li a:hover{text-decoration:underline}
+.ref3b li span{font-size:.9rem;color:var(--muted)}
+.compare td:first-child{font-family:var(--f-display);font-weight:600;color:var(--muted);font-size:.85rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* ---- Ejercicios resueltos ---- */
+.ej-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ej-q{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.ej-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+.ej-q>div{min-width:0}
+.ej-q>div>b{display:block;font-family:var(--f-display);margin-bottom:4px}
+.ej-sol{background:var(--card)}
+.ej-sol p{color:inherit;font-family:var(--f-body);font-size:1rem}
+.ej-steps{margin:10px 0 0 1.3em;display:grid;gap:8px}
+.ej-steps .eq{font-size:1.05rem;margin-top:6px;white-space:normal}
+.ej-sol p.ej-res{font-family:var(--f-mono);color:var(--good);font-weight:600;font-size:.95rem}
+.ej-sol p.ej-ml{border-left:3px solid var(--warm);padding-left:10px;color:var(--muted)}
+
+/* Curso telco: el viaje de un clic y capítulos en preparación */
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hop{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.hop:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hop b{font:700 1rem var(--f-display)}
+.hop small{font:500 .72rem var(--f-display);color:var(--muted)}
+.trip .arr{color:var(--accent);font:600 1.1rem var(--f-mono)}
+.trip .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:6px 0 0}
+.stage h2 .pn{display:block;font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage{scroll-margin-top:72px}
+.mod.soon .n::after{content:" · En preparación";font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc .soon{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:.95rem;font-weight:500;cursor:default}
+.toc .soon .n{font:600 .78rem var(--f-mono)}
+.toc .soon .ck{visibility:hidden}
+@media (max-width:900px){.toc .soon{grid-template-columns:auto auto 12px;white-space:nowrap;padding:6px 10px;font-size:.88rem}}
+
+/* ===== Biblioteca visual del libro (ver docs/biblioteca-visual.md) ===== */
+:root{
+  --c-fis:#b86a00; --c-fis-s:#fff0d4; --c-enl:#13804f; --c-enl-s:#dcf2e7; --c-red:#2a4fd6; --c-red-s:#e4eaff;
+  --c-tra:#7a3fc4; --c-tra-s:#efe5fb; --c-apl:#c2185b; --c-apl-s:#fbe3ee;
+  --d-casa:#0b7f86; --d-casa-s:#d9f1f2; --d-oper:#2a4fd6; --d-oper-s:#e4eaff; --d-inet:#56607a; --d-inet-s:#e8ebf2;
+  --d-sis:#b8461f; --d-sis-s:#fbe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+    --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+    --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+    --d-sis:#ff9a73; --d-sis-s:#3a2219;
+  }
+}
+:root[data-theme="dark"]{
+  --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+  --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+  --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+  --d-sis:#ff9a73; --d-sis-s:#3a2219;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.analogia{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.analogia>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.caso{border-left:4px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.caso>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.analogia p,.caso p,.ml p{margin:0}
+.fig{margin:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* Buena práctica: la figura se reduce al ancho de la pantalla, nunca se desliza de lado dentro de su recuadro.
+   Anula el min-width que traen en línea las figuras antiguas. */
+.fig .lienzo{overflow:hidden}
+.fig .lienzo svg:not(.katex svg){min-width:0 !important;max-width:100%}
+/* :not(.katex svg): las fórmulas de los pies de figura dibujan la raíz con SVG propio de KaTeX */
+.fig svg:not(.katex svg){display:block;width:100%;height:auto;font-family:var(--f-display)}
+.fig figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
+.fig .falta{color:var(--muted);font-style:italic}
+.fig .t{fill:var(--ink);font-size:13px}
+.fig .t-b{font-weight:700}
+.fig .t-m{fill:var(--muted)}
+.fig .t-s{font-size:11px}
+.fig .t-xs{font-size:10px;letter-spacing:.06em}
+.fig .t-mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.fig .caja{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.fig .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig .ln-d{stroke-dasharray:4 4}
+.fig .ico{color:var(--ink)}
+.fig .fl-muted{fill:var(--muted)}
+.fig .vida{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+.fig a:hover .caja,.fig a:focus .caja{stroke:var(--accent);stroke-width:2}
+.fig .pkt{fill:var(--warm)}
+@media (prefers-reduced-motion: reduce){.fig .pkt{display:none}}
+.fig .c-fis{fill:var(--c-fis-s);stroke:var(--c-fis)} .fig .k-fis{fill:var(--c-fis)} .fig .s-fis{stroke:var(--c-fis)}
+.fig .c-enl{fill:var(--c-enl-s);stroke:var(--c-enl)} .fig .k-enl{fill:var(--c-enl)} .fig .s-enl{stroke:var(--c-enl)}
+.fig .c-red{fill:var(--c-red-s);stroke:var(--c-red)} .fig .k-red{fill:var(--c-red)} .fig .s-red{stroke:var(--c-red)}
+.fig .c-tra{fill:var(--c-tra-s);stroke:var(--c-tra)} .fig .k-tra{fill:var(--c-tra)} .fig .s-tra{stroke:var(--c-tra)}
+.fig .c-apl{fill:var(--c-apl-s);stroke:var(--c-apl)} .fig .k-apl{fill:var(--c-apl)} .fig .s-apl{stroke:var(--c-apl)}
+.fig .d-casa{fill:var(--d-casa-s);stroke:var(--d-casa)} .fig .k-casa{fill:var(--d-casa)}
+.fig .d-oper{fill:var(--d-oper-s);stroke:var(--d-oper)} .fig .k-oper{fill:var(--d-oper)}
+.fig .d-inet{fill:var(--d-inet-s);stroke:var(--d-inet)} .fig .k-inet{fill:var(--d-inet)}
+.fig .d-sis{fill:var(--d-sis-s);stroke:var(--d-sis)} .fig .k-sis{fill:var(--d-sis)}
+.fig .apagado{opacity:.28}
+/* Lab cronómetro del clic */
+.crono-bar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.crono-bar i{display:block;height:100%;transition:width .3s ease;min-width:2px}
+@media (prefers-reduced-motion: reduce){.crono-bar i{transition:none}}
+.crono-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+.crono-ley span{display:flex;align-items:center;gap:8px}
+.crono-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+.crono-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.crono-total{font:700 1.6rem var(--f-display)}
+.crono-total small{font:500 .9rem var(--f-body);color:var(--muted);display:block}
+.lab select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.lab .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab .opciones label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+section{grid-template-columns:minmax(0,1fr)}
+.fig{grid-template-columns:minmax(0,1fr)}
+.fig .lienzo{min-width:0}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab select{width:100%}
+.lab .opciones label{min-width:0}
+.prose code,.practica code,.investiga code,.pruebate code,.analogia code,.caso code,.ml code,.analogia a,.caso a,.ml a,.practica a,.investiga a,.pruebate a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.lab>*{min-width:0}
+.fig .k-warm{fill:var(--warm)} .fig .s-warm{stroke:var(--warm)}
+.readout.texto{font-family:var(--f-body);white-space:normal}
+
+/* ---- Prácticas y preguntas para investigar ---- */
+.practica{border:1.5px dashed var(--good);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.practica-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.practica-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--good);color:var(--card);padding:3px 8px;border-radius:4px}
+.practica-title h3{font-size:1.05rem}
+.practica pre{max-width:100%;overflow-x:auto}
+.practica ol.steps,.practica ul{margin:0}
+.investiga{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.investiga h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.investiga ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.investiga li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+/* ---- Comandos: pestañas por sistema y copiar por línea ---- */
+.cmds{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.cmd-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--card);padding:4px 6px 0}
+.cmd-tabs [role="tab"]{font:600 .8rem var(--f-display);padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0}
+.cmd-tabs [role="tab"]:hover{color:var(--ink)}
+.cmd-tabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.cmd-panel{display:grid;gap:6px;padding:10px 12px;min-width:0}
+.cmd-panel[hidden]{display:none}
+.cmd-nota{font-size:.82rem;color:var(--muted);margin:0}
+.cmd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cmd-l code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font-size:.85rem;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cmd-c{font:.8rem var(--f-mono);color:var(--muted);padding:2px 2px 0;overflow-wrap:anywhere;font-variant-ligatures:none}
+.copiar{flex:none;font:600 .74rem var(--f-display);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.copiar:hover,.copiar:focus-visible{border-color:var(--good)}
+.copiar.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+.code-copia{position:relative;min-width:0}
+.code-copia pre{max-width:100%;overflow-x:auto}
+.code-copia .copiar-todo{position:static;display:block;width:fit-content;margin:0 0 6px auto}
+.code-lineas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px}
+.code-lineas pre{flex:1 0 100%;margin:0;font-size:.86em;line-height:1.5;max-height:calc(30em + 18px);overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:8px 12px 8px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.code-lineas pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-lineas pre::-webkit-scrollbar{width:8px;height:8px}
+.code-lineas pre::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.code-lineas.abierto pre{max-height:none}
+.code-lineas code{font-size:1em;counter-reset:ln}
+.code-lineas .copiar-todo{margin:0}
+.code-lineas .ver-todo{font-size:.78rem}
+.code-lineas .ln{counter-increment:ln}
+.code-lineas .ln::before{content:counter(ln);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+
+/* ---- Libros de matemática: fórmulas, enunciados, demostraciones, ejercicios y prompts ---- */
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:4px 0;text-align:center}
+.math-display .katex-display{margin:0}
+.math-display.con-numero{display:flex;align-items:center;gap:10px;overflow:visible;padding:6px 0}
+.math-display.con-numero .formula{flex:1 1 0;width:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+.math-display.con-numero .eq-num{flex:none;font:500 .92rem var(--f-mono);color:var(--muted)}
+.math-display:not([data-tex]),.math:not([data-tex]){font-family:var(--f-mono);font-size:.92em}
+.enunciado{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+.enunciado-definicion{border-left-color:var(--good)}
+.enunciado-ejemplo{border-left-color:var(--warm)}
+.enunciado-observacion{border-left-color:var(--line)}
+.enunciado-teorema,.enunciado-proposicion,.enunciado-corolario,.enunciado-lema{background:var(--accent-soft)}
+.enunciado p,.ejercicio p{margin:0}
+.enunciado-t{font-family:var(--f-display)}
+.enunciado-t b{font-weight:700}
+.enunciado-t .nombre,.enunciado-t .nivel{color:var(--muted);font-weight:500}
+.enunciado-t .nivel{letter-spacing:.1em}
+.ejercicio{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--card);display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+details.demostracion,details.pista,details.solucion{background:var(--card);border-style:solid}
+details.demostracion summary,details.pista summary,details.solucion summary{cursor:pointer;font:600 .95rem var(--f-display)}
+details.demostracion p,details.pista p,details.solucion p{color:var(--ink);font-family:var(--f-body);font-size:1rem;margin-top:8px}
+details.demostracion .qed{text-align:right;color:var(--muted)}
+details.pista,details.solucion{margin-top:-8px}
+.ref{white-space:nowrap}
+.ref.falta{color:var(--warm);font-family:var(--f-mono);font-size:.9em}
+.prompt{border:1.5px dashed var(--accent);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.prompt-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prompt-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.prompt pre{white-space:pre-wrap}
+.indice-enunciados{list-style:none;padding:0;display:grid;gap:4px}
+.indice-enunciados a{text-decoration:none}
+
+/* ---- Aviso del curso (por ejemplo, material en proceso de curado) ---- */
+.aviso-curado{margin:0 0 16px;padding:10px 14px;border:1px solid var(--warm);border-left:4px solid var(--warm);border-radius:8px;background:var(--card);font:500 .92rem var(--f-display);color:var(--ink)}
+
+/* ===== Talleres: una página, paso a paso (se suma a curso.css del motor) ===== */
+:root{--s1:#2a4fd6;--s2:#d4492f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#6d8cf5;--s2:#e8654a}}
+:root[data-theme="dark"]{--s1:#6d8cf5;--s2:#e8654a}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{grid-template-columns:minmax(0,1fr)}
+.fact ul{margin:0;padding-left:1.1em;font-size:.94rem}
+.toc a.visto .ck{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}
+.pregunta{font-size:1.1rem;color:var(--muted)}
+.prose ul{margin:0;padding-left:1.2em}
+
+/* Fórmula en tres niveles: palabras, símbolos, tus números */
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.rot{font:700 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palabras{font:600 1.08rem/1.4 var(--f-display)}
+.simbolos{font-size:1.5rem;font-style:italic;text-align:center;padding:4px 0;overflow-x:auto}
+.simbolos sub{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.formula dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;font-size:.93rem}
+.formula dl div{display:flex;gap:8px;align-items:baseline}
+.formula dt{font-style:italic;font-weight:600;color:var(--accent);flex:none}
+.formula dd{margin:0}
+.numeros{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cuenta-viva{font-family:var(--f-mono);font-size:1rem}
+.incognita{font-weight:600;color:var(--accent)}
+
+/* Tu turno */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+.dato{display:grid;gap:4px;align-content:start}
+.dato label{font:600 .92rem var(--f-display)}
+.dato small,.hint{color:var(--muted);font-size:.86rem;line-height:1.4}
+small.mal{color:var(--warm)!important;font-weight:600}
+.campo{display:inline-flex;align-items:center;gap:6px;font:500 .92rem var(--f-display);color:var(--muted)}
+input[type=number],input[type=text]{font:600 1rem var(--f-mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%;max-width:170px;min-height:42px}
+#moneda{width:5.5em}
+input[aria-invalid=true]{border-color:var(--warm)}
+textarea{font:400 1rem/1.5 var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trae{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+.ficha{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:4px 10px}
+.tabla-datos td input{max-width:none}
+.tabla-datos td .campo{width:100%}
+.tabla-datos td{vertical-align:middle;padding-inline:5px}
+.tabla-datos th{padding-inline:5px;vertical-align:bottom}
+.tabla-datos th .moneda{white-space:nowrap}
+.tabla-datos input{padding-inline:8px}
+.tabla-datos input[type=text]{min-width:148px;font-family:var(--f-display)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+@media (min-width:761px){.tabla-datos td .moneda{display:none}}
+.tabla-datos td.res .vivo{font-family:var(--f-mono);white-space:nowrap}
+.paso:not(.hecho) .res{display:none}
+@media (max-width:760px){
+  .tabla-datos thead{display:none}
+  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
+  .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
+  .paso:not(.hecho) .tabla-datos td.res{display:none}
+  .tabla-datos td::before{content:attr(data-t);font:500 .86rem var(--f-display);color:var(--muted)}
+}
+.cuenta-ej{display:grid;gap:10px;justify-items:start;border-top:1px dashed var(--line);padding-top:14px}
+.consigna{font:600 1.05rem/1.45 var(--f-display)}
+.responder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
+.toc button{min-height:0}
+.boton{font:600 .95rem/1.5 var(--f-display);background:var(--accent);color:var(--card);border-radius:7px;text-decoration:none}
+.boton-archivo{font:600 .86rem/1.7 var(--f-display);border:1px solid var(--line);background:var(--paper);border-radius:7px;cursor:pointer}
+.boton-archivo:hover{border-color:var(--accent)}
+.boton-archivo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.boton-archivo input{position:absolute;width:1px;height:1px;opacity:0}
+button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
+.veredicto.bien{background:var(--good-soft)}
+.solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
+.solucion>b{font-family:var(--f-display)}
+.revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.sigue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.decision{display:grid;gap:8px}
+.limite{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.limite summary{cursor:pointer;font:600 .95rem var(--f-display)}
+.limite p{margin-top:8px}
+.arranque{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.arranque label{display:flex;align-items:center;gap:8px;font:600 .92rem var(--f-display)}
+
+/* Gráficas */
+.grafica{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grafica figcaption{font:600 1.02rem var(--f-display)}
+.dibujo{position:relative;min-width:0;display:grid;gap:12px}
+.dibujo svg{display:block;width:100%}
+.dibujo svg text{font:500 12px var(--f-display);fill:var(--muted)}
+.dibujo svg text.fuerte{fill:var(--ink);font-weight:700}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .86rem var(--f-display)}
+.leyenda i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.leyenda i.raya{height:3px;vertical-align:middle}
+.globo{position:absolute;pointer-events:none;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .84rem/1.4 var(--f-display);box-shadow:0 4px 14px rgba(0,0,0,.14);width:max-content;max-width:220px}
+.globo b{display:block}
+.barras{display:grid;gap:12px}
+.barra{display:grid;gap:4px;font:500 .9rem var(--f-display);border-radius:6px}
+.barra .via{position:relative;height:20px;display:flex;align-items:center;gap:8px}
+.barra .via i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0}
+.barra .via b{font-family:var(--f-mono);font-size:.88rem;white-space:nowrap}
+.barra:hover i,.barra:focus-visible i{filter:brightness(1.15)}
+.barra small{color:var(--muted)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dos h4{margin:0 0 10px;font:600 .92rem var(--f-display)}
+.partida{display:flex;gap:2px;height:48px}
+.partida span{display:block;border-radius:4px;min-width:2px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.casas svg{aspect-ratio:1}
+.datos-grafica{font-size:.88rem}
+.datos-grafica summary{cursor:pointer;color:var(--muted);font:500 .86rem var(--f-display)}
+
+/* Resultado */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);display:grid;gap:2px;align-content:start}
+.kpi span{font:600 .84rem var(--f-display);color:var(--muted)}
+.kpi b{font:800 1.5rem var(--f-display);overflow-wrap:anywhere}
+.descargar{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 10px}.kpi b{font-size:1.1rem}.casas{gap:2px}.simbolos{font-size:1.25rem}}
+.toc a[data-ir="resultado"] .ck{display:none}
+.page-head+main{margin-top:20px}
+.topbar+.page-head{padding-top:24px}
+.rangos{list-style:none;margin:0 0 10px;padding:0;font:500 .92rem var(--f-display)}
+.rangos li{margin:0 0 4px}
+.rangos i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header class="topbar"><a class="brand" href="#inicio">Taller · <b>Probar una campaña</b></a><span class="eyebrow">Telco</span><a class="al-sitio" href="../">← Todos los talleres</a></header>
+<div class="layout">
+<nav class="toc" aria-label="Pasos del taller"><details class="ruta" open><summary><span class="eyebrow">Pasos</span><span class="aqui"></span></summary>
+<div class="prog"><span class="avance">0 de 8 pasos resueltos</span><div class="bar"><i></i></div></div>
+<ol><li><a href="#diferencia" data-ir="diferencia"><span class="n">01</span><span>Qué cambió</span><span class="ck"></span></a></li><li><a href="#azar" data-ir="azar"><span class="n">02</span><span>Cuánto es suerte</span><span class="ck"></span></a></li><li><a href="#rango" data-ir="rango"><span class="n">03</span><span>Entre qué valores</span><span class="ck"></span></a></li><li><a href="#dinero" data-ir="dinero"><span class="n">04</span><span>Si alcanza</span><span class="ck"></span></a></li><li><a href="#tamano" data-ir="tamano"><span class="n">05</span><span>Cuántos clientes</span><span class="ck"></span></a></li><li><a href="#costo" data-ir="costo"><span class="n">06</span><span>Costo de la prueba</span><span class="ck"></span></a></li><li><a href="#trampas" data-ir="trampas"><span class="n">07</span><span>Falsos ganadores</span><span class="ck"></span></a></li><li><a href="#decision" data-ir="decision"><span class="n">08</span><span>Lanzar o no</span><span class="ck"></span></a></li><li><a href="#resultado" data-ir="resultado"><span class="n">★</span><span>Tu resultado</span><span class="ck"></span></a></li></ol></details></nav>
+<main>
+<header class="page-head" id="inicio"><span class="num">TALLER · 8 PASOS · 50 MINUTOS</span><h1>¿Funcionó tu campaña o fue suerte?</h1><p class="lede">Vas a averiguar, con tus propios números, si una campaña sirvió de verdad: cuánto pudo ser suerte, si alcanza para ganar dinero, cómo diseñar una buena prueba y cuándo lanzarla para todos.</p></header>
+<section>
+<div class="cards">
+<div class="fact"><h3>Qué te llevas</h3><p>Una decisión (lanzar, seguir probando o descartar) con un plan de seis puntos, un informe y un Excel que se recalcula solo.</p></div>
+<div class="fact"><h3>Qué necesitas</h3><ul><li>Las cuatro operaciones y la tecla de raíz cuadrada (√) de la calculadora.</li><li>El resultado de una campaña con grupo de control, si lo tienes. Si no, usa los datos del ejemplo.</li></ul></div>
+<div class="fact"><h3>Cómo se hace</h3><p>En cada paso lees la idea, miras la fórmula, haces la cuenta (sirve la calculadora del teléfono) y anotas una decisión.</p></div>
+</div>
+<p>Los campos ya traen una campaña de llamadas para evitar bajas, del mismo operador inventado del taller de <a href="../retencion-ftth/">retención</a>. <b>Haz primero el recorrido con ellos</b> y después cámbialos por los tuyos: todo se recalcula.</p>
+<div class="arranque"><label>Moneda <input type="text" id="moneda" maxlength="5" size="5" value="US$"></label>
+<a class="boton" href="#diferencia">Empezar</a>
+<button type="button" id="ejemplo">Volver a los datos del ejemplo</button>
+<button type="button" id="borrar">Empezar de cero</button>
+<span class="aviso-arranque hint" role="status" aria-live="polite"></span></div>
+<p class="hint">Tus números se guardan solo en este navegador. La página no los envía a ningún sitio.</p>
+</section>
+
+<section class="paso" id="diferencia" data-paso="diferencia">
+<div class="sec-head"><span class="num">PASO 1 DE 8</span><h2>Qué cambió con la campaña</h2><p class="pregunta">De <span class="vivo" data-v="con_total" data-f="num">…</span> clientes que llamaste, <span class="vivo" data-v="quedaron" data-f="num">…</span> se quedaron. ¿Es un buen resultado?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un gallo canta y después sale el sol. Para saber si el sol sale por el gallo, hay que mirar qué pasa una mañana en que no canta.</p></div>
+<div class="prose"><p>Solo sabes si una campaña sirvió cuando la comparas con lo que habría pasado sin ella. Para eso se aparta <b>al azar</b> a unos clientes y no se les llama: el <b>grupo de control</b> (<i>control group</i>).</p><p>El <b>efecto</b> es la diferencia entre los dos grupos. Se mide en <b>puntos porcentuales</b>: pasar de 10 % a 7 % son 3 puntos.</p><p>A esta forma de probar se le llama <b>prueba A/B</b> (<i>A/B test</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Efecto = porcentaje que se fue sin llamada − porcentaje que se fue con llamada</p>
+<p class="simbolos">e = p<sub>sin</sub> − p<sub>con</sub></p>
+<dl><div><dt>p<sub>sin</sub></dt><dd>porcentaje del grupo de control que se fue</dd></div><div><dt>p<sub>con</sub></dt><dd>porcentaje de los llamados que se fue</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="sin_bajas" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="sin_total" data-f="num">…</span></span></span> × 100 − <span class="frac"><span><span class="vivo" data-v="con_bajas" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="con_total" data-f="num">…</span></span></span> × 100 = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-con_total">Clientes que llamaste</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-con_total" data-dato="con_total" value="500" min="1" max="1000000000" aria-label="Clientes que llamaste"></span><small>Todos los de la campaña, contesten o no.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-con_bajas">De los que llamaste, se fueron</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-con_bajas" data-dato="con_bajas" value="40" min="0" max="1000000000" aria-label="De los que llamaste, se fueron"></span><small>En un plazo fijo, por ejemplo 90 días.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-sin_total">Clientes del grupo de control</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-sin_total" data-dato="sin_total" value="500" min="1" max="1000000000" aria-label="Clientes del grupo de control"></span><small>Sorteados de la misma lista y sin llamar.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-sin_bajas">Del grupo de control, se fueron</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-sin_bajas" data-dato="sin_bajas" value="60" min="0" max="1000000000" aria-label="Del grupo de control, se fueron"></span><small>En el mismo plazo que los otros.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="diferencia-1"><p class="consigna">¿Qué porcentaje de los clientes que llamaste se fue?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Divide las bajas entre los clientes llamados: <span class="vivo" data-v="con_bajas" data-f="num">…</span> entre <span class="vivo" data-v="con_total" data-f="num">…</span>.</span></li><li><span>Multiplica por 100: <b><span class="vivo" data-v="con" data-f="num">…</span> %</b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="diferencia-2"><p class="consigna">En el grupo de control se fue el <span class="vivo" data-v="sin" data-f="num">…</span> %. ¿De cuántos puntos es el efecto?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">puntos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Resta los dos porcentajes, empezando por el del control.</span></li><li><span><span class="vivo" data-v="sin" data-f="num">…</span> − <span class="vivo" data-v="con" data-f="num">…</span> = <b><span class="vivo" data-v="efecto" data-f="num">…</span> puntos</b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Porcentaje de cada grupo que se fue</figcaption><div class="dibujo" data-grafica="diferencia"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="diferencia"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Si el control no se sorteó, la comparación no vale. Por ejemplo, si llamaste a los que contestan el teléfono, quizá ya eran los más contentos.</p></details>
+<div class="decision"><label for="n-diferencia"><b>Tu decisión</b> ¿Cómo vas a sortear quién recibe la próxima campaña y quién no?</label>
+<textarea id="n-diferencia" data-nota="diferencia" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#azar">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="azar" data-paso="azar">
+<div class="sec-head"><span class="num">PASO 2 DE 8</span><h2>Cuánto cambia solo por suerte</h2><p class="pregunta">Si no hubieras hecho nada, ¿los dos grupos habrían salido iguales?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Lanza una moneda diez veces, y luego otras diez. Pocas veces sale la misma cantidad de caras, y la moneda no cambió.</p></div>
+<div class="prose"><p>Dos grupos sorteados casi nunca dan exactamente lo mismo, aunque los trates igual. Antes de celebrar una diferencia hay que saber cuánto se mueve el resultado solo por el sorteo.</p><p>Esa medida se llama <b>error típico</b> (<i>standard error</i>). Baja cuando los grupos son más grandes, pero despacio: para reducirlo a la mitad necesitas cuatro veces más clientes.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Error típico = raíz de la suma de lo que aporta cada grupo</p>
+<p class="simbolos">E = √( <span class="frac"><span>p<sub>con</sub> × (100 − p<sub>con</sub>)</span><span class="oculto"> entre </span><span>n<sub>con</sub></span></span> + <span class="frac"><span>p<sub>sin</sub> × (100 − p<sub>sin</sub>)</span><span class="oculto"> entre </span><span>n<sub>sin</sub></span></span> )</p>
+<dl><div><dt>p</dt><dd>porcentaje que se fue en cada grupo (paso 1)</dd></div><div><dt>100 − p</dt><dd>porcentaje que se quedó</dd></div><div><dt>n</dt><dd>clientes de cada grupo</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">√( <span class="frac"><span><span class="vivo" data-v="con" data-f="num">…</span> × <span class="vivo" data-v="con_resto" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="con_total" data-f="num">…</span></span></span> + <span class="frac"><span><span class="vivo" data-v="sin" data-f="num">…</span> × <span class="vivo" data-v="sin_resto" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="sin_total" data-f="num">…</span></span></span> ) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Se fueron con llamada: <span class="vivo" data-v="con" data-f="num">…</span> %</span><span class="ficha">Se fueron sin llamada: <span class="vivo" data-v="sin" data-f="num">…</span> %</span><span class="ficha">Clientes: <span class="vivo" data-v="con_total" data-f="num">…</span> y <span class="vivo" data-v="sin_total" data-f="num">…</span></span></p>
+<div class="cuenta-ej" data-ej="azar-1"><p class="consigna">¿Cuánto aporta el grupo que llamaste? Usa los porcentajes como números enteros.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Se fue el <span class="vivo" data-v="con" data-f="num">…</span> % y se quedó el <span class="vivo" data-v="con_resto" data-f="num">…</span> %. Multiplícalos.</span></li><li><span>Divide entre los <span class="vivo" data-v="con_total" data-f="num">…</span> clientes: <b><span class="vivo" data-v="pc" data-f="num">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="azar-2"><p class="consigna">El grupo de control aporta <span class="vivo" data-v="ps" data-f="num">…</span>. Suma los dos y saca la raíz cuadrada. ¿De cuántos puntos es el error típico?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">puntos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Suma: <span class="vivo" data-v="pc" data-f="num">…</span> + <span class="vivo" data-v="ps" data-f="num">…</span> = <span class="vivo" data-v="suma_partes" data-f="num">…</span>.</span></li><li><span>Raíz cuadrada de <span class="vivo" data-v="suma_partes" data-f="num">…</span>: <b><span class="vivo" data-v="error" data-f="num">…</span> puntos</b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Si la llamada no sirviera: de cada 100 pruebas iguales, cuánto se separarían los grupos</figcaption><div class="dibujo" data-grafica="azar"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="azar"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La cuenta es buena cuando hay por lo menos unas 10 bajas en cada grupo. Con menos, un solo cliente mueve demasiado el resultado.</p></details>
+<div class="decision"><label for="n-azar"><b>Tu decisión</b> ¿Qué resultado reciente de tu área se celebró sin preguntar cuánto era suerte?</label>
+<textarea id="n-azar" data-nota="azar" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#rango">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="rango" data-paso="rango">
+<div class="sec-head"><span class="num">PASO 3 DE 8</span><h2>Entre qué valores está el efecto real</h2><p class="pregunta">Mediste <span class="vivo" data-v="efecto" data-f="num">…</span> puntos. ¿Es ese el efecto de verdad?</p></div>
+<div class="analogia"><b>Para empezar</b><p>El pronóstico no dice «lloverá a las 3:07». Dice «entre las dos y las cinco». Es menos preciso, pero puedes confiar en él.</p></div>
+<div class="prose"><p>Tu prueba da un solo número, pero otra prueba igual daría otro. Lo honesto es dar un rango: el <b>intervalo de confianza</b> (<i>confidence interval</i>).</p><p>Se construye sumando y restando un <b>margen de error</b>: 1,96 veces el error típico. Con ese margen, 95 de cada 100 pruebas dan un rango que contiene el efecto real.</p><p>Si el cero queda <b>dentro</b> del rango, la diferencia pudo ser pura suerte. Si queda fuera, se dice que el resultado es <b>significativo</b> (<i>statistically significant</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Rango = efecto medido, menos y más 1,96 errores típicos</p>
+<p class="simbolos">M = 1,96 × E</p>
+<dl><div><dt>M</dt><dd>margen de error; el rango va de e − M a e + M</dd></div><div><dt>E</dt><dd>error típico (paso 2)</dd></div><div><dt>e</dt><dd>efecto medido (paso 1)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">1,96 × <span class="vivo" data-v="error" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Efecto medido: <span class="vivo" data-v="efecto" data-f="num">…</span> puntos</span><span class="ficha">Error típico: <span class="vivo" data-v="error" data-f="num">…</span> puntos</span></p>
+<div class="cuenta-ej" data-ej="rango-1"><p class="consigna">¿De cuántos puntos es el margen de error?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">puntos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>1,96 × <span class="vivo" data-v="error" data-f="num">…</span> = <b><span class="vivo" data-v="margen" data-f="num">…</span> puntos</b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="rango-2"><p class="consigna">Resta y suma ese margen al efecto de <span class="vivo" data-v="efecto" data-f="num">…</span> puntos. ¿El cero queda dentro del rango?</p><div class="btns opciones-ej"><button type="button" data-op="si" aria-pressed="false">Sí: pudo ser solo suerte</button><button type="button" data-op="no" aria-pressed="false">No: es difícil que sea suerte</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Extremo bajo: <span class="vivo" data-v="efecto" data-f="num">…</span> − <span class="vivo" data-v="margen" data-f="num">…</span> = <span class="vivo" data-v="bajo" data-f="num">…</span>.</span></li><li><span>Extremo alto: <span class="vivo" data-v="efecto" data-f="num">…</span> + <span class="vivo" data-v="margen" data-f="num">…</span> = <span class="vivo" data-v="alto" data-f="num">…</span>.</span></li><li><span>Mira si el cero está entre esos dos números.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>El efecto medido y el rango donde puede estar el real</figcaption><div class="dibujo" data-grafica="rango"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="rango"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>El rango solo cuenta la suerte del sorteo. No corrige una prueba mal hecha: grupos distintos, bajas mal contadas o clientes de control que recibieron la llamada por error.</p></details>
+<div class="decision"><label for="n-rango"><b>Tu decisión</b> ¿Quién en tu empresa recibe un solo número y debería recibir un rango?</label>
+<textarea id="n-rango" data-nota="rango" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#dinero">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="dinero" data-paso="dinero">
+<div class="sec-head"><span class="num">PASO 4 DE 8</span><h2>Si el efecto alcanza para ganar</h2><p class="pregunta">Supón que la diferencia es real. ¿Ya puedes lanzar la campaña?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una dieta te hace bajar de peso, está comprobado: cien gramos al año. Es real, pero no vale el esfuerzo.</p></div>
+<div class="prose"><p>Que un efecto sea real no significa que sea <b>rentable</b>. Cada contacto cuesta dinero, así que hay un efecto mínimo para no perder: el <b>punto de equilibrio</b> (<i>break-even</i>).</p><p>Ahora compara todo el rango con ese mínimo, no con cero. Si el rango entero queda por encima, ganas. Si queda por debajo, pierdes. Si el mínimo cae dentro, todavía no lo sabes.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Efecto mínimo = costo de un contacto entre valor de un cliente × 100</p>
+<p class="simbolos">e<sub>mín</sub> = <span class="frac"><span>C</span><span class="oculto"> entre </span><span>V</span></span> × 100</p>
+<dl><div><dt>C</dt><dd>costo de contactar a un cliente, con la oferta incluida</dd></div><div><dt>V</dt><dd>lo que vale un cliente que se queda</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="contacto" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="valor" data-f="dinero">…</span></span></span> × 100 = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Efecto medido: <span class="vivo" data-v="efecto" data-f="num">…</span> puntos</span><span class="ficha">Rango: de <span class="vivo" data-v="bajo" data-f="num">…</span> a <span class="vivo" data-v="alto" data-f="num">…</span> puntos</span></p><div class="datos"><div class="dato"><label for="d-contacto">Costo de cada contacto</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-contacto" data-dato="contacto" value="9" min="0.01" max="1000000" aria-label="Costo de cada contacto"></span><small>Llamada más oferta, repartidas entre todos los contactados. Sale del paso 6 del taller de retención.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-valor">Valor de un cliente que se queda</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-valor" data-dato="valor" value="500" min="0.01" max="100000000" aria-label="Valor de un cliente que se queda"></span><small>Sale del paso 2 del taller de retención.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="dinero-1"><p class="consigna">¿De cuántos puntos es el efecto mínimo para no perder dinero?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">puntos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Divide <span class="vivo" data-v="contacto" data-f="dinero">…</span> entre <span class="vivo" data-v="valor" data-f="dinero">…</span>.</span></li><li><span>Multiplica por 100: <b><span class="vivo" data-v="minimo" data-f="num">…</span> puntos</b>. Son las bajas que debes evitar por cada 100 llamadas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="dinero-2"><p class="consigna">Compara ese mínimo con el rango, de <span class="vivo" data-v="bajo" data-f="num">…</span> a <span class="vivo" data-v="alto" data-f="num">…</span>. ¿Qué puedes asegurar?</p><div class="btns opciones-ej"><button type="button" data-op="gana" aria-pressed="false">Que ganas dinero</button><button type="button" data-op="duda" aria-pressed="false">Nada todavía</button><button type="button" data-op="pierde" aria-pressed="false">Que pierdes dinero</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>El mínimo es <span class="vivo" data-v="minimo" data-f="num">…</span> y el rango va de <span class="vivo" data-v="bajo" data-f="num">…</span> a <span class="vivo" data-v="alto" data-f="num">…</span>.</span></li><li><span>Si el mínimo está dentro del rango, el efecto real puede estar a cualquiera de los dos lados.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>El rango del efecto, comparado con el cero y con el mínimo para ganar</figcaption><div class="dibujo" data-grafica="dinero"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="dinero"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Usa un costo y un valor promedio. Si la campaña salva sobre todo a clientes de planes baratos, el mínimo real es más alto.</p></details>
+<div class="decision"><label for="n-dinero"><b>Tu decisión</b> ¿Qué bajarías primero para que el mínimo fuera menor: el costo de la llamada o el de la oferta?</label>
+<textarea id="n-dinero" data-nota="dinero" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#tamano">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="tamano" data-paso="tamano">
+<div class="sec-head"><span class="num">PASO 5 DE 8</span><h2>Cuántos clientes necesita la prueba</h2><p class="pregunta">¿Con cuántos clientes habrías tenido una respuesta clara?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Para ver un elefante basta mirar por la ventana. Para ver una hormiga necesitas una lupa. Mientras más pequeño es lo que buscas, más grande debe ser la prueba.</p></div>
+<div class="prose"><p>El tamaño de la prueba se decide <b>antes</b> de empezar. Depende sobre todo del efecto que quieres poder ver.</p><p>Hay una <b>regla del 16</b> que da los clientes de cada grupo. Con ese tamaño, si el efecto existe, lo descubres 8 de cada 10 veces. A eso se le llama <b>potencia</b> (<i>statistical power</i>) del 80 %.</p><p>Una prueba pequeña no es una prueba barata: es una que muchas veces termina en «no sabemos».</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Clientes por grupo = 16 × p × (100 − p) entre el efecto buscado al cuadrado</p>
+<p class="simbolos">n = <span class="frac"><span>16 × p × (100 − p)</span><span class="oculto"> entre </span><span>d × d</span></span></p>
+<dl><div><dt>n</dt><dd>clientes de cada grupo</dd></div><div><dt>d</dt><dd>efecto que quieres poder ver, en puntos</dd></div><div><dt>p</dt><dd>porcentaje de bajas a medio camino entre los dos grupos</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span>16 × <span class="vivo" data-v="media" data-f="num">…</span> × <span class="vivo" data-v="media_resto" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="busca" data-f="num">…</span> × <span class="vivo" data-v="busca" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Bajas sin llamada: <span class="vivo" data-v="sin" data-f="num">…</span> %</span><span class="ficha">Efecto mínimo para ganar: <span class="vivo" data-v="minimo" data-f="num">…</span> puntos</span></p><div class="datos"><div class="dato"><label for="d-buscar">Efecto que quieres poder ver</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-buscar" data-dato="buscar" value="4" min="0.1" max="90" aria-label="Efecto que quieres poder ver">%</span><small>En puntos. Usa el que esperas, no el que sueñas. Debe ser mayor que tu mínimo para ganar.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="tamano-1"><p class="consigna">Sin llamada se va el <span class="vivo" data-v="sin" data-f="num">…</span> %. Con <span class="vivo" data-v="busca" data-f="num">…</span> puntos menos, el porcentaje a medio camino es <span class="vivo" data-v="media" data-f="num">…</span>. ¿Cuántos clientes necesita cada grupo?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">clientes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Arriba: 16 × <span class="vivo" data-v="media" data-f="num">…</span> × <span class="vivo" data-v="media_resto" data-f="num">…</span>.</span></li><li><span>Abajo: <span class="vivo" data-v="busca" data-f="num">…</span> × <span class="vivo" data-v="busca" data-f="num">…</span>.</span></li><li><span>Divide: <b><span class="vivo" data-v="grupo" data-f="num">…</span> clientes</b> en cada grupo.</span></li></ol></div></div><div class="cuenta-ej" data-ej="tamano-2"><p class="consigna">Si quisieras ver un efecto de la mitad, <span class="vivo" data-v="busca_mitad" data-f="num">…</span> puntos, la parte de arriba casi no cambia. ¿Cuántos clientes necesitarías por grupo, más o menos?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">clientes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Abajo, la mitad por la mitad es la cuarta parte. El resultado se multiplica por 4, más o menos.</span></li><li><span>La cuenta exacta da <b><span class="vivo" data-v="grupo_mitad" data-f="num">…</span> clientes</b> por grupo.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Clientes por grupo que necesitas, según el efecto que buscas</figcaption><div class="dibujo" data-grafica="tamano"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="tamano"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Este tamaño sirve para saber si hay efecto. Para asegurar además que el efecto supera el mínimo para ganar hacen falta más clientes, a veces muchos más.</p></details>
+<div class="decision"><label for="n-tamano"><b>Tu decisión</b> ¿Cuál es el efecto más pequeño que te haría cambiar de decisión?</label>
+<textarea id="n-tamano" data-nota="tamano" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#costo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="costo" data-paso="costo">
+<div class="sec-head"><span class="num">PASO 6 DE 8</span><h2>Lo que cuesta probar y lo que cuesta no probar</h2><p class="pregunta">¿No sale más barato lanzar la campaña y ya?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Antes de cocinar para cien, pruebas la sopa con una cuchara. La cuchara cuesta algo. Botar la olla cuesta mucho más.</p></div>
+<div class="prose"><p>Una prueba cuesta lo que gastas en contactar a un grupo. Al de control no se le llama, así que no suma gasto.</p><p>Lanzar sin probar cuesta lo mismo por contacto, pero multiplicado por toda la lista. Si la campaña no sirve, pierdes todo ese dinero, y además no te enteras.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo de la prueba = clientes del grupo que llamas × costo de cada contacto</p>
+<p class="simbolos">K = n × C</p>
+<dl><div><dt>n</dt><dd>clientes por grupo (paso 5)</dd></div><div><dt>C</dt><dd>costo de cada contacto (paso 4)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="grupo" data-f="num">…</span> × <span class="vivo" data-v="contacto" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Clientes por grupo: <span class="vivo" data-v="grupo" data-f="num">…</span></span><span class="ficha">Costo de cada contacto: <span class="vivo" data-v="contacto" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-lista">Clientes a los que llamarías si funciona</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-lista" data-dato="lista" value="6000" min="1" max="1000000000" aria-label="Clientes a los que llamarías si funciona"></span><small>Toda la lista de la campaña, sin contar los de la prueba.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="costo-1"><p class="consigna">¿Cuánto cuesta la prueba?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Solo se llama a un grupo: <span class="vivo" data-v="grupo" data-f="num">…</span> × <span class="vivo" data-v="contacto" data-f="dinero">…</span> = <b><span class="vivo" data-v="costo_prueba" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="costo-2"><p class="consigna">¿Y cuánto gastarías si lanzas a ciegas, con toda la lista?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="lista" data-f="num">…</span> × <span class="vivo" data-v="contacto" data-f="dinero">…</span> = <b><span class="vivo" data-v="costo_lanzar" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Lo que gastas en la prueba y lo que arriesgas sin ella</figcaption><div class="dibujo" data-grafica="costo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="costo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>También cuesta esperar: mientras pruebas, se van clientes que quizá habrías salvado. Si la lista es muy pequeña, puede convenir una prueba más corta.</p></details>
+<div class="decision"><label for="n-costo"><b>Tu decisión</b> ¿Quién tiene que aprobar que un grupo de clientes no reciba la campaña?</label>
+<textarea id="n-costo" data-nota="costo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#trampas">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="trampas" data-paso="trampas">
+<div class="sec-head"><span class="num">PASO 7 DE 8</span><h2>La trampa de mirar muchas veces</h2><p class="pregunta">No funcionó en general, pero sí en una de <span class="vivo" data-v="comparaciones" data-f="num">…</span> zonas. ¿Encontraste algo?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Si una persona adivina el resultado de cinco partidos seguidos, parece un genio. Si lo intentaron mil, lo raro sería que nadie acertara.</p></div>
+<div class="prose"><p>Con el rango del paso 3, una campaña que no sirve parece real 5 de cada 100 veces. Es una <b>falsa alarma</b> (<i>false positive</i>).</p><p>Si revisas muchos grupos, zonas u ofertas, cada mirada es otra oportunidad de equivocarte. A eso se le llama <b>comparaciones múltiples</b> (<i>multiple comparisons</i>). Pasa lo mismo si miras el resultado cada día y paras cuando te gusta.</p><p>La salida más simple es repartir ese 5 % entre todas las comparaciones: la <b>corrección de Bonferroni</b> (<i>Bonferroni correction</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Probabilidad de un falso ganador = 1 − 0,95 multiplicado por sí mismo tantas veces como comparaciones</p>
+<p class="simbolos">F = 1 − (0,95 × 0,95 × … × 0,95)</p>
+<dl><div><dt>F</dt><dd>probabilidad de al menos una falsa alarma</dd></div><div><dt>0,95</dt><dd>probabilidad de no equivocarte en una comparación</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">1 − <span class="vivo" data-v="sin_falsa" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-comparaciones">Comparaciones que vas a mirar</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-comparaciones" data-dato="comparaciones" value="10" min="1" max="1000" aria-label="Comparaciones que vas a mirar"></span><small>Cuenta zonas, ofertas, edades, planes y cada vez que revisas el resultado.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="trampas-1"><p class="consigna">0,95 multiplicado <span class="vivo" data-v="comparaciones" data-f="num">…</span> veces da <span class="vivo" data-v="sin_falsa" data-f="num">…</span>. ¿Qué probabilidad hay de encontrar al menos un falso ganador, en porcentaje?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="sin_falsa" data-f="num">…</span> es la probabilidad de no equivocarte ninguna vez.</span></li><li><span>Lo demás es equivocarte al menos una: 1 − <span class="vivo" data-v="sin_falsa" data-f="num">…</span>, es decir, <b><span class="vivo" data-v="falsa" data-f="pct">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="trampas-2"><p class="consigna">Para volver al 5 % en total, repártelo. ¿Qué porcentaje de falsa alarma le toca a cada comparación?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>5 % entre <span class="vivo" data-v="comparaciones" data-f="num">…</span> comparaciones = <b><span class="vivo" data-v="limite_cada" data-f="pct">…</span></b> para cada una.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Probabilidad de un falso ganador, según cuántas comparaciones miras</figcaption><div class="dibujo" data-grafica="trampas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="trampas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La cuenta supone comparaciones independientes. Si se parecen entre sí, la probabilidad es menor, pero el problema sigue.</p></details>
+<div class="decision"><label for="n-trampas"><b>Tu decisión</b> ¿Qué única pregunta va a contestar tu próxima prueba? Escríbela antes de empezar.</label>
+<textarea id="n-trampas" data-nota="trampas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#decision">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="decision" data-paso="decision">
+<div class="sec-head"><span class="num">PASO 8 DE 8</span><h2>Lanzar, seguir probando o descartar</h2><p class="pregunta">Hiciste la segunda prueba, con el tamaño correcto. ¿Ahora sí?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Antes de cruzar un río miras dónde está más hondo, no la profundidad promedio. Si puedes cruzar por ahí, cruzas tranquilo.</p></div>
+<div class="prose"><p>Con la prueba nueva repites las cuentas: efecto, margen de error y rango. Después miras el <b>extremo bajo</b>, el peor resultado que todavía es creíble.</p><p>Si hasta en ese caso ganas dinero, lanza. Si ni en el extremo alto ganas, descarta. En los demás casos, sigue probando o abarata la campaña.</p><p>Si la campaña es la misma, vuelve a medir desde cero. No juntes solo las pruebas que salieron bien.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Ganancia = clientes × (efecto entre 100 × valor de un cliente − costo de cada contacto)</p>
+<p class="simbolos">G = N × (<span class="frac"><span>e</span><span class="oculto"> entre </span><span>100</span></span> × V − C)</p>
+<dl><div><dt>N</dt><dd>clientes a los que llamarías (paso 6)</dd></div><div><dt>e</dt><dd>efecto, en puntos</dd></div><div><dt>V</dt><dd>valor de un cliente (paso 4)</dd></div><div><dt>C</dt><dd>costo de cada contacto (paso 4)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="lista" data-f="num">…</span> × (<span class="frac"><span><span class="vivo" data-v="efecto2" data-f="num">…</span></span><span class="oculto"> entre </span><span>100</span></span> × <span class="vivo" data-v="valor" data-f="dinero">…</span> − <span class="vivo" data-v="contacto" data-f="dinero">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Efecto mínimo para ganar: <span class="vivo" data-v="minimo" data-f="num">…</span> puntos</span><span class="ficha">Clientes a los que llamarías: <span class="vivo" data-v="lista" data-f="num">…</span></span><span class="ficha">Valor de un cliente: <span class="vivo" data-v="valor" data-f="dinero">…</span></span><span class="ficha">Costo de cada contacto: <span class="vivo" data-v="contacto" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-con2_total">Segunda prueba: llamados</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-con2_total" data-dato="con2_total" value="900" min="1" max="1000000000" aria-label="Segunda prueba: llamados"></span><small>Los que pide el paso 5. Clientes distintos a los de la primera prueba.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-con2_bajas">De los llamados, se fueron</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-con2_bajas" data-dato="con2_bajas" value="63" min="0" max="1000000000" aria-label="De los llamados, se fueron"></span><small>En el mismo plazo de la primera prueba.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-sin2_total">Segunda prueba: control</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-sin2_total" data-dato="sin2_total" value="900" min="1" max="1000000000" aria-label="Segunda prueba: control"></span><small>Sorteados de la misma lista y sin llamar.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-sin2_bajas">Del control, se fueron</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-sin2_bajas" data-dato="sin2_bajas" value="108" min="0" max="1000000000" aria-label="Del control, se fueron"></span><small>Si aún no la has hecho, repite aquí los datos del paso 1.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="decision-1"><p class="consigna">Ahora se fue el <span class="vivo" data-v="con2" data-f="num">…</span> % con llamada y el <span class="vivo" data-v="sin2" data-f="num">…</span> % sin ella. El margen de error es de <span class="vivo" data-v="margen2" data-f="num">…</span> puntos. ¿Cuál es el extremo bajo del rango?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">puntos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Efecto: <span class="vivo" data-v="sin2" data-f="num">…</span> − <span class="vivo" data-v="con2" data-f="num">…</span> = <span class="vivo" data-v="efecto2" data-f="num">…</span> puntos.</span></li><li><span>Resta el margen: <span class="vivo" data-v="efecto2" data-f="num">…</span> − <span class="vivo" data-v="margen2" data-f="num">…</span> = <b><span class="vivo" data-v="bajo2" data-f="num">…</span> puntos</b>. Compáralo con el mínimo, <span class="vivo" data-v="minimo" data-f="num">…</span>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="decision-2"><p class="consigna">Si el efecto real es el que mediste, <span class="vivo" data-v="efecto2" data-f="num">…</span> puntos, ¿cuánto ganas al llamar a los <span class="vivo" data-v="lista" data-f="num">…</span> clientes?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Cada contacto salva <span class="vivo" data-v="efecto2" data-f="num">…</span> entre 100 × <span class="vivo" data-v="valor" data-f="dinero">…</span> y cuesta <span class="vivo" data-v="contacto" data-f="dinero">…</span>: deja <span class="vivo" data-v="por_cliente2" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="lista" data-f="num">…</span> × <span class="vivo" data-v="por_cliente2" data-f="dinero">…</span> = <b><span class="vivo" data-v="ganancia" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Las dos pruebas, comparadas con el mínimo para ganar</figcaption><div class="dibujo" data-grafica="decision"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="decision"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Una campaña que hoy funciona puede cansar a los clientes. Deja siempre un pequeño grupo de control, también después de lanzarla.</p></details>
+<div class="decision"><label for="n-decision"><b>Tu decisión</b> ¿Qué haces con el resultado y en qué fecha vuelves a medir?</label>
+<textarea id="n-decision" data-nota="decision" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#resultado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section id="resultado" class="final"><div class="sec-head"><span class="num">RESULTADO</span><h2>Tu resultado</h2><p class="pregunta estado-final"></p></div>
+<div class="kpis"></div>
+<div class="prose"><h3>Tu plan, según tus números</h3><ol class="steps plan"></ol></div>
+<div class="descargar"><h3>Llévatelo</h3>
+<div class="btns"><button type="button" class="primary" data-bajar="excel">Descargar Excel</button>
+<button type="button" data-bajar="informe">Descargar informe</button>
+<button type="button" data-bajar="pdf">Imprimir o guardar en PDF</button>
+<button type="button" data-bajar="copia">Guardar copia para seguir luego</button>
+<label class="boton-archivo">Abrir una copia<input type="file" id="abrir" accept=".json,application/json"></label></div>
+<p class="hint">El Excel lleva las fórmulas: si cambias un dato, se recalcula. El informe reúne tus cálculos, tus decisiones y el plan.</p>
+<p class="aviso-final hint" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+</div>
+
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script>
+/* Escribe un .xlsx mínimo sin bibliotecas: hojas con texto, números y fórmulas vivas, y nombres definidos.
+   XLSX_MINI([{nombre, anchos:[..], filas:[[celda, ...], ...]}], {nombre_definido:"'Hoja'!$B$3"}, moneda) -> Uint8Array
+   celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
+const XLSX_MINI = (() => {
+  const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1"];
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+  function estilos(moneda) {
+    const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
+      ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
+      ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4]];
+    const m = x('"' + moneda.replace(/"/g, "") + '"');
+    const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
+    const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    return `${CAB}<styleSheet ${M}><numFmts count="4"><numFmt numFmtId="164" formatCode="${m}#,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0"/><numFmt numFmtId="167" formatCode="#,##0.0"/></numFmts>`
+      + `<fonts count="6">${letra("", "172036")}<font><b/><sz val="16"/><color rgb="FF172036"/><name val="Calibri"/></font>${letra("<b/>", "FFFFFF")}${letra("", "1F3FB0")}${letra("<i/>", "56607A")}${letra("<b/>", "172036")}</fonts>`
+      + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${relleno("2A4FD6")}${relleno("FFF6D6")}${relleno("DFF3EA")}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${f.length}">` + f.map(([, n, l, r]) => `<xf numFmtId="${n}" fontId="${l}" fillId="${r}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${n || l === 1 ? "" : ' wrapText="1"'}/></xf>`).join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function hoja(h) {
+    const filas = h.filas.map((fila, i) => `<row r="${i + 1}">` + fila.map((c, j) => {
+      if (c === null || c === undefined || c === "") return "";
+      if (typeof c !== "object") c = { v: c };
+      const s = Math.max(0, ESTILOS.indexOf(c.s || "normal")), ref = col(j) + (i + 1);
+      if (c.f) {
+        const v = c.v, num = typeof v === "number" && isFinite(v);
+        return `<c r="${ref}" s="${s}"${num ? "" : ' t="str"'}><f>${x(c.f)}</f><v>${num ? v : x(typeof v === "string" ? v : "")}</v></c>`;
+      }
+      if (typeof c.v === "number") return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : "";
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    const cols = (h.anchos || []).map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("");
+    return `${CAB}<worksheet ${M}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${filas}</sheetData></worksheet>`;
+  }
+
+  const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const y of b) c = TABLA[(c ^ y) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+
+  function zip(archivos) {
+    const partes = [], centro = []; let pos = 0;
+    const cab = (firma, campos) => { // campos: [bytes, valor]
+      const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[0], 0)), v = new DataView(b.buffer);
+      v.setUint32(0, firma, true); let p = 4;
+      for (const [n, k] of campos) { n === 2 ? v.setUint16(p, k, true) : v.setUint32(p, k, true); p += n; }
+      return b;
+    };
+    for (const [nombre, texto] of archivos) {
+      const n = new TextEncoder().encode(nombre), d = new TextEncoder().encode(texto), c = crc(d);
+      const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 33], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]];
+      const local = cab(0x04034b50, comun);
+      centro.push(cab(0x02014b50, [[2, 20], ...comun, [2, 0], [2, 0], [2, 0], [4, 0], [4, pos]]), n);
+      partes.push(local, n, d); pos += local.length + n.length + d.length;
+    }
+    const largo = centro.reduce((s, b) => s + b.length, 0);
+    const fin = cab(0x06054b50, [[2, 0], [2, 0], [2, archivos.length], [2, archivos.length], [4, largo], [4, pos], [2, 0]]);
+    const todo = [...partes, ...centro, fin], r = new Uint8Array(pos + largo + fin.length); let p = 0;
+    for (const b of todo) { r.set(b, p); p += b.length; }
+    return r;
+  }
+
+  return (hojas, nombres, moneda) => {
+    const T = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    return zip([
+      ["[Content_Types].xml", `${CAB}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `${CAB}<workbook ${M} xmlns:r="${R}"><sheets>${hojas.map((h, i) => `<sheet name="${x(h.nombre)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames>${Object.entries(nombres).sort().map(([n, r]) => `<definedName name="${x(n)}">${x(r)}</definedName>`).join("")}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilos(moneda)],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hoja(h)]),
+    ]);
+  };
+})();
+
+/* Todas las cuentas del taller, sin tocar la página. Los porcentajes llegan como fracción (2 % = 0.02).
+   Las diferencias entre porcentajes se llevan en puntos (4 = 4 puntos), que es como las calcula la persona.
+   Cada resultado tiene su fórmula gemela en el Excel (resultado.js); scripts/verificar.py comprueba que coinciden. */
+const Z = 1.96; // 95 de cada 100 veces
+function calcular(d) {
+  const r = {};
+  // Una prueba: tasas en puntos, error típico de la diferencia y rango.
+  const prueba = (cb, cn, sb, sn) => {
+    const con = cb / cn * 100, sin = sb / sn * 100, efecto = sin - con;
+    const pc = Math.max(0, con * (100 - con)) / cn, ps = Math.max(0, sin * (100 - sin)) / sn, error = Math.sqrt(pc + ps), margen = Z * error;
+    return { con, sin, efecto, pc, ps, error, margen, bajo: efecto - margen, alto: efecto + margen };
+  };
+  const u = prueba(d.con_bajas, d.con_total, d.sin_bajas, d.sin_total), w = prueba(d.con2_bajas, d.con2_total, d.sin2_bajas, d.sin2_total);
+  for (const k in u) { r[k] = u[k]; r[k + "2"] = w[k]; }
+  r.con_resto = 100 - r.con; r.sin_resto = 100 - r.sin; r.suma_partes = r.pc + r.ps;
+  r.quedaron = d.con_total - d.con_bajas;
+  r.evitadas = d.con_total * r.efecto / 100;
+  r.incluye_cero = r.bajo <= 0 && r.alto >= 0 ? "si" : "no";
+  r.minimo = d.contacto / d.valor * 100;
+  const zona = x => x.bajo > r.minimo ? "gana" : x.alto < r.minimo ? "pierde" : "duda";
+  r.zona = zona(u); r.zona2 = zona(w);
+  // Regla del 16: 5 % de falsas alarmas y 80 % de probabilidad de ver el efecto si existe.
+  r.busca = d.buscar * 100; r.busca_mitad = r.busca / 2;
+  const media = e => r.sin - e / 2, grupo = (e, dif) => e <= r.sin && media(e) < 100 ? 16 * media(e) * (100 - media(e)) / (dif * dif) : Infinity;
+  r.media = media(r.busca); r.media_resto = 100 - r.media;
+  r.grupo = grupo(r.busca, r.busca);
+  r.grupo_mitad = grupo(r.busca_mitad, r.busca_mitad);
+  r.grupo_dinero = r.busca > r.minimo ? grupo(r.busca, r.busca - r.minimo) : Infinity; // para distinguirlo del mínimo que conviene
+  r.costo_prueba = r.grupo * d.contacto;
+  r.costo_lanzar = d.lista * d.contacto;
+  r.parte_prueba = r.costo_prueba / r.costo_lanzar;
+  r.sin_falsa = Math.pow(.95, d.comparaciones);
+  r.falsa = 1 - r.sin_falsa;
+  r.limite_cada = .05 / d.comparaciones;
+  const gana = e => d.lista * (e / 100 * d.valor - d.contacto);
+  r.por_cliente2 = r.efecto2 / 100 * d.valor - d.contacto;
+  r.ganancia = gana(r.efecto2); r.ganancia_baja = gana(r.bajo2); r.ganancia_alta = gana(r.alto2);
+  r.veredicto = { gana: "lanzar", duda: "seguir", pierde: "descartar" }[r.zona2];
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calcular, Z };
+
+/* Formatos y gráficas comunes. Cada función de G dibuja dentro de `el`. Textos siempre con textContent. */
+let MONEDA = "US$";
+const F = (() => {
+  const n = (x, d) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, "−");
+  const seguro = f => x => typeof x === "number" && isFinite(x) ? f(x) : "—";
+  const limpio = (x, d) => { // sin decimales si no hacen falta
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return n(r, Number.isInteger(r) ? 0 : d);
+  };
+  return {
+    dinero: seguro(x => (x < 0 ? "−" : "") + MONEDA + (Math.abs(x) >= 1000 ? n(Math.abs(x), 0) : limpio(Math.abs(x), 2))),
+    pct: seguro(x => limpio(x * 100, 1) + "\u00a0%"),
+    num: seguro(x => limpio(x, Math.abs(x) < 100 ? 2 : 0)),
+    num1: seguro(x => limpio(x, 1)),
+    veces: seguro(x => limpio(x, 1) + " veces"),
+    meses: seguro(x => { const t = limpio(x, 1); return t + (t === "1" ? " mes" : " meses"); }),
+    texto: x => String(x ?? ""),
+  };
+})();
+
+const G = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const h = (tag, atr = {}, texto) => { const e = document.createElement(tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+  const s = (tag, atr = {}, texto) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+
+  function bonitos(a, b, n) { // marcas redondas de un eje
+    const bruto = (b - a) / n || 1, p = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= bruto);
+    const r = []; for (let v = Math.ceil(a / paso) * paso; v <= b + paso * 1e-6; v += paso) r.push(Math.abs(v) < paso * 1e-6 ? 0 : v); return r;
+  }
+  function leyenda(items, raya) {
+    const l = h("div", { class: "leyenda" });
+    for (const [t, c] of items) { const sp = h("span"); sp.append(h("i", { style: `background:${c}`, class: raya ? "raya" : "" }), t); l.append(sp); }
+    return l;
+  }
+  function tabla(cab, filas) {
+    const d = h("details", { class: "datos-grafica" }); d.append(h("summary", {}, "Ver los datos en una tabla"));
+    const c = h("div", { class: "tbl" }), t = h("table"), tr = h("tr");
+    cab.forEach(x => tr.append(h("th", {}, x))); const th = h("thead"); th.append(tr); const tb = h("tbody");
+    filas.forEach(f => { const r = h("tr"); f.forEach(x => r.append(h("td", {}, x))); tb.append(r); });
+    t.append(th, tb); c.append(t); d.append(c); return d;
+  }
+
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto}], cada} */
+  function lineas(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), der = 18, arr = 26, aba = 42;
+    const xs = o.series[0].puntos.map(p => p[0]), ys = o.series.flatMap(q => q.puntos.map(p => p[1])).concat((o.guias || []).map(g => g.y));
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1; y1 += (y1 - y0) * .08;
+    const izq = Math.max(48, 16 + 6.8 * Math.max(...bonitos(y0, y1, 4).map(v => o.fy(v).length))); // que quepa el número más largo
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = v => izq + (v - x0) / (x1 - x0 || 1) * (W - izq - der), Y = v => H - aba - (v - y0) / (y1 - y0) * (H - arr - aba);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: "0", "aria-label": o.aria });
+    for (const v of bonitos(y0, y1, 4)) g.append(s("line", { x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--line)" }), s("text", { x: izq - 8, y: Y(v) + 4, "text-anchor": "end" }, o.fy(v)));
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (x1 - x0 < 4 || Number.isInteger(v)) g.append(s("text", { x: X(v), y: H - aba + 18, "text-anchor": "middle" }, String(v).replace(".", ",")));
+    g.append(s("text", { x: (izq + W - der) / 2, y: H - 6, "text-anchor": "middle" }, o.ejeX));
+    for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
+    for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
+      const derecha = !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (!m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+    }
+    const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
+    g.append(cruz); let i = -1;
+    const ver = k => {
+      i = Math.max(0, Math.min(xs.length - 1, k)); const px = X(xs[i]);
+      cruz.setAttribute("x1", px); cruz.setAttribute("x2", px); cruz.setAttribute("visibility", "visible");
+      globo.replaceChildren(h("span", {}, o.fx(xs[i])));
+      for (const q of o.series) { globo.append(h("b", {}, o.fy(q.puntos[i][1]))); if (o.series.length > 1) { const n = h("span"); n.append(h("i", { style: `display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:${q.color}` }), q.nombre); globo.append(n); } }
+      globo.hidden = false; globo.style.top = "8px";
+      const a = el.clientWidth / W, izqda = px * a > el.clientWidth / 2;
+      globo.style.left = izqda ? "auto" : px * a + 12 + "px"; globo.style.right = izqda ? el.clientWidth - px * a + 12 + "px" : "auto";
+    };
+    const fuera = () => { cruz.setAttribute("visibility", "hidden"); globo.hidden = true; };
+    g.addEventListener("pointermove", ev => { const r = g.getBoundingClientRect(), v = x0 + ((ev.clientX - r.left) / r.width * W - izq) / (W - izq - der) * (x1 - x0); let m = 0; xs.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(xs[m] - v)) m = k; }); ver(m); });
+    g.addEventListener("pointerleave", fuera); g.addEventListener("blur", fuera); g.addEventListener("focus", () => ver(i < 0 ? xs.length - 1 : i));
+    g.addEventListener("keydown", ev => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); ver(i + d); } });
+    if (o.series.length > 1) el.append(leyenda(o.series.map(q => [q.nombre, q.color]), true));
+    const paso = Math.max(1, Math.round(xs.length / 12));
+    el.append(g, globo, tabla([o.ejeX, ...o.series.map(q => q.nombre)], xs.map((x, k) => [String(x), ...o.series.map(q => o.fy(q.puntos[k][1]))]).filter((_, k) => k % paso === 0 || k === xs.length - 1)));
+  }
+
+  /* filas: [{nombre, valor, color, detalle}]; el detalle se ve siempre bajo la barra */
+  function barras(el, filas, f, vaciar = true) {
+    if (vaciar) el.replaceChildren();
+    const max = Math.max(...filas.map(b => isFinite(b.valor) ? Math.abs(b.valor) : 0), 1e-9), c = h("div", { class: "barras" });
+    for (const b of filas) {
+      const d = h("div", { class: "barra" }), v = h("div", { class: "via" });
+      v.append(h("i", { style: `width:${(isFinite(b.valor) ? Math.abs(b.valor) : 0) / max * 68}%;background:${b.color || "var(--s1)"}` }), h("b", {}, f(b.valor)));
+      d.append(h("span", {}, b.nombre), v); if (b.detalle) d.append(h("small", {}, b.detalle)); c.append(d);
+    }
+    el.append(c);
+  }
+  function dos(el, a, b) { // dos grupos de barras, cada uno con su escala
+    el.replaceChildren(); const c = h("div", { class: "dos" });
+    for (const q of [a, b]) { const d = h("div"); d.append(h("h4", {}, q.titulo)); barras(d, q.filas, q.f, false); c.append(d); }
+    el.append(c);
+  }
+  function partida(el, partes, f) { // un total repartido en trozos
+    el.replaceChildren(); const c = h("div", { class: "partida", role: "img", "aria-label": partes.map(p => p.nombre + ": " + f(p.valor)).join("; ") });
+    for (const p of partes) c.append(h("span", { style: `flex:${Math.max(p.valor, 0)} 1 0;background:${p.color}` }));
+    el.append(c, leyenda(partes.map(p => [p.nombre + ": " + f(p.valor), p.color])));
+  }
+  function casas(el, llenas, meta, textos) { // 100 casas: conectadas, las que faltan para la meta y el resto
+    el.replaceChildren(); const c = h("div", { class: "casas", role: "img", "aria-label": textos.aria });
+    for (let i = 0; i < 100; i++) {
+      const on = i < llenas, falta = !on && i < meta, g = s("svg", { viewBox: "0 0 20 20" });
+      g.append(s("path", { d: "M10 2 L19 10 H16 V18 H4 V10 H1 Z", "stroke-width": 1.5, fill: on ? "var(--s1)" : falta ? "var(--s2)" : "none", stroke: on ? "var(--s1)" : falta ? "var(--s2)" : "var(--line)" })); c.append(g);
+    }
+    el.append(c, leyenda(textos.leyenda));
+  }
+  /* Rangos con su valor central. filas: [{nombre, bajo, medio, alto, color}]; marcas: [{x, texto}] son líneas verticales de referencia */
+  function rangos(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), arr = 8 + 16 * o.marcas.length, fila = 46, base = arr + fila * o.filas.length + 6, H = base + 40, m = 16;
+    const vs = o.filas.flatMap(q => [q.bajo, q.alto]).concat(o.marcas.map(q => q.x)), a = Math.min(...vs), b = Math.max(...vs), aire = (b - a || 1) * .05;
+    const x0 = a - aire, x1 = b + aire, X = v => m + (v - x0) / (x1 - x0) * (W - 2 * m);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria });
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (v >= x0 && v <= x1) g.append(s("line", { x1: X(v), x2: X(v), y1: arr, y2: base, stroke: "var(--line)" }), s("text", { x: X(v), y: base + 16, "text-anchor": "middle" }, o.f(v)));
+    g.append(s("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, o.eje));
+    o.marcas.forEach((q, i) => {
+      const der = X(q.x) > W / 2;
+      g.append(s("line", { x1: X(q.x), x2: X(q.x), y1: 6 + 16 * i, y2: base, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: X(q.x) + (der ? -6 : 6), y: 14 + 16 * i, "text-anchor": der ? "end" : "start", class: "fuerte" }, q.texto));
+    });
+    o.filas.forEach((q, i) => {
+      const y = arr + fila * i + 32;
+      g.append(s("line", { x1: X(q.bajo), x2: X(q.alto), y1: y, y2: y, stroke: q.color, "stroke-width": 6, "stroke-linecap": "round" }), s("circle", { cx: X(q.medio), cy: y, r: 7, fill: q.color, stroke: "var(--card)", "stroke-width": 2 }));
+    });
+    const l = h("ul", { class: "rangos" });
+    o.filas.forEach(q => { const li = h("li"); li.append(h("i", { style: `background:${q.color}` }), h("b", {}, q.nombre + ": " + o.f(q.medio)), ` (entre ${o.f(q.bajo)} y ${o.f(q.alto)})`); l.append(li); });
+    el.append(l, g);
+  }
+  return { lineas, barras, dos, partida, casas, rangos, h };
+})();
+
+/* Lo propio de este taller: gráficas, lecturas, pistas de error, plan, informe y Excel. */
+const RESULTADO = (() => {
+  const A = "var(--s1)", B = "var(--s2)";
+  const ent = (F, x) => isFinite(x) ? F.num(Math.round(x)) : "ninguna cantidad alcanza";
+  const cada = (F, x) => F.num(x) + "\u00a0%";
+  const pts = (F, x) => F.num1(x) + (F.num1(x) === "1" ? " punto" : " puntos");
+  const rango = (F, a, b) => `entre ${F.num1(a)} y ${F.num1(b)} puntos`;
+  const pocas = (d, s = "") => Math.min(d["con" + s + "_bajas"], d["sin" + s + "_bajas"]) < 10;
+  const malos = (d, s = "") => d["con" + s + "_bajas"] > d["con" + s + "_total"] || d["sin" + s + "_bajas"] > d["sin" + s + "_total"];
+  const MALOS = "En un grupo se fueron más clientes de los que había: revisa esos datos. ";
+
+  const graficas = {
+    diferencia: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Sin llamada (control)", valor: r.sin, color: A, detalle: F.num(d.sin_bajas) + " de " + F.num(d.sin_total) },
+      { nombre: "Con llamada", valor: r.con, color: B, detalle: F.num(d.con_bajas) + " de " + F.num(d.con_total) }], x => cada(F, x)),
+    azar: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Menos de " + pts(F, r.error), valor: 68, color: A },
+      { nombre: `De ${F.num1(r.error)} a ${pts(F, r.margen)}`, valor: 27, color: A },
+      { nombre: "Más de " + pts(F, r.margen), valor: 5, color: B, detalle: "Raro, pero pasa" }], x => F.num(x) + " de cada 100"),
+    rango: (el, d, r, F, G) => G.rangos(el, { aria: `Efecto de ${pts(F, r.efecto)}, ${rango(F, r.bajo, r.alto)}`, eje: "Efecto de la campaña, en puntos", f: F.num1, marcas: [{ x: 0, texto: "0: sin efecto" }],
+      filas: [{ nombre: "Tu prueba", bajo: r.bajo, medio: r.efecto, alto: r.alto, color: A }] }),
+    dinero: (el, d, r, F, G) => G.rangos(el, { aria: `Efecto ${rango(F, r.bajo, r.alto)}; el mínimo para ganar es ${pts(F, r.minimo)}`, eje: "Efecto de la campaña, en puntos", f: F.num1, marcas: [{ x: 0, texto: "0: sin efecto" }, { x: r.minimo, texto: "Mínimo para ganar: " + F.num1(r.minimo) }],
+      filas: [{ nombre: "Tu prueba", bajo: r.bajo, medio: r.efecto, alto: r.alto, color: A }] }),
+    tamano: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Los que llamaste en tu prueba", valor: d.con_total, color: B },
+      { nombre: `Para ver ${pts(F, r.busca)}`, valor: r.grupo, color: A },
+      { nombre: `Para ver ${pts(F, r.busca_mitad)}`, valor: r.grupo_mitad, color: A }], x => ent(F, x)),
+    costo: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Hacer la prueba", valor: r.costo_prueba, color: A, detalle: isFinite(r.grupo) ? ent(F, r.grupo) + " contactos" : "" },
+      { nombre: "Lanzar a ciegas", valor: r.costo_lanzar, color: B, detalle: F.num(d.lista) + " contactos" }], x => isFinite(x) ? F.dinero(x) : "no hay prueba posible"),
+    trampas: (el, d, r, F, G) => {
+      const n = Math.max(20, Math.min(100, Math.ceil(d.comparaciones * 1.5)));
+      G.lineas(el, { aria: "Probabilidad de al menos un falso ganador según las comparaciones", ejeX: "Comparaciones que miras", fx: x => x + (x === 1 ? " comparación" : " comparaciones"), fy: F.pct,
+        series: [{ nombre: "Probabilidad de un falso ganador", color: A, puntos: Array.from({ length: n + 1 }, (_, i) => [i, 1 - Math.pow(.95, i)]) }],
+        hitos: [{ x: d.comparaciones, y: r.falsa, texto: F.pct(r.falsa), debajo: d.comparaciones < n * .8 }] });
+    },
+    decision: (el, d, r, F, G) => G.rangos(el, { aria: `Primera prueba ${rango(F, r.bajo, r.alto)}; segunda prueba ${rango(F, r.bajo2, r.alto2)}; mínimo ${pts(F, r.minimo)}`, eje: "Efecto de la campaña, en puntos", f: F.num1, marcas: [{ x: 0, texto: "0: sin efecto" }, { x: r.minimo, texto: "Mínimo para ganar: " + F.num1(r.minimo) }],
+      filas: [{ nombre: "Primera prueba", bajo: r.bajo, medio: r.efecto, alto: r.alto, color: B }, { nombre: "Segunda prueba", bajo: r.bajo2, medio: r.efecto2, alto: r.alto2, color: A }] }),
+  };
+
+  const lecturas = {
+    diferencia: (d, r, F) => malos(d) ? MALOS : r.efecto > 0 ? `Los ${F.num(r.quedaron)} que se quedaron impresionan, pero la mayoría se iba a quedar igual. Lo que cambió son ${pts(F, r.efecto)}: unas ${ent(F, r.evitadas)} bajas menos.`
+      : r.efecto === 0 ? "Los dos grupos se fueron igual: no se ve ningún efecto." : `Se fueron más entre los que llamaste: ${pts(F, -r.efecto)} más. Todavía falta saber si es suerte o si la llamada les recordó que podían irse.`,
+    azar: (d, r, F) => (malos(d) ? MALOS : "") + (r.error > 0 ? `Aunque la llamada no sirviera, sería normal ver diferencias de hasta ${pts(F, r.margen)}. Tú mediste ${pts(F, r.efecto)}.` : "Con estos datos el error sale cero, porque en ningún grupo hubo mezcla de bajas y no bajas. La cuenta no sirve así.")
+      + (pocas(d) ? " Aviso: hay menos de 10 bajas en algún grupo, así que toma esta cifra con cuidado." : ""),
+    rango: (d, r, F) => `El efecto real está, casi seguro, ${rango(F, r.bajo, r.alto)}. ` + (r.incluye_cero === "si" ? "Como el cero está dentro, no puedes descartar que haya sido suerte." : r.efecto > 0 ? "El cero queda fuera: es difícil que sea solo suerte. Pero el efecto puede ser muy pequeño o muy grande." : "Todo el rango es negativo: la campaña hizo que se fueran más clientes."),
+    dinero: (d, r, F) => ({ gana: `Hasta el extremo bajo del rango, ${F.num1(r.bajo)}, supera el mínimo de ${F.num1(r.minimo)}. Puedes lanzar con esta sola prueba.`,
+      pierde: `Ni el extremo alto, ${F.num1(r.alto)}, llega al mínimo de ${F.num1(r.minimo)}. Esta campaña pierde dinero.`,
+      duda: `Necesitas ${pts(F, r.minimo)} y el efecto real está ${rango(F, r.bajo, r.alto)}. Puede que ganes y puede que pierdas.` + (r.incluye_cero === "no" && r.efecto > 0 ? " La diferencia parece real, pero eso no basta." : "") })[r.zona],
+    tamano: (d, r, F) => !isFinite(r.grupo) ? "Ese efecto es imposible: no puedes evitar más bajas de las que hay."
+      : (Math.min(d.con_total, d.sin_total) < r.grupo ? `Tu prueba tuvo ${F.num(Math.min(d.con_total, d.sin_total))} clientes en su grupo más pequeño y hacían falta ${ent(F, r.grupo)}.` : `Tu prueba ya tenía tamaño suficiente: hacían falta ${ent(F, r.grupo)} por grupo.`)
+        + ` Buscar la mitad del efecto cuesta casi cuatro veces más clientes.` + (r.busca <= r.minimo ? ` Aviso: buscas ${pts(F, r.busca)}, que no pasa de tu mínimo para ganar. Aunque lo encuentres, no te conviene.` : ` Para asegurar que un efecto de ${F.num1(r.busca)} supera el mínimo harían falta ${ent(F, r.grupo_dinero)}.`),
+    costo: (d, r, F) => !isFinite(r.costo_prueba) ? "Con el efecto que buscas no hay prueba posible. Vuelve al paso 5."
+      : r.costo_prueba < r.costo_lanzar ? `La prueba cuesta el ${F.pct(r.parte_prueba)} de lo que arriesgas si lanzas a ciegas.` : `Tu lista es demasiado pequeña: probar cuesta igual o más que lanzar. Busca un efecto más grande, junta varias listas o lanza y deja un grupo de control para aprender.`,
+    trampas: (d, r, F) => d.comparaciones <= 1 ? "Con una sola comparación el riesgo es del 5 %. Así deben ser tus pruebas: una pregunta, una respuesta."
+      : `Aunque la campaña no sirva para nada, mirando ${F.num(d.comparaciones)} comparaciones tienes un ${F.pct(r.falsa)} de probabilidad de «descubrir» algo. Si encuentras un grupo que funciona, no lo celebres: haz otra prueba solo con ese grupo.`,
+    decision: (d, r, F) => (malos(d, "2") ? MALOS : "") + ({ lanzar: `Lanza. Hasta en el extremo bajo, ${F.num1(r.bajo2)} puntos, ganas ${F.dinero(r.ganancia_baja)}. Lo que esperas ganar son ${F.dinero(r.ganancia)}.`,
+      seguir: `Todavía no lo sabes. Según dónde esté el efecto real, puedes ${r.ganancia_baja < 0 ? "perder " + F.dinero(-r.ganancia_baja) : "quedar igual"} o ganar ${F.dinero(Math.max(0, r.ganancia_alta))}.`,
+      descartar: `Descártala. Ni en el extremo alto, ${F.num1(r.alto2)} puntos, recuperas lo que cuesta llamar.` })[r.veredicto] + (pocas(d, "2") ? " Aviso: hay menos de 10 bajas en algún grupo, así que toma esta cifra con cuidado." : ""),
+  };
+
+  const errores = {
+    "diferencia-1": (v, d, r, c) => c(v, r.con / 100) ? "Lo escribiste como número. Multiplica por 100 para verlo en porcentaje." : c(v, r.con_resto) ? "Esos son los que se quedaron. Busca los que se fueron." : c(v, r.sin) ? "Ese es el grupo de control. Usa los que llamaste." : "",
+    "diferencia-2": (v, d, r, c) => c(v, -r.efecto) ? "El tamaño está bien, pero al revés: empieza por el control." : c(v, r.efecto / r.sin * 100) ? "Esa es la reducción relativa. Los puntos salen de restar los dos porcentajes." : c(v, r.evitadas) ? "Esas son las bajas evitadas. Aquí se restan los porcentajes." : "",
+    "azar-1": (v, d, r, c) => c(v, r.con * r.con_resto) ? "Falta dividir entre los clientes del grupo." : c(v, r.pc / 10000) ? "Usaste los porcentajes como decimales. Aquí van enteros: 8 % es 8." : c(v, r.ps) ? "Ese es el aporte del grupo de control. Usa los que llamaste." : "",
+    "azar-2": (v, d, r, c) => c(v, r.suma_partes) ? "Falta la raíz cuadrada de esa suma." : c(v, Math.sqrt(r.pc) + Math.sqrt(r.ps)) ? "Primero se suman y después se saca una sola raíz." : c(v, r.suma_partes / 2) ? "Dividiste entre 2. La raíz cuadrada es la tecla √." : "",
+    "rango-1": (v, d, r, c) => c(v, r.bajo) || c(v, r.alto) ? "Ese ya es un extremo del rango. Aquí solo se pide el margen." : c(v, 2 * r.margen) ? "Ese es el ancho completo del rango. El margen es la mitad." : c(v, 1.96 + r.error) ? "Sumaste. Hay que multiplicar." : "",
+    "dinero-1": (v, d, r, c) => c(v, r.minimo / 100) ? "Falta multiplicar por 100 para tenerlo en puntos." : c(v, d.valor / d.contacto) ? "Está al revés: divide el costo entre el valor." : "",
+    "tamano-1": (v, d, r, c) => c(v, r.grupo * r.busca) ? "Dividiste una sola vez. El efecto va multiplicado por sí mismo." : c(v, 2 * r.grupo) ? "Ese es el total de los dos grupos. Aquí se pide uno." : c(v, r.grupo * r.busca / 2) ? "Al cuadrado es el número por sí mismo, no por 2." : "",
+    "tamano-2": (v, d, r, c) => c(v, 2 * r.grupo) ? "La mitad del efecto no pide el doble: el efecto va al cuadrado." : c(v, r.grupo / 2) || c(v, r.grupo / 4) ? "Es al revés: para ver algo más pequeño necesitas más clientes." : "",
+    "costo-1": (v, d, r, c) => c(v, 2 * r.costo_prueba) ? "Al grupo de control no se le llama. Cuenta un solo grupo." : c(v, d.con_total * d.contacto) ? "Usaste los clientes de la prueba anterior. Usa los del paso 5." : "",
+    "costo-2": (v, d, r, c) => c(v, r.costo_lanzar - r.costo_prueba) ? "Esa es la diferencia. Aquí se pide el gasto con toda la lista." : "",
+    "trampas-1": (v, d, r, c) => c(v, r.sin_falsa * 100) ? "Esa es la probabilidad de no equivocarte nunca. Réstala de 100 %." : c(v, 5 * d.comparaciones) ? "Sumaste 5 % por cada una. Así se pasa de 100 % con muchas: usa la resta." : c(v, 5) ? "Eso es con una sola comparación." : "",
+    "trampas-2": (v, d, r, c) => c(v, 5 * d.comparaciones) ? "Multiplicaste. Hay que repartir: divide." : c(v, r.falsa * 100 / d.comparaciones) ? "Reparte el 5 % que quieres en total, no el que acabas de calcular." : "",
+    "decision-1": (v, d, r, c) => c(v, r.alto2) ? "Ese es el extremo alto. Resta el margen en lugar de sumarlo." : c(v, r.efecto2) ? "Ese es el efecto medido. Falta restar el margen de error." : c(v, r.efecto2 - r.margen) ? "Usaste el margen de la primera prueba." : "",
+    "decision-2": (v, d, r, c) => c(v, d.lista * r.efecto2 / 100 * d.valor) ? "Falta restar lo que cuestan los contactos." : c(v, r.por_cliente2) ? "Eso deja cada contacto. Multiplícalo por toda la lista." : c(v, r.ganancia_baja) ? "Esa es la ganancia en el extremo bajo. Aquí se usa el efecto medido." : "",
+  };
+  const elecciones = {
+    "rango-2": (o, d, r, F) => o === r.incluye_cero ? `Correcto: el rango va de ${F.num1(r.bajo)} a ${F.num1(r.alto)}.` : `Mira los extremos: ${F.num1(r.bajo)} y ${F.num1(r.alto)}. ¿Está el cero entre los dos?`,
+    "dinero-2": (o, d, r, F) => o === r.zona ? { gana: "Correcto: hasta el extremo bajo supera el mínimo.", duda: "Correcto: el mínimo cae dentro del rango, así que puede pasar cualquiera de las dos cosas.", pierde: "Correcto: ni el extremo alto llega al mínimo." }[r.zona]
+      : o === "gana" ? "El efecto medido puede superar el mínimo, pero mira el extremo bajo del rango." : o === "pierde" ? "Mira el extremo alto del rango: supera el mínimo." : "El mínimo queda fuera del rango: ya puedes asegurar algo.",
+  };
+
+  const filas = {
+    diferencia: (d, r, F) => [["Se fueron con llamada", `${cada(F, r.con)} (${F.num(d.con_bajas)} de ${F.num(d.con_total)})`], ["Se fueron sin llamada", `${cada(F, r.sin)} (${F.num(d.sin_bajas)} de ${F.num(d.sin_total)})`], ["Efecto medido", pts(F, r.efecto)]],
+    azar: (d, r, F) => [["Error típico", F.num(r.error) + " puntos"]],
+    rango: (d, r, F) => [["Margen de error", F.num(r.margen) + " puntos"], ["Rango del efecto", `De ${F.num1(r.bajo)} a ${pts(F, r.alto)}`], ["¿Pudo ser solo suerte?", r.incluye_cero === "si" ? "Sí" : "Es difícil"]],
+    dinero: (d, r, F) => [["Efecto mínimo para ganar", pts(F, r.minimo)], ["Lo que puedes asegurar", { gana: "Que ganas dinero", duda: "Nada todavía", pierde: "Que pierdes dinero" }[r.zona]]],
+    tamano: (d, r, F) => [["Efecto que buscas", pts(F, r.busca)], ["Clientes por grupo", ent(F, r.grupo)], ["Para la mitad del efecto", ent(F, r.grupo_mitad)]],
+    costo: (d, r, F) => [["Costo de la prueba", isFinite(r.costo_prueba) ? F.dinero(r.costo_prueba) : "No hay prueba posible"], ["Costo de lanzar a ciegas", F.dinero(r.costo_lanzar)]],
+    trampas: (d, r, F) => [["Comparaciones", F.num(d.comparaciones)], ["Probabilidad de un falso ganador", F.pct(r.falsa)], ["Límite para cada comparación", cada(F, r.limite_cada * 100)]],
+    decision: (d, r, F) => [["Efecto de la segunda prueba", pts(F, r.efecto2)], ["Rango", `De ${F.num1(r.bajo2)} a ${pts(F, r.alto2)}`], ["Ganancia esperada", F.dinero(r.ganancia)], ["Ganancia en el extremo bajo", F.dinero(r.ganancia_baja)]],
+  };
+
+  const DECISION = { lanzar: "Lanzar", seguir: "Seguir probando", descartar: "Descartar" };
+  const kpis = (d, r, F) => [["Decisión", DECISION[r.veredicto]], ["Efecto de la última prueba", pts(F, r.efecto2)], ["Rango", `${F.num1(r.bajo2)} a ${F.num1(r.alto2)}`], ["Mínimo para ganar", pts(F, r.minimo)], ["Clientes por grupo", isFinite(r.grupo) ? ent(F, r.grupo) : "Imposible"], ["Ganancia esperada", F.dinero(r.ganancia)]];
+
+  function plan(d, r, F) {
+    const v = r.veredicto, falta = isFinite(r.grupo) && Math.min(d.con2_total, d.sin2_total) < r.grupo * .98;
+    return [
+      { lanzar: `Lanza la campaña para los ${F.num(d.lista)} clientes. Esperas ganar ${F.dinero(r.ganancia)}, y hasta en el extremo bajo ganas ${F.dinero(r.ganancia_baja)}.`,
+        seguir: `No la lances todavía para todos. El efecto está ${rango(F, r.bajo2, r.alto2)} y necesitas ${F.num1(r.minimo)} para ganar.`,
+        descartar: `Descarta esta campaña. El efecto está ${rango(F, r.bajo2, r.alto2)} y necesitas ${F.num1(r.minimo)} para ganar.` }[v],
+      { lanzar: "Al lanzarla, aparta al azar a 1 de cada 10 clientes y no los llames. Ganas un poco menos, pero sabrás si deja de funcionar.",
+        seguir: falta ? `Repite la prueba con ${ent(F, r.grupo)} clientes por grupo: la última fue más pequeña.` : isFinite(r.grupo_dinero) && r.grupo_dinero > Math.min(d.con2_total, d.sin2_total) ? `Haz una prueba más grande. Para asegurar que un efecto de ${F.num1(r.busca)} supera el mínimo harían falta ${ent(F, r.grupo_dinero)} clientes por grupo.` : "Cambia la oferta o el momento de la llamada y prueba de nuevo: repetir lo mismo aportará poco.",
+        descartar: "Cambia la oferta, el momento o el grupo de clientes, y prueba la nueva idea antes de gastar más." }[v],
+      `Trabaja para bajar el costo de cada contacto. Hoy son ${F.dinero(d.contacto)} y te obligan a evitar ${F.num1(r.minimo)} bajas por cada 100 llamadas.`,
+      isFinite(r.grupo) ? `Usa ${ent(F, r.grupo)} clientes por grupo en tus próximas pruebas, si buscas un efecto de ${pts(F, r.busca)}. Presupuesto: ${F.dinero(r.costo_prueba)} cada una.` : "Antes de tu próxima prueba, elige un efecto posible: menor que el porcentaje de bajas de tu grupo de control.",
+      d.comparaciones > 1 ? `Escribe una sola pregunta antes de empezar. Si miras ${F.num(d.comparaciones)} comparaciones, exige a cada una un ${cada(F, r.limite_cada * 100)} de falsa alarma y no el 5\u00a0%.` : "Sigue con una sola pregunta por prueba, escrita antes de empezar.",
+      "Fija la fecha final antes de empezar y no mires el resultado para decidir si paras. Informa siempre con un rango, no con un solo número.",
+    ];
+  }
+
+  function excel(d, r, F, T, E) {
+    const nombres = {}, q = s => "'" + s + "'!", cab = xs => xs.map(v => ({ v, s: "cabeza" }));
+    const H1 = "Datos", H2 = "Cálculos", NO = "Imposible";
+    const datos = [[{ v: T.titulo, s: "titulo" }], [{ v: "Cambia las celdas amarillas. La hoja Cálculos se recalcula sola.", s: "nota" }], [], cab(["Dato", "Valor"])];
+    [["Primera prueba: llamados", "con_total", "in_num"], ["Primera prueba: de los llamados, se fueron", "con_bajas", "in_num"], ["Primera prueba: control", "sin_total", "in_num"], ["Primera prueba: del control, se fueron", "sin_bajas", "in_num"], ["Costo de cada contacto", "contacto", "in_dinero"], ["Valor de un cliente que se queda", "valor", "in_dinero"], ["Efecto que quieres poder ver (puntos)", "buscar", "in_pct"], ["Clientes a los que llamarías si funciona", "lista", "in_num"], ["Comparaciones que vas a mirar", "comparaciones", "in_num"], ["Segunda prueba: llamados", "con2_total", "in_num", "llamados_b"], ["Segunda prueba: de los llamados, se fueron", "con2_bajas", "in_num", "bajas_llamados_b"], ["Segunda prueba: control", "sin2_total", "in_num", "control_b"], ["Segunda prueba: del control, se fueron", "sin2_bajas", "in_num", "bajas_control_b"]]
+      .forEach(([t, k, s, n]) => { datos.push([t, { v: d[k], s }]); nombres[n || k] = q(H1) + "$B$" + datos.length; });
+
+    const calc = [[{ v: "Los cálculos, paso a paso", s: "titulo" }], [{ v: "Los porcentajes y los efectos están en puntos: 4 significa 4 puntos.", s: "nota" }], cab(["Paso", "Resultado", "Valor", "Cómo se calcula"])];
+    const cuenta = (p, t, n, f, v, s, como, no) => { calc.push([p, t, { f, v: typeof v === "string" || isFinite(v) ? v : no, s: s === "texto" ? "texto" : "res_" + s }, { v: como, s: "nota" }]); nombres[n] = q(H2) + "$C$" + calc.length; };
+    const aporte = (p, n) => `IF(${p}<100,${p}*(100-${p}),0)/${n}`;
+    cuenta(1, "Se fueron con llamada (%)", "tasa_con", "con_bajas/con_total*100", r.con, "num1", "Bajas entre clientes llamados × 100");
+    cuenta(1, "Se fueron sin llamada (%)", "tasa_sin", "sin_bajas/sin_total*100", r.sin, "num1", "Bajas entre clientes del control × 100");
+    cuenta(1, "Efecto medido", "efecto", "tasa_sin-tasa_con", r.efecto, "num1", "Sin llamada − con llamada");
+    cuenta(2, "Error típico", "error_tipico", `(${aporte("tasa_con", "con_total")}+${aporte("tasa_sin", "sin_total")})^0.5`, r.error, "num1", "Raíz de la suma de p × (100 − p) / n de cada grupo");
+    cuenta(3, "Margen de error", "margen_error", "1.96*error_tipico", r.margen, "num1", "1,96 × error típico");
+    cuenta(3, "Extremo bajo del rango", "extremo_bajo", "efecto-margen_error", r.bajo, "num1", "Efecto − margen");
+    cuenta(3, "Extremo alto del rango", "extremo_alto", "efecto+margen_error", r.alto, "num1", "Efecto + margen");
+    cuenta(4, "Efecto mínimo para ganar", "efecto_minimo", "contacto/valor*100", r.minimo, "num1", "Costo de un contacto entre valor de un cliente × 100");
+    cuenta(4, "Lo que puedes asegurar", "zona", 'IF(extremo_bajo>efecto_minimo,"Ganas",IF(extremo_alto<efecto_minimo,"Pierdes","Nada todavía"))', { gana: "Ganas", duda: "Nada todavía", pierde: "Pierdes" }[r.zona], "texto", "Compara todo el rango con el mínimo");
+    cuenta(5, "Porcentaje a medio camino", "medio_camino", "tasa_sin-buscar*100/2", r.media, "num1", "Bajas sin llamada − la mitad del efecto buscado");
+    cuenta(5, "Clientes por grupo", "clientes_grupo", `IF(buscar*100<=tasa_sin,IF(medio_camino<100,16*medio_camino*(100-medio_camino)/(buscar*100)^2,"${NO}"),"${NO}")`, r.grupo, "num", "Regla del 16: 16 × p × (100 − p) entre el efecto al cuadrado", NO);
+    cuenta(6, "Costo de la prueba", "costo_prueba", `IF(ISNUMBER(clientes_grupo),clientes_grupo*contacto,"${NO}")`, r.costo_prueba, "dinero", "Clientes del grupo que llamas × costo de cada contacto", NO);
+    cuenta(6, "Costo de lanzar a ciegas", "costo_lanzar", "lista*contacto", r.costo_lanzar, "dinero", "Toda la lista × costo de cada contacto");
+    cuenta(7, "Probabilidad de un falso ganador", "falso_ganador", "1-0.95^comparaciones", r.falsa, "pct", "1 − 0,95 multiplicado tantas veces como comparaciones");
+    cuenta(7, "Límite para cada comparación", "limite_cada", "0.05/comparaciones", r.limite_cada, "pct", "5 % entre las comparaciones");
+    cuenta(8, "Segunda prueba: con llamada (%)", "tasa_con_b", "bajas_llamados_b/llamados_b*100", r.con2, "num1", "Como en el paso 1");
+    cuenta(8, "Segunda prueba: sin llamada (%)", "tasa_sin_b", "bajas_control_b/control_b*100", r.sin2, "num1", "Como en el paso 1");
+    cuenta(8, "Segunda prueba: efecto", "efecto_b", "tasa_sin_b-tasa_con_b", r.efecto2, "num1", "Sin llamada − con llamada");
+    cuenta(8, "Segunda prueba: margen de error", "margen_b", `1.96*(${aporte("tasa_con_b", "llamados_b")}+${aporte("tasa_sin_b", "control_b")})^0.5`, r.margen2, "num1", "Como en los pasos 2 y 3");
+    cuenta(8, "Segunda prueba: extremo bajo", "bajo_b", "efecto_b-margen_b", r.bajo2, "num1", "Efecto − margen");
+    cuenta(8, "Segunda prueba: extremo alto", "alto_b", "efecto_b+margen_b", r.alto2, "num1", "Efecto + margen");
+    cuenta(8, "Ganancia esperada", "ganancia", "lista*(efecto_b/100*valor-contacto)", r.ganancia, "dinero", "Lista × (efecto × valor − costo de cada contacto)");
+    cuenta(8, "Ganancia en el extremo bajo", "ganancia_baja", "lista*(bajo_b/100*valor-contacto)", r.ganancia_baja, "dinero", "La misma cuenta con el extremo bajo");
+    cuenta("", "Decisión", "decision", 'IF(bajo_b>efecto_minimo,"Lanzar",IF(alto_b<efecto_minimo,"Descartar","Seguir probando"))', DECISION[r.veredicto], "texto", "Lanzar si hasta el extremo bajo supera el mínimo");
+
+    const fin = [[{ v: "Tu plan y tus decisiones", s: "titulo" }], [{ v: "Este texto es una foto del momento en que lo descargaste: no cambia con las fórmulas.", s: "nota" }], [], cab(["El plan", ""])];
+    plan(d, r, F).forEach((t, i) => fin.push([i + 1, { v: t, s: "texto" }]));
+    fin.push([], cab(["Paso", "Tu decisión"]));
+    T.pasos.forEach((p, i) => fin.push([{ v: (i + 1) + ". " + p.corto, s: "texto" }, { v: E.notas[p.id] || "(sin anotar)", s: "texto" }]));
+    fin.push([], [null, { v: RESULTADO.aviso, s: "nota" }]);
+    return { nombres, hojas: [{ nombre: H1, anchos: [46, 18], filas: datos }, { nombre: H2, anchos: [8, 42, 20, 70], filas: calc }, { nombre: "Plan", anchos: [26, 100], filas: fin }] };
+  }
+  return { graficas, lecturas, errores, elecciones, filas, kpis, plan, excel, aviso: "Las cuentas suponen grupos sorteados y resultados bien contados. Revisa las dos cosas antes de comprometer dinero." };
+})();
+if (typeof module !== "undefined") module.exports = { RESULTADO };
+
+const TALLER={"slug": "probar-campana", "titulo": "¿Funcionó tu campaña o fue suerte?", "datos": {"con_total": {"v": 500, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "con_bajas": {"v": 40, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "sin_total": {"v": 500, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "sin_bajas": {"v": 60, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "contacto": {"v": 9, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "valor": {"v": 500, "tipo": "dinero", "min": 0.01, "max": 100000000, "entero": false}, "buscar": {"v": 4, "tipo": "pct", "min": 0.1, "max": 90, "entero": false}, "lista": {"v": 6000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "comparaciones": {"v": 10, "tipo": "num", "min": 1, "max": 1000, "entero": false}, "con2_total": {"v": 900, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "con2_bajas": {"v": 63, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "sin2_total": {"v": 900, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "sin2_bajas": {"v": 108, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}}, "pasos": [{"id": "diferencia", "titulo": "Qué cambió con la campaña", "corto": "Qué cambió", "formula": "Efecto = porcentaje que se fue sin llamada − porcentaje que se fue con llamada", "resultado": 2, "decision": "¿Cómo vas a sortear quién recibe la próxima campaña y quién no?", "ejercicios": [{"tipo": null, "respuesta": "con", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "efecto", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "azar", "titulo": "Cuánto cambia solo por suerte", "corto": "Cuánto es suerte", "formula": "Error típico = raíz de la suma de lo que aporta cada grupo", "resultado": 2, "decision": "¿Qué resultado reciente de tu área se celebró sin preguntar cuánto era suerte?", "ejercicios": [{"tipo": null, "respuesta": "pc", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "error", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "rango", "titulo": "Entre qué valores está el efecto real", "corto": "Entre qué valores", "formula": "Rango = efecto medido, menos y más 1,96 errores típicos", "resultado": 1, "decision": "¿Quién en tu empresa recibe un solo número y debería recibir un rango?", "ejercicios": [{"tipo": null, "respuesta": "margen", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "incluye_cero", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "dinero", "titulo": "Si el efecto alcanza para ganar", "corto": "Si alcanza", "formula": "Efecto mínimo = costo de un contacto entre valor de un cliente × 100", "resultado": 1, "decision": "¿Qué bajarías primero para que el mínimo fuera menor: el costo de la llamada o el de la oferta?", "ejercicios": [{"tipo": null, "respuesta": "minimo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "zona", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "tamano", "titulo": "Cuántos clientes necesita la prueba", "corto": "Cuántos clientes", "formula": "Clientes por grupo = 16 × p × (100 − p) entre el efecto buscado al cuadrado", "resultado": 1, "decision": "¿Cuál es el efecto más pequeño que te haría cambiar de decisión?", "ejercicios": [{"tipo": null, "respuesta": "grupo", "formato": "num", "sin_solucion": "No puedes evitar más bajas de las que hay. Busca un efecto menor que el porcentaje de bajas de tu grupo de control.", "tolerancia": null}, {"tipo": null, "respuesta": "grupo_mitad", "formato": "num", "sin_solucion": "Ni la mitad de ese efecto cabe en tu porcentaje de bajas. Busca un efecto más pequeño.", "tolerancia": 0.1}]}, {"id": "costo", "titulo": "Lo que cuesta probar y lo que cuesta no probar", "corto": "Costo de la prueba", "formula": "Costo de la prueba = clientes del grupo que llamas × costo de cada contacto", "resultado": 1, "decision": "¿Quién tiene que aprobar que un grupo de clientes no reciba la campaña?", "ejercicios": [{"tipo": null, "respuesta": "costo_prueba", "formato": "dinero", "sin_solucion": "Con el efecto que buscas no hay prueba posible. Vuelve al paso 5 y busca un efecto menor.", "tolerancia": null}, {"tipo": null, "respuesta": "costo_lanzar", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "trampas", "titulo": "La trampa de mirar muchas veces", "corto": "Falsos ganadores", "formula": "Probabilidad de un falso ganador = 1 − 0,95 multiplicado por sí mismo tantas veces como comparaciones", "resultado": 1, "decision": "¿Qué única pregunta va a contestar tu próxima prueba? Escríbela antes de empezar.", "ejercicios": [{"tipo": null, "respuesta": "falsa", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "limite_cada", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "decision", "titulo": "Lanzar, seguir probando o descartar", "corto": "Lanzar o no", "formula": "Ganancia = clientes × (efecto entre 100 × valor de un cliente − costo de cada contacto)", "resultado": 2, "decision": "¿Qué haces con el resultado y en qué fecha vuelves a medir?", "ejercicios": [{"tipo": null, "respuesta": "bajo2", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}]};
+/* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
+(() => {
+  const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
+  let E = inicial(), D = {}, R = {};
+
+  /* ---------- Estado ---------- */
+  function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
+    const e = inicial(); if (!o || typeof o !== "object") return e;
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const p of TALLER.pasos) {
+      p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
+      const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
+    }
+    if (typeof o.moneda === "string" && o.moneda.trim()) e.moneda = o.moneda.trim().slice(0, 5);
+    return e;
+  }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
+  function error(k, v) {
+    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
+    if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
+    if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
+    if (c.entero && !Number.isInteger(Number(v))) return "Usa un número entero.";
+    return "";
+  }
+
+  /* ---------- Pintar ---------- */
+  const hecho = p => p.ejercicios.every((_, i) => E.hechos[p.id + "-" + (i + 1)]);
+  const valor = k => k in R ? R[k] : D[k];
+  function calcularTodo() {
+    MONEDA = E.moneda; D = {};
+    for (const k in TALLER.datos) D[k] = TALLER.datos[k].tipo === "pct" ? E.datos[k] / 100 : E.datos[k];
+    R = calcular(D);
+  }
+  function pintar() {
+    calcularTodo();
+    $$("[data-v]").forEach(e => { const t = F[e.dataset.f](valor(e.dataset.v)); if (e.textContent !== t) e.textContent = t; });
+    $$(".moneda").forEach(e => { e.textContent = E.moneda; });
+    let n = 0;
+    for (const p of TALLER.pasos) {
+      const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
+      sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
+      a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
+      const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
+      inc.textContent = E.hechos[p.id + "-" + p.resultado] ? F[x.formato](valor(x.respuesta)) : "?";
+      if (ok) { G_paso(p); $(".lectura", sec).textContent = RESULTADO.lecturas[p.id](D, R, F); }
+    }
+    $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
+    $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
+    const faltan = TALLER.pasos.length - n;
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
+    $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
+  function llenar() { // campos <- estado
+    $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
+    $$("small.mal").forEach(m => { m.hidden = true; });
+    $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
+  }
+
+  /* ---------- Datos y notas ---------- */
+  document.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.dataset.dato) {
+      const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
+      t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
+      aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
+      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+    } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
+    else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
+  });
+
+  /* ---------- Ejercicios ---------- */
+  function lecturasDe(texto) { // «1.500» puede ser mil quinientos o uno y medio: se prueban las dos
+    const t = texto.replace(/[^\d.,-]/g, ""); if (!/\d/.test(t)) return [];
+    return [...new Set([t.replace(/\./g, "").replace(",", "."), t.replace(/,/g, "")].map(Number).filter(isFinite))];
+  }
+  const cerca = (a, b, t = .015) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, .006);
+  function decir(ej, bien, texto) { const v = $(".veredicto", ej); v.hidden = false; v.classList.toggle("bien", bien); v.textContent = texto; }
+  const ejercicioDe = el => { const caja = el.closest("[data-ej]"), id = caja.dataset.ej, c = id.lastIndexOf("-"), p = TALLER.pasos.find(q => q.id === id.slice(0, c)); return { caja, id, p, x: p.ejercicios[id.slice(c + 1) - 1] }; };
+  function marcar(id, como) { if (E.hechos[id] !== "propio") E.hechos[id] = como; guardar(); pintar(); }
+
+  function comprobar({ caja, id, p, x }) {
+    const meta = valor(x.respuesta);
+    if (!isFinite(meta)) { decir(caja, false, x.sin_solucion || "Con estos datos la cuenta no tiene resultado. Revisa los datos."); marcar(id, "ayuda"); return; }
+    const lect = lecturasDe($("[data-resp]", caja).value), esperado = x.formato === "pct" ? meta * 100 : meta;
+    if (!lect.length) return decir(caja, false, "Escribe tu resultado con números.");
+    if (lect.some(v => cerca(v, esperado, x.tolerancia))) { decir(caja, true, "Correcto: " + F[x.formato](meta) + "."); marcar(id, "propio"); return; }
+    const propio = RESULTADO.errores[id], pista = propio && lect.map(v => propio(v, D, R, cerca)).find(Boolean);
+    if (pista) return decir(caja, false, pista);
+    if (lect.some(v => cerca(v * 100, esperado) || cerca(v / 100, esperado))) return decir(caja, false, "Casi: el resultado está corrido cien veces. Revisa cómo escribiste el porcentaje (2 % es 0,02).");
+    if (lect.some(v => cerca(-v, esperado))) return decir(caja, false, "El número es correcto, pero el signo no.");
+    decir(caja, false, lect.every(v => v < esperado) ? "Todavía no: te dio menos de lo que es. Revisa la fórmula con tus números." : "Todavía no: te dio más de lo que es. Revisa la fórmula con tus números.");
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    else if (b.dataset.op) {
+      const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
+      $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      decir(q.caja, bien, RESULTADO.elecciones[q.id](b.dataset.op, D, R, F)); if (bien) marcar(q.id, "propio");
+    } else if (b.hasAttribute("data-solucion")) {
+      const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
+      if (!s.hidden) marcar(q.id, "ayuda");
+    } else if (b.hasAttribute("data-repetir")) {
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
+      $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
+      guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
+    } else if (b.dataset.bajar) bajar(b.dataset.bajar);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("[data-resp]")) comprobar(ejercicioDe(ev.target)); });
+
+  /* ---------- Empezar de nuevo ---------- */
+  const avisoIni = t => { $(".aviso-arranque").textContent = t; };
+  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  let seguro = 0;
+  $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
+    const b = ev.currentTarget; clearTimeout(seguro);
+    if (b.dataset.listo) { delete b.dataset.listo; b.textContent = "Empezar de cero"; E = inicial(); guardar(); llenar(); pintar(); avisoIni("Listo: datos, avance y notas en blanco."); return; }
+    b.dataset.listo = "1"; b.textContent = "Toca otra vez para borrar todo"; seguro = setTimeout(() => { delete b.dataset.listo; b.textContent = "Empezar de cero"; }, 5000);
+  });
+
+  /* ---------- Descargas ---------- */
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function archivo(datos, tipo, ext) {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([datos], { type: tipo }));
+    a.href = u; a.download = "taller-" + TALLER.slug + "-" + hoy() + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    $(".aviso-final").textContent = "Descargado: " + a.download;
+  }
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function informe() {
+    const estado = p => !hecho(p) ? "Sin resolver" : p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda") ? "Resuelto con ayuda" : "Resuelto por tu cuenta";
+    const pasos = TALLER.pasos.map((p, i) => `<section><h2>${i + 1}. ${x(p.titulo)}</h2><p class="g">${x(p.formula)} <small>(${estado(p)})</small></p><table>${RESULTADO.filas[p.id](D, R, F).map(([a, b]) => `<tr><td>${x(a)}</td><td class="n">${x(b)}</td></tr>`).join("")}</table><p>${x(RESULTADO.lecturas[p.id](D, R, F))}</p>${E.notas[p.id] ? `<p class="nota"><b>Tu decisión:</b> ${x(E.notas[p.id]).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("");
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${x(TALLER.titulo)} · ${hoy()}</title><style>
+body{font:16px/1.5 Georgia,serif;color:#172036;max-width:760px;margin:0 auto;padding:32px 20px}h1,h2,.k b,.k span,th{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}.g{color:#56607a;margin:0 0 8px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.k div{border:1px solid #d2d9e6;border-radius:8px;padding:10px 12px}.k span{display:block;font-size:13px;color:#56607a}.k b{font-size:21px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #d2d9e6;padding:5px 4px}.n{text-align:right;font-variant-numeric:tabular-nums}.nota{background:#e4eaff;padding:10px 12px;border-radius:8px}section{break-inside:avoid}li{margin-bottom:6px}footer{margin-top:32px;font-size:13px;color:#56607a}@media print{body{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+<h1>${x(TALLER.titulo)}</h1><p class="g">Resultado del taller, ${hoy()}</p><div class="k">${RESULTADO.kpis(D, R, F).map(([t, v]) => `<div><span>${x(t)}</span><b>${x(v)}</b></div>`).join("")}</div>
+<h2>El plan</h2><ol>${RESULTADO.plan(D, R, F).map(t => `<li>${x(t)}</li>`).join("")}</ol>${pasos}<footer>${x(RESULTADO.aviso)} Hecho con el taller de https://aaramirez.github.io/talleres/${TALLER.slug}/ (CC BY-SA 4.0).</footer></body></html>`;
+  }
+  function bajar(que) {
+    if (que === "excel") { const l = RESULTADO.excel(D, R, F, TALLER, E); archivo(XLSX_MINI(l.hojas, l.nombres, E.moneda), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"); }
+    else if (que === "informe") archivo(informe(), "text/html;charset=utf-8", ".html");
+    else if (que === "copia") archivo(JSON.stringify({ taller: TALLER.slug, ...E }, null, 1), "application/json", ".json");
+    else if (que === "pdf") {
+      const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = () => { f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500); f.contentWindow.focus(); f.contentWindow.print(); };
+      f.srcdoc = informe(); document.body.append(f); $(".aviso-final").textContent = "En la ventana de impresión, elige «Guardar como PDF».";
+    }
+  }
+  $("#abrir").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return; const aviso = $(".aviso-final");
+    try { const o = JSON.parse(await f.text()); if (!o || o.taller !== TALLER.slug) throw 0; E = limpiar(o); guardar(); llenar(); pintar(); aviso.textContent = "Copia abierta: seguiste donde estabas."; }
+    catch (_) { aviso.textContent = "Ese archivo no es una copia de este taller. Usa el .json que descargaste aquí."; }
+    ev.target.value = "";
+  });
+
+  /* ---------- Ruta de pasos ---------- */
+  const ruta = $(".toc .ruta"), angosto = matchMedia("(max-width:900px)");
+  const MENU = "talleres-menu"; // en escritorio, plegar el menú le da su espacio al contenido, y se recuerda
+  const cerrado = () => { try { return localStorage.getItem(MENU) === "0"; } catch (_) { return false; } };
+  const plegar = () => { ruta.open = !angosto.matches && !cerrado(); acomodar(); };
+  function acomodar() { // cambia el ancho del contenido: hay que volver a dibujar las gráficas
+    const c = $(".layout"), antes = c.classList.contains("toc-cerrada"), ahora = !angosto.matches && !ruta.open;
+    if (antes !== ahora) { c.classList.toggle("toc-cerrada", ahora); pintar(); }
+  }
+  ruta.addEventListener("toggle", acomodar);
+  $("summary", ruta).addEventListener("click", () => { // solo se recuerda lo que elige la persona; aquí todavía no cambió
+    if (!angosto.matches) try { localStorage.setItem(MENU, ruta.open ? "0" : "1"); } catch (_) { /* sin almacenamiento */ }
+  });
+  angosto.addEventListener("change", plegar);
+  $$(".toc a").forEach(a => a.addEventListener("click", () => { if (angosto.matches) ruta.open = false; }));
+  const secciones = [...TALLER.pasos.map(p => document.getElementById(p.id)), $("#resultado")];
+  function aqui() {
+    let k = -1; secciones.forEach((q, i) => { if (q.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    $$(".toc a").forEach((a, i) => { a.classList.toggle("active", i === k); i === k ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    $(".aqui").textContent = k < 0 ? "Inicio" : k < TALLER.pasos.length ? k + 1 + ". " + TALLER.pasos[k].corto : "Tu resultado";
+  }
+  let pend = 0; addEventListener("scroll", () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; aqui(); }); }, { passive: true });
+  let ancho = innerWidth, espera = 0; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 150); } });
+
+  try { E = limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch (_) { E = inicial(); }
+  llenar(); pintar(); plegar(); aqui();
+})();
+
+</script>
+</body>
+</html>
