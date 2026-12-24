@@ -1074,7 +1074,7 @@ const G = (() => {
     t.append(th, tb); c.append(t); d.append(c); return d;
   }
 
-  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto}], cada} */
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto,color,debajo,arriba}], cada}; debajo: a la derecha y abajo; arriba: a la izquierda y arriba */
   function lineas(el, o) {
     el.replaceChildren();
     const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), der = 18, arr = 26, aba = 42;
@@ -1089,9 +1089,9 @@ const G = (() => {
     for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
     for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
     for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
-      const derecha = !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      const derecha = m.arriba || !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
       g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
-        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (!m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (m.arriba || !m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
     }
     const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
     g.append(cruz); let i = -1;

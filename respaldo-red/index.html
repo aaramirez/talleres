@@ -1,0 +1,1536 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Vale la pena una ruta de respaldo? · Taller</title>
+<meta name="description" content="Convierte la disponibilidad en horas sin servicio, calcula cuánto cuesta un corte de fibra con los clientes que se van, y compara dos rutas de respaldo: una por los mismos postes y otra por otra calle. Nueve pasos, con tus números y un Excel con las fórmulas para descargar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Cuaderno cuadriculado: índice lateral fijo (ruta de aprendizaje) + columna de lectura con laboratorios interactivos */
+:root{
+  --paper:#f4f6fa; --card:#ffffff; --ink:#172036; --muted:#56607a; --line:#d2d9e6; --grid:#e2e7f0;
+  --accent:#2a4fd6; --accent-soft:#e4eaff; --warm:#d4492f; --warm-soft:#fde7e1; --good:#16845a; --good-soft:#dff3ea;
+  --mark:rgba(255,206,46,.5);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+    --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+    --mark:rgba(240,196,40,.32); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+  --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+  --mark:rgba(240,196,40,.32); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font:400 17px/1.62 var(--f-body);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+var,.v{font-family:var(--f-body);font-style:italic}
+.bf{font-weight:700;font-style:normal}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code,pre,.mono{font-variant-ligatures:none}
+blockquote{margin:0;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .1em}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;gap:18px;padding-block:12px 34px}
+.hero .lede{font-size:1.15rem;color:var(--ink)}
+.eq-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin-top:8px;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eq-hero .op{font:400 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--muted);padding-top:2px}
+.tk{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:2px 6px 6px;border-radius:8px;transition:background .15s}
+.tk:hover{background:var(--accent-soft)}
+.tk .sym{font:italic 600 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--accent)}
+.tk .sym.bf{font-style:normal}
+.tk .lab{font:600 .72rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;border-top:2px solid var(--accent);padding-top:5px}
+.eq-hero .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px;font-family:var(--f-display)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.toc a:hover{background:var(--card)}
+.toc a.active{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.toc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}
+.toc a.done .ck{background:var(--good);border-color:var(--good)}
+.prog{display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .toc .ruta>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:4px 0}
+  .toc .ruta>summary .aqui{min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc .ruta>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+  .toc .ruta[open]>summary::after{content:"▴"}
+  .toc .ruta[open]{max-height:72vh;overflow-y:auto;padding-bottom:8px}
+}
+
+/* Secciones */
+main{display:grid;gap:30px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.prose{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.fact h3{font-size:1rem}
+.fact .ex{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.fact p{font-size:.94rem}
+.eq{font-size:1.25rem;padding:12px 16px;background:var(--paper);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.eq small{font-size:.8rem;color:var(--muted);font-family:var(--f-display);margin-left:10px;white-space:normal}
+.ml{border-left:4px solid var(--good);background:var(--good-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.ml>b{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td .sym{font-size:1.2rem}
+
+/* Laboratorios */
+.lab{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lab-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.lab-title h3{font-size:1.05rem}
+.lab canvas{width:100%;display:block;border-radius:8px;background:var(--card)}
+.lab .hint{font-size:.9rem;color:var(--muted)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font:500 .86rem var(--f-display)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 .86rem var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.readout{font-family:var(--f-mono);font-size:.88rem;background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:3px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.readout .big{font-size:1.05rem;color:var(--accent);font-weight:600}
+.readout .warn{color:var(--warm);font-weight:600}
+.readout .ok{color:var(--good);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Fracción */
+.fbar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);gap:2px;background:var(--line)}
+.fbar span{flex:1;background:var(--card)}
+.fbar span.on{background:var(--accent)}
+.trio{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--f-mono);font-size:1.25rem}
+.trio em{font-style:normal;font-family:var(--f-display);font-size:.75rem;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+
+/* Matriz de confusión */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-family:var(--f-display);font-size:.82rem;max-width:380px}
+.cm .h{color:var(--muted);text-align:center;align-self:end;padding:4px}
+.cm .rh{color:var(--muted);align-self:center;padding-right:6px;text-align:right}
+.cm label{display:grid;gap:2px;padding:8px;border-radius:8px;font-weight:600}
+.cm label.t{background:var(--good-soft)} .cm label.f{background:var(--warm-soft)}
+.cm input{width:100%;font:600 1rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;font-family:var(--f-display)}
+.meter .track{height:10px;background:var(--paper);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.meter .track i{display:block;height:100%;background:var(--accent)}
+.meter output{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Multiplicación de matrices */
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-mono);overflow-x:auto}
+.mat{display:grid;gap:3px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px}
+.mat span{min-width:36px;text-align:center;padding:5px 4px;border-radius:5px;font-variant-numeric:tabular-nums}
+.mat span.row{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mat span.col{background:var(--warm-soft);color:var(--warm);font-weight:600}
+.mat span.cell{background:var(--good-soft);color:var(--good);font-weight:600}
+.mat span.q{color:var(--muted)}
+.mm .x{font-size:1.3rem;color:var(--muted)}
+.mm .dim{display:block;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Cadena */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.chain .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--card);text-align:center}
+.chain .box small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.72rem}
+.chain .arr{color:var(--muted);text-align:center;font-size:.8rem}
+.chain .arr b{display:block;color:var(--warm);font-weight:600}
+
+/* Neurona */
+.neuron svg{width:100%;height:auto;display:block}
+.neuron text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.neuron .lbl{font-family:var(--f-display);font-size:11px;fill:var(--muted);letter-spacing:.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .82rem var(--f-display);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Softmax */
+.sm{display:grid;gap:8px}
+.sm-row{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font:500 .9rem var(--f-display)}
+.sm-row .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sm-row .track i{display:block;height:100%;background:var(--accent);transition:width .15s}
+.sm-row output{font-family:var(--f-mono);text-align:right}
+
+/* Pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 .9rem var(--f-mono);color:var(--card);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+
+/* Quiz */
+.quiz{display:grid;gap:8px}
+.quiz h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--good);font-family:var(--f-mono);font-size:.9rem}
+
+/* Videos */
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vids>span{font:600 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.vid{display:inline-flex;align-items:center;gap:7px;font:500 .86rem var(--f-display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;background:var(--paper)}
+.vid::before{content:"";width:0;height:0;border-left:8px solid var(--warm);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid:hover{border-color:var(--warm)}
+.vid small{color:var(--muted);font-size:.74rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.chan a{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}
+.chan a:hover{border-color:var(--warm)}
+.chan b{font-family:var(--f-display);font-size:1.02rem}
+.chan .lang{font:600 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.chan p{font-size:.9rem;color:var(--muted)}
+
+.got{display:flex;align-items:center;gap:10px;font:600 .92rem var(--f-display);border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.got input{width:20px;height:20px;accent-color:var(--good)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+/* ---- Sitio de varias páginas ---- */
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar .al-sitio{font:600 .8rem var(--f-display);color:var(--accent);text-decoration:none;white-space:nowrap}
+.topbar .al-sitio:hover{text-decoration:underline}
+.brand{font:800 1.3rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.layout{margin-top:26px}
+.toc ol{position:relative}
+.toc details{border:0;border-radius:0;padding:0;background:none}
+.toc summary{color:inherit;font-weight:inherit}
+.toc{grid-template-columns:minmax(0,1fr)}
+.toc .ruta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.toc summary{list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .ruta>summary{display:flex;align-items:baseline}
+@media (min-width:901px){.toc .ruta>summary{cursor:pointer;padding-bottom:4px;gap:8px}.toc .ruta>summary .aqui{display:none}.toc .ruta>summary::after{content:"«";color:var(--muted);font:600 .9rem var(--f-mono)}.toc .ruta:not([open])>summary::after{content:"»"}.toc .ruta>summary:hover .eyebrow{color:var(--accent)}.layout.toc-cerrada{grid-template-columns:auto minmax(0,1fr)}}
+.toc .etapa>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.toc .etapa>summary::before{content:"▸";display:inline-block;width:12px;transition:transform .15s}
+.toc .etapa[open]>summary::before{transform:rotate(90deg)}
+.toc .etapa>summary>span:first-child{flex:1}
+.toc .etapa>summary:hover{background:var(--card);color:var(--ink)}
+.toc .etapa[open]>summary{color:var(--ink)}
+.toc .etapa .cuenta{font:500 .72rem var(--f-mono);color:var(--muted)}
+.toc .etapa>ol{padding-left:6px;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){.toc .etapa>summary::before{transition:none}}
+.page-head{display:grid;gap:10px;padding-block:2px 4px}
+.page-head .num{font:600 .8rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.page-head .lede{font-size:1.12rem}
+/* Descargas en Markdown, para leer el curso con un asistente de IA */
+.descargas{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+.descargas a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;overflow-wrap:anywhere}
+.descargas a:hover{border-bottom-style:solid}
+.descargas.para-ia{margin-top:14px}
+main section>h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
+figure{margin:0}
+.fig{display:grid;gap:6px;min-width:0}
+.cap{font:600 .8rem/1.35 var(--f-display);letter-spacing:.02em;color:var(--muted)}
+.cap .fa{color:var(--accent)} .cap .fw{color:var(--warm)}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.twin{grid-template-columns:minmax(0,1fr)}}
+.got{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--card)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font:700 1rem var(--f-display)}
+.pager a small{font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.pager a.next{grid-column:2;text-align:right}
+.pager a:hover{border-color:var(--accent)}
+.stage{display:grid;gap:12px}
+details.stage{display:block;border:0;border-radius:0;padding:0;background:none}
+details.stage>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+details.stage>summary::-webkit-details-marker{display:none}
+details.stage>summary::before{content:"▸";color:var(--accent);font-size:1rem;transition:transform .15s}
+details.stage[open]>summary::before{transform:rotate(90deg)}
+details.stage>summary>h2{flex:1;min-width:0;font-size:1.25rem}
+details.stage>summary:hover h2{color:var(--accent)}
+details.stage .cuenta{font:500 .8rem var(--f-mono);color:var(--muted)}
+details.stage>.mods{margin-top:14px}
+details.stage+details.stage{margin-top:-20px}
+@media (prefers-reduced-motion: reduce){details.stage>summary::before{transition:none}}
+.stage>h2{font-size:1.25rem}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mod{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);position:relative}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font:600 .8rem var(--f-mono);color:var(--accent)}
+.mod b{font:700 1.08rem var(--f-display)}
+.mod p{font-size:.92rem;color:var(--muted)}
+.mod.done{border-color:var(--good)}
+.mod.done::after{content:"Lo tengo claro";position:absolute;top:15px;right:16px;font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.ref3b{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ref3b-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--accent-soft)}
+.ref3b-h b{font:700 .95rem var(--f-display);color:var(--accent)}
+.ref3b-h span{font:500 .78rem var(--f-display);color:var(--muted)}
+.ref3b ul{list-style:none;margin:0;padding:0}
+.ref3b li{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line)}
+.ref3b li a{font:600 .95rem var(--f-display);text-decoration:none}
+.ref3b li a:hover{text-decoration:underline}
+.ref3b li span{font-size:.9rem;color:var(--muted)}
+.compare td:first-child{font-family:var(--f-display);font-weight:600;color:var(--muted);font-size:.85rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* ---- Ejercicios resueltos ---- */
+.ej-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ej-q{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.ej-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+.ej-q>div{min-width:0}
+.ej-q>div>b{display:block;font-family:var(--f-display);margin-bottom:4px}
+.ej-sol{background:var(--card)}
+.ej-sol p{color:inherit;font-family:var(--f-body);font-size:1rem}
+.ej-steps{margin:10px 0 0 1.3em;display:grid;gap:8px}
+.ej-steps .eq{font-size:1.05rem;margin-top:6px;white-space:normal}
+.ej-sol p.ej-res{font-family:var(--f-mono);color:var(--good);font-weight:600;font-size:.95rem}
+.ej-sol p.ej-ml{border-left:3px solid var(--warm);padding-left:10px;color:var(--muted)}
+
+/* Curso telco: el viaje de un clic y capítulos en preparación */
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hop{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.hop:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hop b{font:700 1rem var(--f-display)}
+.hop small{font:500 .72rem var(--f-display);color:var(--muted)}
+.trip .arr{color:var(--accent);font:600 1.1rem var(--f-mono)}
+.trip .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:6px 0 0}
+.stage h2 .pn{display:block;font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage{scroll-margin-top:72px}
+.mod.soon .n::after{content:" · En preparación";font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc .soon{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:.95rem;font-weight:500;cursor:default}
+.toc .soon .n{font:600 .78rem var(--f-mono)}
+.toc .soon .ck{visibility:hidden}
+@media (max-width:900px){.toc .soon{grid-template-columns:auto auto 12px;white-space:nowrap;padding:6px 10px;font-size:.88rem}}
+
+/* ===== Biblioteca visual del libro (ver docs/biblioteca-visual.md) ===== */
+:root{
+  --c-fis:#b86a00; --c-fis-s:#fff0d4; --c-enl:#13804f; --c-enl-s:#dcf2e7; --c-red:#2a4fd6; --c-red-s:#e4eaff;
+  --c-tra:#7a3fc4; --c-tra-s:#efe5fb; --c-apl:#c2185b; --c-apl-s:#fbe3ee;
+  --d-casa:#0b7f86; --d-casa-s:#d9f1f2; --d-oper:#2a4fd6; --d-oper-s:#e4eaff; --d-inet:#56607a; --d-inet-s:#e8ebf2;
+  --d-sis:#b8461f; --d-sis-s:#fbe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+    --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+    --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+    --d-sis:#ff9a73; --d-sis-s:#3a2219;
+  }
+}
+:root[data-theme="dark"]{
+  --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+  --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+  --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+  --d-sis:#ff9a73; --d-sis-s:#3a2219;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.analogia{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.analogia>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.caso{border-left:4px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.caso>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.analogia p,.caso p,.ml p{margin:0}
+.fig{margin:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* Buena práctica: la figura se reduce al ancho de la pantalla, nunca se desliza de lado dentro de su recuadro.
+   Anula el min-width que traen en línea las figuras antiguas. */
+.fig .lienzo{overflow:hidden}
+.fig .lienzo svg:not(.katex svg){min-width:0 !important;max-width:100%}
+/* :not(.katex svg): las fórmulas de los pies de figura dibujan la raíz con SVG propio de KaTeX */
+.fig svg:not(.katex svg){display:block;width:100%;height:auto;font-family:var(--f-display)}
+.fig figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
+.fig .falta{color:var(--muted);font-style:italic}
+.fig .t{fill:var(--ink);font-size:13px}
+.fig .t-b{font-weight:700}
+.fig .t-m{fill:var(--muted)}
+.fig .t-s{font-size:11px}
+.fig .t-xs{font-size:10px;letter-spacing:.06em}
+.fig .t-mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.fig .caja{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.fig .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig .ln-d{stroke-dasharray:4 4}
+.fig .ico{color:var(--ink)}
+.fig .fl-muted{fill:var(--muted)}
+.fig .vida{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+.fig a:hover .caja,.fig a:focus .caja{stroke:var(--accent);stroke-width:2}
+.fig .pkt{fill:var(--warm)}
+@media (prefers-reduced-motion: reduce){.fig .pkt{display:none}}
+.fig .c-fis{fill:var(--c-fis-s);stroke:var(--c-fis)} .fig .k-fis{fill:var(--c-fis)} .fig .s-fis{stroke:var(--c-fis)}
+.fig .c-enl{fill:var(--c-enl-s);stroke:var(--c-enl)} .fig .k-enl{fill:var(--c-enl)} .fig .s-enl{stroke:var(--c-enl)}
+.fig .c-red{fill:var(--c-red-s);stroke:var(--c-red)} .fig .k-red{fill:var(--c-red)} .fig .s-red{stroke:var(--c-red)}
+.fig .c-tra{fill:var(--c-tra-s);stroke:var(--c-tra)} .fig .k-tra{fill:var(--c-tra)} .fig .s-tra{stroke:var(--c-tra)}
+.fig .c-apl{fill:var(--c-apl-s);stroke:var(--c-apl)} .fig .k-apl{fill:var(--c-apl)} .fig .s-apl{stroke:var(--c-apl)}
+.fig .d-casa{fill:var(--d-casa-s);stroke:var(--d-casa)} .fig .k-casa{fill:var(--d-casa)}
+.fig .d-oper{fill:var(--d-oper-s);stroke:var(--d-oper)} .fig .k-oper{fill:var(--d-oper)}
+.fig .d-inet{fill:var(--d-inet-s);stroke:var(--d-inet)} .fig .k-inet{fill:var(--d-inet)}
+.fig .d-sis{fill:var(--d-sis-s);stroke:var(--d-sis)} .fig .k-sis{fill:var(--d-sis)}
+.fig .apagado{opacity:.28}
+/* Lab cronómetro del clic */
+.crono-bar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.crono-bar i{display:block;height:100%;transition:width .3s ease;min-width:2px}
+@media (prefers-reduced-motion: reduce){.crono-bar i{transition:none}}
+.crono-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+.crono-ley span{display:flex;align-items:center;gap:8px}
+.crono-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+.crono-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.crono-total{font:700 1.6rem var(--f-display)}
+.crono-total small{font:500 .9rem var(--f-body);color:var(--muted);display:block}
+.lab select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.lab .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab .opciones label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+section{grid-template-columns:minmax(0,1fr)}
+.fig{grid-template-columns:minmax(0,1fr)}
+.fig .lienzo{min-width:0}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab select{width:100%}
+.lab .opciones label{min-width:0}
+.prose code,.practica code,.investiga code,.pruebate code,.analogia code,.caso code,.ml code,.analogia a,.caso a,.ml a,.practica a,.investiga a,.pruebate a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.lab>*{min-width:0}
+.fig .k-warm{fill:var(--warm)} .fig .s-warm{stroke:var(--warm)}
+.readout.texto{font-family:var(--f-body);white-space:normal}
+
+/* ---- Prácticas y preguntas para investigar ---- */
+.practica{border:1.5px dashed var(--good);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.practica-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.practica-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--good);color:var(--card);padding:3px 8px;border-radius:4px}
+.practica-title h3{font-size:1.05rem}
+.practica pre{max-width:100%;overflow-x:auto}
+.practica ol.steps,.practica ul{margin:0}
+.investiga{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.investiga h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.investiga ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.investiga li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+/* ---- Comandos: pestañas por sistema y copiar por línea ---- */
+.cmds{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.cmd-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--card);padding:4px 6px 0}
+.cmd-tabs [role="tab"]{font:600 .8rem var(--f-display);padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0}
+.cmd-tabs [role="tab"]:hover{color:var(--ink)}
+.cmd-tabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.cmd-panel{display:grid;gap:6px;padding:10px 12px;min-width:0}
+.cmd-panel[hidden]{display:none}
+.cmd-nota{font-size:.82rem;color:var(--muted);margin:0}
+.cmd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cmd-l code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font-size:.85rem;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cmd-c{font:.8rem var(--f-mono);color:var(--muted);padding:2px 2px 0;overflow-wrap:anywhere;font-variant-ligatures:none}
+.copiar{flex:none;font:600 .74rem var(--f-display);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.copiar:hover,.copiar:focus-visible{border-color:var(--good)}
+.copiar.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+.code-copia{position:relative;min-width:0}
+.code-copia pre{max-width:100%;overflow-x:auto}
+.code-copia .copiar-todo{position:static;display:block;width:fit-content;margin:0 0 6px auto}
+.code-lineas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px}
+.code-lineas pre{flex:1 0 100%;margin:0;font-size:.86em;line-height:1.5;max-height:calc(30em + 18px);overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:8px 12px 8px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.code-lineas pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-lineas pre::-webkit-scrollbar{width:8px;height:8px}
+.code-lineas pre::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.code-lineas.abierto pre{max-height:none}
+.code-lineas code{font-size:1em;counter-reset:ln}
+.code-lineas .copiar-todo{margin:0}
+.code-lineas .ver-todo{font-size:.78rem}
+.code-lineas .ln{counter-increment:ln}
+.code-lineas .ln::before{content:counter(ln);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+
+/* ---- Libros de matemática: fórmulas, enunciados, demostraciones, ejercicios y prompts ---- */
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:4px 0;text-align:center}
+.math-display .katex-display{margin:0}
+.math-display.con-numero{display:flex;align-items:center;gap:10px;overflow:visible;padding:6px 0}
+.math-display.con-numero .formula{flex:1 1 0;width:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+.math-display.con-numero .eq-num{flex:none;font:500 .92rem var(--f-mono);color:var(--muted)}
+.math-display:not([data-tex]),.math:not([data-tex]){font-family:var(--f-mono);font-size:.92em}
+.enunciado{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+.enunciado-definicion{border-left-color:var(--good)}
+.enunciado-ejemplo{border-left-color:var(--warm)}
+.enunciado-observacion{border-left-color:var(--line)}
+.enunciado-teorema,.enunciado-proposicion,.enunciado-corolario,.enunciado-lema{background:var(--accent-soft)}
+.enunciado p,.ejercicio p{margin:0}
+.enunciado-t{font-family:var(--f-display)}
+.enunciado-t b{font-weight:700}
+.enunciado-t .nombre,.enunciado-t .nivel{color:var(--muted);font-weight:500}
+.enunciado-t .nivel{letter-spacing:.1em}
+.ejercicio{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--card);display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+details.demostracion,details.pista,details.solucion{background:var(--card);border-style:solid}
+details.demostracion summary,details.pista summary,details.solucion summary{cursor:pointer;font:600 .95rem var(--f-display)}
+details.demostracion p,details.pista p,details.solucion p{color:var(--ink);font-family:var(--f-body);font-size:1rem;margin-top:8px}
+details.demostracion .qed{text-align:right;color:var(--muted)}
+details.pista,details.solucion{margin-top:-8px}
+.ref{white-space:nowrap}
+.ref.falta{color:var(--warm);font-family:var(--f-mono);font-size:.9em}
+.prompt{border:1.5px dashed var(--accent);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.prompt-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prompt-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.prompt pre{white-space:pre-wrap}
+.indice-enunciados{list-style:none;padding:0;display:grid;gap:4px}
+.indice-enunciados a{text-decoration:none}
+
+/* ---- Aviso del curso (por ejemplo, material en proceso de curado) ---- */
+.aviso-curado{margin:0 0 16px;padding:10px 14px;border:1px solid var(--warm);border-left:4px solid var(--warm);border-radius:8px;background:var(--card);font:500 .92rem var(--f-display);color:var(--ink)}
+
+/* ===== Talleres: una página, paso a paso (se suma a curso.css del motor) ===== */
+:root{--s1:#2a4fd6;--s2:#d4492f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#6d8cf5;--s2:#e8654a}}
+:root[data-theme="dark"]{--s1:#6d8cf5;--s2:#e8654a}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{grid-template-columns:minmax(0,1fr)}
+.fact ul{margin:0;padding-left:1.1em;font-size:.94rem}
+.toc a.visto .ck{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}
+.pregunta{font-size:1.1rem;color:var(--muted)}
+.prose ul{margin:0;padding-left:1.2em}
+
+/* Fórmula en tres niveles: palabras, símbolos, tus números */
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.rot{font:700 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palabras{font:600 1.08rem/1.4 var(--f-display)}
+.simbolos{font-size:1.5rem;font-style:italic;text-align:center;padding:4px 0;overflow-x:auto}
+.simbolos sub{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.formula dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;font-size:.93rem}
+.formula dl div{display:flex;gap:8px;align-items:baseline}
+.formula dt{font-style:italic;font-weight:600;color:var(--accent);flex:none}
+.formula dd{margin:0}
+.numeros{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cuenta-viva{font-family:var(--f-mono);font-size:1rem}
+.incognita{font-weight:600;color:var(--accent)}
+
+/* Tu turno */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+.dato{display:grid;gap:4px;align-content:start}
+.dato label{font:600 .92rem var(--f-display)}
+.dato small,.hint{color:var(--muted);font-size:.86rem;line-height:1.4}
+small.mal{color:var(--warm)!important;font-weight:600}
+.campo{display:inline-flex;align-items:center;gap:6px;font:500 .92rem var(--f-display);color:var(--muted)}
+input[type=number],input[type=text]{font:600 1rem var(--f-mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%;max-width:170px;min-height:42px}
+#moneda{width:5.5em}
+input[aria-invalid=true]{border-color:var(--warm)}
+textarea{font:400 1rem/1.5 var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trae{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+.ficha{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:4px 10px}
+.tabla-datos td input{max-width:none}
+.tabla-datos td .campo{width:100%}
+.tabla-datos td{vertical-align:middle;padding-inline:5px}
+.tabla-datos th{padding-inline:5px;vertical-align:bottom}
+.tabla-datos th .moneda{white-space:nowrap}
+.tabla-datos input{padding-inline:8px}
+.tabla-datos input[type=text]{min-width:148px;font-family:var(--f-display)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+@media (min-width:761px){.tabla-datos td .moneda{display:none}}
+.tabla-datos td.res .vivo{font-family:var(--f-mono);white-space:nowrap}
+.paso:not(.hecho) .res{display:none}
+@media (max-width:760px){
+  .tabla-datos thead{display:none}
+  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
+  .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
+  .paso:not(.hecho) .tabla-datos td.res{display:none}
+  .tabla-datos td::before{content:attr(data-t);font:500 .86rem var(--f-display);color:var(--muted)}
+}
+.tabla-leer table{width:100%}
+.tabla-leer th{vertical-align:bottom}
+.tabla-leer td{font-family:var(--f-mono);overflow-wrap:anywhere}
+.tabla-leer td:first-child{min-width:6.2em}
+.cuenta-ej{display:grid;gap:10px;justify-items:start;border-top:1px dashed var(--line);padding-top:14px}
+.consigna{font:600 1.05rem/1.45 var(--f-display)}
+.responder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
+.toc button{min-height:0}
+.boton{font:600 .95rem/1.5 var(--f-display);background:var(--accent);color:var(--card);border-radius:7px;text-decoration:none}
+.boton-archivo{font:600 .86rem/1.7 var(--f-display);border:1px solid var(--line);background:var(--paper);border-radius:7px;cursor:pointer}
+.boton-archivo:hover{border-color:var(--accent)}
+.boton-archivo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.boton-archivo input{position:absolute;width:1px;height:1px;opacity:0}
+button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
+.veredicto.bien{background:var(--good-soft)}
+.solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
+.solucion>b{font-family:var(--f-display)}
+.revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.sigue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.decision{display:grid;gap:8px}
+.limite{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.limite summary{cursor:pointer;font:600 .95rem var(--f-display)}
+.limite p{margin-top:8px}
+.arranque{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.arranque label{display:flex;align-items:center;gap:8px;font:600 .92rem var(--f-display)}
+
+/* Gráficas */
+.grafica{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grafica figcaption{font:600 1.02rem var(--f-display)}
+.dibujo{position:relative;min-width:0;display:grid;gap:12px}
+.dibujo svg{display:block;width:100%}
+.dibujo svg text{font:500 12px var(--f-display);fill:var(--muted)}
+.dibujo svg text.fuerte{fill:var(--ink);font-weight:700}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .86rem var(--f-display)}
+.leyenda i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.leyenda i.raya{height:3px;vertical-align:middle}
+.globo{position:absolute;pointer-events:none;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .84rem/1.4 var(--f-display);box-shadow:0 4px 14px rgba(0,0,0,.14);width:max-content;max-width:220px}
+.globo b{display:block}
+.barras{display:grid;gap:12px}
+.barra{display:grid;gap:4px;font:500 .9rem var(--f-display);border-radius:6px}
+.barra .via{position:relative;height:20px;display:flex;align-items:center;gap:8px}
+.barra .via i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0}
+.barra .via b{font-family:var(--f-mono);font-size:.88rem;white-space:nowrap}
+.barra:hover i,.barra:focus-visible i{filter:brightness(1.15)}
+.barra small{color:var(--muted)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dos h4{margin:0 0 10px;font:600 .92rem var(--f-display)}
+.partida{display:flex;gap:2px;height:48px}
+.partida span{display:block;border-radius:4px;min-width:2px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.casas svg{aspect-ratio:1}
+.datos-grafica{font-size:.88rem}
+.datos-grafica summary{cursor:pointer;color:var(--muted);font:500 .86rem var(--f-display)}
+
+/* Resultado */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);display:grid;gap:2px;align-content:start}
+.kpi span{font:600 .84rem var(--f-display);color:var(--muted)}
+.kpi b{font:800 1.5rem var(--f-display);overflow-wrap:anywhere}
+.descargar{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 10px}.kpi b{font-size:1.1rem}.casas{gap:2px}.simbolos{font-size:1.25rem}}
+.toc a[data-ir="resultado"] .ck{display:none}
+.page-head+main{margin-top:20px}
+.topbar+.page-head{padding-top:24px}
+.rangos{list-style:none;margin:0 0 10px;padding:0;font:500 .92rem var(--f-display)}
+.rangos li{margin:0 0 4px}
+.rangos i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header class="topbar"><a class="brand" href="#inicio">Taller · <b>Respaldo de la red</b></a><span class="eyebrow">Telco</span><a class="al-sitio" href="../">← Todos los talleres</a></header>
+<div class="layout">
+<nav class="toc" aria-label="Pasos del taller"><details class="ruta" open><summary><span class="eyebrow">Pasos</span><span class="aqui"></span></summary>
+<div class="prog"><span class="avance">0 de 9 pasos resueltos</span><div class="bar"><i></i></div></div>
+<ol><li><a href="#disponibilidad" data-ir="disponibilidad"><span class="n">01</span><span>Horas sin servicio</span><span class="ck"></span></a></li><li><a href="#cadena" data-ir="cadena"><span class="n">02</span><span>Todo en fila</span><span class="ck"></span></a></li><li><a href="#hora" data-ir="hora"><span class="n">03</span><span>Una hora caída</span><span class="ck"></span></a></li><li><a href="#corte" data-ir="corte"><span class="n">04</span><span>Un corte entero</span><span class="ck"></span></a></li><li><a href="#anual" data-ir="anual"><span class="n">05</span><span>El costo al año</span><span class="ck"></span></a></li><li><a href="#respaldo" data-ir="respaldo"><span class="n">06</span><span>Dos rutas</span><span class="ck"></span></a></li><li><a href="#comparte" data-ir="comparte"><span class="n">07</span><span>El mismo poste</span><span class="ck"></span></a></li><li><a href="#construir" data-ir="construir"><span class="n">08</span><span>Construir o no</span><span class="ck"></span></a></li><li><a href="#limites" data-ir="limites"><span class="n">09</span><span>Si te equivocas</span><span class="ck"></span></a></li><li><a href="#resultado" data-ir="resultado"><span class="n">★</span><span>Tu resultado</span><span class="ck"></span></a></li></ol></details></nav>
+<main>
+<header class="page-head" id="inicio"><span class="num">TALLER · 9 PASOS · 60 MINUTOS</span><h1>¿Vale la pena una ruta de respaldo?</h1><p class="lede">Se corta una fibra y miles de clientes se quedan sin internet. ¿Pagas una segunda ruta o aceptas el riesgo? Vas a ponerle precio a la falla, precio al respaldo, y vas a comparar los dos. En el camino verás por qué un respaldo mal trazado casi no protege.</p></header>
+<section>
+<div class="cards">
+<div class="fact"><h3>Qué te llevas</h3><p>Lo que te cuesta cada corte, la ruta que conviene construir (o ninguna), cuántos cortes al año la justifican, un plan en seis puntos, un informe con tus decisiones y un Excel que se recalcula solo.</p></div>
+<div class="fact"><h3>Qué necesitas</h3><ul><li>Multiplicar, dividir y usar porcentajes.</li><li>Los cortes que tuvo una ruta de fibra en el último año, cuánto duraron y cuántos clientes dependen de ella. Pídeselos al equipo de red. Si no los tienes, usa los valores del ejemplo.</li><li>Una calculadora.</li></ul></div>
+<div class="fact"><h3>Cómo se hace</h3><p>En cada paso lees la idea, miras la fórmula, haces la cuenta (sirve la calculadora del teléfono) y anotas una decisión.</p></div>
+</div>
+<p>Los campos ya traen los datos de un operador pequeño inventado, el mismo del taller de <a href="../capacidad-red/">capacidad de la red</a>. Tiene 9.000 clientes, y 3.000 de ellos dependen de una sola ruta de fibra. <b>Haz primero el recorrido con ellos</b> y después cámbialos por los tuyos: todo se recalcula.</p>
+<div class="arranque"><label>Moneda <input type="text" id="moneda" maxlength="5" size="5" value="US$"></label>
+<a class="boton" href="#disponibilidad">Empezar</a>
+<button type="button" id="ejemplo">Volver a los datos del ejemplo</button>
+<button type="button" id="borrar">Empezar de cero</button>
+<span class="aviso-arranque hint" role="status" aria-live="polite"></span></div>
+<p class="hint">Tus números se guardan solo en este navegador. La página no los envía a ningún sitio.</p>
+</section>
+
+<section class="paso" id="disponibilidad" data-paso="disponibilidad">
+<div class="sec-head"><span class="num">PASO 1 DE 9</span><h2>De un porcentaje a horas sin servicio</h2><p class="pregunta">Me prometen 99,9 %. ¿Eso es mucho o poco?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un ascensor que funciona el 99 % del tiempo suena casi perfecto. Pero son más de tres días al año subiendo por la escalera.</p></div>
+<div class="prose"><p>La <b>disponibilidad</b> (<i>availability</i>) es la parte del tiempo en que algo funciona. Se dice en porcentaje, y ahí está la trampa: todos los porcentajes parecen altos.</p><p>Para entenderla, dale la vuelta. Mira la parte que falta para 100 % y conviértela en horas. Un año tiene <b>8.760 horas</b> (365 días de 24). Así puedes comparar lo que te prometieron con lo que pasó de verdad.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Horas sin servicio al año = (1 − disponibilidad) × 8.760</p>
+<p class="simbolos">H = (1 − A) × 8.760</p>
+<dl><div><dt>A</dt><dd>disponibilidad: 99,9 % es 0,999</dd></div><div><dt>8.760</dt><dd>horas que tiene un año</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">(1 − <span class="vivo" data-v="prometida_t" data-f="texto">…</span>) × 8.760 = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-prometida">Disponibilidad prometida (%)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-prometida" data-dato="prometida" value="99.9" min="50" max="99.9999" aria-label="Disponibilidad prometida (%)"></span><small>Está en el contrato con tu proveedor o en la meta de tu equipo de red. A veces se llama SLA.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-cortes">Cortes de la ruta al año</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-cortes" data-dato="cortes" value="2" min="0.1" max="50" aria-label="Cortes de la ruta al año"></span><small>Cuenta los cortes de fibra de los últimos años y saca el promedio. Si hubo uno en cuatro años, escribe 0,25.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-horas">Horas que dura cada corte</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-horas" data-dato="horas" value="8" min="0.1" max="72" aria-label="Horas que dura cada corte"></span><small>Del registro de averías: desde que se cae el servicio hasta que vuelve. Usa el promedio.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="disponibilidad-1"><p class="consigna">Con la disponibilidad prometida, ¿cuántas horas al año puede faltar el servicio?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Lo que falta para 100 %: 1 − <span class="vivo" data-v="prometida_t" data-f="texto">…</span>. Recuerda que 99,9 % es 0,999.</span></li><li><span>Por 8.760 horas: <b><span class="vivo" data-v="promesa_horas" data-f="num">…</span></b> horas al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="disponibilidad-2"><p class="consigna">¿Qué disponibilidad tuvo de verdad tu ruta? Escríbela con dos decimales.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Horas sin servicio: <span class="vivo" data-v="cortes" data-f="num">…</span> cortes × <span class="vivo" data-v="horas" data-f="num">…</span> horas = <span class="vivo" data-v="fibra_horas" data-f="num">…</span> horas.</span></li><li><span>Entre 8.760 es la parte del año que faltó. Réstala de 1 y multiplica por 100: <b><span class="vivo" data-v="fibra" data-f="num">…</span></b> %.</span></li></ol></div></div><div class="cuenta-ej" data-ej="disponibilidad-3"><p class="consigna">¿La ruta cumplió lo prometido?</p><div class="btns opciones-ej"><button type="button" data-op="si" aria-pressed="false">Sí, cumplió</button><button type="button" data-op="no" aria-pressed="false">No, faltó más de lo prometido</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Compara en horas, no en porcentajes: <span class="vivo" data-v="promesa_horas" data-f="num">…</span> prometidas y <span class="vivo" data-v="fibra_horas" data-f="num">…</span> reales.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Horas sin servicio al año: lo prometido y lo que pasó</figcaption><div class="dibujo" data-grafica="disponibilidad"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="disponibilidad"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La disponibilidad no distingue cuándo falla. Ocho horas de madrugada y ocho horas en la noche de una final dan el mismo porcentaje. Muchos contratos tampoco cuentan los trabajos programados: lee la letra pequeña.</p></details>
+<div class="decision"><label for="n-disponibilidad"><b>Tu decisión</b> ¿Qué disponibilidad promete tu empresa, y quién comprueba que se cumple? Anótalo en horas al año.</label>
+<textarea id="n-disponibilidad" data-nota="disponibilidad" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#cadena">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="cadena" data-paso="cadena">
+<div class="sec-head"><span class="num">PASO 2 DE 9</span><h2>Una cadena de equipos en fila</h2><p class="pregunta">Si cada pieza funciona casi siempre, ¿el servicio también?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Para llegar al trabajo tomas un autobús, luego el metro y luego otro autobús. Cada uno casi siempre llega. Pero basta con que falle uno para que llegues tarde.</p></div>
+<div class="prose"><p>El internet de un cliente pasa por varias piezas, una detrás de otra: el equipo de la central, la fibra y el equipo de su zona. Están <b>en serie</b> (<i>in series</i>): si falla una, se cae el servicio.</p><p>Por eso las disponibilidades <b>se multiplican</b>. El resultado siempre es peor que la peor de las piezas. Una pieza que deja sin servicio a todos cuando falla se llama <b>punto único de falla</b> (<i>single point of failure</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Horas sin servicio = (1 − disponibilidades multiplicadas) × 8.760</p>
+<p class="simbolos">H = (1 − A<sub>1</sub> × A<sub>2</sub> × A<sub>3</sub>) × 8.760</p>
+<dl><div><dt>A<sub>1</sub></dt><dd>disponibilidad del equipo de la central</dd></div><div><dt>A<sub>2</sub></dt><dd>disponibilidad de la ruta de fibra (paso 1)</dd></div><div><dt>A<sub>3</sub></dt><dd>disponibilidad del equipo de la zona</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">(1 − <span class="vivo" data-v="central_t" data-f="texto">…</span> × <span class="vivo" data-v="fibra_t" data-f="texto">…</span> × <span class="vivo" data-v="zona_t" data-f="texto">…</span>) × 8.760 = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Ruta de fibra: <span class="vivo" data-v="fibra_t" data-f="texto">…</span></span><span class="ficha">Horas sin servicio de la ruta: <span class="vivo" data-v="fibra_horas" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-central">Disponibilidad del equipo de la central (%)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-central" data-dato="central" value="99.95" min="50" max="99.9999" aria-label="Disponibilidad del equipo de la central (%)"></span><small>Del sistema que vigila la red (NMS). Si solo tienes las horas caídas: 100 × (1 − horas entre 8.760).</small><small class="mal" hidden></small></div><div class="dato"><label for="d-zona">Disponibilidad del equipo de la zona (%)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-zona" data-dato="zona" value="99.95" min="50" max="99.9999" aria-label="Disponibilidad del equipo de la zona (%)"></span><small>También del NMS. Incluye los cortes de energía, que son una causa frecuente.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="cadena-1"><p class="consigna">¿Qué disponibilidad tiene la cadena completa? Escríbela con dos decimales.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Pasa cada porcentaje a decimal (99,95 % es 0,9995) y multiplica los tres.</span></li><li><span><span class="vivo" data-v="central_t" data-f="texto">…</span> × <span class="vivo" data-v="fibra_t" data-f="texto">…</span> × <span class="vivo" data-v="zona_t" data-f="texto">…</span> = <b><span class="vivo" data-v="cadena" data-f="num">…</span></b> %.</span></li></ol></div></div><div class="cuenta-ej" data-ej="cadena-2"><p class="consigna">¿Cuántas horas al año se queda sin servicio el cliente? Vale una respuesta aproximada.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Lo que le falta a la cadena para llegar a 100 %, por 8.760.</span></li><li><span>Son <b><span class="vivo" data-v="cadena_horas" data-f="num">…</span></b> horas al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="cadena-3"><p class="consigna">Solo puedes mejorar una pieza. ¿Cuál te devuelve más horas?</p><div class="btns opciones-ej"><button type="button" data-op="central" aria-pressed="false">El equipo de la central</button><button type="button" data-op="fibra" aria-pressed="false">La ruta de fibra</button><button type="button" data-op="zona" aria-pressed="false">El equipo de la zona</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Horas sin servicio de cada pieza: central <span class="vivo" data-v="central_horas" data-f="num">…</span>, fibra <span class="vivo" data-v="fibra_horas" data-f="num">…</span>, zona <span class="vivo" data-v="zona_horas" data-f="num">…</span>.</span></li><li><span>Empieza por la que más horas quita. Si empatan, cualquiera de ellas.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Horas sin servicio al año que aporta cada pieza</figcaption><div class="dibujo" data-grafica="cadena"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="cadena"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La cuenta supone que las piezas fallan por separado. Una tormenta puede tumbar la energía y la fibra a la vez. Y una cadena real tiene más de tres piezas: agrega las tuyas multiplicando.</p></details>
+<div class="decision"><label for="n-cadena"><b>Tu decisión</b> ¿Qué pieza de tu red deja sin servicio a más clientes cuando falla? Anota cuál es.</label>
+<textarea id="n-cadena" data-nota="cadena" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#hora">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="hora" data-paso="hora">
+<div class="sec-head"><span class="num">PASO 3 DE 9</span><h2>Lo que cuesta una hora sin servicio</h2><p class="pregunta">¿Cuánto dinero se pierde por cada hora?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un restaurante sin luz pierde las cenas de esa noche. Además, alguien pasa la noche en el teléfono pidiendo disculpas.</p></div>
+<div class="prose"><p>Cada hora caída tiene dos costos que se ven enseguida. El primero es la <b>compensación</b> (<i>service credit</i>): devolverle al cliente la parte de la cuota que no usó. El segundo son las <b>llamadas</b> a atención, que llegan todas juntas.</p><p>Para saber cuánto vale una hora de servicio, divide la cuota del mes entre 720, las horas de un mes de 30 días.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo de una hora = clientes × cuota entre 720, más llamadas por hora × costo de cada una</p>
+<p class="simbolos">h = <span class="frac"><span>N × p</span><span class="oculto"> entre </span><span>720</span></span> + L × k</p>
+<dl><div><dt>N</dt><dd>clientes que dependen de la ruta</dd></div><div><dt>p</dt><dd>cuota al mes</dd></div><div><dt>L</dt><dd>llamadas que llegan en una hora de corte</dd></div><div><dt>k</dt><dd>costo de atender una llamada</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="cuota" data-f="dinero">…</span></span><span class="oculto"> entre </span><span>720</span></span> + <span class="vivo" data-v="llamadas" data-f="num">…</span> × <span class="vivo" data-v="costo_llamada" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-clientes">Clientes que dependen de la ruta</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-clientes" data-dato="clientes" value="3000" min="1" max="1000000" aria-label="Clientes que dependen de la ruta"></span><small>El equipo de red sabe qué zonas quedan sin servicio si se corta esa fibra. Cuenta sus clientes activos.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-cuota">Cuota media al mes</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-cuota" data-dato="cuota" value="25" min="0" max="10000" aria-label="Cuota media al mes"></span><small>Lo que se factura al mes a esos clientes, entre el número de clientes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-llamadas">Llamadas por hora de corte</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-llamadas" data-dato="llamadas" value="300" min="0" max="100000" aria-label="Llamadas por hora de corte"></span><small>Mira en atención las llamadas que llegaron durante el último corte y resta las de un día normal.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-costo_llamada">Costo de atender una llamada</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-costo_llamada" data-dato="costo_llamada" value="1" min="0" max="100" aria-label="Costo de atender una llamada"></span><small>Lo que cuesta el equipo de atención en un mes, entre las llamadas del mes. Cuenta también los chats.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="hora-1"><p class="consigna">¿Cuánto habría que devolverles a los clientes por cada hora?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Lo que pagan todos en un mes: <span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="cuota" data-f="dinero">…</span>.</span></li><li><span>Entre 720 horas: <b><span class="vivo" data-v="devolver" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="hora-2"><p class="consigna">¿Cuánto cuesta en total cada hora sin servicio?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Llamadas: <span class="vivo" data-v="llamadas" data-f="num">…</span> × <span class="vivo" data-v="costo_llamada" data-f="dinero">…</span> = <span class="vivo" data-v="atender" data-f="dinero">…</span>.</span></li><li><span>Más lo que se devuelve, <span class="vivo" data-v="devolver" data-f="dinero">…</span>: <b><span class="vivo" data-v="hora" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De qué se compone el costo de una hora</figcaption><div class="dibujo" data-grafica="hora"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="hora"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>En algunos países la ley obliga a devolver más que la hora perdida, o por encima de cierto tiempo. Averigua la regla del tuyo. No se cuenta la reparación: hay que pagarla con respaldo o sin él, así que no cambia la decisión.</p></details>
+<div class="decision"><label for="n-hora"><b>Tu decisión</b> ¿Tu empresa devuelve dinero por un corte, o espera a que el cliente lo pida? Anota la regla.</label>
+<textarea id="n-hora" data-nota="hora" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#corte">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="corte" data-paso="corte">
+<div class="sec-head"><span class="num">PASO 4 DE 9</span><h2>Lo que cuesta un corte largo</h2><p class="pregunta">¿Qué me cuesta más: las horas o los clientes que se van?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Tu panadería cierra un día sin avisar. Las ventas de ese día son lo de menos. Lo caro es el cliente que ese día probó la panadería de enfrente y le gustó.</p></div>
+<div class="prose"><p>Las horas caídas se pagan una vez. Pero después de un corte largo, algunos clientes cambian de empresa. A esas bajas de más se les llama <b>bajas por mala calidad</b> (<i>quality churn</i>).</p><p>Cada cliente que se va se lleva todo lo que iba a dejar en los años siguientes: su <b>valor de vida</b> (<i>lifetime value</i>, LTV). Casi nunca aparece en el informe de la avería, porque las bajas llegan semanas después.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo de un corte = costo por hora × horas + clientes × parte que se va × valor de un cliente</p>
+<p class="simbolos">K = h × t + N × b × V</p>
+<dl><div><dt>h</dt><dd>costo de una hora sin servicio (paso 3)</dd></div><div><dt>t</dt><dd>horas que dura el corte (paso 1)</dd></div><div><dt>N</dt><dd>clientes que dependen de la ruta (paso 3)</dd></div><div><dt>b</dt><dd>parte de los clientes que se va después del corte</dd></div><div><dt>V</dt><dd>valor de un cliente</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="hora" data-f="dinero">…</span> × <span class="vivo" data-v="horas" data-f="num">…</span> + <span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="baja" data-f="pct">…</span> × <span class="vivo" data-v="valor" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Costo de una hora: <span class="vivo" data-v="hora" data-f="dinero">…</span></span><span class="ficha">Horas por corte: <span class="vivo" data-v="horas" data-f="num">…</span></span><span class="ficha">Clientes: <span class="vivo" data-v="clientes" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-baja">Clientes que se van después de un corte así</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-baja" data-dato="baja" value="1" min="0" max="100" aria-label="Clientes que se van después de un corte así">%</span><small>Compara las bajas de los dos meses siguientes en la zona cortada con las de una zona que no se cortó. La diferencia es este dato.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-valor">Valor de un cliente</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-valor" data-dato="valor" value="500" min="0" max="100000" aria-label="Valor de un cliente"></span><small>Lo que deja un cliente en toda su vida (LTV). Se calcula en el taller de <a href="../captacion-ftth/">captación</a>.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="corte-1"><p class="consigna">¿Cuánto valen los clientes que se van después de un corte?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Se van <span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="baja" data-f="pct">…</span> = <span class="vivo" data-v="corte_clientes" data-f="num">…</span> clientes.</span></li><li><span>Por <span class="vivo" data-v="valor" data-f="dinero">…</span> cada uno: <b><span class="vivo" data-v="corte_bajas" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="corte-2"><p class="consigna">¿Cuánto cuesta un corte completo?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Las horas: <span class="vivo" data-v="hora" data-f="dinero">…</span> × <span class="vivo" data-v="horas" data-f="num">…</span> = <span class="vivo" data-v="corte_horas" data-f="dinero">…</span>.</span></li><li><span>Más los clientes que se van, <span class="vivo" data-v="corte_bajas" data-f="dinero">…</span>: <b><span class="vivo" data-v="corte" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="corte-3"><p class="consigna">¿Qué parte del costo es más grande?</p><div class="btns opciones-ej"><button type="button" data-op="horas" aria-pressed="false">Las horas sin servicio</button><button type="button" data-op="bajas" aria-pressed="false">Los clientes que se van</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Las horas cuestan <span class="vivo" data-v="corte_horas" data-f="dinero">…</span> y las bajas, <span class="vivo" data-v="corte_bajas" data-f="dinero">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>El costo de un corte, en dos partes</figcaption><div class="dibujo" data-grafica="corte"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="corte"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La parte que se va depende de la duración: por un corte de veinte minutos no se va casi nadie. Si cambias las horas del paso 1, revisa también este porcentaje. Tampoco se cuentan las empresas con contratos y multas propias.</p></details>
+<div class="decision"><label for="n-corte"><b>Tu decisión</b> ¿Alguien mira en tu empresa las bajas de una zona después de un corte? Anota quién podría hacerlo.</label>
+<textarea id="n-corte" data-nota="corte" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#anual">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="anual" data-paso="anual">
+<div class="sec-head"><span class="num">PASO 5 DE 9</span><h2>Lo que cuesta no hacer nada</h2><p class="pregunta">¿Cuánto debo esperar perder cada año?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Nadie sabe qué día va a pinchar una llanta. Pero una empresa con cien camiones sabe bastante bien cuántas llantas va a comprar este año.</p></div>
+<div class="prose"><p>No puedes saber cuándo será el próximo corte. Pero sí cuántos hay en promedio. Si multiplicas ese promedio por lo que cuesta cada uno, tienes el <b>costo anual esperado</b> (<i>annual loss expectancy</i>).</p><p>Es el precio de no hacer nada, y es la cifra que vas a comparar con el precio del respaldo. No es un pronóstico de este año: es el promedio de muchos años.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo anual esperado = cortes al año × costo de un corte</p>
+<p class="simbolos">E = c × K</p>
+<dl><div><dt>c</dt><dd>cortes al año, en promedio (paso 1)</dd></div><div><dt>K</dt><dd>costo de un corte (paso 4)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="cortes" data-f="num">…</span> × <span class="vivo" data-v="corte" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Cortes al año: <span class="vivo" data-v="cortes" data-f="num">…</span></span><span class="ficha">Costo de un corte: <span class="vivo" data-v="corte" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-anios">Años para comparar</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-anios" data-dato="anios" value="5" min="2" max="25" aria-label="Años para comparar"></span><small>En cuántos años quieres recuperar una inversión de red. Pregúntale a finanzas. Cinco es un plazo prudente.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="anual-1"><p class="consigna">¿Cuánto cuestan los cortes en un año promedio?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="cortes" data-f="num">…</span> cortes × <span class="vivo" data-v="corte" data-f="dinero">…</span> = <b><span class="vivo" data-v="anual" data-f="dinero">…</span></b> al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="anual-2"><p class="consigna">¿Y en <span class="vivo" data-v="anios" data-f="num">…</span> años, si todo sigue igual?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="anual" data-f="dinero">…</span> × <span class="vivo" data-v="anios" data-f="num">…</span> años = <b><span class="vivo" data-v="total" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="anual-3"><p class="consigna">Pasa un año entero sin un solo corte. ¿Qué significa?</p><div class="btns opciones-ej"><button type="button" data-op="error" aria-pressed="false">Que la cuenta estaba mal</button><button type="button" data-op="resuelto" aria-pressed="false">Que el problema se arregló solo</button><button type="button" data-op="promedio" aria-pressed="false">Que puede ser suerte: el promedio es de muchos años</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Un promedio de <span class="vivo" data-v="cortes" data-f="num">…</span> al año no reparte <span class="vivo" data-v="cortes" data-f="num">…</span> cada año. Hay años con más y años con menos.</span></li><li><span>Si no cambió nada en la ruta, el riesgo sigue siendo el mismo.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De cada 100 años, cuántos tendrían ese número de cortes</figcaption><div class="dibujo" data-grafica="anual"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="anual"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone que los cortes llegan al azar y que el ritmo no cambia. Si empieza una obra grande en la calle por donde pasa tu fibra, el próximo año no se parecerá al anterior.</p></details>
+<div class="decision"><label for="n-anual"><b>Tu decisión</b> ¿Cuántos años de historia de cortes tienes? Con uno solo, el promedio engaña. Anota dónde está ese registro.</label>
+<textarea id="n-anual" data-nota="anual" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#respaldo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="respaldo" data-paso="respaldo">
+<div class="sec-head"><span class="num">PASO 6 DE 9</span><h2>Dos rutas a la vez</h2><p class="pregunta">¿Cuánto mejora el servicio con una segunda ruta?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Tienes dos despertadores y a veces cada uno falla. Para que te quedes dormido tienen que fallar los dos la misma mañana, y eso casi nunca pasa.</p></div>
+<div class="prose"><p>Ahora la segunda ruta va al lado de la primera, no detrás. Eso es estar <b>en paralelo</b> (<i>in parallel</i>). El cliente solo se queda sin servicio si las dos están caídas <b>al mismo tiempo</b>. Tener una pieza de más para eso se llama <b>redundancia</b> (<i>redundancy</i>).</p><p>En fila se multiplicaba lo que funciona. En paralelo se multiplica <b>lo que falla</b>. Y dos números pequeños multiplicados dan uno diminuto. Esta cuenta tiene una condición: que las dos rutas fallen por motivos distintos.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Minutos al año con las dos caídas = horas de una × horas de la otra entre 8.760, por 60</p>
+<p class="simbolos">M = <span class="frac"><span>H<sub>1</sub> × H<sub>2</sub></span><span class="oculto"> entre </span><span>8.760</span></span> × 60</p>
+<dl><div><dt>H<sub>1</sub></dt><dd>horas al año sin la ruta principal (paso 1)</dd></div><div><dt>H<sub>2</sub></dt><dd>horas al año sin la ruta de respaldo: sus cortes × lo que duran</dd></div><div><dt>60</dt><dd>para pasar de horas a minutos</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="fibra_horas" data-f="num">…</span> × (<span class="vivo" data-v="resp_cortes" data-f="num">…</span> × <span class="vivo" data-v="resp_horas" data-f="num">…</span>)</span><span class="oculto"> entre </span><span>8.760</span></span> × 60 = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Horas al año sin la ruta principal: <span class="vivo" data-v="fibra_horas" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-resp_cortes">Cortes al año de la ruta de respaldo</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-resp_cortes" data-dato="resp_cortes" value="3" min="0" max="50" aria-label="Cortes al año de la ruta de respaldo"></span><small>Todavía no existe, así que estímalos: cortes por kilómetro de tus otras rutas × kilómetros de la nueva. Si es más larga, fallará más.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-resp_horas">Horas que dura cada corte del respaldo</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-resp_horas" data-dato="resp_horas" value="8" min="0.1" max="72" aria-label="Horas que dura cada corte del respaldo"></span><small>Si la repara el mismo equipo, usa lo mismo que en la ruta principal.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="respaldo-1"><p class="consigna">Si fallan por motivos distintos, ¿cuántos minutos al año estarían caídas las dos a la vez? Vale una respuesta aproximada.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">minutos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Horas al año sin el respaldo: <span class="vivo" data-v="resp_cortes" data-f="num">…</span> × <span class="vivo" data-v="resp_horas" data-f="num">…</span> = <span class="vivo" data-v="resp_horas_anio" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="fibra_horas" data-f="num">…</span> × <span class="vivo" data-v="resp_horas_anio" data-f="num">…</span> entre 8.760, y por 60: <b><span class="vivo" data-v="juntas_min" data-f="num1">…</span></b> minutos al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="respaldo-2"><p class="consigna">Alguien dice: «Si el respaldo falla más que la ruta principal, no sirve». ¿Tiene razón?</p><div class="btns opciones-ej"><button type="button" data-op="no" aria-pressed="false">Sí: el respaldo tiene que ser mejor que la principal</button><button type="button" data-op="si" aria-pressed="false">No: sirve si no falla al mismo tiempo</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Lo que importa no es cuánto falla el respaldo, sino que no falle justo cuando lo necesitas.</span></li><li><span>Con tus datos, la principal falta <span class="vivo" data-v="fibra_horas" data-f="num">…</span> horas al año, el respaldo <span class="vivo" data-v="resp_horas_anio" data-f="num">…</span>, y las dos a la vez <span class="vivo" data-v="juntas_min" data-f="num1">…</span> minutos.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Horas sin servicio al año</figcaption><div class="dibujo" data-grafica="respaldo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="respaldo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone que el cambio de una ruta a la otra es automático y funciona. Si alguien tiene que ir a mover un cable, cada corte dura lo que tarde esa persona. Un respaldo que nunca se prueba suele fallar el día que hace falta.</p></details>
+<div class="decision"><label for="n-respaldo"><b>Tu decisión</b> ¿Cuándo fue la última vez que tu empresa probó un respaldo a propósito? Anota la fecha, o que no la sabes.</label>
+<textarea id="n-respaldo" data-nota="respaldo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#comparte">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="comparte" data-paso="comparte">
+<div class="sec-head"><span class="num">PASO 7 DE 9</span><h2>Lo que las dos rutas comparten</h2><p class="pregunta">¿De verdad son dos rutas, o es una con dos cables?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Guardas una copia de la llave de tu casa en el mismo llavero. Tienes dos llaves, sí. Pero si pierdes el llavero, pierdes las dos.</p></div>
+<div class="prose"><p>Un camión que tumba un poste no pregunta cuál cable es el principal. Si las dos rutas van por los mismos postes, el mismo golpe corta las dos. Es una <b>falla de causa común</b> (<i>common cause failure</i>). También pasa si comparten el ducto, el puente o la toma de energía.</p><p>Por eso hay que separar los cortes en dos grupos. Los que ocurren en la <b>parte compartida</b> dejan sin servicio como si no hubiera respaldo. Los demás se salvan casi todos.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Horas sin servicio = horas compartidas + el resto, solo cuando el respaldo también está caído</p>
+<p class="simbolos">H = H<sub>1</sub> × s + H<sub>1</sub> × (1 − s) × <span class="frac"><span>H<sub>2</sub></span><span class="oculto"> entre </span><span>8.760</span></span></p>
+<dl><div><dt>H<sub>1</sub></dt><dd>horas al año sin la ruta principal (paso 1)</dd></div><div><dt>s</dt><dd>parte de los cortes que tumba las dos rutas</dd></div><div><dt>H<sub>2</sub></dt><dd>horas al año sin el respaldo (paso 6)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="fibra_horas" data-f="num">…</span> × <span class="vivo" data-v="mismo_comparte" data-f="pct">…</span> + <span class="vivo" data-v="fibra_horas" data-f="num">…</span> × (1 − <span class="vivo" data-v="mismo_comparte" data-f="pct">…</span>) × <span class="frac"><span><span class="vivo" data-v="resp_horas_anio" data-f="num">…</span></span><span class="oculto"> entre </span><span>8.760</span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Horas sin la ruta principal: <span class="vivo" data-v="fibra_horas" data-f="num">…</span></span><span class="ficha">Horas sin el respaldo: <span class="vivo" data-v="resp_horas_anio" data-f="num">…</span></span><span class="ficha">Las dos caídas, si no compartieran nada: <span class="vivo" data-v="juntas_min" data-f="num1">…</span> minutos</span></p><div class="datos"><div class="dato"><label for="d-mismo_comparte">Por los mismos postes: cortes que tumban las dos</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-mismo_comparte" data-dato="mismo_comparte" value="80" min="0" max="100" aria-label="Por los mismos postes: cortes que tumban las dos">%</span><small>Revisa la causa de los cortes pasados: ¿cuántos habrían cortado también un segundo cable en ese poste? Choques, tormentas y robos, casi siempre.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-otra_comparte">Por otra calle: cortes que tumban las dos</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-otra_comparte" data-dato="otra_comparte" value="5" min="0" max="100" aria-label="Por otra calle: cortes que tumban las dos">%</span><small>Mira en el mapa los tramos que las dos rutas comparten: la salida de la central, un puente. Rara vez es cero.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="comparte-1"><p class="consigna">Con el respaldo por los mismos postes, ¿cuántas horas al año faltaría el servicio?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Lo compartido: <span class="vivo" data-v="fibra_horas" data-f="num">…</span> × <span class="vivo" data-v="mismo_comparte" data-f="pct">…</span>. Esas horas no se salvan.</span></li><li><span>El resto solo cuenta si el respaldo ya estaba caído, y eso es muy poco.</span></li><li><span>En total, <b><span class="vivo" data-v="mismo_horas" data-f="num">…</span></b> horas al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="comparte-2"><p class="consigna">¿Y con el respaldo por otra calle? Vale una respuesta aproximada.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>La misma cuenta, con <span class="vivo" data-v="otra_comparte" data-f="pct">…</span> en lugar de <span class="vivo" data-v="mismo_comparte" data-f="pct">…</span>.</span></li><li><span>Son <b><span class="vivo" data-v="otra_horas" data-f="num">…</span></b> horas al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="comparte-3"><p class="consigna">Le contratas el respaldo a otro proveedor. ¿Ya estás protegido?</p><div class="btns opciones-ej"><button type="button" data-op="empresa" aria-pressed="false">Sí: son dos empresas distintas</button><button type="button" data-op="contrato" aria-pressed="false">Sí, si el contrato promete 99,9 %</button><button type="button" data-op="mapa" aria-pressed="false">No lo sé hasta ver por dónde pasa cada cable</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Dos empresas pueden usar los mismos postes, y a veces una le alquila la fibra a la otra.</span></li><li><span>Pide el recorrido de los dos cables y ponlos sobre el mismo mapa.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Horas sin servicio al año, según por dónde va el respaldo</figcaption><div class="dibujo" data-grafica="comparte"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="comparte"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La parte compartida es una estimación, y es la que más cambia el resultado. Lo mejor es recorrer la ruta. Mira también la energía: dos cables que llegan a un equipo con una sola toma se apagan juntos.</p></details>
+<div class="decision"><label for="n-comparte"><b>Tu decisión</b> Piensa en un respaldo que ya tenga tu empresa. ¿Qué comparte con lo que respalda? Anótalo.</label>
+<textarea id="n-comparte" data-nota="comparte" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#construir">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="construir" data-paso="construir">
+<div class="sec-head"><span class="num">PASO 8 DE 9</span><h2>Lo que ahorra contra lo que cuesta</h2><p class="pregunta">¿Construyo el respaldo? ¿Cuál?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un paraguas barato que se rompe con el primer viento no es barato: pagaste por mojarte igual.</p></div>
+<div class="prose"><p>Ya tienes el precio de no hacer nada. El respaldo no lo baja a cero: evita solo los cortes que <b>no</b> comparte. Eso es lo que ahorra al año.</p><p>Del otro lado está lo que cuesta. Hay un gasto al principio, la <b>inversión</b> (<i>capital expenditure</i>, CAPEX), y otro de cada mes, el <b>mantenimiento</b> (<i>operating expenditure</i>, OPEX): alquiler de postes, revisiones y reparaciones. Reparte la inversión entre los años y súmale el mantenimiento de un año. Si lo que ahorra es mayor, conviene.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Ganancia al año = lo que ahorra − (inversión entre años + mantenimiento de 12 meses)</p>
+<p class="simbolos">G = E × (1 − q) − (<span class="frac"><span>I</span><span class="oculto"> entre </span><span>n</span></span> + 12 × m)</p>
+<dl><div><dt>E</dt><dd>costo anual esperado sin respaldo (paso 5)</dd></div><div><dt>q</dt><dd>parte de los cortes que el respaldo no evita (paso 7)</dd></div><div><dt>I</dt><dd>inversión para construir la ruta</dd></div><div><dt>n</dt><dd>años para comparar (paso 5)</dd></div><div><dt>m</dt><dd>mantenimiento al mes</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="anual" data-f="dinero">…</span> × (1 − <span class="vivo" data-v="otra_queda" data-f="pct">…</span>) − (<span class="frac"><span><span class="vivo" data-v="otra_inv" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="anios" data-f="num">…</span></span></span> + 12 × <span class="vivo" data-v="otra_mant" data-f="dinero">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Costo anual esperado: <span class="vivo" data-v="anual" data-f="dinero">…</span></span><span class="ficha">Años: <span class="vivo" data-v="anios" data-f="num">…</span></span><span class="ficha">Por otra calle no evita: <span class="vivo" data-v="otra_queda" data-f="pct">…</span></span></p><div class="datos"><div class="dato"><label for="d-mismo_inv">Por los mismos postes: inversión</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-mismo_inv" data-dato="mismo_inv" value="30000" min="0" max="100000000" aria-label="Por los mismos postes: inversión"></span><small>Cotización del cable, el tendido y los puertos en los dos extremos. Suele ser la más barata: los postes ya están contratados.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-mismo_mant">Por los mismos postes: mantenimiento al mes</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-mismo_mant" data-dato="mismo_mant" value="200" min="0" max="1000000" aria-label="Por los mismos postes: mantenimiento al mes"></span><small>Alquiler de los postes y revisiones. Pregunta a quien lleva los contratos.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-otra_inv">Por otra calle: inversión</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-otra_inv" data-dato="otra_inv" value="60000" min="0" max="100000000" aria-label="Por otra calle: inversión"></span><small>Cotización con el recorrido nuevo completo, incluidos los permisos. Si alquilas la fibra a otra empresa, pon aquí solo la instalación.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-otra_mant">Por otra calle: mantenimiento al mes</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-otra_mant" data-dato="otra_mant" value="300" min="0" max="1000000" aria-label="Por otra calle: mantenimiento al mes"></span><small>Alquiler de los postes nuevos y revisiones. Si alquilas la fibra, suma aquí la cuota mensual.</small><small class="mal" hidden></small></div></div><div class="tabla-leer"><table><thead><tr><th>Por los mismos postes</th><th>Al año</th></tr></thead><tbody><tr><td><span class="vivo" data-v="t_ahorro_que" data-f="texto">…</span></td><td><span class="vivo" data-v="t_ahorro_monto" data-f="dinero">…</span></td></tr><tr><td><span class="vivo" data-v="t_costo_que" data-f="texto">…</span></td><td><span class="vivo" data-v="t_costo_monto" data-f="dinero">…</span></td></tr></tbody></table></div><p class="hint">Esta ruta ya está calculada con la misma fórmula. La otra la haces tú.</p>
+<div class="cuenta-ej" data-ej="construir-1"><p class="consigna">¿Cuánto ahorra al año el respaldo por otra calle?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Evita la parte que no comparte: 1 − <span class="vivo" data-v="otra_queda" data-f="pct">…</span>.</span></li><li><span><span class="vivo" data-v="anual" data-f="dinero">…</span> por esa parte: <b><span class="vivo" data-v="otra_ahorro" data-f="dinero">…</span></b> al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="construir-2"><p class="consigna">¿Cuánto cuesta al año ese mismo respaldo?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>La inversión repartida: <span class="vivo" data-v="otra_inv" data-f="dinero">…</span> entre <span class="vivo" data-v="anios" data-f="num">…</span> años.</span></li><li><span>Más 12 meses de <span class="vivo" data-v="otra_mant" data-f="dinero">…</span>: <b><span class="vivo" data-v="otra_costo" data-f="dinero">…</span></b> al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="construir-3"><p class="consigna">¿Cuánto gana o pierde al año? Si pierde, escribe el signo menos.</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="otra_ahorro" data-f="dinero">…</span> − <span class="vivo" data-v="otra_costo" data-f="dinero">…</span> = <b><span class="vivo" data-v="otra_neto" data-f="dinero">…</span></b> al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="construir-4"><p class="consigna">Con esas cuentas, ¿qué haces?</p><div class="btns opciones-ej"><button type="button" data-op="mismo" aria-pressed="false">Construir por los mismos postes</button><button type="button" data-op="otra" aria-pressed="false">Construir por otra calle</button><button type="button" data-op="nada" aria-pressed="false">No construir ninguna</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Por los mismos postes: ahorra <span class="vivo" data-v="mismo_ahorro" data-f="dinero">…</span> y cuesta <span class="vivo" data-v="mismo_costo" data-f="dinero">…</span> al año.</span></li><li><span>Por otra calle: ahorra <span class="vivo" data-v="otra_ahorro" data-f="dinero">…</span> y cuesta <span class="vivo" data-v="otra_costo" data-f="dinero">…</span> al año.</span></li><li><span>Elige la que deja más dinero. Si las dos pierden, no construyas ninguna.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Dinero acumulado de cada ruta, año por año</figcaption><div class="dibujo" data-grafica="construir"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="construir"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Un dólar de hoy vale más que uno de dentro de cinco años, y aquí se cuentan igual. Si el resultado es ajustado, pídele a finanzas la cuenta con interés. Un hospital o una empresa con contrato especial puede justificar el respaldo por sí solo.</p></details>
+<div class="decision"><label for="n-construir"><b>Tu decisión</b> ¿Quién decide una obra así en tu empresa, y qué cifra le importa más? Anótalo.</label>
+<textarea id="n-construir" data-nota="construir" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#limites">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="limites" data-paso="limites">
+<div class="sec-head"><span class="num">PASO 9 DE 9</span><h2>Cuánto pueden fallar tus datos</h2><p class="pregunta">No estoy seguro de mis números. ¿Cambia la decisión?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Antes de cruzar un puente viejo no necesitas saber cuántos kilos pesa tu carro exactamente. Necesitas saber si está lejos del límite.</p></div>
+<div class="prose"><p>Casi todos tus datos son estimaciones. No hace falta que sean exactos: hace falta saber <b>hasta dónde pueden fallar</b> sin que cambie la decisión. Ese borde es el <b>punto de equilibrio</b> (<i>break-even point</i>), y hacer esta prueba se llama <b>análisis de sensibilidad</b> (<i>sensitivity analysis</i>).</p><p>Aquí lo buscas para los cortes al año, con la mejor de las dos rutas: <b><span class="vivo" data-v="ref_minuscula" data-f="texto">…</span></b>. Si tu dato está lejos del borde, decide tranquilo. Si está cerca, mide mejor antes de gastar.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Cortes que la justifican = costo del respaldo al año entre lo que evita en cada corte</p>
+<p class="simbolos">c<sub>mín</sub> = <span class="frac"><span>R</span><span class="oculto"> entre </span><span>K × (1 − q)</span></span></p>
+<dl><div><dt>R</dt><dd>lo que cuesta el respaldo al año (paso 8)</dd></div><div><dt>K</dt><dd>costo de un corte (paso 4)</dd></div><div><dt>q</dt><dd>parte de los cortes que el respaldo no evita (paso 7)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="ref_costo" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="corte" data-f="dinero">…</span> × (1 − <span class="vivo" data-v="ref_queda" data-f="pct">…</span>)</span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Mejor ruta: <span class="vivo" data-v="ref_minuscula" data-f="texto">…</span></span><span class="ficha">Cuesta al año: <span class="vivo" data-v="ref_costo" data-f="dinero">…</span></span><span class="ficha">Costo de un corte: <span class="vivo" data-v="corte" data-f="dinero">…</span></span><span class="ficha">No evita: <span class="vivo" data-v="ref_queda" data-f="pct">…</span></span><span class="ficha">Cortes al año: <span class="vivo" data-v="cortes" data-f="num">…</span></span></p>
+<div class="cuenta-ej" data-ej="limites-1"><p class="consigna">¿Cuántos cortes al año hacen falta para que esa ruta se pague?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">cortes al año</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Lo que evita en cada corte: <span class="vivo" data-v="corte" data-f="dinero">…</span> × (1 − <span class="vivo" data-v="ref_queda" data-f="pct">…</span>) = <span class="vivo" data-v="por_corte" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="ref_costo" data-f="dinero">…</span> entre <span class="vivo" data-v="por_corte" data-f="dinero">…</span> = <b><span class="vivo" data-v="min_cortes" data-f="num">…</span></b> cortes al año.</span></li></ol></div></div><div class="cuenta-ej" data-ej="limites-2"><p class="consigna">Supón que nadie se va después de un corte y solo cuentan las horas. ¿Esa ruta se pagaría?</p><div class="btns opciones-ej"><button type="button" data-op="si" aria-pressed="false">Sí, también</button><button type="button" data-op="no" aria-pressed="false">No</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Las horas de un corte cuestan <span class="vivo" data-v="corte_horas" data-f="dinero">…</span>. Multiplica por <span class="vivo" data-v="cortes" data-f="num">…</span> cortes al año y por la parte que evita.</span></li><li><span>Ahorraría <span class="vivo" data-v="ahorro_sin_bajas" data-f="dinero">…</span> al año y cuesta <span class="vivo" data-v="ref_costo" data-f="dinero">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Ganancia o pérdida al año, según los cortes</figcaption><div class="dibujo" data-grafica="limites"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="limites"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La prueba mueve un dato cada vez y deja quietos los demás. En la vida real pueden fallar dos a la vez. Repítela con tu peor caso: menos cortes, menos bajas y una obra más cara.</p></details>
+<div class="decision"><label for="n-limites"><b>Tu decisión</b> De todos tus datos, ¿cuál es el más dudoso? Anota cómo lo vas a comprobar y antes de qué fecha.</label>
+<textarea id="n-limites" data-nota="limites" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#resultado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section id="resultado" class="final"><div class="sec-head"><span class="num">RESULTADO</span><h2>Tu resultado</h2><p class="pregunta estado-final"></p></div>
+<div class="kpis"></div>
+<div class="prose"><h3>Tu plan, según tus números</h3><ol class="steps plan"></ol></div>
+<div class="descargar"><h3>Llévatelo</h3>
+<div class="btns"><button type="button" class="primary" data-bajar="excel">Descargar Excel</button>
+<button type="button" data-bajar="informe">Descargar informe</button>
+<button type="button" data-bajar="pdf">Imprimir o guardar en PDF</button>
+<button type="button" data-bajar="copia">Guardar copia para seguir luego</button>
+<label class="boton-archivo">Abrir una copia<input type="file" id="abrir" accept=".json,application/json"></label></div>
+<p class="hint">El Excel lleva las fórmulas: si cambias un dato, se recalcula. El informe reúne tus cálculos, tus decisiones y el plan.</p>
+<p class="aviso-final hint" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+</div>
+
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script>
+/* Escribe un .xlsx mínimo sin bibliotecas: hojas con texto, números y fórmulas vivas, y nombres definidos.
+   XLSX_MINI([{nombre, anchos:[..], filas:[[celda, ...], ...]}], {nombre_definido:"'Hoja'!$B$3"}, moneda) -> Uint8Array
+   celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
+const XLSX_MINI = (() => {
+  const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1", "in_dec", "res_dec"];
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+  function estilos(moneda) {
+    const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
+      ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
+      ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4], ["in_dec", 0, 3, 3], ["res_dec", 4, 5, 4]];
+    const m = x('"' + moneda.replace(/"/g, "") + '"');
+    const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
+    const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    return `${CAB}<styleSheet ${M}><numFmts count="4"><numFmt numFmtId="164" formatCode="${m}#,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0"/><numFmt numFmtId="167" formatCode="#,##0.0"/></numFmts>`
+      + `<fonts count="6">${letra("", "172036")}<font><b/><sz val="16"/><color rgb="FF172036"/><name val="Calibri"/></font>${letra("<b/>", "FFFFFF")}${letra("", "1F3FB0")}${letra("<i/>", "56607A")}${letra("<b/>", "172036")}</fonts>`
+      + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${relleno("2A4FD6")}${relleno("FFF6D6")}${relleno("DFF3EA")}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${f.length}">` + f.map(([, n, l, r]) => `<xf numFmtId="${n}" fontId="${l}" fillId="${r}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${n || l === 1 ? "" : ' wrapText="1"'}/></xf>`).join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function hoja(h) {
+    const filas = h.filas.map((fila, i) => `<row r="${i + 1}">` + fila.map((c, j) => {
+      if (c === null || c === undefined || c === "") return "";
+      if (typeof c !== "object") c = { v: c };
+      const s = Math.max(0, ESTILOS.indexOf(c.s || "normal")), ref = col(j) + (i + 1);
+      if (c.f) {
+        const v = c.v, num = typeof v === "number" && isFinite(v);
+        return `<c r="${ref}" s="${s}"${num ? "" : ' t="str"'}><f>${x(c.f)}</f><v>${num ? v : x(typeof v === "string" ? v : "")}</v></c>`;
+      }
+      if (typeof c.v === "number") return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : "";
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    const cols = (h.anchos || []).map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("");
+    return `${CAB}<worksheet ${M}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${filas}</sheetData></worksheet>`;
+  }
+
+  const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const y of b) c = TABLA[(c ^ y) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+
+  function zip(archivos) {
+    const partes = [], centro = []; let pos = 0;
+    const cab = (firma, campos) => { // campos: [bytes, valor]
+      const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[0], 0)), v = new DataView(b.buffer);
+      v.setUint32(0, firma, true); let p = 4;
+      for (const [n, k] of campos) { n === 2 ? v.setUint16(p, k, true) : v.setUint32(p, k, true); p += n; }
+      return b;
+    };
+    for (const [nombre, texto] of archivos) {
+      const n = new TextEncoder().encode(nombre), d = new TextEncoder().encode(texto), c = crc(d);
+      const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 33], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]];
+      const local = cab(0x04034b50, comun);
+      centro.push(cab(0x02014b50, [[2, 20], ...comun, [2, 0], [2, 0], [2, 0], [4, 0], [4, pos]]), n);
+      partes.push(local, n, d); pos += local.length + n.length + d.length;
+    }
+    const largo = centro.reduce((s, b) => s + b.length, 0);
+    const fin = cab(0x06054b50, [[2, 0], [2, 0], [2, archivos.length], [2, archivos.length], [4, largo], [4, pos], [2, 0]]);
+    const todo = [...partes, ...centro, fin], r = new Uint8Array(pos + largo + fin.length); let p = 0;
+    for (const b of todo) { r.set(b, p); p += b.length; }
+    return r;
+  }
+
+  return (hojas, nombres, moneda) => {
+    const T = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    return zip([
+      ["[Content_Types].xml", `${CAB}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `${CAB}<workbook ${M} xmlns:r="${R}"><sheets>${hojas.map((h, i) => `<sheet name="${x(h.nombre)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames>${Object.entries(nombres).sort().map(([n, r]) => `<definedName name="${x(n)}">${x(r)}</definedName>`).join("")}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilos(moneda)],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hoja(h)]),
+    ]);
+  };
+})();
+
+/* Todas las cuentas del taller, sin tocar la página. Tiempos en horas al año; disponibilidades, en porcentaje (99.9).
+   Cada resultado tiene su fórmula gemela en el Excel (resultado.js); scripts/verificar.py comprueba que coinciden. */
+const ANIO = 8760, MES = 720, RUTAS = ["mismo", "otra"];
+// Una disponibilidad necesita más decimales cuanto más cerca está de 100: 99,8 y 99,99 no son lo mismo.
+const disp = x => x.toLocaleString("de-DE", { maximumFractionDigits: x >= 99.99 ? 4 : x >= 99.9 ? 3 : 2 }) + "\u00a0%";
+function calcular(d) {
+  const r = {};
+  r.promesa_horas = (1 - d.prometida / 100) * ANIO;
+  r.fibra_horas = d.cortes * d.horas;
+  r.fibra = 100 * (1 - r.fibra_horas / ANIO);
+  r.cumple = r.fibra_horas <= r.promesa_horas + 1e-9 ? "si" : "no";
+
+  r.central_horas = (1 - d.central / 100) * ANIO;
+  r.zona_horas = (1 - d.zona / 100) * ANIO;
+  r.cadena = d.central * r.fibra * d.zona / 1e4;
+  r.cadena_horas = (1 - r.cadena / 100) * ANIO;
+  r.debil = ["fibra", "central", "zona"].reduce((a, b) => r[b + "_horas"] > r[a + "_horas"] + 1e-9 ? b : a);
+  r.prometida_t = disp(d.prometida); r.fibra_t = disp(r.fibra); r.central_t = disp(d.central); r.zona_t = disp(d.zona); r.cadena_t = disp(r.cadena);
+
+  r.devolver = d.clientes * d.cuota / MES;
+  r.atender = d.llamadas * d.costo_llamada;
+  r.hora = r.devolver + r.atender;
+
+  r.corte_horas = r.hora * d.horas;
+  r.corte_clientes = d.clientes * d.baja;
+  r.corte_bajas = r.corte_clientes * d.valor;
+  r.corte = r.corte_horas + r.corte_bajas;
+  r.pesa = r.corte_bajas > r.corte_horas ? "bajas" : "horas";
+
+  r.anual = d.cortes * r.corte;
+  r.total = r.anual * d.anios;
+  r.sin_cortes = Math.exp(-d.cortes); // parte de los años que sale sin ningún corte, si llegan al azar
+  r.suerte = "promedio";
+
+  r.resp_horas_anio = d.resp_cortes * d.resp_horas;
+  r.resp_parte = r.resp_horas_anio / ANIO; // probabilidad de que el respaldo esté caído cuando se corta la principal
+  r.juntas = r.fibra_horas * r.resp_parte;
+  r.juntas_min = r.juntas * 60;
+  r.sirve = "si";
+  r.mapa = "mapa";
+
+  r.mismo_nombre = "Por los mismos postes"; r.otra_nombre = "Por otra calle";
+  for (const o of RUTAS) {
+    // Lo que comparten cae siempre junto; lo demás solo falla si el respaldo ya estaba caído.
+    r[o + "_queda"] = d[o + "_comparte"] + (1 - d[o + "_comparte"]) * r.resp_parte;
+    r[o + "_horas"] = r.fibra_horas * r[o + "_queda"];
+    r[o + "_ahorro"] = r.anual * (1 - r[o + "_queda"]);
+    r[o + "_costo"] = d[o + "_inv"] / d.anios + d[o + "_mant"] * 12;
+    r[o + "_neto"] = r[o + "_ahorro"] - r[o + "_costo"];
+    const libre = r[o + "_ahorro"] - d[o + "_mant"] * 12;
+    r[o + "_paga"] = libre > 0 ? d[o + "_inv"] / libre : Infinity;
+  }
+  r.t_ahorro_que = "Ahorra"; r.t_ahorro_monto = r.mismo_ahorro; r.t_costo_que = "Cuesta"; r.t_costo_monto = r.mismo_costo; // filas de la tabla
+  r.ref = r.mismo_neto > r.otra_neto ? "mismo" : "otra"; // la mejor de las dos, aunque ninguna convenga
+  r.rec = r[r.ref + "_neto"] > 0 ? r.ref : "nada";
+  for (const k of ["nombre", "queda", "horas", "ahorro", "costo", "neto", "paga"]) r["ref_" + k] = r[r.ref + "_" + k];
+  r.ref_minuscula = r.ref_nombre.toLowerCase();
+
+  // Hasta dónde pueden fallar los datos sin que cambie la decisión.
+  const cubre = 1 - r.ref_queda, div = (a, b) => b > 0 ? a / b : Infinity;
+  r.por_corte = r.corte * cubre;
+  r.min_cortes = div(r.ref_costo, r.por_corte);
+  r.ahorro_sin_bajas = d.cortes * r.corte_horas * cubre;
+  r.sin_bajas = r.ahorro_sin_bajas > r.ref_costo ? "si" : "no";
+  r.min_baja = Math.max(0, div(div(r.ref_costo, d.cortes * cubre) - r.corte_horas, d.clientes * d.valor));
+  r.max_comparte = Math.max(0, 1 - div(r.ref_costo, r.anual * (1 - r.resp_parte)));
+  r.despues = (1 - d.central * d.zona / 1e4 * (1 - r.ref_horas / ANIO)) * ANIO;
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calcular };
+
+/* Formatos y gráficas comunes. Cada función de G dibuja dentro de `el`. Textos siempre con textContent. */
+let MONEDA = "US$";
+const F = (() => {
+  const n = (x, d) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, "−");
+  const seguro = f => x => typeof x === "number" && isFinite(x) ? f(x) : "—";
+  const limpio = (x, d) => { // sin decimales si no hacen falta
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return n(r, Number.isInteger(r) ? 0 : d);
+  };
+  return {
+    dinero: seguro(x => (x < 0 ? "−" : "") + MONEDA + (Math.abs(x) >= 1000 ? n(Math.abs(x), 0) : limpio(Math.abs(x), 2))),
+    pct: seguro(x => limpio(x * 100, 1) + "\u00a0%"),
+    num: seguro(x => limpio(x, Math.abs(x) < 100 ? 2 : 0)),
+    num1: seguro(x => limpio(x, 1)),
+    veces: seguro(x => limpio(x, 1) + " veces"),
+    meses: seguro(x => { const t = limpio(x, 1); return t + (t === "1" ? " mes" : " meses"); }),
+    texto: x => String(x ?? ""),
+  };
+})();
+
+const G = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const h = (tag, atr = {}, texto) => { const e = document.createElement(tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+  const s = (tag, atr = {}, texto) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+
+  function bonitos(a, b, n) { // marcas redondas de un eje
+    const bruto = (b - a) / n || 1, p = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= bruto);
+    const r = []; for (let v = Math.ceil(a / paso) * paso; v <= b + paso * 1e-6; v += paso) r.push(Math.abs(v) < paso * 1e-6 ? 0 : v); return r;
+  }
+  function leyenda(items, raya) {
+    const l = h("div", { class: "leyenda" });
+    for (const [t, c] of items) { const sp = h("span"); sp.append(h("i", { style: `background:${c}`, class: raya ? "raya" : "" }), t); l.append(sp); }
+    return l;
+  }
+  function tabla(cab, filas) {
+    const d = h("details", { class: "datos-grafica" }); d.append(h("summary", {}, "Ver los datos en una tabla"));
+    const c = h("div", { class: "tbl" }), t = h("table"), tr = h("tr");
+    cab.forEach(x => tr.append(h("th", {}, x))); const th = h("thead"); th.append(tr); const tb = h("tbody");
+    filas.forEach(f => { const r = h("tr"); f.forEach(x => r.append(h("td", {}, x))); tb.append(r); });
+    t.append(th, tb); c.append(t); d.append(c); return d;
+  }
+
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto,color,debajo,arriba}], cada}; debajo: a la derecha y abajo; arriba: a la izquierda y arriba */
+  function lineas(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), der = 18, arr = 26, aba = 42;
+    const xs = o.series[0].puntos.map(p => p[0]), ys = o.series.flatMap(q => q.puntos.map(p => p[1])).concat((o.guias || []).map(g => g.y));
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1; y1 += (y1 - y0) * .08;
+    const izq = Math.max(48, 16 + 6.8 * Math.max(...bonitos(y0, y1, 4).map(v => o.fy(v).length))); // que quepa el número más largo
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = v => izq + (v - x0) / (x1 - x0 || 1) * (W - izq - der), Y = v => H - aba - (v - y0) / (y1 - y0) * (H - arr - aba);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: "0", "aria-label": o.aria });
+    for (const v of bonitos(y0, y1, 4)) g.append(s("line", { x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--line)" }), s("text", { x: izq - 8, y: Y(v) + 4, "text-anchor": "end" }, o.fy(v)));
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (x1 - x0 < 4 || Number.isInteger(v)) g.append(s("text", { x: X(v), y: H - aba + 18, "text-anchor": "middle" }, String(v).replace(".", ",")));
+    g.append(s("text", { x: (izq + W - der) / 2, y: H - 6, "text-anchor": "middle" }, o.ejeX));
+    for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
+    for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
+      const derecha = m.arriba || !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (m.arriba || !m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+    }
+    const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
+    g.append(cruz); let i = -1;
+    const ver = k => {
+      i = Math.max(0, Math.min(xs.length - 1, k)); const px = X(xs[i]);
+      cruz.setAttribute("x1", px); cruz.setAttribute("x2", px); cruz.setAttribute("visibility", "visible");
+      globo.replaceChildren(h("span", {}, o.fx(xs[i])));
+      for (const q of o.series) { globo.append(h("b", {}, o.fy(q.puntos[i][1]))); if (o.series.length > 1) { const n = h("span"); n.append(h("i", { style: `display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:${q.color}` }), q.nombre); globo.append(n); } }
+      globo.hidden = false; globo.style.top = "8px";
+      const a = el.clientWidth / W, izqda = px * a > el.clientWidth / 2;
+      globo.style.left = izqda ? "auto" : px * a + 12 + "px"; globo.style.right = izqda ? el.clientWidth - px * a + 12 + "px" : "auto";
+    };
+    const fuera = () => { cruz.setAttribute("visibility", "hidden"); globo.hidden = true; };
+    g.addEventListener("pointermove", ev => { const r = g.getBoundingClientRect(), v = x0 + ((ev.clientX - r.left) / r.width * W - izq) / (W - izq - der) * (x1 - x0); let m = 0; xs.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(xs[m] - v)) m = k; }); ver(m); });
+    g.addEventListener("pointerleave", fuera); g.addEventListener("blur", fuera); g.addEventListener("focus", () => ver(i < 0 ? xs.length - 1 : i));
+    g.addEventListener("keydown", ev => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); ver(i + d); } });
+    if (o.series.length > 1) el.append(leyenda(o.series.map(q => [q.nombre, q.color]), true));
+    const paso = Math.max(1, Math.round(xs.length / 12));
+    el.append(g, globo, tabla([o.ejeX, ...o.series.map(q => q.nombre)], xs.map((x, k) => [String(x), ...o.series.map(q => o.fy(q.puntos[k][1]))]).filter((_, k) => k % paso === 0 || k === xs.length - 1)));
+  }
+
+  /* filas: [{nombre, valor, color, detalle}]; el detalle se ve siempre bajo la barra */
+  function barras(el, filas, f, vaciar = true) {
+    if (vaciar) el.replaceChildren();
+    const max = Math.max(...filas.map(b => isFinite(b.valor) ? Math.abs(b.valor) : 0), 1e-9), c = h("div", { class: "barras" });
+    for (const b of filas) {
+      const d = h("div", { class: "barra" }), v = h("div", { class: "via" });
+      v.append(h("i", { style: `width:${(isFinite(b.valor) ? Math.abs(b.valor) : 0) / max * 68}%;background:${b.color || "var(--s1)"}` }), h("b", {}, f(b.valor)));
+      d.append(h("span", {}, b.nombre), v); if (b.detalle) d.append(h("small", {}, b.detalle)); c.append(d);
+    }
+    el.append(c);
+  }
+  function dos(el, a, b) { // dos grupos de barras, cada uno con su escala
+    el.replaceChildren(); const c = h("div", { class: "dos" });
+    for (const q of [a, b]) { const d = h("div"); d.append(h("h4", {}, q.titulo)); barras(d, q.filas, q.f, false); c.append(d); }
+    el.append(c);
+  }
+  function partida(el, partes, f) { // un total repartido en trozos
+    el.replaceChildren(); const c = h("div", { class: "partida", role: "img", "aria-label": partes.map(p => p.nombre + ": " + f(p.valor)).join("; ") });
+    for (const p of partes) c.append(h("span", { style: `flex:${Math.max(p.valor, 0)} 1 0;background:${p.color}` }));
+    el.append(c, leyenda(partes.map(p => [p.nombre + ": " + f(p.valor), p.color])));
+  }
+  function casas(el, llenas, meta, textos) { // 100 casas: conectadas, las que faltan para la meta y el resto
+    el.replaceChildren(); const c = h("div", { class: "casas", role: "img", "aria-label": textos.aria });
+    for (let i = 0; i < 100; i++) {
+      const on = i < llenas, falta = !on && i < meta, g = s("svg", { viewBox: "0 0 20 20" });
+      g.append(s("path", { d: "M10 2 L19 10 H16 V18 H4 V10 H1 Z", "stroke-width": 1.5, fill: on ? "var(--s1)" : falta ? "var(--s2)" : "none", stroke: on ? "var(--s1)" : falta ? "var(--s2)" : "var(--line)" })); c.append(g);
+    }
+    el.append(c, leyenda(textos.leyenda));
+  }
+  /* Rangos con su valor central. filas: [{nombre, bajo, medio, alto, color}]; marcas: [{x, texto}] son líneas verticales de referencia */
+  function rangos(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), arr = 8 + 16 * o.marcas.length, fila = 46, base = arr + fila * o.filas.length + 6, H = base + 40, m = 16;
+    const vs = o.filas.flatMap(q => [q.bajo, q.alto]).concat(o.marcas.map(q => q.x)), a = Math.min(...vs), b = Math.max(...vs), aire = (b - a || 1) * .05;
+    const x0 = a - aire, x1 = b + aire, X = v => m + (v - x0) / (x1 - x0) * (W - 2 * m);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria });
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (v >= x0 && v <= x1) g.append(s("line", { x1: X(v), x2: X(v), y1: arr, y2: base, stroke: "var(--line)" }), s("text", { x: X(v), y: base + 16, "text-anchor": "middle" }, o.f(v)));
+    g.append(s("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, o.eje));
+    o.marcas.forEach((q, i) => {
+      const der = X(q.x) > W / 2;
+      g.append(s("line", { x1: X(q.x), x2: X(q.x), y1: 6 + 16 * i, y2: base, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: X(q.x) + (der ? -6 : 6), y: 14 + 16 * i, "text-anchor": der ? "end" : "start", class: "fuerte" }, q.texto));
+    });
+    o.filas.forEach((q, i) => {
+      const y = arr + fila * i + 32;
+      g.append(s("line", { x1: X(q.bajo), x2: X(q.alto), y1: y, y2: y, stroke: q.color, "stroke-width": 6, "stroke-linecap": "round" }), s("circle", { cx: X(q.medio), cy: y, r: 7, fill: q.color, stroke: "var(--card)", "stroke-width": 2 }));
+    });
+    const l = h("ul", { class: "rangos" });
+    o.filas.forEach(q => { const li = h("li"); li.append(h("i", { style: `background:${q.color}` }), h("b", {}, q.nombre + ": " + o.f(q.medio)), ` (entre ${o.f(q.bajo)} y ${o.f(q.alto)})`); l.append(li); });
+    el.append(l, g);
+  }
+  return { lineas, barras, dos, partida, casas, rangos, h };
+})();
+
+/* Lo propio de este taller: gráficas, lecturas, pistas de error, plan, informe y Excel. */
+const RESULTADO = (() => {
+  const A = "var(--s1)", B = "var(--s2)", hay = isFinite, RUTAS = ["mismo", "otra"], NADA = "Ninguna", SIN = "No se paga";
+  const uni = (t, uno, varios) => t + " " + (t === "1" ? uno : varios);
+  const hs = (F, x) => uni(F.num(x), "hora", "horas"), an = (F, x) => uni(F.num1(x), "año", "años"), co = (F, x) => uni(F.num(x), "corte", "cortes");
+  const rato = (F, x) => x === 0 ? "nada" : x < 1 ? uni(F.num1(x * 60), "minuto", "minutos") : hs(F, x); // por debajo de una hora se entiende mejor en minutos
+  const PIEZA = { central: "el equipo de la central", fibra: "la ruta de fibra", zona: "el equipo de la zona" };
+  const corto = r => r.rec === "nada" ? NADA : r.ref_nombre;
+  const quien = r => "«" + r.ref_nombre + "»";
+  const cerca1 = (a, b) => b > 0 && a / b < 1.5 && a / b > 1 / 1.5; // el dato está a menos de vez y media del borde
+
+  const graficas = {
+    disponibilidad: (el, d, r, F, G) => G.barras(el, [{ nombre: "Lo prometido", valor: r.promesa_horas, color: A, detalle: r.prometida_t + " de disponibilidad" }, { nombre: "Lo que pasó", valor: r.fibra_horas, color: B, detalle: r.fibra_t + " de disponibilidad" }], x => hs(F, x)),
+    cadena: (el, d, r, F, G) => G.barras(el, [{ nombre: "Equipo de la central", valor: r.central_horas, color: A, detalle: r.central_t }, { nombre: "Ruta de fibra", valor: r.fibra_horas, color: A, detalle: r.fibra_t }, { nombre: "Equipo de la zona", valor: r.zona_horas, color: A, detalle: r.zona_t }, { nombre: "La cadena completa", valor: r.cadena_horas, color: B, detalle: r.cadena_t }], x => hs(F, x)),
+    hora: (el, d, r, F, G) => G.partida(el, [{ nombre: "Devolver a los clientes", valor: r.devolver, color: A }, { nombre: "Atender llamadas", valor: r.atender, color: B }], F.dinero),
+    corte: (el, d, r, F, G) => G.barras(el, [{ nombre: "Las horas sin servicio", valor: r.corte_horas, color: A, detalle: `${hs(F, d.horas)} a ${F.dinero(r.hora)}` }, { nombre: "Los clientes que se van", valor: r.corte_bajas, color: B, detalle: `${uni(F.num(r.corte_clientes), "cliente", "clientes")} a ${F.dinero(d.valor)}` }], F.dinero),
+    anual: (el, d, r, F, G) => { // cortes al azar: distribución de Poisson
+      const p = [r.sin_cortes]; for (let k = 1; k < 5; k++) p.push(p[k - 1] * d.cortes / k);
+      G.barras(el, [...p, Math.max(0, 1 - p.reduce((a, b) => a + b, 0))].map((v, k) => ({ nombre: k === 5 ? "5 cortes o más" : k === 0 ? "Ningún corte" : co(F, k), valor: v * 100, color: k === 0 ? B : A })), x => F.num(Math.round(x)));
+    },
+    respaldo: (el, d, r, F, G) => G.barras(el, [{ nombre: "Sin la ruta principal", valor: r.fibra_horas, color: A }, { nombre: "Sin el respaldo", valor: r.resp_horas_anio, color: A }, { nombre: "Sin ninguna de las dos", valor: r.juntas, color: B, detalle: "Si fallan por motivos distintos" }], x => rato(F, x)),
+    comparte: (el, d, r, F, G) => G.barras(el, [{ nombre: "Sin respaldo", valor: r.fibra_horas, color: B }, { nombre: r.mismo_nombre, valor: r.mismo_horas, color: A, detalle: `Comparten el ${F.pct(d.mismo_comparte)} de los cortes` }, { nombre: r.otra_nombre, valor: r.otra_horas, color: A, detalle: `Comparten el ${F.pct(d.otra_comparte)} de los cortes` }, { nombre: "Si no compartieran nada", valor: r.juntas, color: A }], x => rato(F, x)),
+    construir: (el, d, r, F, G) => {
+      const xs = Array.from({ length: d.anios + 1 }, (_, i) => i), serie = (o, color) => ({ nombre: r[o + "_nombre"], color, puntos: xs.map(x => [x, (r[o + "_ahorro"] - 12 * d[o + "_mant"]) * x - d[o + "_inv"]]) });
+      G.lineas(el, { aria: "Dinero acumulado de cada ruta de respaldo, año por año", ejeX: "Años desde que se construye", fx: x => "Año " + x, fy: F.dinero, series: [serie("otra", A), serie("mismo", B)],
+        hitos: r.otra_paga > 0 && r.otra_paga <= d.anios ? [{ x: r.otra_paga, y: 0, texto: "Se paga", arriba: r.otra_paga > d.anios * .25, debajo: true }] : [] });
+    },
+    limites: (el, d, r, F, G) => {
+      const fin = Math.min(100, Math.max(4, Math.ceil(d.cortes * 2), hay(r.min_cortes) ? Math.ceil(r.min_cortes * 1.3) : 0)), gana = x => r.por_corte * x - r.ref_costo;
+      G.lineas(el, { aria: "Ganancia o pérdida al año según los cortes", ejeX: "Cortes al año", fx: x => co(F, x), fy: F.dinero, series: [{ nombre: r.ref_nombre, color: A, puntos: Array.from({ length: fin + 1 }, (_, x) => [x, gana(x)]) }],
+        hitos: [...(r.min_cortes <= fin && !cerca1(d.cortes, r.min_cortes) ? [{ x: r.min_cortes, y: 0, texto: "Aquí se paga", color: B, debajo: true }] : []), { x: d.cortes, y: gana(d.cortes), texto: "Tu dato", debajo: d.cortes < fin * .6 }] });
+    },
+  };
+
+  const lecturas = {
+    disponibilidad: (d, r, F) => `${r.prometida_t} suena casi perfecto, y permite ${hs(F, r.promesa_horas)} al año sin servicio. Tu ruta estuvo caída ${hs(F, r.fibra_horas)}: una disponibilidad del ${r.fibra_t}. ` + (r.cumple === "si" ? "Cumplió lo prometido." : `En porcentaje la diferencia parece mínima. En horas es ${F.veces(r.fibra_horas / r.promesa_horas)} lo prometido.`),
+    cadena: (d, r, F) => `La cadena completa llega al ${r.cadena_t}: ${hs(F, r.cadena_horas)} al año sin servicio. Es peor que cualquiera de sus piezas. La que más pesa es ${PIEZA[r.debil]}.` + (r.debil === "fibra" ? " Un respaldo de la fibra ataca justo ese punto." : " Un respaldo de la fibra no arregla eso: mira primero esa pieza."),
+    hora: (d, r, F) => `Cada hora caída cuesta ${F.dinero(r.hora)}, ${F.dinero(r.hora / d.clientes)} por cliente. ` + (r.hora / d.clientes < 1 ? "Parece poco, y por eso muchas empresas creen que un corte no es caro. Falta la otra mitad de la cuenta." : "Es alto para clientes residenciales: revisa las llamadas y su costo.") ,
+    corte: (d, r, F) => `Un corte de ${hs(F, d.horas)} cuesta ${F.dinero(r.corte)}. ` + (r.pesa === "bajas" ? `De ese total, ${F.dinero(r.corte_bajas)} son clientes que se van. Es la parte que no sale en el informe de la avería, porque se van semanas después.` : `La mayor parte, ${F.dinero(r.corte_horas)}, son las horas caídas. Con estos datos, reparar más rápido ayuda mucho.`),
+    anual: (d, r, F) => `No hacer nada cuesta ${F.dinero(r.anual)} al año en promedio, y ${F.dinero(r.total)} en ${an(F, d.anios)}. ` + (r.sin_cortes >= .01 ? `Aun así, unos ${F.num(Math.round(r.sin_cortes * 100))} de cada 100 años saldrían sin ningún corte. Un año tranquilo no prueba que el riesgo se fue.` : "Con tantos cortes, un año sin ninguno sería rarísimo."),
+    respaldo: (d, r, F) => r.juntas === 0 ? "Un respaldo que nunca falla no existe. Pon al menos un corte cada varios años y mira cómo cambia."
+      : `Con dos rutas independientes, pasas de ${hs(F, r.fibra_horas)} a ${rato(F, r.juntas)} al año sin servicio.` + (r.resp_horas_anio > r.fibra_horas ? " Y eso que el respaldo falla más que la ruta principal." : "") + " Suena demasiado bueno, y lo es: falta ver qué comparten las dos.",
+    comparte: (d, r, F) => `Las dos rutas separadas prometían ${rato(F, r.juntas)} al año. Por los mismos postes quedan ${rato(F, r.mismo_horas)}; por otra calle, ${rato(F, r.otra_horas)}. ` + (r.mismo_queda > .5 ? "Un respaldo que cae con el mismo golpe casi no protege, aunque en el inventario aparezca como redundante." : r.otra_horas < r.mismo_horas ? "Con tus datos, los mismos postes también protegen bastante. Comprueba bien esa parte compartida." : "Con tus datos, irse por otra calle no protege más. Revisa los dos porcentajes."),
+    construir: (d, r, F) => (r.rec === "nada" ? `Ninguna de las dos se paga en ${an(F, d.anios)}. La mejor, ${quien(r)}, ` + (r.ref_neto < 0 ? `pierde ${F.dinero(-r.ref_neto)} al año.` : "ni gana ni pierde.") + " Es más barato aceptar los cortes, y quizá reparar más rápido."
+      : `Conviene ${quien(r)}: deja ${F.dinero(r.ref_neto)} al año y recupera la inversión en ${an(F, r.ref_paga)}.`)
+      + (r.rec === "otra" && r.mismo_costo < r.otra_costo ? ` La otra cuesta menos, pero ${r.mismo_neto < 0 ? `pierde ${F.dinero(-r.mismo_neto)} al año` : `solo deja ${F.dinero(r.mismo_neto)} al año`}: ahorra poco porque comparte ${d.mismo_comparte > .5 ? "casi todo" : "parte de"} lo que falla.` : ""),
+    limites: (d, r, F) => (!hay(r.min_cortes) ? "Con estos datos la ruta no evita ningún costo: no hay número de cortes que la pague."
+      : `Esa ruta se paga a partir de ${co(F, r.min_cortes)} al año, y tú tienes ${F.num(d.cortes)}. ` + (cerca1(d.cortes, r.min_cortes) ? "Estás cerca del borde: un año distinto cambia la respuesta. Consigue más historia antes de decidir." : d.cortes > r.min_cortes ? "Hay margen: aunque hayas contado algunos cortes de más, la decisión no cambia." : "Estás lejos: harían falta muchos más cortes para justificarla."))
+      + (r.sin_bajas === "si" ? " Y se paga incluso si nadie se va: no depende del dato más dudoso." : r.min_baja > 1 ? " Ni perdiendo a todos los clientes en cada corte se pagaría." : r.rec === "nada" ? ` Con tus cortes, solo se pagaría si en cada uno se fuera al menos el ${F.pct(r.min_baja)} de los clientes, y pusiste ${F.pct(d.baja)}.` : ` Pero todo depende de los clientes que se van: hace falta que sea al menos el ${F.pct(r.min_baja)} en cada corte, y pusiste ${F.pct(d.baja)}. Ese es el dato que hay que comprobar.`),
+  };
+
+  const errores = {
+    "disponibilidad-1": (v, d, r, c) => c(v, d.prometida / 100 * 8760) ? "Esas son las horas que sí funciona. Se pregunta por las que faltan." : c(v, 100 - d.prometida) || c(v, (100 - d.prometida) * 8760) ? "Pasa el porcentaje a decimal: 99,9 % es 0,999. Réstalo de 1 y multiplica por 8.760." : c(v, r.promesa_horas / 12) ? "Esas son las de un mes. Se pregunta por el año." : "",
+    "disponibilidad-2": (v, d, r, c) => c(v, 100 - r.fibra) ? "Esa es la parte que faltó. Réstala de 100." : c(v, r.fibra_horas) ? "Esas son las horas sin servicio. Divídelas entre 8.760 y réstalas de 1." : c(v, 100 * (1 - d.horas / 8760), .0002) ? "Contaste un solo corte. Multiplica por los cortes al año." : c(v, r.fibra / 100, .0005) ? "Vas bien: multiplícalo por 100 para tenerlo en porcentaje." : c(v, r.fibra, .02) ? "Muy cerca. Aquí importan los decimales: escribe dos." : "",
+    "cadena-1": (v, d, r, c) => c(v, (d.central + r.fibra + d.zona) / 3, .0001) ? "Eso es el promedio. En una cadena se multiplican, porque basta con que falle una." : c(v, Math.min(d.central, r.fibra, d.zona), .0001) ? "Esa es la peor pieza. La cadena es todavía peor: multiplica las tres." : c(v, r.cadena / 100, .0005) ? "Vas bien: multiplícalo por 100 para tenerlo en porcentaje." : c(v, r.cadena, .02) ? "Muy cerca. Aquí importan los decimales: no redondees antes de terminar y escribe dos." : "",
+    "cadena-2": (v, d, r, c) => c(v, r.fibra_horas) ? "Esas son solo las de la fibra. Faltan los dos equipos." : c(v, r.cadena / 100 * 8760) ? "Esas son las horas que sí funciona. Se pregunta por las que faltan." : c(v, r.central_horas + r.zona_horas) ? "Faltan las horas de la fibra." : "",
+    "hora-1": (v, d, r, c) => c(v, d.clientes * d.cuota) ? "Eso es lo que pagan en un mes entero. Divide entre 720 horas." : c(v, d.clientes * d.cuota / 24) || c(v, d.clientes * d.cuota / 30) ? "Un mes tiene 30 días de 24 horas: divide entre 720." : c(v, d.cuota / 720) ? "Eso es lo de un cliente. Multiplica por todos." : c(v, d.clientes * d.cuota / 8760) ? "Dividiste entre las horas del año, pero la cuota es de un mes." : "",
+    "hora-2": (v, d, r, c) => c(v, r.atender) ? "Esas son solo las llamadas. Suma lo que se devuelve." : c(v, r.devolver) ? "Falta sumar el costo de atender las llamadas." : c(v, r.devolver + d.llamadas) && d.costo_llamada !== 1 ? "Multiplica las llamadas por lo que cuesta cada una." : "",
+    "corte-1": (v, d, r, c) => c(v, r.corte_clientes) ? "Esos son los clientes que se van. Multiplica por lo que vale cada uno." : c(v, r.corte_clientes * d.cuota) ? "Usaste la cuota de un mes. El cliente se lleva todo lo que iba a dejar: usa su valor." : c(v, d.clientes * d.valor) ? "Ese es el valor de todos. Solo se va una parte." : "",
+    "corte-2": (v, d, r, c) => c(v, r.corte_horas) ? "Esas son solo las horas. Suma los clientes que se van." : c(v, r.hora + r.corte_bajas) ? "Contaste una sola hora. Multiplica por lo que dura el corte." : c(v, r.corte_bajas) ? "Falta sumar el costo de las horas." : c(v, (r.hora + r.corte_bajas) * d.horas) ? "Los clientes se van una vez por corte, no una vez por hora." : "",
+    "anual-1": (v, d, r, c) => c(v, r.corte * d.cortes * d.horas) ? "Las horas ya están dentro del costo de un corte. Multiplica solo por los cortes." : c(v, r.corte) && d.cortes !== 1 ? "Ese es un solo corte. Multiplica por los cortes al año." : c(v, r.anual / 12) ? "Eso es al mes. Se pregunta por el año." : "",
+    "anual-2": (v, d, r, c) => c(v, r.corte * d.anios) && d.cortes !== 1 ? "Contaste un corte por año. Usa el costo anual que acabas de calcular." : c(v, r.anual * d.anios * 12) ? "El costo ya es de un año: multiplica solo por los años." : "",
+    "respaldo-1": (v, d, r, c) => c(v, r.juntas) ? "Eso está en horas. Multiplica por 60 para tener minutos." : c(v, r.fibra_horas * r.resp_horas_anio) ? "Falta dividir entre las 8.760 horas del año, y pasar a minutos." : c(v, r.fibra_horas + r.resp_horas_anio) || c(v, (r.fibra_horas + r.resp_horas_anio) * 60) ? "Las sumaste. Aquí solo cuentan los momentos en que coinciden: multiplica y divide entre 8.760." : c(v, r.fibra_horas * d.resp_horas / 8760 * 60) && d.resp_cortes !== 1 ? "Contaste un solo corte del respaldo. Usa todas sus horas del año." : "",
+    "comparte-1": (v, d, r, c) => c(v, r.fibra_horas * (1 - d.mismo_comparte)) ? "Esas son las horas que se salvan. Se pregunta por las que siguen faltando." : c(v, r.juntas) || c(v, r.juntas_min) ? "Eso sería sin compartir nada. Aquí la mayoría de los cortes tumba las dos." : c(v, r.fibra_horas) ? "Esas son las horas sin respaldo. Algo se salva: usa la parte compartida." : "",
+    "comparte-2": (v, d, r, c) => c(v, r.fibra_horas * (1 - d.otra_comparte)) ? "Esas son las horas que se salvan. Se pregunta por las que siguen faltando." : c(v, r.otra_horas * 60) ? "Eso está en minutos. Escríbelo en horas." : c(v, r.juntas) ? "Eso sería sin compartir nada. Suma la parte compartida." : "",
+    "construir-1": (v, d, r, c) => c(v, r.anual) ? "Ese es el costo sin respaldo. El respaldo no lo evita todo: quita la parte compartida." : c(v, r.anual * r.otra_queda) ? "Esa es la parte que no evita. Se pregunta por la que sí." : c(v, r.otra_ahorro * d.anios) ? "Eso es en todos los años. Se pregunta por uno." : "",
+    "construir-2": (v, d, r, c) => c(v, d.otra_inv + 12 * d.otra_mant) ? "Reparte la inversión: divídela entre los años." : c(v, d.otra_inv / d.anios + d.otra_mant) ? "El mantenimiento es de cada mes: multiplícalo por 12." : c(v, d.otra_inv / d.anios) ? "Falta sumar el mantenimiento de 12 meses." : c(v, d.otra_inv / d.anios + 12 * d.otra_mant * d.anios) ? "Suma el mantenimiento de un solo año." : "",
+    "construir-3": (v, d, r, c) => c(v, r.otra_ahorro - d.otra_inv - 12 * d.otra_mant) ? "Restaste toda la inversión en un solo año. Repártela entre los años." : c(v, r.otra_neto * d.anios) ? "Eso es en todos los años. Se pregunta por uno." : "",
+    "limites-1": (v, d, r, c) => c(v, r.ref_costo / r.corte) && r.ref_queda > .03 ? "Casi: falta contar que el respaldo no evita todos los cortes." : c(v, r.por_corte / r.ref_costo) ? "Está al revés: lo que cuesta el respaldo entre lo que evita en cada corte." : c(v, r.ref_costo / r.ref_ahorro) ? "Dividiste entre lo que ahorra en un año. Usa lo que evita en un solo corte." : c(v, r.por_corte) ? "Eso es lo que evita en cada corte. Divide el costo del respaldo entre esa cifra." : "",
+  };
+  const elecciones = {
+    "disponibilidad-3": (o, d, r, F) => (o === r.cumple ? "Correcto" : "No") + `: prometieron ${hs(F, r.promesa_horas)} como máximo y faltó ${hs(F, r.fibra_horas)}.`,
+    "cadena-3": (o, d, r, F) => o === r.debil ? `Correcto: aporta ${hs(F, r[o + "_horas"])} al año.` : Math.abs(r[o + "_horas"] - r[r.debil + "_horas"]) < 1e-6 ? `Aporta lo mismo que otra pieza: están empatadas. También vale ${PIEZA[r.debil]}, y es la que usa el plan.` : `Esa aporta ${hs(F, r[o + "_horas"])} al año. Hay otra que quita más.`,
+    "corte-3": (o, d, r, F) => o === r.pesa ? (o === "bajas" ? `Correcto: son ${F.dinero(r.corte_bajas)} de ${F.dinero(r.corte)}.` : `Correcto: son ${F.dinero(r.corte_horas)} de ${F.dinero(r.corte)}.`) : "Compara las dos partes que acabas de sumar.",
+    "anual-3": o => o === "promedio" ? "Correcto: el riesgo sigue ahí aunque este año no se note." : o === "error" ? "Un promedio no promete nada de un año concreto. También hay años con más cortes de la cuenta." : "Si nadie cambió la ruta, los postes y los camiones siguen siendo los mismos.",
+    "respaldo-2": o => o === "si" ? "Correcto: basta con que no falle en el mismo momento." : "No hace falta que sea mejor. Mira cuántos minutos al año coinciden las dos caídas.",
+    "comparte-3": o => o === "mapa" ? "Correcto: lo que protege es un recorrido distinto, no un nombre distinto en la factura." : o === "empresa" ? "Dos empresas pueden colgar sus cables del mismo poste. Un solo choque corta los dos." : "El contrato te devuelve una parte de la cuota si falla. No evita que el poste se caiga.",
+    "construir-4": (o, d, r, F) => { if (o === r.rec) return o === "nada" ? "Correcto: las dos cuestan igual o más de lo que ahorran." : `Correcto: deja ${F.dinero(r.ref_neto)} al año.`;
+      if (o === "nada") return "Hay una que ahorra más de lo que cuesta. Resta en las dos y compara."; const n = r[o + "_neto"];
+      return n < 0 ? `Esa pierde ${F.dinero(-n)} al año.` + (o === "mismo" && d.mismo_inv < d.otra_inv ? " Construirla cuesta menos, pero casi no evita cortes." : "") : r.rec === "nada" ? "Esa no deja nada: ahorra lo mismo que cuesta." : `Esa deja ${F.dinero(n)} al año, pero la otra deja más.`; },
+    "limites-2": (o, d, r, F) => (o === r.sin_bajas ? "Correcto" : "No") + `: ahorraría ${F.dinero(r.ahorro_sin_bajas)} al año y cuesta ${F.dinero(r.ref_costo)}.` + (r.sin_bajas === "no" ? " Sin contar las bajas, el respaldo parece un lujo." : ""),
+  };
+
+  const filas = {
+    disponibilidad: (d, r, F) => [["Horas al año que permite lo prometido", hs(F, r.promesa_horas)], ["Horas al año sin la ruta", hs(F, r.fibra_horas)], ["Disponibilidad de la ruta", r.fibra_t]],
+    cadena: (d, r, F) => [["Disponibilidad de la cadena", r.cadena_t], ["Horas al año sin servicio", hs(F, r.cadena_horas)], ["Pieza que más pesa", PIEZA[r.debil]]],
+    hora: (d, r, F) => [["Devolver a los clientes", F.dinero(r.devolver)], ["Atender llamadas", F.dinero(r.atender)], ["Costo de una hora", F.dinero(r.hora)]],
+    corte: (d, r, F) => [["Las horas", F.dinero(r.corte_horas)], ["Los clientes que se van", F.dinero(r.corte_bajas)], ["Costo de un corte", F.dinero(r.corte)]],
+    anual: (d, r, F) => [["Cortes al año", F.num(d.cortes)], ["Costo anual esperado", F.dinero(r.anual)], [`En ${an(F, d.anios)}`, F.dinero(r.total)]],
+    respaldo: (d, r, F) => [["Horas al año sin el respaldo", hs(F, r.resp_horas_anio)], ["Las dos caídas, sin compartir nada", uni(F.num1(r.juntas_min), "minuto", "minutos")]],
+    comparte: (d, r, F) => [["Sin respaldo", hs(F, r.fibra_horas)], ...RUTAS.map(o => [r[o + "_nombre"], hs(F, r[o + "_horas"])])],
+    construir: (d, r, F) => [...RUTAS.flatMap(o => [[r[o + "_nombre"] + ": ahorra al año", F.dinero(r[o + "_ahorro"])], [r[o + "_nombre"] + ": cuesta al año", F.dinero(r[o + "_costo"])], [r[o + "_nombre"] + ": ganancia al año", F.dinero(r[o + "_neto"])]]), ["Conviene", corto(r)]],
+    limites: (d, r, F) => [["Mejor ruta", r.ref_nombre], ["Cortes al año que la justifican", F.num(r.min_cortes)], ["Clientes que se van, como mínimo", r.min_baja > 1 ? "No se paga" : F.pct(r.min_baja)], ["Puede compartir, como máximo", F.pct(r.max_comparte)]],
+  };
+
+  const kpis = (d, r, F) => [["Qué construir", corto(r)], ["Un corte cuesta", F.dinero(r.corte)], ["No hacer nada, al año", F.dinero(r.anual)], [r.ref_neto < 0 ? "La mejor ruta pierde al año" : "La mejor ruta gana al año", F.dinero(Math.abs(r.ref_neto))], ["Se paga desde (cortes al año)", F.num(r.min_cortes)], ["Recuperas la inversión en", hay(r.ref_paga) ? an(F, r.ref_paga) : SIN]];
+
+  function plan(d, r, F) {
+    const no = r.rec === "nada", equipos = r.central_horas + r.zona_horas;
+    return [
+      no ? `No construyas el respaldo con estos números. La mejor ruta, ${quien(r)}, cuesta ${F.dinero(r.ref_costo)} al año y solo ahorra ${F.dinero(r.ref_ahorro)}.`
+        : `Construye el respaldo ${r.ref_minuscula}. Cuesta ${F.dinero(d[r.ref + "_inv"])} más ${F.dinero(d[r.ref + "_mant"])} al mes, ahorra ${F.dinero(r.ref_ahorro)} al año y recupera la inversión en ${an(F, r.ref_paga)}.`,
+      no ? `Reduce lo que dura cada corte: repuestos listos, una cuadrilla de guardia y un plano al día. Cada hora menos ahorra ${F.dinero(r.hora * d.cortes)} al año, sin contar los clientes que no se irían.`
+        : `Antes de firmar, pide el recorrido de los dos cables y ponlos sobre un mapa. Aceptas como máximo que compartan el ${F.pct(r.max_comparte)} de los cortes; con más, la ruta deja de pagarse.`,
+      hay(r.min_cortes) ? `Comprueba los cortes de los últimos años. La ruta se paga desde ${co(F, r.min_cortes)} al año, y usaste ${F.num(d.cortes)}.` + (cerca1(d.cortes, r.min_cortes) ? " Estás cerca del borde: consigue más historia antes de decidir." : "")
+        : "Revisa el costo de un corte y la parte compartida: con estos datos el respaldo no evita ningún costo.",
+      r.sin_bajas === "si" ? `Mide cuántos clientes se van después de un corte. La decisión no depende de ese dato, pero te dirá cuánto más ganas.`
+        : r.min_baja > 1 ? "Mide cuántos clientes se van después de un corte. Hoy ni la peor cifra pagaría la obra, pero sirve para la próxima revisión."
+        : `Mide cuántos clientes se van después de un corte: compara la zona cortada con otra parecida. La ruta se paga si es el ${F.pct(r.min_baja)} o más, y usaste ${F.pct(d.baja)}.`,
+      no ? `Mira las otras piezas. Los dos equipos suman ${hs(F, equipos)} al año sin servicio, y una batería o un repuesto pueden costar menos que una ruta.`
+        : `No prometas cero fallas. Los equipos de la central y de la zona siguen solos: con el respaldo, el cliente pasa de ${hs(F, r.cadena_horas)} a ${hs(F, r.despues)} al año sin servicio.`,
+      no ? "Repite la cuenta cada año, o antes si dependen más clientes de esa ruta o empieza una obra en la calle."
+        : "Prueba el cambio de ruta dos veces al año, de madrugada y con aviso. Un respaldo que nunca se probó es una suposición.",
+    ];
+  }
+
+  function excel(d, r, F, T, E) {
+    const nombres = {}, q = s => "'" + s + "'!", cab = xs => xs.map(v => ({ v, s: "cabeza" })), H1 = "Datos", H2 = "Cálculos";
+    const datos = [[{ v: T.titulo, s: "titulo" }], [{ v: "Cambia las celdas amarillas. Lo demás se recalcula solo.", s: "nota" }], [], cab(["Dato", "Valor"])];
+    [["Disponibilidad prometida (%)", "prometida"], ["Cortes de la ruta al año", "cortes"], ["Horas que dura cada corte", "horas"], ["Disponibilidad del equipo de la central (%)", "central"], ["Disponibilidad del equipo de la zona (%)", "zona"],
+      ["Clientes que dependen de la ruta", "clientes", "in_num"], ["Cuota media al mes", "cuota", "in_dinero"], ["Llamadas por hora de corte", "llamadas", "in_num"], ["Costo de atender una llamada", "costo_llamada", "in_dinero"], ["Clientes que se van después de un corte así", "baja", "in_pct"], ["Valor de un cliente", "valor", "in_dinero"], ["Años para comparar", "anios"],
+      ["Cortes al año de la ruta de respaldo", "resp_cortes"], ["Horas que dura cada corte del respaldo", "resp_horas"], ["Por los mismos postes: cortes que tumban las dos", "mismo_comparte", "in_pct"], ["Por otra calle: cortes que tumban las dos", "otra_comparte", "in_pct"],
+      ["Por los mismos postes: inversión", "mismo_inv", "in_dinero"], ["Por los mismos postes: mantenimiento al mes", "mismo_mant", "in_dinero"], ["Por otra calle: inversión", "otra_inv", "in_dinero"], ["Por otra calle: mantenimiento al mes", "otra_mant", "in_dinero"]]
+      .forEach(([t, k, s]) => { datos.push([t, { v: d[k], s: s || "in_dec" }]); nombres[k] = q(H1) + "$B$" + datos.length; });
+
+    const calc = [[{ v: "Los cálculos, paso a paso", s: "titulo" }], [], cab(["Paso", "Resultado", "Valor", "Cómo se calcula"])];
+    const cuenta = (p, t, n, f, v, s, como) => { calc.push([p, t, { f, v: typeof v === "string" || hay(v) ? v : SIN, s: "res_" + s }, { v: como, s: "nota" }]); nombres[n] = q(H2) + "$C$" + calc.length; };
+    cuenta(1, "Horas al año que permite lo prometido", "promesa_horas", "(1-prometida/100)*8760", r.promesa_horas, "dec", "(1 − disponibilidad) × 8.760");
+    cuenta(1, "Horas al año sin la ruta", "fibra_horas", "cortes*horas", r.fibra_horas, "dec", "Cortes × horas de cada uno");
+    cuenta(1, "Disponibilidad de la ruta (%)", "fibra", "100*(1-fibra_horas/8760)", r.fibra, "dec", "Lo que queda después de quitar esas horas");
+    cuenta(2, "Disponibilidad de la cadena (%)", "cadena", "central*fibra*zona/10000", r.cadena, "dec", "Las tres disponibilidades multiplicadas");
+    cuenta(2, "Horas al año sin servicio", "cadena_horas", "(1-cadena/100)*8760", r.cadena_horas, "dec", "(1 − disponibilidad de la cadena) × 8.760");
+    cuenta(3, "Devolver a los clientes, por hora", "devolver", "clientes*cuota/720", r.devolver, "dinero", "Clientes × cuota, entre las 720 horas de un mes");
+    cuenta(3, "Atender llamadas, por hora", "atender", "llamadas*costo_llamada", r.atender, "dinero", "Llamadas × costo de cada una");
+    cuenta(3, "Costo de una hora", "costo_hora", "devolver+atender", r.hora, "dinero", "La suma de las dos");
+    cuenta(4, "Costo de las horas de un corte", "corte_horas", "costo_hora*horas", r.corte_horas, "dinero", "Costo de una hora × horas");
+    cuenta(4, "Clientes que se van en un corte", "corte_clientes", "clientes*baja", r.corte_clientes, "dec", "Clientes × parte que se va");
+    cuenta(4, "Valor de los clientes que se van", "corte_bajas", "corte_clientes*valor", r.corte_bajas, "dinero", "Clientes que se van × valor de cada uno");
+    cuenta(4, "Costo de un corte", "corte", "corte_horas+corte_bajas", r.corte, "dinero", "Las horas más los clientes que se van");
+    cuenta(5, "Costo anual esperado", "anual", "cortes*corte", r.anual, "dinero", "Cortes al año × costo de un corte");
+    cuenta(5, "Costo en todos los años", "total", "anual*anios", r.total, "dinero", "Costo anual × años");
+    cuenta(5, "Parte de los años sin ningún corte", "sin_cortes", "EXP(-cortes)", r.sin_cortes, "pct", "Si los cortes llegan al azar");
+    cuenta(6, "Horas al año sin el respaldo", "resp_horas_anio", "resp_cortes*resp_horas", r.resp_horas_anio, "dec", "Cortes del respaldo × horas de cada uno");
+    cuenta(6, "Minutos al año con las dos caídas, sin compartir nada", "juntas_min", "fibra_horas*resp_horas_anio/8760*60", r.juntas_min, "num1", "Horas de una × horas de la otra entre 8.760, por 60");
+    for (const o of RUTAS) {
+      const n = r[o + "_nombre"];
+      cuenta(7, n + ": parte que no evita", o + "_queda", `${o}_comparte+(1-${o}_comparte)*resp_horas_anio/8760`, r[o + "_queda"], "pct", "Lo compartido, más el resto cuando el respaldo ya está caído");
+      cuenta(7, n + ": horas al año sin servicio", o + "_horas", `fibra_horas*${o}_queda`, r[o + "_horas"], "dec", "Horas sin la ruta principal × parte que no evita");
+    }
+    for (const o of RUTAS) {
+      const n = r[o + "_nombre"];
+      cuenta(8, n + ": ahorra al año", o + "_ahorro", `anual*(1-${o}_queda)`, r[o + "_ahorro"], "dinero", "Costo anual × parte que sí evita");
+      cuenta(8, n + ": cuesta al año", o + "_costo", `${o}_inv/anios+${o}_mant*12`, r[o + "_costo"], "dinero", "Inversión entre años + 12 meses de mantenimiento");
+      cuenta(8, n + ": ganancia al año", o + "_neto", `${o}_ahorro-${o}_costo`, r[o + "_neto"], "dinero", "Lo que ahorra − lo que cuesta. Negativo: pierde");
+      cuenta(8, n + ": años para recuperar la inversión", o + "_paga", `IF(${o}_ahorro-${o}_mant*12>0,${o}_inv/(${o}_ahorro-${o}_mant*12),"${SIN}")`, r[o + "_paga"], "num1", "Inversión entre lo que ahorra después del mantenimiento");
+    }
+    cuenta(8, "Mejor ruta", "mejor", `IF(mismo_neto>otra_neto,"${r.mismo_nombre}","${r.otra_nombre}")`, r.ref_nombre, "num", "La que deja más al año, aunque pierda");
+    cuenta(8, "Qué construir", "conviene", `IF(MAX(mismo_neto,otra_neto)>0,mejor,"${NADA}")`, corto(r), "num", "La mejor, si deja dinero");
+    const ref = k => `IF(mismo_neto>otra_neto,mismo_${k},otra_${k})`;
+    cuenta(9, "Mejor ruta: cuesta al año", "ref_costo", ref("costo"), r.ref_costo, "dinero", "Del paso 8");
+    cuenta(9, "Mejor ruta: parte que no evita", "ref_queda", ref("queda"), r.ref_queda, "pct", "Del paso 7");
+    cuenta(9, "Lo que evita en cada corte", "por_corte", "corte*(1-ref_queda)", r.por_corte, "dinero", "Costo de un corte × parte que sí evita");
+    cuenta(9, "Cortes al año que la justifican", "min_cortes", `IF(por_corte>0,ref_costo/por_corte,"${SIN}")`, r.min_cortes, "dec", "Costo al año entre lo que evita en cada corte");
+    cuenta(9, "Ahorro al año si nadie se fuera", "ahorro_sin_bajas", "cortes*corte_horas*(1-ref_queda)", r.ahorro_sin_bajas, "dinero", "Solo las horas de los cortes que evita");
+    cuenta(9, "Clientes que se van en cada corte, como mínimo", "min_baja", `IF(AND(1-ref_queda>0,clientes*valor>0),MAX(0,(ref_costo/(cortes*(1-ref_queda))-corte_horas)/(clientes*valor)),"${SIN}")`, r.min_baja, "pct", "Con menos bajas, la ruta no se paga. Más de 100 %: no se paga nunca");
+    cuenta(9, "Parte que las rutas pueden compartir, como máximo", "max_comparte", "IF(anual>0,MAX(0,1-ref_costo/(anual*(1-resp_horas_anio/8760))),0)", r.max_comparte, "pct", "Si comparten más, la ruta deja de pagarse");
+    cuenta("Plan", "Horas al año sin servicio con el respaldo", "despues", `(1-central*zona/10000*(1-fibra_horas*ref_queda/8760))*8760`, r.despues, "dec", "La cadena completa, con la fibra respaldada");
+
+    const fin = [[{ v: "Tu plan y tus decisiones", s: "titulo" }], [{ v: "Este texto es una foto del momento en que lo descargaste: no cambia con las fórmulas.", s: "nota" }], [], cab(["El plan", ""])];
+    plan(d, r, F).forEach((t, i) => fin.push([i + 1, { v: t, s: "texto" }]));
+    fin.push([], cab(["Paso", "Tu decisión"]));
+    T.pasos.forEach((p, i) => fin.push([{ v: (i + 1) + ". " + p.corto, s: "texto" }, { v: E.notas[p.id] || "(sin anotar)", s: "texto" }]));
+    fin.push([], [null, { v: RESULTADO.aviso, s: "nota" }]);
+    return { nombres, hojas: [{ nombre: H1, anchos: [50, 18], filas: datos }, { nombre: H2, anchos: [8, 54, 24, 64], filas: calc }, { nombre: "Plan", anchos: [28, 100], filas: fin }] };
+  }
+  return { graficas, lecturas, errores, elecciones, filas, kpis, plan, excel, aviso: "Son estimaciones: suponen que los cortes siguen al ritmo de los últimos años. Confirma los datos con tu equipo de red y el recorrido de los cables con tu proveedor antes de construir." };
+})();
+if (typeof module !== "undefined") module.exports = { RESULTADO };
+
+const TALLER={"slug": "respaldo-red", "titulo": "¿Vale la pena una ruta de respaldo?", "datos": {"prometida": {"v": 99.9, "tipo": "num", "min": 50, "max": 99.9999, "entero": false}, "cortes": {"v": 2, "tipo": "num", "min": 0.1, "max": 50, "entero": false}, "horas": {"v": 8, "tipo": "num", "min": 0.1, "max": 72, "entero": false}, "central": {"v": 99.95, "tipo": "num", "min": 50, "max": 99.9999, "entero": false}, "zona": {"v": 99.95, "tipo": "num", "min": 50, "max": 99.9999, "entero": false}, "clientes": {"v": 3000, "tipo": "num", "min": 1, "max": 1000000, "entero": true}, "cuota": {"v": 25, "tipo": "dinero", "min": 0, "max": 10000, "entero": false}, "llamadas": {"v": 300, "tipo": "num", "min": 0, "max": 100000, "entero": false}, "costo_llamada": {"v": 1, "tipo": "dinero", "min": 0, "max": 100, "entero": false}, "baja": {"v": 1, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "valor": {"v": 500, "tipo": "dinero", "min": 0, "max": 100000, "entero": false}, "anios": {"v": 5, "tipo": "num", "min": 2, "max": 25, "entero": true}, "resp_cortes": {"v": 3, "tipo": "num", "min": 0, "max": 50, "entero": false}, "resp_horas": {"v": 8, "tipo": "num", "min": 0.1, "max": 72, "entero": false}, "mismo_comparte": {"v": 80, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "otra_comparte": {"v": 5, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "mismo_inv": {"v": 30000, "tipo": "dinero", "min": 0, "max": 100000000, "entero": false}, "mismo_mant": {"v": 200, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "otra_inv": {"v": 60000, "tipo": "dinero", "min": 0, "max": 100000000, "entero": false}, "otra_mant": {"v": 300, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}}, "pasos": [{"id": "disponibilidad", "titulo": "De un porcentaje a horas sin servicio", "corto": "Horas sin servicio", "formula": "Horas sin servicio al año = (1 − disponibilidad) × 8.760", "resultado": 1, "decision": "¿Qué disponibilidad promete tu empresa, y quién comprueba que se cumple? Anótalo en horas al año.", "ejercicios": [{"tipo": null, "respuesta": "promesa_horas", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "fibra", "formato": "num", "sin_solucion": null, "tolerancia": 0.0005}, {"tipo": "eleccion", "respuesta": "cumple", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "cadena", "titulo": "Una cadena de equipos en fila", "corto": "Todo en fila", "formula": "Horas sin servicio = (1 − disponibilidades multiplicadas) × 8.760", "resultado": 2, "decision": "¿Qué pieza de tu red deja sin servicio a más clientes cuando falla? Anota cuál es.", "ejercicios": [{"tipo": null, "respuesta": "cadena", "formato": "num", "sin_solucion": null, "tolerancia": 0.0005}, {"tipo": null, "respuesta": "cadena_horas", "formato": "num", "sin_solucion": null, "tolerancia": 0.05}, {"tipo": "eleccion", "respuesta": "debil", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "hora", "titulo": "Lo que cuesta una hora sin servicio", "corto": "Una hora caída", "formula": "Costo de una hora = clientes × cuota entre 720, más llamadas por hora × costo de cada una", "resultado": 2, "decision": "¿Tu empresa devuelve dinero por un corte, o espera a que el cliente lo pida? Anota la regla.", "ejercicios": [{"tipo": null, "respuesta": "devolver", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "hora", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "corte", "titulo": "Lo que cuesta un corte largo", "corto": "Un corte entero", "formula": "Costo de un corte = costo por hora × horas + clientes × parte que se va × valor de un cliente", "resultado": 2, "decision": "¿Alguien mira en tu empresa las bajas de una zona después de un corte? Anota quién podría hacerlo.", "ejercicios": [{"tipo": null, "respuesta": "corte_bajas", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "corte", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "pesa", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "anual", "titulo": "Lo que cuesta no hacer nada", "corto": "El costo al año", "formula": "Costo anual esperado = cortes al año × costo de un corte", "resultado": 1, "decision": "¿Cuántos años de historia de cortes tienes? Con uno solo, el promedio engaña. Anota dónde está ese registro.", "ejercicios": [{"tipo": null, "respuesta": "anual", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "total", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "suerte", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "respaldo", "titulo": "Dos rutas a la vez", "corto": "Dos rutas", "formula": "Minutos al año con las dos caídas = horas de una × horas de la otra entre 8.760, por 60", "resultado": 1, "decision": "¿Cuándo fue la última vez que tu empresa probó un respaldo a propósito? Anota la fecha, o que no la sabes.", "ejercicios": [{"tipo": null, "respuesta": "juntas_min", "formato": "num1", "sin_solucion": null, "tolerancia": 0.1}, {"tipo": "eleccion", "respuesta": "sirve", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "comparte", "titulo": "Lo que las dos rutas comparten", "corto": "El mismo poste", "formula": "Horas sin servicio = horas compartidas + el resto, solo cuando el respaldo también está caído", "resultado": 1, "decision": "Piensa en un respaldo que ya tenga tu empresa. ¿Qué comparte con lo que respalda? Anótalo.", "ejercicios": [{"tipo": null, "respuesta": "mismo_horas", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "otra_horas", "formato": "num", "sin_solucion": null, "tolerancia": 0.1}, {"tipo": "eleccion", "respuesta": "mapa", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "construir", "titulo": "Lo que ahorra contra lo que cuesta", "corto": "Construir o no", "formula": "Ganancia al año = lo que ahorra − (inversión entre años + mantenimiento de 12 meses)", "resultado": 3, "decision": "¿Quién decide una obra así en tu empresa, y qué cifra le importa más? Anótalo.", "ejercicios": [{"tipo": null, "respuesta": "otra_ahorro", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "otra_costo", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "otra_neto", "formato": "dinero", "sin_solucion": null, "tolerancia": 0.03}, {"tipo": "eleccion", "respuesta": "rec", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "limites", "titulo": "Cuánto pueden fallar tus datos", "corto": "Si te equivocas", "formula": "Cortes que la justifican = costo del respaldo al año entre lo que evita en cada corte", "resultado": 1, "decision": "De todos tus datos, ¿cuál es el más dudoso? Anota cómo lo vas a comprobar y antes de qué fecha.", "ejercicios": [{"tipo": null, "respuesta": "min_cortes", "formato": "num", "sin_solucion": "Con tus datos esa ruta no evita ningún costo, así que ningún número de cortes la paga. Revisa lo que comparte (paso 7) y el costo de un corte (paso 4).", "tolerancia": 0.03}, {"tipo": "eleccion", "respuesta": "sin_bajas", "formato": null, "sin_solucion": null, "tolerancia": null}]}]};
+/* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
+(() => {
+  const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
+  let E = inicial(), D = {}, R = {};
+
+  /* ---------- Estado ---------- */
+  function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
+    const e = inicial(); if (!o || typeof o !== "object") return e;
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const p of TALLER.pasos) {
+      p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
+      const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
+    }
+    if (typeof o.moneda === "string" && o.moneda.trim()) e.moneda = o.moneda.trim().slice(0, 5);
+    return e;
+  }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
+  function error(k, v) {
+    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
+    if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
+    if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
+    if (c.entero && !Number.isInteger(Number(v))) return "Usa un número entero.";
+    return "";
+  }
+
+  /* ---------- Pintar ---------- */
+  const hecho = p => p.ejercicios.every((_, i) => E.hechos[p.id + "-" + (i + 1)]);
+  const valor = k => k in R ? R[k] : D[k];
+  function calcularTodo() {
+    MONEDA = E.moneda; D = {};
+    for (const k in TALLER.datos) D[k] = TALLER.datos[k].tipo === "pct" ? E.datos[k] / 100 : E.datos[k];
+    R = calcular(D);
+  }
+  function pintar() {
+    calcularTodo();
+    $$("[data-v]").forEach(e => { const t = F[e.dataset.f](valor(e.dataset.v)); if (e.textContent !== t) e.textContent = t; });
+    $$(".moneda").forEach(e => { e.textContent = E.moneda; });
+    let n = 0;
+    for (const p of TALLER.pasos) {
+      const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
+      sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
+      a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
+      const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
+      inc.textContent = E.hechos[p.id + "-" + p.resultado] ? F[x.formato](valor(x.respuesta)) : "?";
+      if (ok) { G_paso(p); $(".lectura", sec).textContent = RESULTADO.lecturas[p.id](D, R, F); }
+    }
+    $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
+    $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
+    const faltan = TALLER.pasos.length - n;
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
+    $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
+  function llenar() { // campos <- estado
+    $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
+    $$("small.mal").forEach(m => { m.hidden = true; });
+    $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
+  }
+
+  /* ---------- Datos y notas ---------- */
+  document.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.dataset.dato) {
+      const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
+      t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
+      aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
+      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+    } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
+    else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
+  });
+
+  /* ---------- Ejercicios ---------- */
+  function lecturasDe(texto) { // «1.500» puede ser mil quinientos o uno y medio: se prueban las dos
+    const t = texto.replace(/[^\d.,-]/g, ""); if (!/\d/.test(t)) return [];
+    return [...new Set([t.replace(/\./g, "").replace(",", "."), t.replace(/,/g, "")].map(Number).filter(isFinite))];
+  }
+  const cerca = (a, b, t = .015) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, .006);
+  function decir(ej, bien, texto) { const v = $(".veredicto", ej); v.hidden = false; v.classList.toggle("bien", bien); v.textContent = texto; }
+  const ejercicioDe = el => { const caja = el.closest("[data-ej]"), id = caja.dataset.ej, c = id.lastIndexOf("-"), p = TALLER.pasos.find(q => q.id === id.slice(0, c)); return { caja, id, p, x: p.ejercicios[id.slice(c + 1) - 1] }; };
+  function marcar(id, como) { if (E.hechos[id] !== "propio") E.hechos[id] = como; guardar(); pintar(); }
+
+  function comprobar({ caja, id, p, x }) {
+    const meta = valor(x.respuesta);
+    if (!isFinite(meta)) { decir(caja, false, x.sin_solucion || "Con estos datos la cuenta no tiene resultado. Revisa los datos."); marcar(id, "ayuda"); return; }
+    const lect = lecturasDe($("[data-resp]", caja).value), esperado = x.formato === "pct" ? meta * 100 : meta;
+    if (!lect.length) return decir(caja, false, "Escribe tu resultado con números.");
+    if (lect.some(v => cerca(v, esperado, x.tolerancia))) { decir(caja, true, "Correcto: " + F[x.formato](meta) + "."); marcar(id, "propio"); return; }
+    const propio = RESULTADO.errores[id], pista = propio && lect.map(v => propio(v, D, R, cerca)).find(Boolean);
+    if (pista) return decir(caja, false, pista);
+    if (lect.some(v => cerca(v * 100, esperado) || cerca(v / 100, esperado))) return decir(caja, false, "Casi: el resultado está corrido cien veces. Revisa cómo escribiste el porcentaje (2 % es 0,02).");
+    if (lect.some(v => cerca(-v, esperado))) return decir(caja, false, "El número es correcto, pero el signo no.");
+    decir(caja, false, lect.every(v => v < esperado) ? "Todavía no: te dio menos de lo que es. Revisa la fórmula con tus números." : "Todavía no: te dio más de lo que es. Revisa la fórmula con tus números.");
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    else if (b.dataset.op) {
+      const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
+      $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      decir(q.caja, bien, RESULTADO.elecciones[q.id](b.dataset.op, D, R, F)); if (bien) marcar(q.id, "propio");
+    } else if (b.hasAttribute("data-solucion")) {
+      const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
+      if (!s.hidden) marcar(q.id, "ayuda");
+    } else if (b.hasAttribute("data-repetir")) {
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
+      $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
+      guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
+    } else if (b.dataset.bajar) bajar(b.dataset.bajar);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("[data-resp]")) comprobar(ejercicioDe(ev.target)); });
+
+  /* ---------- Empezar de nuevo ---------- */
+  const avisoIni = t => { $(".aviso-arranque").textContent = t; };
+  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  let seguro = 0;
+  $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
+    const b = ev.currentTarget; clearTimeout(seguro);
+    if (b.dataset.listo) { delete b.dataset.listo; b.textContent = "Empezar de cero"; E = inicial(); guardar(); llenar(); pintar(); avisoIni("Listo: datos, avance y notas en blanco."); return; }
+    b.dataset.listo = "1"; b.textContent = "Toca otra vez para borrar todo"; seguro = setTimeout(() => { delete b.dataset.listo; b.textContent = "Empezar de cero"; }, 5000);
+  });
+
+  /* ---------- Descargas ---------- */
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function archivo(datos, tipo, ext) {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([datos], { type: tipo }));
+    a.href = u; a.download = "taller-" + TALLER.slug + "-" + hoy() + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    $(".aviso-final").textContent = "Descargado: " + a.download;
+  }
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function informe() {
+    const estado = p => !hecho(p) ? "Sin resolver" : p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda") ? "Resuelto con ayuda" : "Resuelto por tu cuenta";
+    const pasos = TALLER.pasos.map((p, i) => `<section><h2>${i + 1}. ${x(p.titulo)}</h2><p class="g">${x(p.formula)} <small>(${estado(p)})</small></p><table>${RESULTADO.filas[p.id](D, R, F).map(([a, b]) => `<tr><td>${x(a)}</td><td class="n">${x(b)}</td></tr>`).join("")}</table><p>${x(RESULTADO.lecturas[p.id](D, R, F))}</p>${E.notas[p.id] ? `<p class="nota"><b>Tu decisión:</b> ${x(E.notas[p.id]).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("");
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${x(TALLER.titulo)} · ${hoy()}</title><style>
+body{font:16px/1.5 Georgia,serif;color:#172036;max-width:760px;margin:0 auto;padding:32px 20px}h1,h2,.k b,.k span,th{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}.g{color:#56607a;margin:0 0 8px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.k div{border:1px solid #d2d9e6;border-radius:8px;padding:10px 12px}.k span{display:block;font-size:13px;color:#56607a}.k b{font-size:21px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #d2d9e6;padding:5px 4px}.n{text-align:right;font-variant-numeric:tabular-nums}.nota{background:#e4eaff;padding:10px 12px;border-radius:8px}section{break-inside:avoid}li{margin-bottom:6px}footer{margin-top:32px;font-size:13px;color:#56607a}@media print{body{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+<h1>${x(TALLER.titulo)}</h1><p class="g">Resultado del taller, ${hoy()}</p><div class="k">${RESULTADO.kpis(D, R, F).map(([t, v]) => `<div><span>${x(t)}</span><b>${x(v)}</b></div>`).join("")}</div>
+<h2>El plan</h2><ol>${RESULTADO.plan(D, R, F).map(t => `<li>${x(t)}</li>`).join("")}</ol>${pasos}<footer>${x(RESULTADO.aviso)} Hecho con el taller de https://aaramirez.github.io/talleres/${TALLER.slug}/ (CC BY-SA 4.0).</footer></body></html>`;
+  }
+  function bajar(que) {
+    if (que === "excel") { const l = RESULTADO.excel(D, R, F, TALLER, E); archivo(XLSX_MINI(l.hojas, l.nombres, E.moneda), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"); }
+    else if (que === "informe") archivo(informe(), "text/html;charset=utf-8", ".html");
+    else if (que === "copia") archivo(JSON.stringify({ taller: TALLER.slug, ...E }, null, 1), "application/json", ".json");
+    else if (que === "pdf") {
+      const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = () => { f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500); f.contentWindow.focus(); f.contentWindow.print(); };
+      f.srcdoc = informe(); document.body.append(f); $(".aviso-final").textContent = "En la ventana de impresión, elige «Guardar como PDF».";
+    }
+  }
+  $("#abrir").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return; const aviso = $(".aviso-final");
+    try { const o = JSON.parse(await f.text()); if (!o || o.taller !== TALLER.slug) throw 0; E = limpiar(o); guardar(); llenar(); pintar(); aviso.textContent = "Copia abierta: seguiste donde estabas."; }
+    catch (_) { aviso.textContent = "Ese archivo no es una copia de este taller. Usa el .json que descargaste aquí."; }
+    ev.target.value = "";
+  });
+
+  /* ---------- Ruta de pasos ---------- */
+  const ruta = $(".toc .ruta"), angosto = matchMedia("(max-width:900px)");
+  const MENU = "talleres-menu"; // en escritorio, plegar el menú le da su espacio al contenido, y se recuerda
+  const cerrado = () => { try { return localStorage.getItem(MENU) === "0"; } catch (_) { return false; } };
+  const plegar = () => { ruta.open = !angosto.matches && !cerrado(); acomodar(); };
+  function acomodar() { // cambia el ancho del contenido: hay que volver a dibujar las gráficas
+    const c = $(".layout"), antes = c.classList.contains("toc-cerrada"), ahora = !angosto.matches && !ruta.open;
+    if (antes !== ahora) { c.classList.toggle("toc-cerrada", ahora); pintar(); }
+  }
+  ruta.addEventListener("toggle", acomodar);
+  $("summary", ruta).addEventListener("click", () => { // solo se recuerda lo que elige la persona; aquí todavía no cambió
+    if (!angosto.matches) try { localStorage.setItem(MENU, ruta.open ? "0" : "1"); } catch (_) { /* sin almacenamiento */ }
+  });
+  angosto.addEventListener("change", plegar);
+  $$(".toc a").forEach(a => a.addEventListener("click", () => { if (angosto.matches) ruta.open = false; }));
+  const secciones = [...TALLER.pasos.map(p => document.getElementById(p.id)), $("#resultado")];
+  function aqui() {
+    let k = -1; secciones.forEach((q, i) => { if (q.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    $$(".toc a").forEach((a, i) => { a.classList.toggle("active", i === k); i === k ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    $(".aqui").textContent = k < 0 ? "Inicio" : k < TALLER.pasos.length ? k + 1 + ". " + TALLER.pasos[k].corto : "Tu resultado";
+  }
+  let pend = 0; addEventListener("scroll", () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; aqui(); }); }, { passive: true });
+  let ancho = innerWidth, espera = 0; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 150); } });
+
+  try { E = limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch (_) { E = inicial(); }
+  llenar(); pintar(); plegar(); aqui();
+})();
+
+</script>
+</body>
+</html>
