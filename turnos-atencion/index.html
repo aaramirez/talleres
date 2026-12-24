@@ -880,7 +880,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
 const XLSX_MINI = (() => {
   const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
-    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1"];
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1", "in_dec", "res_dec"];
   const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
@@ -892,7 +892,7 @@ const XLSX_MINI = (() => {
     const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
       ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
       ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
-      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4]];
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4], ["in_dec", 0, 3, 3], ["res_dec", 4, 5, 4]];
     const m = x('"' + moneda.replace(/"/g, "") + '"');
     const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
     const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;

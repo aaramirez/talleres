@@ -1,0 +1,1526 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Llega bien la señal a esta casa? · Taller</title>
+<meta name="description" content="Calcula cuánta luz se pierde en la fibra, en las uniones y en el divisor, con qué señal llega a una casa, qué pasa si un conector se ensucia y qué divisor conviene usar. Nueve pasos, con tus números y un Excel con las fórmulas para descargar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Cuaderno cuadriculado: índice lateral fijo (ruta de aprendizaje) + columna de lectura con laboratorios interactivos */
+:root{
+  --paper:#f4f6fa; --card:#ffffff; --ink:#172036; --muted:#56607a; --line:#d2d9e6; --grid:#e2e7f0;
+  --accent:#2a4fd6; --accent-soft:#e4eaff; --warm:#d4492f; --warm-soft:#fde7e1; --good:#16845a; --good-soft:#dff3ea;
+  --mark:rgba(255,206,46,.5);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+    --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+    --mark:rgba(240,196,40,.32); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+  --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+  --mark:rgba(240,196,40,.32); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font:400 17px/1.62 var(--f-body);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+var,.v{font-family:var(--f-body);font-style:italic}
+.bf{font-weight:700;font-style:normal}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code,pre,.mono{font-variant-ligatures:none}
+blockquote{margin:0;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .1em}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;gap:18px;padding-block:12px 34px}
+.hero .lede{font-size:1.15rem;color:var(--ink)}
+.eq-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin-top:8px;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eq-hero .op{font:400 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--muted);padding-top:2px}
+.tk{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:2px 6px 6px;border-radius:8px;transition:background .15s}
+.tk:hover{background:var(--accent-soft)}
+.tk .sym{font:italic 600 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--accent)}
+.tk .sym.bf{font-style:normal}
+.tk .lab{font:600 .72rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;border-top:2px solid var(--accent);padding-top:5px}
+.eq-hero .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px;font-family:var(--f-display)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.toc a:hover{background:var(--card)}
+.toc a.active{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.toc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}
+.toc a.done .ck{background:var(--good);border-color:var(--good)}
+.prog{display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .toc .ruta>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:4px 0}
+  .toc .ruta>summary .aqui{min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc .ruta>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+  .toc .ruta[open]>summary::after{content:"▴"}
+  .toc .ruta[open]{max-height:72vh;overflow-y:auto;padding-bottom:8px}
+}
+
+/* Secciones */
+main{display:grid;gap:30px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.prose{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.fact h3{font-size:1rem}
+.fact .ex{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.fact p{font-size:.94rem}
+.eq{font-size:1.25rem;padding:12px 16px;background:var(--paper);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.eq small{font-size:.8rem;color:var(--muted);font-family:var(--f-display);margin-left:10px;white-space:normal}
+.ml{border-left:4px solid var(--good);background:var(--good-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.ml>b{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td .sym{font-size:1.2rem}
+
+/* Laboratorios */
+.lab{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lab-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.lab-title h3{font-size:1.05rem}
+.lab canvas{width:100%;display:block;border-radius:8px;background:var(--card)}
+.lab .hint{font-size:.9rem;color:var(--muted)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font:500 .86rem var(--f-display)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 .86rem var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.readout{font-family:var(--f-mono);font-size:.88rem;background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:3px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.readout .big{font-size:1.05rem;color:var(--accent);font-weight:600}
+.readout .warn{color:var(--warm);font-weight:600}
+.readout .ok{color:var(--good);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Fracción */
+.fbar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);gap:2px;background:var(--line)}
+.fbar span{flex:1;background:var(--card)}
+.fbar span.on{background:var(--accent)}
+.trio{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--f-mono);font-size:1.25rem}
+.trio em{font-style:normal;font-family:var(--f-display);font-size:.75rem;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+
+/* Matriz de confusión */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-family:var(--f-display);font-size:.82rem;max-width:380px}
+.cm .h{color:var(--muted);text-align:center;align-self:end;padding:4px}
+.cm .rh{color:var(--muted);align-self:center;padding-right:6px;text-align:right}
+.cm label{display:grid;gap:2px;padding:8px;border-radius:8px;font-weight:600}
+.cm label.t{background:var(--good-soft)} .cm label.f{background:var(--warm-soft)}
+.cm input{width:100%;font:600 1rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;font-family:var(--f-display)}
+.meter .track{height:10px;background:var(--paper);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.meter .track i{display:block;height:100%;background:var(--accent)}
+.meter output{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Multiplicación de matrices */
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-mono);overflow-x:auto}
+.mat{display:grid;gap:3px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px}
+.mat span{min-width:36px;text-align:center;padding:5px 4px;border-radius:5px;font-variant-numeric:tabular-nums}
+.mat span.row{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mat span.col{background:var(--warm-soft);color:var(--warm);font-weight:600}
+.mat span.cell{background:var(--good-soft);color:var(--good);font-weight:600}
+.mat span.q{color:var(--muted)}
+.mm .x{font-size:1.3rem;color:var(--muted)}
+.mm .dim{display:block;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Cadena */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.chain .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--card);text-align:center}
+.chain .box small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.72rem}
+.chain .arr{color:var(--muted);text-align:center;font-size:.8rem}
+.chain .arr b{display:block;color:var(--warm);font-weight:600}
+
+/* Neurona */
+.neuron svg{width:100%;height:auto;display:block}
+.neuron text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.neuron .lbl{font-family:var(--f-display);font-size:11px;fill:var(--muted);letter-spacing:.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .82rem var(--f-display);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Softmax */
+.sm{display:grid;gap:8px}
+.sm-row{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font:500 .9rem var(--f-display)}
+.sm-row .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sm-row .track i{display:block;height:100%;background:var(--accent);transition:width .15s}
+.sm-row output{font-family:var(--f-mono);text-align:right}
+
+/* Pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 .9rem var(--f-mono);color:var(--card);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+
+/* Quiz */
+.quiz{display:grid;gap:8px}
+.quiz h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--good);font-family:var(--f-mono);font-size:.9rem}
+
+/* Videos */
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vids>span{font:600 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.vid{display:inline-flex;align-items:center;gap:7px;font:500 .86rem var(--f-display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;background:var(--paper)}
+.vid::before{content:"";width:0;height:0;border-left:8px solid var(--warm);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid:hover{border-color:var(--warm)}
+.vid small{color:var(--muted);font-size:.74rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.chan a{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}
+.chan a:hover{border-color:var(--warm)}
+.chan b{font-family:var(--f-display);font-size:1.02rem}
+.chan .lang{font:600 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.chan p{font-size:.9rem;color:var(--muted)}
+
+.got{display:flex;align-items:center;gap:10px;font:600 .92rem var(--f-display);border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.got input{width:20px;height:20px;accent-color:var(--good)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+/* ---- Sitio de varias páginas ---- */
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar .al-sitio{font:600 .8rem var(--f-display);color:var(--accent);text-decoration:none;white-space:nowrap}
+.topbar .al-sitio:hover{text-decoration:underline}
+.brand{font:800 1.3rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.layout{margin-top:26px}
+.toc ol{position:relative}
+.toc details{border:0;border-radius:0;padding:0;background:none}
+.toc summary{color:inherit;font-weight:inherit}
+.toc{grid-template-columns:minmax(0,1fr)}
+.toc .ruta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.toc summary{list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .ruta>summary{display:flex;align-items:baseline}
+@media (min-width:901px){.toc .ruta>summary{cursor:pointer;padding-bottom:4px;gap:8px}.toc .ruta>summary .aqui{display:none}.toc .ruta>summary::after{content:"«";color:var(--muted);font:600 .9rem var(--f-mono)}.toc .ruta:not([open])>summary::after{content:"»"}.toc .ruta>summary:hover .eyebrow{color:var(--accent)}.layout.toc-cerrada{grid-template-columns:auto minmax(0,1fr)}}
+.toc .etapa>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.toc .etapa>summary::before{content:"▸";display:inline-block;width:12px;transition:transform .15s}
+.toc .etapa[open]>summary::before{transform:rotate(90deg)}
+.toc .etapa>summary>span:first-child{flex:1}
+.toc .etapa>summary:hover{background:var(--card);color:var(--ink)}
+.toc .etapa[open]>summary{color:var(--ink)}
+.toc .etapa .cuenta{font:500 .72rem var(--f-mono);color:var(--muted)}
+.toc .etapa>ol{padding-left:6px;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){.toc .etapa>summary::before{transition:none}}
+.page-head{display:grid;gap:10px;padding-block:2px 4px}
+.page-head .num{font:600 .8rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.page-head .lede{font-size:1.12rem}
+/* Descargas en Markdown, para leer el curso con un asistente de IA */
+.descargas{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+.descargas a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;overflow-wrap:anywhere}
+.descargas a:hover{border-bottom-style:solid}
+.descargas.para-ia{margin-top:14px}
+main section>h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
+figure{margin:0}
+.fig{display:grid;gap:6px;min-width:0}
+.cap{font:600 .8rem/1.35 var(--f-display);letter-spacing:.02em;color:var(--muted)}
+.cap .fa{color:var(--accent)} .cap .fw{color:var(--warm)}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.twin{grid-template-columns:minmax(0,1fr)}}
+.got{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--card)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font:700 1rem var(--f-display)}
+.pager a small{font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.pager a.next{grid-column:2;text-align:right}
+.pager a:hover{border-color:var(--accent)}
+.stage{display:grid;gap:12px}
+details.stage{display:block;border:0;border-radius:0;padding:0;background:none}
+details.stage>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+details.stage>summary::-webkit-details-marker{display:none}
+details.stage>summary::before{content:"▸";color:var(--accent);font-size:1rem;transition:transform .15s}
+details.stage[open]>summary::before{transform:rotate(90deg)}
+details.stage>summary>h2{flex:1;min-width:0;font-size:1.25rem}
+details.stage>summary:hover h2{color:var(--accent)}
+details.stage .cuenta{font:500 .8rem var(--f-mono);color:var(--muted)}
+details.stage>.mods{margin-top:14px}
+details.stage+details.stage{margin-top:-20px}
+@media (prefers-reduced-motion: reduce){details.stage>summary::before{transition:none}}
+.stage>h2{font-size:1.25rem}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mod{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);position:relative}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font:600 .8rem var(--f-mono);color:var(--accent)}
+.mod b{font:700 1.08rem var(--f-display)}
+.mod p{font-size:.92rem;color:var(--muted)}
+.mod.done{border-color:var(--good)}
+.mod.done::after{content:"Lo tengo claro";position:absolute;top:15px;right:16px;font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.ref3b{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ref3b-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--accent-soft)}
+.ref3b-h b{font:700 .95rem var(--f-display);color:var(--accent)}
+.ref3b-h span{font:500 .78rem var(--f-display);color:var(--muted)}
+.ref3b ul{list-style:none;margin:0;padding:0}
+.ref3b li{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line)}
+.ref3b li a{font:600 .95rem var(--f-display);text-decoration:none}
+.ref3b li a:hover{text-decoration:underline}
+.ref3b li span{font-size:.9rem;color:var(--muted)}
+.compare td:first-child{font-family:var(--f-display);font-weight:600;color:var(--muted);font-size:.85rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* ---- Ejercicios resueltos ---- */
+.ej-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ej-q{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.ej-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+.ej-q>div{min-width:0}
+.ej-q>div>b{display:block;font-family:var(--f-display);margin-bottom:4px}
+.ej-sol{background:var(--card)}
+.ej-sol p{color:inherit;font-family:var(--f-body);font-size:1rem}
+.ej-steps{margin:10px 0 0 1.3em;display:grid;gap:8px}
+.ej-steps .eq{font-size:1.05rem;margin-top:6px;white-space:normal}
+.ej-sol p.ej-res{font-family:var(--f-mono);color:var(--good);font-weight:600;font-size:.95rem}
+.ej-sol p.ej-ml{border-left:3px solid var(--warm);padding-left:10px;color:var(--muted)}
+
+/* Curso telco: el viaje de un clic y capítulos en preparación */
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hop{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.hop:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hop b{font:700 1rem var(--f-display)}
+.hop small{font:500 .72rem var(--f-display);color:var(--muted)}
+.trip .arr{color:var(--accent);font:600 1.1rem var(--f-mono)}
+.trip .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:6px 0 0}
+.stage h2 .pn{display:block;font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage{scroll-margin-top:72px}
+.mod.soon .n::after{content:" · En preparación";font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc .soon{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:.95rem;font-weight:500;cursor:default}
+.toc .soon .n{font:600 .78rem var(--f-mono)}
+.toc .soon .ck{visibility:hidden}
+@media (max-width:900px){.toc .soon{grid-template-columns:auto auto 12px;white-space:nowrap;padding:6px 10px;font-size:.88rem}}
+
+/* ===== Biblioteca visual del libro (ver docs/biblioteca-visual.md) ===== */
+:root{
+  --c-fis:#b86a00; --c-fis-s:#fff0d4; --c-enl:#13804f; --c-enl-s:#dcf2e7; --c-red:#2a4fd6; --c-red-s:#e4eaff;
+  --c-tra:#7a3fc4; --c-tra-s:#efe5fb; --c-apl:#c2185b; --c-apl-s:#fbe3ee;
+  --d-casa:#0b7f86; --d-casa-s:#d9f1f2; --d-oper:#2a4fd6; --d-oper-s:#e4eaff; --d-inet:#56607a; --d-inet-s:#e8ebf2;
+  --d-sis:#b8461f; --d-sis-s:#fbe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+    --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+    --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+    --d-sis:#ff9a73; --d-sis-s:#3a2219;
+  }
+}
+:root[data-theme="dark"]{
+  --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+  --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+  --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+  --d-sis:#ff9a73; --d-sis-s:#3a2219;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.analogia{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.analogia>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.caso{border-left:4px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.caso>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.analogia p,.caso p,.ml p{margin:0}
+.fig{margin:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* Buena práctica: la figura se reduce al ancho de la pantalla, nunca se desliza de lado dentro de su recuadro.
+   Anula el min-width que traen en línea las figuras antiguas. */
+.fig .lienzo{overflow:hidden}
+.fig .lienzo svg:not(.katex svg){min-width:0 !important;max-width:100%}
+/* :not(.katex svg): las fórmulas de los pies de figura dibujan la raíz con SVG propio de KaTeX */
+.fig svg:not(.katex svg){display:block;width:100%;height:auto;font-family:var(--f-display)}
+.fig figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
+.fig .falta{color:var(--muted);font-style:italic}
+.fig .t{fill:var(--ink);font-size:13px}
+.fig .t-b{font-weight:700}
+.fig .t-m{fill:var(--muted)}
+.fig .t-s{font-size:11px}
+.fig .t-xs{font-size:10px;letter-spacing:.06em}
+.fig .t-mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.fig .caja{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.fig .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig .ln-d{stroke-dasharray:4 4}
+.fig .ico{color:var(--ink)}
+.fig .fl-muted{fill:var(--muted)}
+.fig .vida{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+.fig a:hover .caja,.fig a:focus .caja{stroke:var(--accent);stroke-width:2}
+.fig .pkt{fill:var(--warm)}
+@media (prefers-reduced-motion: reduce){.fig .pkt{display:none}}
+.fig .c-fis{fill:var(--c-fis-s);stroke:var(--c-fis)} .fig .k-fis{fill:var(--c-fis)} .fig .s-fis{stroke:var(--c-fis)}
+.fig .c-enl{fill:var(--c-enl-s);stroke:var(--c-enl)} .fig .k-enl{fill:var(--c-enl)} .fig .s-enl{stroke:var(--c-enl)}
+.fig .c-red{fill:var(--c-red-s);stroke:var(--c-red)} .fig .k-red{fill:var(--c-red)} .fig .s-red{stroke:var(--c-red)}
+.fig .c-tra{fill:var(--c-tra-s);stroke:var(--c-tra)} .fig .k-tra{fill:var(--c-tra)} .fig .s-tra{stroke:var(--c-tra)}
+.fig .c-apl{fill:var(--c-apl-s);stroke:var(--c-apl)} .fig .k-apl{fill:var(--c-apl)} .fig .s-apl{stroke:var(--c-apl)}
+.fig .d-casa{fill:var(--d-casa-s);stroke:var(--d-casa)} .fig .k-casa{fill:var(--d-casa)}
+.fig .d-oper{fill:var(--d-oper-s);stroke:var(--d-oper)} .fig .k-oper{fill:var(--d-oper)}
+.fig .d-inet{fill:var(--d-inet-s);stroke:var(--d-inet)} .fig .k-inet{fill:var(--d-inet)}
+.fig .d-sis{fill:var(--d-sis-s);stroke:var(--d-sis)} .fig .k-sis{fill:var(--d-sis)}
+.fig .apagado{opacity:.28}
+/* Lab cronómetro del clic */
+.crono-bar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.crono-bar i{display:block;height:100%;transition:width .3s ease;min-width:2px}
+@media (prefers-reduced-motion: reduce){.crono-bar i{transition:none}}
+.crono-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+.crono-ley span{display:flex;align-items:center;gap:8px}
+.crono-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+.crono-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.crono-total{font:700 1.6rem var(--f-display)}
+.crono-total small{font:500 .9rem var(--f-body);color:var(--muted);display:block}
+.lab select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.lab .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab .opciones label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+section{grid-template-columns:minmax(0,1fr)}
+.fig{grid-template-columns:minmax(0,1fr)}
+.fig .lienzo{min-width:0}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab select{width:100%}
+.lab .opciones label{min-width:0}
+.prose code,.practica code,.investiga code,.pruebate code,.analogia code,.caso code,.ml code,.analogia a,.caso a,.ml a,.practica a,.investiga a,.pruebate a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.lab>*{min-width:0}
+.fig .k-warm{fill:var(--warm)} .fig .s-warm{stroke:var(--warm)}
+.readout.texto{font-family:var(--f-body);white-space:normal}
+
+/* ---- Prácticas y preguntas para investigar ---- */
+.practica{border:1.5px dashed var(--good);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.practica-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.practica-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--good);color:var(--card);padding:3px 8px;border-radius:4px}
+.practica-title h3{font-size:1.05rem}
+.practica pre{max-width:100%;overflow-x:auto}
+.practica ol.steps,.practica ul{margin:0}
+.investiga{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.investiga h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.investiga ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.investiga li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+/* ---- Comandos: pestañas por sistema y copiar por línea ---- */
+.cmds{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.cmd-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--card);padding:4px 6px 0}
+.cmd-tabs [role="tab"]{font:600 .8rem var(--f-display);padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0}
+.cmd-tabs [role="tab"]:hover{color:var(--ink)}
+.cmd-tabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.cmd-panel{display:grid;gap:6px;padding:10px 12px;min-width:0}
+.cmd-panel[hidden]{display:none}
+.cmd-nota{font-size:.82rem;color:var(--muted);margin:0}
+.cmd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cmd-l code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font-size:.85rem;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cmd-c{font:.8rem var(--f-mono);color:var(--muted);padding:2px 2px 0;overflow-wrap:anywhere;font-variant-ligatures:none}
+.copiar{flex:none;font:600 .74rem var(--f-display);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.copiar:hover,.copiar:focus-visible{border-color:var(--good)}
+.copiar.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+.code-copia{position:relative;min-width:0}
+.code-copia pre{max-width:100%;overflow-x:auto}
+.code-copia .copiar-todo{position:static;display:block;width:fit-content;margin:0 0 6px auto}
+.code-lineas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px}
+.code-lineas pre{flex:1 0 100%;margin:0;font-size:.86em;line-height:1.5;max-height:calc(30em + 18px);overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:8px 12px 8px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.code-lineas pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-lineas pre::-webkit-scrollbar{width:8px;height:8px}
+.code-lineas pre::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.code-lineas.abierto pre{max-height:none}
+.code-lineas code{font-size:1em;counter-reset:ln}
+.code-lineas .copiar-todo{margin:0}
+.code-lineas .ver-todo{font-size:.78rem}
+.code-lineas .ln{counter-increment:ln}
+.code-lineas .ln::before{content:counter(ln);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+
+/* ---- Libros de matemática: fórmulas, enunciados, demostraciones, ejercicios y prompts ---- */
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:4px 0;text-align:center}
+.math-display .katex-display{margin:0}
+.math-display.con-numero{display:flex;align-items:center;gap:10px;overflow:visible;padding:6px 0}
+.math-display.con-numero .formula{flex:1 1 0;width:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+.math-display.con-numero .eq-num{flex:none;font:500 .92rem var(--f-mono);color:var(--muted)}
+.math-display:not([data-tex]),.math:not([data-tex]){font-family:var(--f-mono);font-size:.92em}
+.enunciado{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+.enunciado-definicion{border-left-color:var(--good)}
+.enunciado-ejemplo{border-left-color:var(--warm)}
+.enunciado-observacion{border-left-color:var(--line)}
+.enunciado-teorema,.enunciado-proposicion,.enunciado-corolario,.enunciado-lema{background:var(--accent-soft)}
+.enunciado p,.ejercicio p{margin:0}
+.enunciado-t{font-family:var(--f-display)}
+.enunciado-t b{font-weight:700}
+.enunciado-t .nombre,.enunciado-t .nivel{color:var(--muted);font-weight:500}
+.enunciado-t .nivel{letter-spacing:.1em}
+.ejercicio{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--card);display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+details.demostracion,details.pista,details.solucion{background:var(--card);border-style:solid}
+details.demostracion summary,details.pista summary,details.solucion summary{cursor:pointer;font:600 .95rem var(--f-display)}
+details.demostracion p,details.pista p,details.solucion p{color:var(--ink);font-family:var(--f-body);font-size:1rem;margin-top:8px}
+details.demostracion .qed{text-align:right;color:var(--muted)}
+details.pista,details.solucion{margin-top:-8px}
+.ref{white-space:nowrap}
+.ref.falta{color:var(--warm);font-family:var(--f-mono);font-size:.9em}
+.prompt{border:1.5px dashed var(--accent);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.prompt-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prompt-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.prompt pre{white-space:pre-wrap}
+.indice-enunciados{list-style:none;padding:0;display:grid;gap:4px}
+.indice-enunciados a{text-decoration:none}
+
+/* ---- Aviso del curso (por ejemplo, material en proceso de curado) ---- */
+.aviso-curado{margin:0 0 16px;padding:10px 14px;border:1px solid var(--warm);border-left:4px solid var(--warm);border-radius:8px;background:var(--card);font:500 .92rem var(--f-display);color:var(--ink)}
+
+/* ===== Talleres: una página, paso a paso (se suma a curso.css del motor) ===== */
+:root{--s1:#2a4fd6;--s2:#d4492f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#6d8cf5;--s2:#e8654a}}
+:root[data-theme="dark"]{--s1:#6d8cf5;--s2:#e8654a}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{grid-template-columns:minmax(0,1fr)}
+.fact ul{margin:0;padding-left:1.1em;font-size:.94rem}
+.toc a.visto .ck{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}
+.pregunta{font-size:1.1rem;color:var(--muted)}
+.prose ul{margin:0;padding-left:1.2em}
+
+/* Fórmula en tres niveles: palabras, símbolos, tus números */
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.rot{font:700 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palabras{font:600 1.08rem/1.4 var(--f-display)}
+.simbolos{font-size:1.5rem;font-style:italic;text-align:center;padding:4px 0;overflow-x:auto}
+.simbolos sub{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.formula dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;font-size:.93rem}
+.formula dl div{display:flex;gap:8px;align-items:baseline}
+.formula dt{font-style:italic;font-weight:600;color:var(--accent);flex:none}
+.formula dd{margin:0}
+.numeros{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cuenta-viva{font-family:var(--f-mono);font-size:1rem}
+.incognita{font-weight:600;color:var(--accent)}
+
+/* Tu turno */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+.dato{display:grid;gap:4px;align-content:start}
+.dato label{font:600 .92rem var(--f-display)}
+.dato small,.hint{color:var(--muted);font-size:.86rem;line-height:1.4}
+small.mal{color:var(--warm)!important;font-weight:600}
+.campo{display:inline-flex;align-items:center;gap:6px;font:500 .92rem var(--f-display);color:var(--muted)}
+input[type=number],input[type=text]{font:600 1rem var(--f-mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%;max-width:170px;min-height:42px}
+#moneda{width:5.5em}
+input[aria-invalid=true]{border-color:var(--warm)}
+textarea{font:400 1rem/1.5 var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trae{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+.ficha{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:4px 10px}
+.tabla-datos td input{max-width:none}
+.tabla-datos td .campo{width:100%}
+.tabla-datos td{vertical-align:middle;padding-inline:5px}
+.tabla-datos th{padding-inline:5px;vertical-align:bottom}
+.tabla-datos th .moneda{white-space:nowrap}
+.tabla-datos input{padding-inline:8px}
+.tabla-datos input[type=text]{min-width:148px;font-family:var(--f-display)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+@media (min-width:761px){.tabla-datos td .moneda{display:none}}
+.tabla-datos td.res .vivo{font-family:var(--f-mono);white-space:nowrap}
+.paso:not(.hecho) .res{display:none}
+@media (max-width:760px){
+  .tabla-datos thead{display:none}
+  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
+  .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
+  .paso:not(.hecho) .tabla-datos td.res{display:none}
+  .tabla-datos td::before{content:attr(data-t);font:500 .86rem var(--f-display);color:var(--muted)}
+}
+.tabla-leer table{width:100%}
+.tabla-leer th{vertical-align:bottom}
+.tabla-leer td{font-family:var(--f-mono);overflow-wrap:anywhere}
+.tabla-leer td:first-child{min-width:6.2em}
+.cuenta-ej{display:grid;gap:10px;justify-items:start;border-top:1px dashed var(--line);padding-top:14px}
+.consigna{font:600 1.05rem/1.45 var(--f-display)}
+.responder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
+.toc button{min-height:0}
+.boton{font:600 .95rem/1.5 var(--f-display);background:var(--accent);color:var(--card);border-radius:7px;text-decoration:none}
+.boton-archivo{font:600 .86rem/1.7 var(--f-display);border:1px solid var(--line);background:var(--paper);border-radius:7px;cursor:pointer}
+.boton-archivo:hover{border-color:var(--accent)}
+.boton-archivo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.boton-archivo input{position:absolute;width:1px;height:1px;opacity:0}
+button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
+.veredicto.bien{background:var(--good-soft)}
+.solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
+.solucion>b{font-family:var(--f-display)}
+.revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.sigue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.decision{display:grid;gap:8px}
+.limite{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.limite summary{cursor:pointer;font:600 .95rem var(--f-display)}
+.limite p{margin-top:8px}
+.arranque{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.arranque label{display:flex;align-items:center;gap:8px;font:600 .92rem var(--f-display)}
+
+/* Gráficas */
+.grafica{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grafica figcaption{font:600 1.02rem var(--f-display)}
+.dibujo{position:relative;min-width:0;display:grid;gap:12px}
+.dibujo svg{display:block;width:100%}
+.dibujo svg text{font:500 12px var(--f-display);fill:var(--muted)}
+.dibujo svg text.fuerte{fill:var(--ink);font-weight:700}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .86rem var(--f-display)}
+.leyenda i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.leyenda i.raya{height:3px;vertical-align:middle}
+.globo{position:absolute;pointer-events:none;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .84rem/1.4 var(--f-display);box-shadow:0 4px 14px rgba(0,0,0,.14);width:max-content;max-width:220px}
+.globo b{display:block}
+.barras{display:grid;gap:12px}
+.barra{display:grid;gap:4px;font:500 .9rem var(--f-display);border-radius:6px}
+.barra .via{position:relative;height:20px;display:flex;align-items:center;gap:8px}
+.barra .via i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0}
+.barra .via b{font-family:var(--f-mono);font-size:.88rem;white-space:nowrap}
+.barra:hover i,.barra:focus-visible i{filter:brightness(1.15)}
+.barra small{color:var(--muted)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dos h4{margin:0 0 10px;font:600 .92rem var(--f-display)}
+.partida{display:flex;gap:2px;height:48px}
+.partida span{display:block;border-radius:4px;min-width:2px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.casas svg{aspect-ratio:1}
+.datos-grafica{font-size:.88rem}
+.datos-grafica summary{cursor:pointer;color:var(--muted);font:500 .86rem var(--f-display)}
+
+/* Resultado */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);display:grid;gap:2px;align-content:start}
+.kpi span{font:600 .84rem var(--f-display);color:var(--muted)}
+.kpi b{font:800 1.5rem var(--f-display);overflow-wrap:anywhere}
+.descargar{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 10px}.kpi b{font-size:1.1rem}.casas{gap:2px}.simbolos{font-size:1.25rem}}
+.toc a[data-ir="resultado"] .ck{display:none}
+.page-head+main{margin-top:20px}
+.topbar+.page-head{padding-top:24px}
+.rangos{list-style:none;margin:0 0 10px;padding:0;font:500 .92rem var(--f-display)}
+.rangos li{margin:0 0 4px}
+.rangos i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header class="topbar"><a class="brand" href="#inicio">Taller · <b>Presupuesto óptico</b></a><span class="eyebrow">Telco</span><a class="al-sitio" href="../">← Todos los talleres</a></header>
+<div class="layout">
+<nav class="toc" aria-label="Pasos del taller"><details class="ruta" open><summary><span class="eyebrow">Pasos</span><span class="aqui"></span></summary>
+<div class="prog"><span class="avance">0 de 9 pasos resueltos</span><div class="bar"><i></i></div></div>
+<ol><li><a href="#presupuesto" data-ir="presupuesto"><span class="n">01</span><span>La luz disponible</span><span class="ck"></span></a></li><li><a href="#fibra" data-ir="fibra"><span class="n">02</span><span>Los kilómetros</span><span class="ck"></span></a></li><li><a href="#uniones" data-ir="uniones"><span class="n">03</span><span>Las uniones</span><span class="ck"></span></a></li><li><a href="#divisor" data-ir="divisor"><span class="n">04</span><span>El divisor</span><span class="ck"></span></a></li><li><a href="#llega" data-ir="llega"><span class="n">05</span><span>La señal que llega</span><span class="ck"></span></a></li><li><a href="#lejana" data-ir="lejana"><span class="n">06</span><span>La casa más lejana</span><span class="ck"></span></a></li><li><a href="#fallas" data-ir="fallas"><span class="n">07</span><span>Cuando algo falla</span><span class="ck"></span></a></li><li><a href="#recomendado" data-ir="recomendado"><span class="n">08</span><span>El divisor recomendado</span><span class="ck"></span></a></li><li><a href="#costo" data-ir="costo"><span class="n">09</span><span>Lo que cuesta</span><span class="ck"></span></a></li><li><a href="#resultado" data-ir="resultado"><span class="n">★</span><span>Tu resultado</span><span class="ck"></span></a></li></ol></details></nav>
+<main>
+<header class="page-head" id="inicio"><span class="num">TALLER · 9 PASOS · 60 MINUTOS</span><h1>¿Llega bien la señal a esta casa?</h1><p class="lede">Vas a seguir la luz desde la central hasta una casa, y a restar lo que se pierde en cada tramo. Al final sabrás si la señal llega con holgura, hasta qué distancia puedes vender y entre cuántas casas conviene repartir cada puerto.</p></header>
+<section>
+<div class="cards">
+<div class="fact"><h3>Qué te llevas</h3><p>El margen de tu casa y de la más lejana, el divisor recomendado, un plan en seis puntos, un informe con tus decisiones y un Excel que se recalcula solo.</p></div>
+<div class="fact"><h3>Qué necesitas</h3><ul><li>Sumar, restar, multiplicar y dividir. También con números negativos, como en un termómetro.</li><li>La distancia de fibra hasta la casa y las hojas de datos de tus equipos. Si no las tienes, usa los valores del ejemplo.</li><li>Una calculadora.</li></ul></div>
+<div class="fact"><h3>Cómo se hace</h3><p>En cada paso lees la idea, miras la fórmula, haces la cuenta (sirve la calculadora del teléfono) y anotas una decisión.</p></div>
+</div>
+<p>Los campos ya traen los datos de un operador pequeño inventado, el mismo del taller de <a href="../turnos-atencion/">turnos</a>. Va a conectar una zona nueva y quiere repartir cada puerto entre 64 casas, porque así compra menos equipos. <b>Haz primero el recorrido con ellos</b> y después cámbialos por los tuyos: todo se recalcula.</p>
+<div class="arranque"><label>Moneda <input type="text" id="moneda" maxlength="5" size="5" value="US$"></label>
+<a class="boton" href="#presupuesto">Empezar</a>
+<button type="button" id="ejemplo">Volver a los datos del ejemplo</button>
+<button type="button" id="borrar">Empezar de cero</button>
+<span class="aviso-arranque hint" role="status" aria-live="polite"></span></div>
+<p class="hint">Tus números se guardan solo en este navegador. La página no los envía a ningún sitio.</p>
+</section>
+
+<section class="paso" id="presupuesto" data-paso="presupuesto">
+<div class="sec-head"><span class="num">PASO 1 DE 9</span><h2>Cuánta luz puedes gastar</h2><p class="pregunta">¿Cuánta señal se puede perder en el camino sin que la casa se quede sin servicio?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Sales de viaje con el tanque lleno y sabes que el motor se apaga por debajo de cierto nivel. Lo que hay entre los dos es lo que puedes gastar. Con la luz pasa igual: sale con cierta fuerza, y el equipo de la casa necesita un mínimo.</p></div>
+<div class="prose"><p>En la central hay un equipo que envía la luz, la <b>OLT</b>. En la casa hay otro que la recibe, la <b>ONT</b>. La fuerza de la luz se llama <b>potencia</b> (<i>power</i>) y se mide en <b>dBm</b>. Casi siempre es un número negativo, como la temperatura en invierno: <b>−20 es más señal que −25</b>.</p><p>Lo que se pierde en el camino se mide en <b>decibelios</b> (dB). Tienen una ventaja: las pérdidas se suman y se restan. Perder 3 dB es quedarse con la mitad de la luz. Perder 10 dB es quedarse con la décima parte.</p><p>La señal más débil que el equipo todavía entiende es su <b>sensibilidad</b> (<i>sensitivity</i>). La diferencia entre lo que sale y ese mínimo es el <b>presupuesto óptico</b> (<i>optical power budget</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Presupuesto óptico = potencia que sale − sensibilidad del equipo de la casa</p>
+<p class="simbolos">B = P<sub>s</sub> − S</p>
+<dl><div><dt>P<sub>s</sub></dt><dd>potencia que sale de la central, en dBm</dd></div><div><dt>S</dt><dd>sensibilidad: la señal mínima que entiende el equipo de la casa, en dBm</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="tx" data-f="num">…</span> − (<span class="vivo" data-v="sens" data-f="num">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-tx">Potencia que sale de la central (dBm)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-tx" data-dato="tx" value="1.5" min="-5" max="10" aria-label="Potencia que sale de la central (dBm)"></span><small>Está en la hoja de datos del módulo óptico de la OLT. Usa la mínima que garantiza el fabricante: en GPON clase B+ es 1,5.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-sens">Sensibilidad del equipo de la casa (dBm)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-sens" data-dato="sens" value="-27" min="-40" max="-15" aria-label="Sensibilidad del equipo de la casa (dBm)"></span><small>Está en la hoja de datos de la ONT. En GPON clase B+ es −27. Escribe el signo menos.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="presupuesto-1"><p class="consigna">¿Cuántos dB puedes perder entre la central y la casa?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Restar un número negativo es sumarlo: <span class="vivo" data-v="tx" data-f="num">…</span> − (<span class="vivo" data-v="sens" data-f="num">…</span>).</span></li><li><span>Da <b><span class="vivo" data-v="presupuesto" data-f="num">…</span></b> dB.</span></li></ol></div></div><div class="cuenta-ej" data-ej="presupuesto-2"><p class="consigna">Una casa recibe −20 dBm y otra recibe −25 dBm. ¿Cuál tiene más señal?</p><div class="btns opciones-ej"><button type="button" data-op="m25" aria-pressed="false">La de −25, porque 25 es más que 20</button><button type="button" data-op="m20" aria-pressed="false">La de −20</button><button type="button" data-op="igual" aria-pressed="false">Casi igual: solo son 5 de diferencia</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Piensa en un termómetro: −20 grados es más calor que −25.</span></li><li><span>La diferencia es de 5 dB: la de −20 recibe unas tres veces más luz.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De la luz que sale, cuánta queda después de cada pérdida</figcaption><div class="dibujo" data-grafica="presupuesto"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="presupuesto"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Mira solo la bajada, de la central a la casa. La luz también tiene que volver: haz la misma resta con la potencia mínima de la ONT y la sensibilidad de la OLT, y quédate con el menor de los dos presupuestos. Además, cada clase de equipo tiene un tope de pérdida en la norma. En GPON clase B+ son 28 dB.</p></details>
+<div class="decision"><label for="n-presupuesto"><b>Tu decisión</b> ¿Quién guarda en tu empresa las hojas de datos de los equipos ópticos? Anota dónde están.</label>
+<textarea id="n-presupuesto" data-nota="presupuesto" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#fibra">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="fibra" data-paso="fibra">
+<div class="sec-head"><span class="num">PASO 2 DE 9</span><h2>Lo que se pierde en la fibra</h2><p class="pregunta">¿Cuánto cuesta cada kilómetro?</p></div>
+<div class="analogia"><b>Para empezar</b><p>El agua de una manguera larga llega con un poco menos de fuerza. En un buen tubo se pierde poco por metro. La fibra es un tubo muy bueno para la luz.</p></div>
+<div class="prose"><p>Al avanzar, la luz se debilita un poco. Eso se llama <b>atenuación</b> (<i>attenuation</i>) y se mide en dB por kilómetro. Depende del color de la luz: en una red GPON, la que sube desde la casa pierde un poco más que la que baja.</p><p>Aquí usamos el valor más alto, el de la subida. Así la cuenta sirve para los dos sentidos.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Pérdida de la fibra = kilómetros de fibra × pérdida por kilómetro</p>
+<p class="simbolos">F = k × α</p>
+<dl><div><dt>k</dt><dd>kilómetros de fibra hasta la casa</dd></div><div><dt>α</dt><dd>atenuación, en dB por kilómetro</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="km" data-f="num">…</span> × <span class="vivo" data-v="dbkm" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Presupuesto: <span class="vivo" data-v="presupuesto" data-f="num">…</span> dB</span></p><div class="datos"><div class="dato"><label for="d-km">Kilómetros de fibra hasta la casa</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-km" data-dato="km" value="4" min="0.1" max="60" aria-label="Kilómetros de fibra hasta la casa"></span><small>Mide la ruta del cable en el plano de red, no la línea recta. Suma las vueltas de reserva.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-dbkm">Pérdida por kilómetro (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-dbkm" data-dato="dbkm" value="0.35" min="0.1" max="2" aria-label="Pérdida por kilómetro (dB)"></span><small>Está en la hoja de datos del cable. Un valor típico es 0,35 para la luz de 1310 nm, la que sube.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="fibra-1"><p class="consigna">¿Cuántos dB se pierden en la fibra hasta esta casa?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="km" data-f="num">…</span> kilómetros × <span class="vivo" data-v="dbkm" data-f="num">…</span> dB cada uno = <b><span class="vivo" data-v="fibra" data-f="num">…</span></b> dB.</span></li></ol></div></div><div class="cuenta-ej" data-ej="fibra-2"><p class="consigna">Si solo hubiera fibra, sin nada más, ¿cuántos kilómetros gastarían todo el presupuesto?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">km</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Divide lo que puedes gastar entre lo que cuesta cada kilómetro: <span class="vivo" data-v="presupuesto" data-f="num">…</span> entre <span class="vivo" data-v="dbkm" data-f="num">…</span>.</span></li><li><span>Son <b><span class="vivo" data-v="km_solos" data-f="num1">…</span></b> kilómetros.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Señal que queda si solo hubiera fibra</figcaption><div class="dibujo" data-grafica="fibra"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="fibra"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Una red real no llega tan lejos: falta restar las uniones y el divisor. Además, los equipos GPON tienen un límite de distancia propio, normalmente de 20 km, porque cada casa debe responder a tiempo.</p></details>
+<div class="decision"><label for="n-fibra"><b>Tu decisión</b> ¿Los kilómetros de tu plano son medidos o estimados? Anota quién puede confirmarlos.</label>
+<textarea id="n-fibra" data-nota="fibra" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#uniones">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="uniones" data-paso="uniones">
+<div class="sec-head"><span class="num">PASO 3 DE 9</span><h2>Lo que se pierde en cada unión</h2><p class="pregunta">¿Cuánto cuesta conectar los tramos?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Al pasar agua de un vaso a otro siempre cae alguna gota. Una vez no se nota. Si la pasas por doce vasos, sí.</p></div>
+<div class="prose"><p>La fibra no va de una sola pieza. Sus tramos se unen de dos formas. El <b>empalme</b> (<i>splice</i>) funde dos puntas para siempre y pierde muy poco. El <b>conector</b> (<i>connector</i>) se enchufa y se desenchufa, y pierde más.</p><p>Cada unión cuesta poco, pero hay muchas entre la central y la casa.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Pérdida de las uniones = conectores × pérdida de cada uno + empalmes × pérdida de cada uno</p>
+<p class="simbolos">U = c × p<sub>c</sub> + e × p<sub>e</sub></p>
+<dl><div><dt>c, p<sub>c</sub></dt><dd>número de conectores y dB que pierde cada uno</dd></div><div><dt>e, p<sub>e</sub></dt><dd>número de empalmes y dB que pierde cada uno</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="conectores" data-f="num">…</span> × <span class="vivo" data-v="conector_db" data-f="num">…</span> + <span class="vivo" data-v="empalmes" data-f="num">…</span> × <span class="vivo" data-v="empalme_db" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Pérdida por kilómetro: <span class="vivo" data-v="dbkm" data-f="num">…</span> dB</span></p><div class="datos"><div class="dato"><label for="d-conectores">Conectores en el camino</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-conectores" data-dato="conectores" value="4" min="0" max="30" aria-label="Conectores en el camino"></span><small>Cuéntalos en el plano: central, armario, caja de la calle y roseta de la casa son cuatro.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-conector_db">Pérdida de cada conector (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-conector_db" data-dato="conector_db" value="0.4" min="0" max="2" aria-label="Pérdida de cada conector (dB)"></span><small>Un conector limpio pierde entre 0,2 y 0,5. Usa el valor de tus mediciones.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-empalmes">Empalmes en el camino</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-empalmes" data-dato="empalmes" value="8" min="0" max="100" aria-label="Empalmes en el camino"></span><small>Hay al menos uno en cada punto donde se une o se deriva un cable.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-empalme_db">Pérdida de cada empalme (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-empalme_db" data-dato="empalme_db" value="0.1" min="0" max="1" aria-label="Pérdida de cada empalme (dB)"></span><small>La máquina de empalmar la estima al terminar. Un buen empalme pierde 0,1 o menos.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="uniones-1"><p class="consigna">¿Cuántos dB se pierden en todas las uniones?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Conectores: <span class="vivo" data-v="conectores" data-f="num">…</span> × <span class="vivo" data-v="conector_db" data-f="num">…</span> = <span class="vivo" data-v="p_conectores" data-f="num">…</span> dB.</span></li><li><span>Empalmes: <span class="vivo" data-v="empalmes" data-f="num">…</span> × <span class="vivo" data-v="empalme_db" data-f="num">…</span> = <span class="vivo" data-v="p_empalmes" data-f="num">…</span> dB.</span></li><li><span>En total, <b><span class="vivo" data-v="uniones" data-f="num">…</span></b> dB.</span></li></ol></div></div><div class="cuenta-ej" data-ej="uniones-2"><p class="consigna">¿Con cuántos kilómetros de fibra se pierde lo mismo?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">km</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="uniones" data-f="num">…</span> entre <span class="vivo" data-v="dbkm" data-f="num">…</span> dB por kilómetro = <b><span class="vivo" data-v="uniones_km" data-f="num1">…</span></b> kilómetros.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Pérdidas hasta aquí, en dB</figcaption><div class="dibujo" data-grafica="uniones"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="uniones"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Usa el mismo valor para todas las uniones. En la calle hay unas mejores y otras peores. Un aparato llamado reflectómetro (OTDR) mide cada una y dice a qué distancia está.</p></details>
+<div class="decision"><label for="n-uniones"><b>Tu decisión</b> ¿Hay algún conector en tu ruta que podría ser un empalme? Anota cuál y para qué se usa.</label>
+<textarea id="n-uniones" data-nota="uniones" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#divisor">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="divisor" data-paso="divisor">
+<div class="sec-head"><span class="num">PASO 4 DE 9</span><h2>Lo que se pierde al repartir</h2><p class="pregunta">¿Cuánto cuesta compartir una fibra entre muchas casas?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Partes una torta en dos y a cada uno le toca la mitad. Vuelves a partir cada trozo y le toca la cuarta parte. No se perdió torta: se repartió.</p></div>
+<div class="prose"><p>Un solo puerto de la central atiende a muchas casas. Lo hace con un <b>divisor</b> (<i>splitter</i>), una pieza de vidrio que reparte la luz y no usa electricidad. Uno de 1:8 la reparte entre ocho salidas.</p><p>Cada vez que la luz se parte en dos, cada lado se queda con la mitad: <b>unos 3 dB menos</b>. Para llegar a ocho salidas hay que partir tres veces: 2, 4, 8. El divisor real pierde algo más, y ese dato lo da el fabricante.</p><p>Si tu red tiene dos divisores seguidos, sus salidas se multiplican y sus pérdidas se suman. Un 1:8 seguido de otro 1:8 da 64 salidas.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Pérdida ideal del divisor = 3 dB × veces que se parte en dos</p>
+<p class="simbolos">X<sub>i</sub> = 3 × m</p>
+<dl><div><dt>3</dt><dd>dB que se pierden cada vez que la luz se parte en dos</dd></div><div><dt>m</dt><dd>veces que hay que partir en dos para llegar a todas las salidas</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">3 × veces que se parte en dos hasta <span class="vivo" data-v="div" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Fibra: <span class="vivo" data-v="fibra" data-f="num">…</span> dB</span><span class="ficha">Uniones: <span class="vivo" data-v="uniones" data-f="num">…</span> dB</span></p><div class="datos"><div class="dato"><label for="d-salidas">Casas que quieres por puerto</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-salidas" data-dato="salidas" value="64" min="2" max="64" aria-label="Casas que quieres por puerto"></span><small>Escribe 8, 16, 32 o 64. Con otra cantidad se usa el divisor siguiente. Ahora: 1:<span class="vivo" data-v="div" data-f="num">…</span>.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-d8_perdida">Pérdida real del divisor 1:8 (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-d8_perdida" data-dato="d8_perdida" value="10.5" min="3" max="40" aria-label="Pérdida real del divisor 1:8 (dB)"></span><small>De la hoja de datos del divisor. Valor típico: 10,5.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-d16_perdida">Pérdida real del divisor 1:16 (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-d16_perdida" data-dato="d16_perdida" value="13.8" min="3" max="40" aria-label="Pérdida real del divisor 1:16 (dB)"></span><small>De la hoja de datos. Valor típico: 13,8.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-d32_perdida">Pérdida real del divisor 1:32 (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-d32_perdida" data-dato="d32_perdida" value="17" min="3" max="40" aria-label="Pérdida real del divisor 1:32 (dB)"></span><small>De la hoja de datos. Valor típico: 17.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-d64_perdida">Pérdida real del divisor 1:64 (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-d64_perdida" data-dato="d64_perdida" value="20.5" min="3" max="40" aria-label="Pérdida real del divisor 1:64 (dB)"></span><small>De la hoja de datos. Valor típico: 20,5. Con dos divisores de 1:8 seguidos son 21.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="divisor-1"><p class="consigna">¿Cuántas veces hay que partir la luz en dos para tener <span class="vivo" data-v="div" data-f="num">…</span> salidas?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">veces</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Ve doblando: 2, 4, 8, 16, 32, 64. Cuenta cuántos pasos das hasta llegar a <span class="vivo" data-v="div" data-f="num">…</span>.</span></li><li><span>Son <b><span class="vivo" data-v="mitades" data-f="num">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="divisor-2"><p class="consigna">¿Cuántos dB perdería un divisor ideal de 1:<span class="vivo" data-v="div" data-f="num">…</span>?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="mitades" data-f="num">…</span> veces × 3 dB = <b><span class="vivo" data-v="ideal" data-f="num">…</span></b> dB.</span></li><li><span>El fabricante dice <span class="vivo" data-v="divisor" data-f="num">…</span> dB: es el valor que se usa desde aquí.</span></li></ol></div></div><div class="cuenta-ej" data-ej="divisor-3"><p class="consigna">En el camino a esta casa, ¿qué se lleva más luz?</p><div class="btns opciones-ej"><button type="button" data-op="fibra" aria-pressed="false">Los <span class="vivo" data-v="km" data-f="num">…</span> kilómetros de fibra</button><button type="button" data-op="uniones" aria-pressed="false">Los conectores y los empalmes</button><button type="button" data-op="divisor" aria-pressed="false">El divisor</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Fibra: <span class="vivo" data-v="fibra" data-f="num">…</span> dB. Uniones: <span class="vivo" data-v="uniones" data-f="num">…</span> dB.</span></li><li><span>Divisor real de 1:<span class="vivo" data-v="div" data-f="num">…</span>: <span class="vivo" data-v="divisor" data-f="num">…</span> dB.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Dónde se pierde la luz, en dB</figcaption><div class="dibujo" data-grafica="divisor"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="divisor"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La hoja de datos da un valor típico y uno máximo. Para diseñar es más seguro el máximo. Y una salida del divisor sin usar pierde lo mismo que una ocupada: la luz se reparte aunque nadie esté conectado.</p></details>
+<div class="decision"><label for="n-divisor"><b>Tu decisión</b> ¿Cuántas casas por puerto usa hoy tu red? Anota quién eligió ese número y por qué.</label>
+<textarea id="n-divisor" data-nota="divisor" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#llega">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="llega" data-paso="llega">
+<div class="sec-head"><span class="num">PASO 5 DE 9</span><h2>Cuánta señal llega y cuánta sobra</h2><p class="pregunta">¿Funciona esta casa, y con cuánta holgura?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Tienes un sueldo y le restas los gastos del mes. No basta con que el saldo no sea negativo: si te sobran dos monedas, cualquier imprevisto te deja sin nada.</p></div>
+<div class="prose"><p>Ya tienes las tres pérdidas. Réstalas de la potencia que sale y sabrás la <b>potencia recibida</b> (<i>received power</i>). Es el número que ve el técnico en su medidor.</p><p>Lo que queda por encima de la sensibilidad es el <b>margen</b> (<i>margin</i>). Si es negativo, no hay servicio. Si es muy pequeño, hay servicio hoy, pero no se sabe hasta cuándo.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Potencia que llega = potencia que sale − (fibra + uniones + divisor)</p>
+<p class="simbolos">P<sub>r</sub> = P<sub>s</sub> − (F + U + X)</p>
+<dl><div><dt>P<sub>s</sub></dt><dd>potencia que sale (paso 1)</dd></div><div><dt>F</dt><dd>pérdida de la fibra (paso 2)</dd></div><div><dt>U</dt><dd>pérdida de las uniones (paso 3)</dd></div><div><dt>X</dt><dd>pérdida real del divisor (paso 4)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="tx" data-f="num">…</span> − (<span class="vivo" data-v="fibra" data-f="num">…</span> + <span class="vivo" data-v="uniones" data-f="num">…</span> + <span class="vivo" data-v="divisor" data-f="num">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Sale: <span class="vivo" data-v="tx" data-f="num">…</span> dBm</span><span class="ficha">Fibra: <span class="vivo" data-v="fibra" data-f="num">…</span> dB</span><span class="ficha">Uniones: <span class="vivo" data-v="uniones" data-f="num">…</span> dB</span><span class="ficha">Divisor real 1:<span class="vivo" data-v="div" data-f="num">…</span>: <span class="vivo" data-v="divisor" data-f="num">…</span> dB</span><span class="ficha">Sensibilidad: <span class="vivo" data-v="sens" data-f="num">…</span> dBm</span></p><div class="datos"><div class="dato"><label for="d-maximo">Señal máxima que aguanta el equipo (dBm)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-maximo" data-dato="maximo" value="-8" min="-14" max="5" aria-label="Señal máxima que aguanta el equipo (dBm)"></span><small>También está en la hoja de datos de la ONT, como sobrecarga (<i>overload</i>). En GPON clase B+ es −8. Demasiada luz también lo hace fallar.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="llega-1"><p class="consigna">¿Con qué potencia llega la señal a esta casa? Si es negativa, escribe el signo menos.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dBm</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Suma las pérdidas: <span class="vivo" data-v="fibra" data-f="num">…</span> + <span class="vivo" data-v="uniones" data-f="num">…</span> + <span class="vivo" data-v="divisor" data-f="num">…</span> = <span class="vivo" data-v="perdida" data-f="num">…</span> dB.</span></li><li><span>Réstalas de lo que sale: <span class="vivo" data-v="tx" data-f="num">…</span> − <span class="vivo" data-v="perdida" data-f="num">…</span> = <b><span class="vivo" data-v="llega" data-f="num">…</span></b> dBm.</span></li></ol></div></div><div class="cuenta-ej" data-ej="llega-2"><p class="consigna">¿Qué margen tiene?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Lo que llega menos lo mínimo: <span class="vivo" data-v="llega" data-f="num">…</span> − (<span class="vivo" data-v="sens" data-f="num">…</span>).</span></li><li><span>Da <b><span class="vivo" data-v="margen" data-f="num">…</span></b> dB.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>En qué se va el presupuesto, en dB</figcaption><div class="dibujo" data-grafica="llega"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="llega"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Es una cuenta con valores típicos. La medición real manda. Si el técnico mide mucho menos de lo que dice esta cuenta, en el camino hay algo mal: mide por tramos hasta encontrarlo.</p></details>
+<div class="decision"><label for="n-llega"><b>Tu decisión</b> ¿El técnico anota la potencia que midió al terminar cada instalación? Escribe dónde queda guardada.</label>
+<textarea id="n-llega" data-nota="llega" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#lejana">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="lejana" data-paso="lejana">
+<div class="sec-head"><span class="num">PASO 6 DE 9</span><h2>La casa que decide el diseño</h2><p class="pregunta">Si esta casa funciona, ¿funcionan todas?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una excursión avanza al paso del que va más lento. Si calculas la hora de llegada con el más rápido, alguien se queda en el camino.</p></div>
+<div class="prose"><p>El divisor se elige para toda la zona, no para una casa. Por eso la cuenta que importa es la de la <b>casa más lejana</b>, la que recibe menos luz.</p><p>Tampoco se gasta todo el presupuesto. Se deja una <b>reserva</b> (<i>safety margin</i>) para lo que vendrá: un empalme de reparación, un conector que envejece, un cable que alguien mueve. Lo usual es dejar 3 dB o más.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Alcance = (presupuesto − uniones − divisor − reserva) entre pérdida por kilómetro</p>
+<p class="simbolos">A = <span class="frac"><span>B − U − X − R</span><span class="oculto"> entre </span><span>α</span></span></p>
+<dl><div><dt>B</dt><dd>presupuesto óptico (paso 1)</dd></div><div><dt>U, X</dt><dd>pérdida de las uniones y del divisor (pasos 3 y 4)</dd></div><div><dt>R</dt><dd>reserva que quieres dejar, en dB</dd></div><div><dt>α</dt><dd>pérdida por kilómetro (paso 2)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="presupuesto" data-f="num">…</span> − <span class="vivo" data-v="uniones" data-f="num">…</span> − <span class="vivo" data-v="divisor" data-f="num">…</span> − <span class="vivo" data-v="reserva" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="dbkm" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Presupuesto: <span class="vivo" data-v="presupuesto" data-f="num">…</span> dB</span><span class="ficha">Uniones: <span class="vivo" data-v="uniones" data-f="num">…</span> dB</span><span class="ficha">Divisor 1:<span class="vivo" data-v="div" data-f="num">…</span>: <span class="vivo" data-v="divisor" data-f="num">…</span> dB</span><span class="ficha">Pérdida por kilómetro: <span class="vivo" data-v="dbkm" data-f="num">…</span> dB</span></p><div class="datos"><div class="dato"><label for="d-lejos">Kilómetros hasta la casa más lejana</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-lejos" data-dato="lejos" value="10" min="0.1" max="60" aria-label="Kilómetros hasta la casa más lejana"></span><small>La ruta de cable más larga de la zona. Incluye las casas que piensas conectar después.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-reserva">Reserva que quieres dejar (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-reserva" data-dato="reserva" value="3" min="0" max="15" aria-label="Reserva que quieres dejar (dB)"></span><small>Muchas guías de diseño piden entre 3 y 5. Empieza con 3.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="lejana-1"><p class="consigna">¿Qué margen tiene la casa más lejana? Si es negativo, escribe el signo menos.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Su fibra pierde <span class="vivo" data-v="lejos" data-f="num">…</span> × <span class="vivo" data-v="dbkm" data-f="num">…</span> = <span class="vivo" data-v="lejos_fibra" data-f="num">…</span> dB.</span></li><li><span>Presupuesto menos pérdidas: <span class="vivo" data-v="presupuesto" data-f="num">…</span> − <span class="vivo" data-v="lejos_fibra" data-f="num">…</span> − <span class="vivo" data-v="uniones" data-f="num">…</span> − <span class="vivo" data-v="divisor" data-f="num">…</span> = <b><span class="vivo" data-v="lejos_margen" data-f="num">…</span></b> dB.</span></li></ol></div></div><div class="cuenta-ej" data-ej="lejana-2"><p class="consigna">¿Hasta cuántos kilómetros puedes conectar y conservar la reserva? Si da menos de cero, escribe 0.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">km</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Para la fibra quedan <span class="vivo" data-v="presupuesto" data-f="num">…</span> − <span class="vivo" data-v="uniones" data-f="num">…</span> − <span class="vivo" data-v="divisor" data-f="num">…</span> − <span class="vivo" data-v="reserva" data-f="num">…</span> = <span class="vivo" data-v="para_fibra" data-f="num">…</span> dB.</span></li><li><span>Entre <span class="vivo" data-v="dbkm" data-f="num">…</span> dB por kilómetro: <b><span class="vivo" data-v="alcance" data-f="num1">…</span></b> kilómetros.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Margen que queda, según la distancia</figcaption><div class="dibujo" data-grafica="lejana"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="lejana"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone que todas las casas tienen las mismas uniones. Una ruta más larga suele tener más empalmes, así que la última casa estará un poco peor que en esta cuenta.</p></details>
+<div class="decision"><label for="n-lejana"><b>Tu decisión</b> ¿Cuál es la casa más lejana de tu zona? Escribe su dirección o su caja y pide que la midan.</label>
+<textarea id="n-lejana" data-nota="lejana" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#fallas">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="fallas" data-paso="fallas">
+<div class="sec-head"><span class="num">PASO 7 DE 9</span><h2>Un conector sucio y una fibra doblada</h2><p class="pregunta">¿Cuánto aguanta esta casa antes de quedarse sin servicio?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una huella en los lentes basta para ver mal, aunque los lentes sean nuevos. En un conector, la parte por donde pasa la luz es más fina que un cabello: un grano de polvo la tapa.</p></div>
+<div class="prose"><p>Las averías más comunes no rompen la fibra: le roban luz. Un <b>conector sucio</b> (<i>contaminated connector</i>) puede perder más de 1 dB. Una <b>fibra doblada</b> (<i>macrobend</i>) detrás de un mueble deja escapar la luz por la curva, y puede perder varios dB.</p><p>El servicio se corta cuando la suma de las fallas supera el margen. Por eso dos casas con la misma falla pueden terminar distinto: una sigue navegando y la otra se apaga.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Margen con fallas = margen − (conector sucio + fibra doblada)</p>
+<p class="simbolos">M<sub>f</sub> = M − (s + d)</p>
+<dl><div><dt>M</dt><dd>margen de esta casa (paso 5)</dd></div><div><dt>s</dt><dd>dB que roba un conector sucio</dd></div><div><dt>d</dt><dd>dB que roba una fibra doblada</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="margen" data-f="num">…</span> − (<span class="vivo" data-v="sucio" data-f="num">…</span> + <span class="vivo" data-v="doblez" data-f="num">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Margen de esta casa: <span class="vivo" data-v="margen" data-f="num">…</span> dB</span><span class="ficha">Margen de la más lejana: <span class="vivo" data-v="lejos_margen" data-f="num">…</span> dB</span><span class="ficha">Pérdida por kilómetro: <span class="vivo" data-v="dbkm" data-f="num">…</span> dB</span></p><div class="datos"><div class="dato"><label for="d-sucio">Lo que roba un conector sucio (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-sucio" data-dato="sucio" value="1.4" min="0" max="20" aria-label="Lo que roba un conector sucio (dB)"></span><small>Mide la señal antes y después de limpiar. En pruebas con polvo sobre el centro del conector se perdieron entre 0,5 y 1,8.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-doblez">Lo que roba una fibra doblada (dB)</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-doblez" data-dato="doblez" value="3" min="0" max="30" aria-label="Lo que roba una fibra doblada (dB)"></span><small>Mide antes y después de enderezarla. Cambia mucho según el tipo de fibra y lo cerrada que sea la curva.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="fallas-1"><p class="consigna">¿Qué margen le queda a esta casa con las dos fallas a la vez? Si es negativo, escribe el signo menos.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Las fallas suman <span class="vivo" data-v="sucio" data-f="num">…</span> + <span class="vivo" data-v="doblez" data-f="num">…</span> = <span class="vivo" data-v="fallas" data-f="num">…</span> dB.</span></li><li><span><span class="vivo" data-v="margen" data-f="num">…</span> − <span class="vivo" data-v="fallas" data-f="num">…</span> = <b><span class="vivo" data-v="margen_falla" data-f="num">…</span></b> dB.</span></li></ol></div></div><div class="cuenta-ej" data-ej="fallas-2"><p class="consigna">¿A cuántos kilómetros de fibra equivale un solo conector sucio?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">km</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="sucio" data-f="num">…</span> dB entre <span class="vivo" data-v="dbkm" data-f="num">…</span> dB por kilómetro = <b><span class="vivo" data-v="sucio_km" data-f="num1">…</span></b> kilómetros.</span></li></ol></div></div><div class="cuenta-ej" data-ej="fallas-3"><p class="consigna">¿Cuándo se queda sin servicio la casa más lejana?</p><div class="btns opciones-ej"><button type="button" data-op="nunca" aria-pressed="false">Ni con las dos fallas juntas</button><button type="button" data-op="juntas" aria-pressed="false">Solo si ocurren las dos a la vez</button><button type="button" data-op="una" aria-pressed="false">Basta con una de las dos</button><button type="button" data-op="sin" aria-pressed="false">Ya está sin servicio, sin ninguna falla</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Su margen es de <span class="vivo" data-v="lejos_margen" data-f="num">…</span> dB.</span></li><li><span>El conector sucio roba <span class="vivo" data-v="sucio" data-f="num">…</span> dB y la fibra doblada, <span class="vivo" data-v="doblez" data-f="num">…</span> dB. Compara cada una, y la suma, con ese margen.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Margen que queda con cada falla, en dB</figcaption><div class="dibujo" data-grafica="fallas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="fallas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Cada falla real roba una cantidad distinta. Y una pequeña que aparece y desaparece es más difícil de encontrar que un corte. Por eso ayuda comparar la señal de hoy con la del día de la instalación.</p></details>
+<div class="decision"><label for="n-fallas"><b>Tu decisión</b> ¿Tus técnicos llevan limpiador de conectores y lo usan siempre antes de enchufar? Anota qué falta.</label>
+<textarea id="n-fallas" data-nota="fallas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#recomendado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="recomendado" data-paso="recomendado">
+<div class="sec-head"><span class="num">PASO 8 DE 9</span><h2>Qué divisor conviene</h2><p class="pregunta">¿Entre cuántas casas puedo repartir cada puerto sin quedarme corto?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Antes de invitar gente a comer miras cuánta comida hay. No repartes primero para ver después si alcanzó.</p></div>
+<div class="prose"><p>Ahora la cuenta va al revés. Del presupuesto se resta todo lo que no depende del divisor: la fibra hasta la casa más lejana, las uniones y la reserva. Lo que queda es el <b>cupo</b> para el divisor.</p><p>Se elige el divisor con <b>más salidas</b> que quepa en ese cupo. Uno más grande deja casas al borde. Uno más pequeño gasta puertos sin necesidad.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Cupo para el divisor = presupuesto − fibra hasta la casa más lejana − uniones − reserva</p>
+<p class="simbolos">C = B − F<sub>L</sub> − U − R</p>
+<dl><div><dt>B</dt><dd>presupuesto óptico (paso 1)</dd></div><div><dt>F<sub>L</sub></dt><dd>pérdida de la fibra hasta la casa más lejana (paso 6)</dd></div><div><dt>U</dt><dd>pérdida de las uniones (paso 3)</dd></div><div><dt>R</dt><dd>reserva (paso 6)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="presupuesto" data-f="num">…</span> − <span class="vivo" data-v="lejos_fibra" data-f="num">…</span> − <span class="vivo" data-v="uniones" data-f="num">…</span> − <span class="vivo" data-v="reserva" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Presupuesto: <span class="vivo" data-v="presupuesto" data-f="num">…</span> dB</span><span class="ficha">Fibra hasta la más lejana: <span class="vivo" data-v="lejos_fibra" data-f="num">…</span> dB</span><span class="ficha">Uniones: <span class="vivo" data-v="uniones" data-f="num">…</span> dB</span><span class="ficha">Reserva: <span class="vivo" data-v="reserva" data-f="num">…</span> dB</span></p><div class="tabla-leer"><table><thead><tr><th>Divisor</th><th>Pérdida real, en dB</th></tr></thead><tbody><tr><td><span class="vivo" data-v="d8_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="d8_perdida" data-f="num">…</span></td></tr><tr><td><span class="vivo" data-v="d16_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="d16_perdida" data-f="num">…</span></td></tr><tr><td><span class="vivo" data-v="d32_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="d32_perdida" data-f="num">…</span></td></tr><tr><td><span class="vivo" data-v="d64_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="d64_perdida" data-f="num">…</span></td></tr></tbody></table></div><p class="hint">Son las pérdidas que escribiste en el paso 4.</p>
+<div class="cuenta-ej" data-ej="recomendado-1"><p class="consigna">¿Cuántos dB puede perder el divisor, como mucho?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">dB</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="presupuesto" data-f="num">…</span> − <span class="vivo" data-v="lejos_fibra" data-f="num">…</span> − <span class="vivo" data-v="uniones" data-f="num">…</span> − <span class="vivo" data-v="reserva" data-f="num">…</span> = <b><span class="vivo" data-v="cupo" data-f="num">…</span></b> dB.</span></li></ol></div></div><div class="cuenta-ej" data-ej="recomendado-2"><p class="consigna">¿Qué divisor recomiendas para toda la zona?</p><div class="btns opciones-ej"><button type="button" data-op="d64" aria-pressed="false">1:64</button><button type="button" data-op="d32" aria-pressed="false">1:32</button><button type="button" data-op="d16" aria-pressed="false">1:16</button><button type="button" data-op="d8" aria-pressed="false">1:8</button><button type="button" data-op="ninguno" aria-pressed="false">Ninguno alcanza</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>El cupo es de <span class="vivo" data-v="cupo" data-f="num">…</span> dB.</span></li><li><span>Busca en la tabla el divisor con más salidas que pierda eso o menos. Si ni el de 1:8 cabe, ninguno alcanza.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Margen de la casa más lejana con cada divisor, en dB</figcaption><div class="dibujo" data-grafica="recomendado"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="recomendado"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Mira solo la luz. Las casas de un mismo puerto también comparten la velocidad: con menos casas por puerto, a cada una le toca más en la hora pico. Y si solo una casa queda muy lejos, a veces conviene darle otra solución y no diseñar toda la zona para ella.</p></details>
+<div class="decision"><label for="n-recomendado"><b>Tu decisión</b> ¿Usarías el mismo divisor en toda la zona, o uno distinto para las calles más lejanas?</label>
+<textarea id="n-recomendado" data-nota="recomendado" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#costo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="costo" data-paso="costo">
+<div class="sec-head"><span class="num">PASO 9 DE 9</span><h2>Lo que cuesta diseñar con holgura</h2><p class="pregunta">¿Vale la pena pagar más puertos?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un paraguas barato se rompe con el primer viento. El bueno cuesta más el día que lo compras, y menos si cuentas las veces que llegaste seco.</p></div>
+<div class="prose"><p>Menos casas por puerto significa más <b>puertos</b> (<i>ports</i>) en la central, y cada uno cuesta dinero. Esa es la razón por la que tienta el divisor más grande.</p><p>Del otro lado están las <b>visitas técnicas</b> (<i>truck rolls</i>). Una red sin margen convierte cada conector sucio en un cliente sin servicio y en un viaje. Para comparar, pregunta cuántas visitas tendrías que evitar para pagar los puertos de más.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Visitas que pagan la diferencia = puertos de más × costo de un puerto, entre costo de una visita</p>
+<p class="simbolos">V = <span class="frac"><span>(N<sub>r</sub> − N<sub>p</sub>) × K</span><span class="oculto"> entre </span><span>v</span></span></p>
+<dl><div><dt>N<sub>r</sub></dt><dd>puertos con el divisor recomendado</dd></div><div><dt>N<sub>p</sub></dt><dd>puertos con el divisor que pensabas usar (paso 4)</dd></div><div><dt>K</dt><dd>costo de cada puerto</dd></div><div><dt>v</dt><dd>costo de una visita técnica</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span>puertos de más × <span class="vivo" data-v="puerto" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="visita" data-f="dinero">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Divisor que pensabas usar: 1:<span class="vivo" data-v="div" data-f="num">…</span></span><span class="ficha">Divisor recomendado: el del paso 8</span></p><div class="datos"><div class="dato"><label for="d-clientes">Casas que vas a conectar</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-clientes" data-dato="clientes" value="256" min="1" max="100000" aria-label="Casas que vas a conectar"></span><small>Las de la zona cuando esté llena, no solo las del primer mes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-puerto">Costo de cada puerto</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-puerto" data-dato="puerto" value="400" min="1" max="100000" aria-label="Costo de cada puerto"></span><small>Pide una cotización: el módulo óptico, su parte de la tarjeta de la OLT y su divisor.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-visita">Costo de una visita técnica</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-visita" data-dato="visita" value="45" min="1" max="10000" aria-label="Costo de una visita técnica"></span><small>Lo que cobra un contratista por trabajo, o el costo que sacaste en el taller de <a href="../cuadrillas-ftth/">cuadrillas</a>.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="costo-1"><p class="consigna">¿Cuántos puertos necesitas con el divisor recomendado?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">puertos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Divide las casas entre las salidas del divisor recomendado: <span class="vivo" data-v="clientes" data-f="num">…</span> entre <span class="vivo" data-v="rec_n" data-f="num">…</span>. Si no da exacto, redondea hacia arriba.</span></li><li><span>Son <b><span class="vivo" data-v="puertos" data-f="num">…</span></b> puertos.</span></li></ol></div></div><div class="cuenta-ej" data-ej="costo-2"><p class="consigna">¿Cuánto más gastas que con el divisor que pensabas usar? Si no gastas más, escribe 0.</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Con 1:<span class="vivo" data-v="div" data-f="num">…</span> necesitas <span class="vivo" data-v="clientes" data-f="num">…</span> entre <span class="vivo" data-v="div" data-f="num">…</span>, es decir, <span class="vivo" data-v="puertos_plan" data-f="num">…</span> puertos.</span></li><li><span>Los puertos de más, por <span class="vivo" data-v="puerto" data-f="dinero">…</span> cada uno: <b><span class="vivo" data-v="extra" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="costo-3"><p class="consigna">¿Cuántas visitas tendrías que evitar para pagar esa diferencia? Si no hay diferencia, escribe 0.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">visitas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="extra" data-f="dinero">…</span> entre <span class="vivo" data-v="visita" data-f="dinero">…</span> por visita = <b><span class="vivo" data-v="visitas" data-f="num1">…</span></b> visitas.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Costo de los puertos con cada divisor</figcaption><div class="dibujo" data-grafica="costo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="costo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>No cuenta a los clientes que se van después de varias averías. Para ponerle precio, usa el taller de <a href="../retencion-ftth/">retención</a>. Tampoco cuenta que cambiar el divisor después sale mucho más caro: hay que volver a la calle y cortar el servicio.</p></details>
+<div class="decision"><label for="n-costo"><b>Tu decisión</b> ¿Cuántas visitas por señal baja tuviste el último año? Compáralas con las que pagan la diferencia.</label>
+<textarea id="n-costo" data-nota="costo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#resultado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section id="resultado" class="final"><div class="sec-head"><span class="num">RESULTADO</span><h2>Tu resultado</h2><p class="pregunta estado-final"></p></div>
+<div class="kpis"></div>
+<div class="prose"><h3>Tu plan, según tus números</h3><ol class="steps plan"></ol></div>
+<div class="descargar"><h3>Llévatelo</h3>
+<div class="btns"><button type="button" class="primary" data-bajar="excel">Descargar Excel</button>
+<button type="button" data-bajar="informe">Descargar informe</button>
+<button type="button" data-bajar="pdf">Imprimir o guardar en PDF</button>
+<button type="button" data-bajar="copia">Guardar copia para seguir luego</button>
+<label class="boton-archivo">Abrir una copia<input type="file" id="abrir" accept=".json,application/json"></label></div>
+<p class="hint">El Excel lleva las fórmulas: si cambias un dato, se recalcula. El informe reúne tus cálculos, tus decisiones y el plan.</p>
+<p class="aviso-final hint" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+</div>
+
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script>
+/* Escribe un .xlsx mínimo sin bibliotecas: hojas con texto, números y fórmulas vivas, y nombres definidos.
+   XLSX_MINI([{nombre, anchos:[..], filas:[[celda, ...], ...]}], {nombre_definido:"'Hoja'!$B$3"}, moneda) -> Uint8Array
+   celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
+const XLSX_MINI = (() => {
+  const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1", "in_dec", "res_dec"];
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+  function estilos(moneda) {
+    const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
+      ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
+      ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4], ["in_dec", 0, 3, 3], ["res_dec", 4, 5, 4]];
+    const m = x('"' + moneda.replace(/"/g, "") + '"');
+    const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
+    const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    return `${CAB}<styleSheet ${M}><numFmts count="4"><numFmt numFmtId="164" formatCode="${m}#,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0"/><numFmt numFmtId="167" formatCode="#,##0.0"/></numFmts>`
+      + `<fonts count="6">${letra("", "172036")}<font><b/><sz val="16"/><color rgb="FF172036"/><name val="Calibri"/></font>${letra("<b/>", "FFFFFF")}${letra("", "1F3FB0")}${letra("<i/>", "56607A")}${letra("<b/>", "172036")}</fonts>`
+      + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${relleno("2A4FD6")}${relleno("FFF6D6")}${relleno("DFF3EA")}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${f.length}">` + f.map(([, n, l, r]) => `<xf numFmtId="${n}" fontId="${l}" fillId="${r}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${n || l === 1 ? "" : ' wrapText="1"'}/></xf>`).join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function hoja(h) {
+    const filas = h.filas.map((fila, i) => `<row r="${i + 1}">` + fila.map((c, j) => {
+      if (c === null || c === undefined || c === "") return "";
+      if (typeof c !== "object") c = { v: c };
+      const s = Math.max(0, ESTILOS.indexOf(c.s || "normal")), ref = col(j) + (i + 1);
+      if (c.f) {
+        const v = c.v, num = typeof v === "number" && isFinite(v);
+        return `<c r="${ref}" s="${s}"${num ? "" : ' t="str"'}><f>${x(c.f)}</f><v>${num ? v : x(typeof v === "string" ? v : "")}</v></c>`;
+      }
+      if (typeof c.v === "number") return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : "";
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    const cols = (h.anchos || []).map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("");
+    return `${CAB}<worksheet ${M}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${filas}</sheetData></worksheet>`;
+  }
+
+  const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const y of b) c = TABLA[(c ^ y) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+
+  function zip(archivos) {
+    const partes = [], centro = []; let pos = 0;
+    const cab = (firma, campos) => { // campos: [bytes, valor]
+      const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[0], 0)), v = new DataView(b.buffer);
+      v.setUint32(0, firma, true); let p = 4;
+      for (const [n, k] of campos) { n === 2 ? v.setUint16(p, k, true) : v.setUint32(p, k, true); p += n; }
+      return b;
+    };
+    for (const [nombre, texto] of archivos) {
+      const n = new TextEncoder().encode(nombre), d = new TextEncoder().encode(texto), c = crc(d);
+      const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 33], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]];
+      const local = cab(0x04034b50, comun);
+      centro.push(cab(0x02014b50, [[2, 20], ...comun, [2, 0], [2, 0], [2, 0], [4, 0], [4, pos]]), n);
+      partes.push(local, n, d); pos += local.length + n.length + d.length;
+    }
+    const largo = centro.reduce((s, b) => s + b.length, 0);
+    const fin = cab(0x06054b50, [[2, 0], [2, 0], [2, archivos.length], [2, archivos.length], [4, largo], [4, pos], [2, 0]]);
+    const todo = [...partes, ...centro, fin], r = new Uint8Array(pos + largo + fin.length); let p = 0;
+    for (const b of todo) { r.set(b, p); p += b.length; }
+    return r;
+  }
+
+  return (hojas, nombres, moneda) => {
+    const T = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    return zip([
+      ["[Content_Types].xml", `${CAB}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `${CAB}<workbook ${M} xmlns:r="${R}"><sheets>${hojas.map((h, i) => `<sheet name="${x(h.nombre)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames>${Object.entries(nombres).sort().map(([n, r]) => `<definedName name="${x(n)}">${x(r)}</definedName>`).join("")}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilos(moneda)],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hoja(h)]),
+    ]);
+  };
+})();
+
+/* Todas las cuentas del taller, sin tocar la página. Pérdidas en dB; potencias en dBm.
+   Cada resultado tiene su fórmula gemela en el Excel (resultado.js); scripts/verificar.py comprueba que coinciden. */
+const DIVISORES = [8, 16, 32, 64], POCO = 1e-9;
+function calcular(d) {
+  const r = {}, perd = n => d["d" + n + "_perdida"];
+  r.presupuesto = d.tx - d.sens;
+  r.fuerte = "m20"; // −20 dBm es más señal que −25, con cualquier dato
+
+  r.fibra = d.km * d.dbkm;
+  r.km_solos = r.presupuesto / d.dbkm;
+
+  r.p_conectores = d.conectores * d.conector_db;
+  r.p_empalmes = d.empalmes * d.empalme_db;
+  r.uniones = r.p_conectores + r.p_empalmes;
+  r.uniones_km = r.uniones / d.dbkm;
+
+  r.div = DIVISORES.find(n => n >= d.salidas) || 64; // una cantidad intermedia usa el divisor siguiente
+  r.mitades = Math.log2(r.div);
+  r.ideal = 3 * r.mitades;
+  r.divisor = perd(r.div);
+  r.demas = r.divisor - r.ideal;
+  const partes = { fibra: r.fibra, uniones: r.uniones, divisor: r.divisor };
+  r.mayor = Object.keys(partes).reduce((a, b) => partes[b] > partes[a] ? b : a, "divisor");
+
+  r.perdida = r.fibra + r.uniones + r.divisor;
+  r.llega = d.tx - r.perdida;
+  r.margen = r.llega - d.sens;
+
+  r.lejos_fibra = d.lejos * d.dbkm;
+  r.lejos_llega = d.tx - r.lejos_fibra - r.uniones - r.divisor;
+  r.lejos_margen = r.lejos_llega - d.sens;
+  r.para_fibra = r.presupuesto - r.uniones - r.divisor - d.reserva;
+  r.alcance = Math.max(0, r.para_fibra / d.dbkm);
+
+  r.fallas = d.sucio + d.doblez;
+  r.margen_falla = r.margen - r.fallas;
+  r.sucio_km = d.sucio / d.dbkm;
+  const lm = r.lejos_margen + POCO;
+  r.apaga = lm < 0 ? "sin" : lm < Math.max(d.sucio, d.doblez) ? "una" : lm < r.fallas ? "juntas" : "nunca";
+
+  r.cupo = r.presupuesto - r.lejos_fibra - r.uniones - d.reserva;
+  for (const n of DIVISORES) {
+    r["d" + n + "_nombre"] = "1:" + n;
+    r["d" + n + "_lejos"] = r.presupuesto - r.lejos_fibra - r.uniones - perd(n);
+    r["d" + n + "_puertos"] = Math.ceil(d.clientes / n - POCO);
+    r["d" + n + "_costo"] = r["d" + n + "_puertos"] * d.puerto;
+  }
+  r.rec_n = DIVISORES.filter(n => perd(n) <= r.cupo + POCO).pop() || 0;
+  r.rec = r.rec_n ? "d" + r.rec_n : "ninguno";
+  r.rec_perdida = r.rec_n ? perd(r.rec_n) : Infinity;
+  r.rec_llega = d.tx - r.fibra - r.uniones - r.rec_perdida;
+  r.rec_margen = r.rec_llega - d.sens;
+  r.rec_lejos = r.presupuesto - r.lejos_fibra - r.uniones - r.rec_perdida;
+  r.rec_alcance = r.rec_n ? Math.max(0, (r.presupuesto - r.uniones - r.rec_perdida - d.reserva) / d.dbkm) : 0;
+  r.piso = d.sens + d.reserva;
+
+  r.puertos_plan = r["d" + r.div + "_puertos"];
+  r.puertos = r.rec_n ? r["d" + r.rec_n + "_puertos"] : Infinity;
+  r.mas_puertos = r.puertos - r.puertos_plan;
+  r.extra = Math.max(0, r.mas_puertos * d.puerto);
+  r.extra_cliente = r.extra / d.clientes;
+  r.visitas = r.extra / d.visita;
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calcular };
+
+/* Formatos y gráficas comunes. Cada función de G dibuja dentro de `el`. Textos siempre con textContent. */
+let MONEDA = "US$";
+const F = (() => {
+  const n = (x, d) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, "−");
+  const seguro = f => x => typeof x === "number" && isFinite(x) ? f(x) : "—";
+  const limpio = (x, d) => { // sin decimales si no hacen falta
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return n(r, Number.isInteger(r) ? 0 : d);
+  };
+  return {
+    dinero: seguro(x => (x < 0 ? "−" : "") + MONEDA + (Math.abs(x) >= 1000 ? n(Math.abs(x), 0) : limpio(Math.abs(x), 2))),
+    pct: seguro(x => limpio(x * 100, 1) + "\u00a0%"),
+    num: seguro(x => limpio(x, Math.abs(x) < 100 ? 2 : 0)),
+    num1: seguro(x => limpio(x, 1)),
+    veces: seguro(x => limpio(x, 1) + " veces"),
+    meses: seguro(x => { const t = limpio(x, 1); return t + (t === "1" ? " mes" : " meses"); }),
+    texto: x => String(x ?? ""),
+  };
+})();
+
+const G = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const h = (tag, atr = {}, texto) => { const e = document.createElement(tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+  const s = (tag, atr = {}, texto) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+
+  function bonitos(a, b, n) { // marcas redondas de un eje
+    const bruto = (b - a) / n || 1, p = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= bruto);
+    const r = []; for (let v = Math.ceil(a / paso) * paso; v <= b + paso * 1e-6; v += paso) r.push(Math.abs(v) < paso * 1e-6 ? 0 : v); return r;
+  }
+  function leyenda(items, raya) {
+    const l = h("div", { class: "leyenda" });
+    for (const [t, c] of items) { const sp = h("span"); sp.append(h("i", { style: `background:${c}`, class: raya ? "raya" : "" }), t); l.append(sp); }
+    return l;
+  }
+  function tabla(cab, filas) {
+    const d = h("details", { class: "datos-grafica" }); d.append(h("summary", {}, "Ver los datos en una tabla"));
+    const c = h("div", { class: "tbl" }), t = h("table"), tr = h("tr");
+    cab.forEach(x => tr.append(h("th", {}, x))); const th = h("thead"); th.append(tr); const tb = h("tbody");
+    filas.forEach(f => { const r = h("tr"); f.forEach(x => r.append(h("td", {}, x))); tb.append(r); });
+    t.append(th, tb); c.append(t); d.append(c); return d;
+  }
+
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto}], cada} */
+  function lineas(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), der = 18, arr = 26, aba = 42;
+    const xs = o.series[0].puntos.map(p => p[0]), ys = o.series.flatMap(q => q.puntos.map(p => p[1])).concat((o.guias || []).map(g => g.y));
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1; y1 += (y1 - y0) * .08;
+    const izq = Math.max(48, 16 + 6.8 * Math.max(...bonitos(y0, y1, 4).map(v => o.fy(v).length))); // que quepa el número más largo
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = v => izq + (v - x0) / (x1 - x0 || 1) * (W - izq - der), Y = v => H - aba - (v - y0) / (y1 - y0) * (H - arr - aba);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: "0", "aria-label": o.aria });
+    for (const v of bonitos(y0, y1, 4)) g.append(s("line", { x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--line)" }), s("text", { x: izq - 8, y: Y(v) + 4, "text-anchor": "end" }, o.fy(v)));
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (x1 - x0 < 4 || Number.isInteger(v)) g.append(s("text", { x: X(v), y: H - aba + 18, "text-anchor": "middle" }, String(v).replace(".", ",")));
+    g.append(s("text", { x: (izq + W - der) / 2, y: H - 6, "text-anchor": "middle" }, o.ejeX));
+    for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
+    for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
+      const derecha = !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (!m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+    }
+    const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
+    g.append(cruz); let i = -1;
+    const ver = k => {
+      i = Math.max(0, Math.min(xs.length - 1, k)); const px = X(xs[i]);
+      cruz.setAttribute("x1", px); cruz.setAttribute("x2", px); cruz.setAttribute("visibility", "visible");
+      globo.replaceChildren(h("span", {}, o.fx(xs[i])));
+      for (const q of o.series) { globo.append(h("b", {}, o.fy(q.puntos[i][1]))); if (o.series.length > 1) { const n = h("span"); n.append(h("i", { style: `display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:${q.color}` }), q.nombre); globo.append(n); } }
+      globo.hidden = false; globo.style.top = "8px";
+      const a = el.clientWidth / W, izqda = px * a > el.clientWidth / 2;
+      globo.style.left = izqda ? "auto" : px * a + 12 + "px"; globo.style.right = izqda ? el.clientWidth - px * a + 12 + "px" : "auto";
+    };
+    const fuera = () => { cruz.setAttribute("visibility", "hidden"); globo.hidden = true; };
+    g.addEventListener("pointermove", ev => { const r = g.getBoundingClientRect(), v = x0 + ((ev.clientX - r.left) / r.width * W - izq) / (W - izq - der) * (x1 - x0); let m = 0; xs.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(xs[m] - v)) m = k; }); ver(m); });
+    g.addEventListener("pointerleave", fuera); g.addEventListener("blur", fuera); g.addEventListener("focus", () => ver(i < 0 ? xs.length - 1 : i));
+    g.addEventListener("keydown", ev => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); ver(i + d); } });
+    if (o.series.length > 1) el.append(leyenda(o.series.map(q => [q.nombre, q.color]), true));
+    const paso = Math.max(1, Math.round(xs.length / 12));
+    el.append(g, globo, tabla([o.ejeX, ...o.series.map(q => q.nombre)], xs.map((x, k) => [String(x), ...o.series.map(q => o.fy(q.puntos[k][1]))]).filter((_, k) => k % paso === 0 || k === xs.length - 1)));
+  }
+
+  /* filas: [{nombre, valor, color, detalle}]; el detalle se ve siempre bajo la barra */
+  function barras(el, filas, f, vaciar = true) {
+    if (vaciar) el.replaceChildren();
+    const max = Math.max(...filas.map(b => isFinite(b.valor) ? Math.abs(b.valor) : 0), 1e-9), c = h("div", { class: "barras" });
+    for (const b of filas) {
+      const d = h("div", { class: "barra" }), v = h("div", { class: "via" });
+      v.append(h("i", { style: `width:${(isFinite(b.valor) ? Math.abs(b.valor) : 0) / max * 68}%;background:${b.color || "var(--s1)"}` }), h("b", {}, f(b.valor)));
+      d.append(h("span", {}, b.nombre), v); if (b.detalle) d.append(h("small", {}, b.detalle)); c.append(d);
+    }
+    el.append(c);
+  }
+  function dos(el, a, b) { // dos grupos de barras, cada uno con su escala
+    el.replaceChildren(); const c = h("div", { class: "dos" });
+    for (const q of [a, b]) { const d = h("div"); d.append(h("h4", {}, q.titulo)); barras(d, q.filas, q.f, false); c.append(d); }
+    el.append(c);
+  }
+  function partida(el, partes, f) { // un total repartido en trozos
+    el.replaceChildren(); const c = h("div", { class: "partida", role: "img", "aria-label": partes.map(p => p.nombre + ": " + f(p.valor)).join("; ") });
+    for (const p of partes) c.append(h("span", { style: `flex:${Math.max(p.valor, 0)} 1 0;background:${p.color}` }));
+    el.append(c, leyenda(partes.map(p => [p.nombre + ": " + f(p.valor), p.color])));
+  }
+  function casas(el, llenas, meta, textos) { // 100 casas: conectadas, las que faltan para la meta y el resto
+    el.replaceChildren(); const c = h("div", { class: "casas", role: "img", "aria-label": textos.aria });
+    for (let i = 0; i < 100; i++) {
+      const on = i < llenas, falta = !on && i < meta, g = s("svg", { viewBox: "0 0 20 20" });
+      g.append(s("path", { d: "M10 2 L19 10 H16 V18 H4 V10 H1 Z", "stroke-width": 1.5, fill: on ? "var(--s1)" : falta ? "var(--s2)" : "none", stroke: on ? "var(--s1)" : falta ? "var(--s2)" : "var(--line)" })); c.append(g);
+    }
+    el.append(c, leyenda(textos.leyenda));
+  }
+  /* Rangos con su valor central. filas: [{nombre, bajo, medio, alto, color}]; marcas: [{x, texto}] son líneas verticales de referencia */
+  function rangos(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), arr = 8 + 16 * o.marcas.length, fila = 46, base = arr + fila * o.filas.length + 6, H = base + 40, m = 16;
+    const vs = o.filas.flatMap(q => [q.bajo, q.alto]).concat(o.marcas.map(q => q.x)), a = Math.min(...vs), b = Math.max(...vs), aire = (b - a || 1) * .05;
+    const x0 = a - aire, x1 = b + aire, X = v => m + (v - x0) / (x1 - x0) * (W - 2 * m);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria });
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (v >= x0 && v <= x1) g.append(s("line", { x1: X(v), x2: X(v), y1: arr, y2: base, stroke: "var(--line)" }), s("text", { x: X(v), y: base + 16, "text-anchor": "middle" }, o.f(v)));
+    g.append(s("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, o.eje));
+    o.marcas.forEach((q, i) => {
+      const der = X(q.x) > W / 2;
+      g.append(s("line", { x1: X(q.x), x2: X(q.x), y1: 6 + 16 * i, y2: base, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: X(q.x) + (der ? -6 : 6), y: 14 + 16 * i, "text-anchor": der ? "end" : "start", class: "fuerte" }, q.texto));
+    });
+    o.filas.forEach((q, i) => {
+      const y = arr + fila * i + 32;
+      g.append(s("line", { x1: X(q.bajo), x2: X(q.alto), y1: y, y2: y, stroke: q.color, "stroke-width": 6, "stroke-linecap": "round" }), s("circle", { cx: X(q.medio), cy: y, r: 7, fill: q.color, stroke: "var(--card)", "stroke-width": 2 }));
+    });
+    const l = h("ul", { class: "rangos" });
+    o.filas.forEach(q => { const li = h("li"); li.append(h("i", { style: `background:${q.color}` }), h("b", {}, q.nombre + ": " + o.f(q.medio)), ` (entre ${o.f(q.bajo)} y ${o.f(q.alto)})`); l.append(li); });
+    el.append(l, g);
+  }
+  return { lineas, barras, dos, partida, casas, rangos, h };
+})();
+
+/* Lo propio de este taller: gráficas, lecturas, pistas de error, plan, informe y Excel. */
+const RESULTADO = (() => {
+  const A = "var(--s1)", B = "var(--s2)", NADA = "Ninguno alcanza", DV = [8, 16, 32, 64];
+  const uni = (t, uno, varios) => t + " " + (t === "1" ? uno : varios);
+  const db = (F, x) => F.num(x) + " dB", dbm = (F, x) => F.num(x) + " dBm", km = (F, x) => F.num1(x) + " km";
+  const pue = (F, n) => uni(F.num(n), "puerto", "puertos"), vis = (F, n) => uni(F.num1(n), "visita", "visitas");
+  const OK = -1e-9, estado = (m, res) => m < OK ? "Sin servicio" : m < res + OK ? "Funciona, pero con menos que la reserva" : "Funciona, con reserva";
+  const luz = x => 10 ** (-x / 10); // parte de la luz que queda después de perder x dB
+  const parte = (F, x) => x >= .001 ? F.pct(x) : "menos del 0,1 %";
+
+  const graficas = {
+    presupuesto: (el, d, r, F, G) => G.barras(el, [[0, "Al salir"], [3, "Pierde 3 dB"], [10, "Pierde 10 dB"], [20, "Pierde 20 dB"], [r.presupuesto, `Pierde ${db(F, r.presupuesto)}`]]
+      .map(([x, nombre], i) => ({ nombre, valor: luz(x), color: i === 4 ? A : B, detalle: i === 4 ? "Todo el presupuesto: el equipo todavía entiende" : "" })), x => parte(F, x)),
+    fibra: (el, d, r, F, G) => {
+      const fin = Math.max(20, Math.ceil(d.km)), xs = Array.from({ length: 41 }, (_, i) => fin * i / 40);
+      G.lineas(el, { aria: "Señal que queda según los kilómetros de fibra", ejeX: "Kilómetros de fibra", fx: x => km(F, x), fy: y => F.num1(y),
+        series: [{ nombre: "Señal, en dBm", color: A, puntos: xs.map(x => [Math.round(x * 100) / 100, d.tx - x * d.dbkm]) }],
+        guias: [{ y: d.sens, texto: `Mínimo del equipo: ${dbm(F, d.sens)}` }], hitos: [{ x: d.km, y: d.tx - r.fibra, texto: "Esta casa", debajo: true }] });
+    },
+    uniones: (el, d, r, F, G) => G.barras(el, [{ nombre: "Fibra", valor: r.fibra, color: B, detalle: `${F.num(d.km)} km` }, { nombre: "Conectores", valor: r.p_conectores, color: A, detalle: `${F.num(d.conectores)} de ${db(F, d.conector_db)}` }, { nombre: "Empalmes", valor: r.p_empalmes, color: A, detalle: `${F.num(d.empalmes)} de ${db(F, d.empalme_db)}` }], x => db(F, x)),
+    divisor: (el, d, r, F, G) => G.barras(el, [{ nombre: "Fibra", valor: r.fibra, color: B, detalle: `${F.num(d.km)} km` }, { nombre: "Uniones", valor: r.uniones, color: B }, { nombre: "Divisor 1:" + r.div, valor: r.divisor, color: A }], x => db(F, x)),
+    llega: (el, d, r, F, G) => G.barras(el, [{ nombre: "Presupuesto", valor: r.presupuesto, color: B }, { nombre: "Fibra", valor: r.fibra, color: B }, { nombre: "Uniones", valor: r.uniones, color: B }, { nombre: "Divisor 1:" + r.div, valor: r.divisor, color: B },
+      { nombre: r.margen < OK ? "Falta" : "Margen", valor: Math.abs(r.margen), color: A, detalle: r.margen < OK ? "Las pérdidas pasan del presupuesto" : "Lo que sobra" }], x => db(F, x)),
+    lejana: (el, d, r, F, G) => {
+      const fin = Math.max(12, Math.ceil(Math.max(d.lejos, d.km) * 1.2)), xs = Array.from({ length: 49 }, (_, i) => fin * i / 48), m0 = r.presupuesto - r.uniones - r.divisor;
+      G.lineas(el, { aria: "Margen que queda según la distancia", ejeX: "Kilómetros de fibra", fx: x => km(F, x), fy: y => F.num1(y),
+        series: [{ nombre: "Margen, en dB", color: A, puntos: xs.map(x => [Math.round(x * 100) / 100, m0 - x * d.dbkm]) }],
+        guias: [{ y: d.reserva, texto: `Reserva: ${db(F, d.reserva)}` }],
+        hitos: [{ x: d.km, y: r.margen, texto: "Esta casa" }, { x: d.lejos, y: r.lejos_margen, texto: "La más lejana", color: B }] });
+    },
+    fallas: (el, d, r, F, G) => {
+      const casos = m => [["Sin fallas", 0], ["Conector sucio", d.sucio], ["Fibra doblada", d.doblez], ["Las dos", r.fallas]].map(([nombre, x]) => ({ nombre, valor: m - x, color: m - x < OK ? B : A, detalle: m - x < OK ? "Sin servicio" : "Con servicio" }));
+      G.dos(el, { titulo: "Esta casa", filas: casos(r.margen), f: x => db(F, x) }, { titulo: "La más lejana", filas: casos(r.lejos_margen), f: x => db(F, x) });
+    },
+    recomendado: (el, d, r, F, G) => G.barras(el, DV.map(n => { const m = r[`d${n}_lejos`]; return { nombre: "1:" + n, valor: m, color: n === r.rec_n ? A : B, detalle: (n === r.rec_n ? "Recomendado. " : "") + estado(m, d.reserva) }; }), x => db(F, x)),
+    costo: (el, d, r, F, G) => G.barras(el, DV.map(n => ({ nombre: "1:" + n, valor: r[`d${n}_costo`], color: n === r.rec_n ? A : B, detalle: pue(F, r[`d${n}_puertos`]) + (n === r.rec_n ? ". Recomendado" : "") })), F.dinero),
+  };
+
+  const lecturas = {
+    presupuesto: (d, r, F) => `Puedes perder ${db(F, r.presupuesto)} entre la central y la casa. Parece un número pequeño, pero en ese punto queda ${parte(F, luz(r.presupuesto))} de la luz que salió, y el equipo todavía la entiende.`,
+    fibra: (d, r, F) => `Los ${F.num(d.km)} km se llevan ${db(F, r.fibra)}: el ${F.pct(r.fibra / r.presupuesto)} del presupuesto. Solo con fibra, la luz llegaría a ${km(F, r.km_solos)}. ` + (r.fibra < r.presupuesto * .2 ? "La distancia, por sí sola, casi no es el problema." : "En tu caso, la distancia sí pesa."),
+    uniones: (d, r, F) => `Las uniones pierden ${db(F, r.uniones)}, lo mismo que ${km(F, r.uniones_km)} de fibra. ` + (r.uniones > r.fibra ? `Es más de lo que pierden los ${F.num(d.km)} km de cable hasta esta casa.` : "Es menos de lo que pierde el cable hasta esta casa.") + (r.p_conectores > r.p_empalmes ? " La mayor parte se va en los conectores." : ""),
+    divisor: (d, r, F) => `El divisor 1:${r.div} pierde ${db(F, r.divisor)}: ${F.num(r.ideal)} por repartir y ${F.num(r.demas)} por la pieza real. ` + (r.mayor === "divisor" ? `La fibra y las uniones juntas pierden ${db(F, r.fibra + r.uniones)}. ` + (r.divisor > r.fibra + r.uniones ? "Lo que más pesa en el diseño no es la distancia: es entre cuántas casas repartes." : "El divisor es la pérdida más grande, pero no la única que importa.") : "En tu caso hay otra pérdida mayor que el divisor: empieza por ella."),
+    llega: (d, r, F) => r.margen < OK ? `Llegan ${dbm(F, r.llega)} y el equipo necesita ${dbm(F, d.sens)}. Faltan ${db(F, -r.margen)}: esta casa no tendría servicio.`
+      : r.llega > d.maximo ? `Llegan ${dbm(F, r.llega)}, más que el máximo de ${dbm(F, d.maximo)}. Es demasiada luz para el equipo: hay que poner un atenuador, una pieza que quita señal a propósito, o usar un divisor más grande.`
+      : `Llegan ${dbm(F, r.llega)}, dentro de lo que el equipo entiende (de ${F.num(d.sens)} a ${dbm(F, d.maximo)}). Sobran ${db(F, r.margen)}. La casa funciona. Falta ver si también funcionan las demás.`,
+    lejana: (d, r, F) => (d.lejos < d.km ? "Ojo: escribiste una casa más lejana que está más cerca que la tuya. Revisa las distancias. " : "") + (r.lejos_margen < OK ? `A la casa más lejana le faltan ${db(F, -r.lejos_margen)}: no tendría servicio. `
+      : r.lejos_margen < d.reserva + OK ? `La casa más lejana funciona, pero le sobran solo ${db(F, r.lejos_margen)}, menos que tu reserva de ${db(F, d.reserva)}. ` : `La casa más lejana conserva ${db(F, r.lejos_margen)}, así que cumple tu reserva. `)
+      + (r.alcance > 0 ? `Con el divisor 1:${r.div} puedes llegar hasta ${km(F, r.alcance)}.` + (r.alcance > 20 ? " Pero los equipos GPON suelen tener un límite de 20 km." : "") : `Con el divisor 1:${r.div} no queda luz para la fibra, ni siquiera cerca de la central.`),
+    fallas: (d, r, F) => `Con las dos fallas, a esta casa ` + (r.margen_falla < OK ? `le faltan ${db(F, -r.margen_falla)} y se queda sin servicio. ` : `le quedan ${db(F, r.margen_falla)} y sigue funcionando. `)
+      + { sin: "La más lejana no funciona ni sin fallas. ", una: "A la más lejana le basta una sola falla para quedarse sin servicio. ", juntas: "La más lejana aguanta una falla, pero no las dos. ", nunca: "La más lejana aguanta las dos. " }[r.apaga]
+      + (r.sucio_km >= 1 ? `Un conector sucio cuesta tanto como ${km(F, r.sucio_km)} de fibra, y se arregla limpiándolo.` : "Con tu dato, un conector sucio roba poco. Compruébalo con una medición."),
+    recomendado: (d, r, F) => !r.rec_n ? `El cupo es de ${db(F, r.cupo)} y ni el divisor 1:8 cabe. Con estos datos, la casa más lejana no puede tener la reserva que pides. Hay que acortar la ruta, quitar uniones o usar equipos con más presupuesto.`
+      : `Caben hasta ${db(F, r.cupo)}, así que el divisor recomendado es 1:${r.rec_n}. La casa más lejana queda con ${db(F, r.rec_lejos)} de margen` + (r.rec_n === r.div ? ". Es el que pensabas usar." : r.rec_n < r.div ? `; con 1:${r.div} serían ${db(F, r.lejos_margen)}.` : `. Puedes repartir entre más casas de las que pensabas.`)
+        + (r.rec_n < r.div ? r.rec_lejos - r.fallas >= OK ? " Ahora aguanta el conector sucio y la fibra doblada a la vez." : " Tiene más holgura, aunque no aguanta las dos fallas juntas." : ""),
+    costo: (d, r, F) => !r.rec_n ? "Todavía no hay un divisor que cumpla, así que no hay costo que comparar. Resuelve primero el paso 8."
+      : r.extra > 0 ? `Usar 1:${r.rec_n} cuesta ${F.dinero(r.extra)} más: ${F.dinero(r.extra_cliente)} por casa, una sola vez. Se paga si evita ${vis(F, r.visitas)} en toda la vida de la red` + (r.visitas < d.clientes ? `, es decir, una por cada ${F.num1(d.clientes / r.visitas)} casas.` : ", más de una por casa. Compara con otras formas de ganar señal.")
+      : r.mas_puertos < 0 ? `El divisor recomendado, 1:${r.rec_n}, necesita ${pue(F, -r.mas_puertos)} menos que tu plan: ahorras ${F.dinero(-r.mas_puertos * d.puerto)}.` : "El divisor recomendado no cuesta más que el que pensabas usar.",
+  };
+
+  const errores = {
+    "presupuesto-1": (v, d, r, c) => c(v, d.tx + d.sens) || c(v, -d.tx - d.sens) ? "Sumaste la sensibilidad con su signo menos. Restar un número negativo es sumarlo." : c(v, -r.presupuesto) ? "La resta va al revés: lo que sale menos el mínimo." : "",
+    "fibra-1": (v, d, r, c) => c(v, d.km / d.dbkm) ? "Dividiste. Cada kilómetro suma pérdida: multiplica." : c(v, d.km * d.dbkm * 10) ? "Revisa la coma: son décimas de dB por kilómetro." : "",
+    "fibra-2": (v, d, r, c) => c(v, r.presupuesto * d.dbkm) ? "Multiplicaste. Pregunta cuántas veces cabe un kilómetro en el presupuesto: divide." : c(v, r.presupuesto / r.fibra) ? "Dividiste entre la pérdida de toda la ruta. Usa la de un solo kilómetro." : "",
+    "uniones-1": (v, d, r, c) => c(v, r.p_conectores) ? "Esos son solo los conectores. Falta sumar los empalmes." : c(v, r.p_empalmes) ? "Esos son solo los empalmes. Falta sumar los conectores." : c(v, (d.conectores + d.empalmes) * (d.conector_db + d.empalme_db)) ? "Cada tipo de unión tiene su pérdida. Multiplica por separado y suma al final." : c(v, d.conector_db + d.empalme_db) ? "Esa es una unión de cada tipo. Multiplica por cuántas hay." : "",
+    "uniones-2": (v, d, r, c) => c(v, r.uniones * d.dbkm) ? "Multiplicaste. Divide entre lo que pierde un kilómetro." : "",
+    "divisor-1": (v, d, r, c) => c(v, r.div / 2) ? "Dividiste entre dos una sola vez. Cuenta cuántas veces se dobla: 2, 4, 8…" : c(v, r.div) ? "Esas son las salidas. Cuenta cuántas veces se dobla hasta llegar ahí." : c(v, r.mitades - 1) || c(v, r.mitades + 1) ? "Muy cerca. Cuenta de nuevo desde el 2: el 2 ya es la primera vez." : "",
+    "divisor-2": (v, d, r, c) => c(v, r.div * 3) ? "Multiplicaste por las salidas. Multiplica por las veces que se parte en dos." : c(v, r.divisor) ? "Esa es la pérdida real. La ideal cuenta solo 3 dB por cada vez que se parte." : c(v, r.mitades) ? "Esas son las veces. Multiplica por 3 dB." : "",
+    "llega-1": (v, d, r, c) => c(v, r.perdida) ? "Esa es la pérdida total. Réstala de lo que sale." : c(v, -r.perdida) ? "Falta sumar la potencia que sale." : c(v, d.tx + r.perdida) ? "Sumaste las pérdidas. La luz se debilita: réstalas." : c(v, d.tx - r.fibra - r.uniones - r.ideal) ? "Usaste la pérdida ideal del divisor. Usa la real." : c(v, -r.llega) ? "El número es correcto, pero le falta el signo menos." : "",
+    "llega-2": (v, d, r, c) => c(v, r.llega + d.sens) || c(v, -r.llega - d.sens) ? "Los sumaste. Resta: lo que llega menos el mínimo. Los dos son negativos." : c(v, -r.margen) ? "La resta va al revés: lo que llega menos el mínimo." : "",
+    "lejana-1": (v, d, r, c) => c(v, r.margen) ? "Ese es el margen de tu casa. Usa los kilómetros de la más lejana." : c(v, r.lejos_llega) ? "Esa es la señal que llega. Falta restarle la sensibilidad." : c(v, r.lejos_margen - r.fibra) ? "Restaste también la fibra de tu casa. Usa solo la de la más lejana." : c(v, r.lejos_margen - d.reserva) ? "Aquí todavía no restes la reserva. Primero mira cuánto sobra." : "",
+    "lejana-2": (v, d, r, c) => c(v, (r.para_fibra + d.reserva) / d.dbkm) ? "Olvidaste la reserva: a esa distancia no te sobraría nada." : c(v, r.para_fibra) ? "Esos son los dB que quedan para la fibra. Divide entre lo que pierde un kilómetro." : c(v, r.para_fibra * d.dbkm) ? "Multiplicaste. Divide entre la pérdida por kilómetro." : r.alcance === 0 && v < 0 ? "Si da menos de cero, escribe 0: no hay distancia negativa." : "",
+    "fallas-1": (v, d, r, c) => c(v, r.margen - d.sucio) ? "Falta restar la fibra doblada." : c(v, r.margen - d.doblez) ? "Falta restar el conector sucio." : c(v, r.margen + r.fallas) ? "Sumaste las fallas. Quitan luz: réstalas." : c(v, r.lejos_margen - r.fallas) ? "Usaste la casa más lejana. Aquí es la tuya." : c(v, -r.margen_falla) ? "El número es correcto, pero el signo no." : "",
+    "fallas-2": (v, d, r, c) => c(v, d.sucio * d.dbkm) ? "Multiplicaste. Divide entre lo que pierde un kilómetro." : c(v, r.fallas / d.dbkm) ? "Usaste las dos fallas. Aquí solo cuenta el conector sucio." : "",
+    "recomendado-1": (v, d, r, c) => c(v, r.cupo + d.reserva) ? "Falta restar la reserva." : c(v, r.para_fibra) ? "Restaste el divisor. Aquí todavía no se sabe cuál es: es lo que buscas." : c(v, r.presupuesto - r.fibra - r.uniones - d.reserva) ? "Usaste la fibra de tu casa. Usa la de la más lejana." : "",
+    "costo-1": (v, d, r, c) => c(v, r.puertos_plan) ? "Esos son los puertos del divisor que pensabas usar. Usa el recomendado." : c(v, d.clientes / r.rec_n) ? "No existe una parte de un puerto: redondea hacia arriba." : c(v, r.rec_n) ? "Esas son las casas por puerto. Divide las casas de la zona entre ese número." : "",
+    "costo-2": (v, d, r, c) => c(v, r.puertos * d.puerto) ? "Ese es el costo de todos los puertos. Resta lo que ya ibas a gastar." : c(v, r.mas_puertos) && r.mas_puertos ? "Esos son los puertos de más. Multiplica por lo que cuesta cada uno." : r.extra === 0 && v < 0 ? "Ahorras. Aquí se pregunta cuánto gastas de más: escribe 0." : "",
+    "costo-3": (v, d, r, c) => c(v, r.puertos * d.puerto / d.visita) ? "Usaste el costo de todos los puertos. Usa solo la diferencia." : c(v, d.visita / r.extra) ? "Está al revés: divide la diferencia entre el costo de una visita." : "",
+  };
+  const elecciones = {
+    "presupuesto-2": o => o === "m20" ? "Correcto: con números negativos, el más cercano a cero es el mayor. Recibe unas tres veces más luz." : o === "m25" ? "Es el error más común. Piensa en un termómetro: ¿qué día hace más calor, a −20 o a −25 grados?" : "En dB, 5 de diferencia es mucho: con 3 ya cambia al doble.",
+    "divisor-3": (o, d, r, F) => { const v = { fibra: r.fibra, uniones: r.uniones, divisor: r.divisor }; return o === r.mayor ? `Correcto: se lleva ${db(F, v[o])}.` : `Se lleva ${db(F, v[o])}. Hay otra pérdida mayor: compara las tres.`; },
+    "fallas-3": (o, d, r, F) => o === r.apaga ? { una: `Correcto: su margen es de ${db(F, r.lejos_margen)}, y una de las fallas roba más que eso.`, juntas: "Correcto: aguanta cada una por separado, pero no la suma.", nunca: "Correcto: su margen es mayor que la suma de las dos.", sin: "Correcto: su margen ya es negativo." }[o]
+      : `Su margen es de ${db(F, r.lejos_margen)}. Compáralo con cada falla y con la suma.`,
+    "recomendado-2": (o, d, r, F) => { if (o === r.rec) return r.rec_n ? `Correcto: pierde ${db(F, r.rec_perdida)} y el cupo es de ${db(F, r.cupo)}.` : "Correcto: ni el más pequeño cabe en el cupo.";
+      if (o === "ninguno") return "Sí hay uno que cabe. Busca en la tabla una pérdida menor o igual que el cupo.";
+      return d[o + "_perdida"] <= r.cupo + 1e-9 ? "Ese cabe, pero hay otro con más salidas que también cabe. Usarías puertos de más." : `Ese pierde ${db(F, d[o + "_perdida"])} y el cupo es de ${db(F, r.cupo)}. Aunque algunas casas funcionen, la más lejana queda sin la reserva.`; },
+  };
+
+  const recTxt = r => r.rec_n ? "1:" + r.rec_n : NADA;
+  const filas = {
+    presupuesto: (d, r, F) => [["Potencia que sale", dbm(F, d.tx)], ["Sensibilidad del equipo", dbm(F, d.sens)], ["Presupuesto óptico", db(F, r.presupuesto)]],
+    fibra: (d, r, F) => [["Distancia de fibra", F.num(d.km) + " km"], ["Pérdida de la fibra", db(F, r.fibra)], ["Alcance si solo hubiera fibra", km(F, r.km_solos)]],
+    uniones: (d, r, F) => [["Conectores", db(F, r.p_conectores)], ["Empalmes", db(F, r.p_empalmes)], ["Todas las uniones", db(F, r.uniones)]],
+    divisor: (d, r, F) => [["Divisor que pensabas usar", "1:" + r.div], ["Pérdida ideal", db(F, r.ideal)], ["Pérdida real", db(F, r.divisor)]],
+    llega: (d, r, F) => [["Pérdida total", db(F, r.perdida)], ["Potencia que llega", dbm(F, r.llega)], ["Margen", db(F, r.margen)]],
+    lejana: (d, r, F) => [["Casa más lejana", F.num(d.lejos) + " km"], ["Su margen", db(F, r.lejos_margen)], ["Reserva", db(F, d.reserva)], ["Alcance con reserva", km(F, r.alcance)]],
+    fallas: (d, r, F) => [["Conector sucio", db(F, d.sucio)], ["Fibra doblada", db(F, d.doblez)], ["Margen de esta casa con las dos", db(F, r.margen_falla)], ["Margen de la más lejana con las dos", db(F, r.lejos_margen - r.fallas)]],
+    recomendado: (d, r, F) => [["Cupo para el divisor", db(F, r.cupo)], ["Divisor recomendado", recTxt(r)], ...(r.rec_n ? [["Margen de esta casa", db(F, r.rec_margen)], ["Margen de la más lejana", db(F, r.rec_lejos)]] : [])],
+    costo: (d, r, F) => [["Puertos con tu plan", F.num(r.puertos_plan)], ["Puertos con el recomendado", F.num(r.puertos)], ["Costo de más", F.dinero(r.extra)], ["Visitas que lo pagan", F.num1(r.visitas)]],
+  };
+
+  const kpis = (d, r, F) => [["Divisor recomendado", recTxt(r)], ["Margen de esta casa, con tu plan", db(F, r.margen)], ["Margen de la más lejana, con tu plan", db(F, r.lejos_margen)],
+    ...(r.rec_n ? [["Margen de la más lejana, con el recomendado", db(F, r.rec_lejos)]] : []), ["Señal mínima para aceptar", dbm(F, r.piso)], ["Costo de más en puertos", F.dinero(r.extra)]];
+
+  function plan(d, r, F) {
+    const hay = r.rec_n > 0, tope = Math.min(20, r.rec_alcance);
+    return [
+      !hay ? `No construyas todavía con estos datos: ni el divisor 1:8 deja ${db(F, d.reserva)} de reserva en la casa más lejana. Prueba en el taller una ruta más corta, menos conectores o equipos de una clase con más presupuesto.`
+        : r.rec_n === r.div ? `Usa el divisor 1:${r.div}, como pensabas. La casa más lejana conserva ${db(F, r.rec_lejos)} de margen.`
+        : r.rec_n < r.div ? `Usa el divisor 1:${r.rec_n} en lugar de 1:${r.div}. La casa más lejana pasa de ${db(F, r.lejos_margen)} a ${db(F, r.rec_lejos)} de margen.`
+        : `Puedes usar el divisor 1:${r.rec_n} en lugar de 1:${r.div}: la casa más lejana conserva ${db(F, r.rec_lejos)} de margen y necesitas menos puertos.`,
+      hay ? `No vendas a más de ${km(F, tope)} de fibra con este diseño.` + (r.rec_alcance > 20 ? " La luz llegaría más lejos, pero los equipos GPON suelen tener ese límite." : " Más allá, la reserva ya no se cumple.") : "No prometas servicio a las casas más lejanas hasta tener un diseño que cumpla la reserva.",
+      `No cierres una instalación que mida menos de ${dbm(F, r.piso)}: es el mínimo del equipo más tu reserva.` + (hay ? ` En esta casa se esperan unos ${dbm(F, r.rec_llega)}.` + (r.rec_llega > d.maximo ? " Es más de lo que aguanta el equipo: pon un atenuador." : "") + " Si mide mucho menos, busca la falla antes de irte." : ""),
+      "Limpia y revisa cada conector antes de enchufarlo, aunque sea nuevo, y no dejes curvas cerradas detrás de los muebles." + (r.sucio_km >= 1 ? ` Un conector sucio cuesta tanto como ${km(F, r.sucio_km)} de fibra.` : ""),
+      !hay ? "Pide dos cotizaciones: equipos de una clase con más presupuesto y una ruta de cable más corta. Compara cuál deja la reserva con menos dinero."
+        : r.extra > 0 ? `Aparta ${F.dinero(r.extra)} para ${pue(F, r.mas_puertos)} más. Se pagan si evitan ${vis(F, r.visitas)} en la vida de la red.`
+        : r.mas_puertos < 0 ? `Compra ${pue(F, r.puertos)} y no ${F.num(r.puertos_plan)}: ahorras ${F.dinero(-r.mas_puertos * d.puerto)}.` : `Compra ${pue(F, r.puertos)}, los mismos que tenías en el plan.`,
+      "Guarda la señal medida el día de la instalación. Una vez al mes busca las casas que bajaron más de 1 dB desde entonces y visítalas antes de que llamen.",
+    ];
+  }
+
+  function excel(d, r, F, T, E) {
+    const nombres = {}, q = s => "'" + s + "'!", cab = xs => xs.map(v => ({ v, s: "cabeza" })), H1 = "Datos", H2 = "Cálculos";
+    const datos = [[{ v: T.titulo, s: "titulo" }], [{ v: "Cambia las celdas amarillas. Lo demás se recalcula solo.", s: "nota" }], [], cab(["Dato", "Valor"])];
+    [["Potencia que sale de la central (dBm)", "tx"], ["Sensibilidad del equipo de la casa (dBm)", "sens"], ["Kilómetros de fibra hasta la casa", "km"], ["Pérdida por kilómetro (dB)", "dbkm"], ["Conectores en el camino", "conectores"], ["Pérdida de cada conector (dB)", "conector_db"], ["Empalmes en el camino", "empalmes"], ["Pérdida de cada empalme (dB)", "empalme_db"], ["Casas que quieres por puerto (8, 16, 32 o 64)", "salidas"],
+      ...DV.map(n => [`Pérdida real del divisor 1:${n} (dB)`, `d${n}_perdida`]), ["Señal máxima que aguanta el equipo (dBm)", "maximo"], ["Kilómetros hasta la casa más lejana", "lejos"], ["Reserva que quieres dejar (dB)", "reserva"], ["Lo que roba un conector sucio (dB)", "sucio"], ["Lo que roba una fibra doblada (dB)", "doblez"], ["Casas que vas a conectar", "clientes"], ["Costo de cada puerto", "puerto", "in_dinero"], ["Costo de una visita técnica", "visita", "in_dinero"]]
+      .forEach(([t, k, s]) => { datos.push([t, { v: d[k], s: s || "in_dec" }]); nombres[k] = q(H1) + "$B$" + datos.length; });
+
+    const calc = [[{ v: "Los cálculos, paso a paso", s: "titulo" }], [], cab(["Paso", "Resultado", "Valor", "Cómo se calcula"])];
+    const cuenta = (p, t, n, f, v, s, como) => { calc.push([p, t, { f, v: typeof v === "string" || isFinite(v) ? v : NADA, s: "res_" + s }, { v: como, s: "nota" }]); nombres[n] = q(H2) + "$C$" + calc.length; };
+    const segun = (k, f, no) => `IF(${k}=8,${f(8)},IF(${k}=16,${f(16)},IF(${k}=32,${f(32)},` + (no === undefined ? f(64) : `IF(${k}=64,${f(64)},"${no}")`) + ")))", si = f => `IF(rec_n=0,"${NADA}",${f})`;
+    cuenta(1, "Presupuesto óptico (dB)", "presupuesto", "tx-sens", r.presupuesto, "dec", "Potencia que sale − sensibilidad");
+    cuenta(2, "Pérdida de la fibra (dB)", "fibra", "km*dbkm", r.fibra, "dec", "Kilómetros × pérdida por kilómetro");
+    cuenta(2, "Alcance si solo hubiera fibra (km)", "km_solos", "presupuesto/dbkm", r.km_solos, "dec", "Presupuesto entre pérdida por kilómetro");
+    cuenta(3, "Pérdida de las uniones (dB)", "uniones", "conectores*conector_db+empalmes*empalme_db", r.uniones, "dec", "Conectores y empalmes, cada uno por su pérdida");
+    cuenta(3, "Equivale a kilómetros de fibra", "uniones_km", "uniones/dbkm", r.uniones_km, "dec", "Uniones entre pérdida por kilómetro");
+    cuenta(4, "Divisor que pensabas usar (salidas)", "div", "IF(salidas<=8,8,IF(salidas<=16,16,IF(salidas<=32,32,64)))", r.div, "num", "La cantidad que escribiste, o el divisor siguiente");
+    cuenta(4, "Veces que se parte en dos", "mitades", segun("div", n => Math.log2(n)), r.mitades, "num", "2, 4, 8, 16, 32, 64");
+    cuenta(4, "Pérdida ideal del divisor (dB)", "ideal", "3*mitades", r.ideal, "num", "3 dB × veces que se parte en dos");
+    cuenta(4, "Pérdida real del divisor (dB)", "divisor", segun("div", n => `d${n}_perdida`), r.divisor, "dec", "La de la hoja de datos");
+    cuenta(5, "Pérdida total (dB)", "perdida", "fibra+uniones+divisor", r.perdida, "dec", "Fibra + uniones + divisor");
+    cuenta(5, "Potencia que llega (dBm)", "llega", "tx-perdida", r.llega, "dec", "Potencia que sale − pérdida total");
+    cuenta(5, "Margen de esta casa (dB)", "margen", "llega-sens", r.margen, "dec", "Potencia que llega − sensibilidad");
+    cuenta(5, "¿Demasiada luz?", "sobrecarga", 'IF(llega>maximo,"Sí: pon un atenuador","No")', r.llega > d.maximo ? "Sí: pon un atenuador" : "No", "dec", "Compara con la señal máxima del equipo");
+    cuenta(6, "Fibra hasta la casa más lejana (dB)", "lejos_fibra", "lejos*dbkm", r.lejos_fibra, "dec", "Kilómetros × pérdida por kilómetro");
+    cuenta(6, "Margen de la casa más lejana (dB)", "lejos_margen", "presupuesto-lejos_fibra-uniones-divisor", r.lejos_margen, "dec", "Presupuesto − todas sus pérdidas");
+    cuenta(6, "Alcance con reserva (km)", "alcance", "MAX(0,(presupuesto-uniones-divisor-reserva)/dbkm)", r.alcance, "dec", "Lo que queda para la fibra, entre pérdida por kilómetro");
+    cuenta(7, "Margen de esta casa con las dos fallas (dB)", "margen_falla", "margen-sucio-doblez", r.margen_falla, "dec", "Margen − conector sucio − fibra doblada");
+    cuenta(7, "Margen de la más lejana con las dos (dB)", "lejos_falla", "lejos_margen-sucio-doblez", r.lejos_margen - r.fallas, "dec", "La misma resta, en la casa más lejana");
+    cuenta(7, "Un conector sucio, en km de fibra", "sucio_km", "sucio/dbkm", r.sucio_km, "dec", "Conector sucio entre pérdida por kilómetro");
+    cuenta(8, "Cupo para el divisor (dB)", "cupo", "presupuesto-lejos_fibra-uniones-reserva", r.cupo, "dec", "Presupuesto − lo que no depende del divisor");
+    cuenta(8, "Divisor recomendado (salidas; 0 = ninguno)", "rec_n", [64, 32, 16, 8].reduceRight((no, n) => `IF(d${n}_perdida<=cupo+0.000000001,${n},${no})`, "0"), r.rec_n, "num", "El de más salidas que cabe en el cupo");
+    cuenta(8, "Pérdida del divisor recomendado (dB)", "rec_perdida", segun("rec_n", n => `d${n}_perdida`, NADA), r.rec_perdida, "dec", "La de la hoja de datos");
+    cuenta(8, "Señal que llega a esta casa (dBm)", "rec_llega", si("tx-fibra-uniones-rec_perdida"), r.rec_llega, "dec", "Con el divisor recomendado");
+    cuenta(8, "Margen de la más lejana (dB)", "rec_lejos", si("presupuesto-lejos_fibra-uniones-rec_perdida"), r.rec_lejos, "dec", "Con el divisor recomendado");
+    cuenta(8, "Alcance con reserva (km)", "rec_alcance", si("MAX(0,(presupuesto-uniones-rec_perdida-reserva)/dbkm)"), r.rec_n ? r.rec_alcance : NADA, "dec", "Con el divisor recomendado. GPON suele tener un límite de 20 km");
+    cuenta(8, "Señal mínima para aceptar (dBm)", "piso", "sens+reserva", r.piso, "dec", "Sensibilidad + reserva");
+    cuenta(9, "Puertos con tu plan", "puertos_plan", "ROUNDUP(clientes/div,0)", r.puertos_plan, "num", "Casas entre salidas, hacia arriba");
+    cuenta(9, "Puertos con el recomendado", "puertos", si("ROUNDUP(clientes/rec_n,0)"), r.puertos, "num", "Casas entre salidas, hacia arriba");
+    cuenta(9, "Costo de más en puertos", "extra", si("MAX(0,(puertos-puertos_plan)*puerto)"), r.extra, "dinero", "Puertos de más × costo de cada uno");
+    cuenta(9, "Visitas que pagan la diferencia", "visitas", si("extra/visita"), r.visitas, "dec", "Costo de más entre costo de una visita");
+
+    const fin = [[{ v: "Tu plan y tus decisiones", s: "titulo" }], [{ v: "Este texto es una foto del momento en que lo descargaste: no cambia con las fórmulas.", s: "nota" }], [], cab(["El plan", ""])];
+    plan(d, r, F).forEach((t, i) => fin.push([i + 1, { v: t, s: "texto" }]));
+    fin.push([], cab(["Paso", "Tu decisión"]));
+    T.pasos.forEach((p, i) => fin.push([{ v: (i + 1) + ". " + p.corto, s: "texto" }, { v: E.notas[p.id] || "(sin anotar)", s: "texto" }]));
+    fin.push([], [null, { v: RESULTADO.aviso, s: "nota" }]);
+    return { nombres, hojas: [{ nombre: H1, anchos: [46, 18], filas: datos }, { nombre: H2, anchos: [8, 46, 24, 64], filas: calc }, { nombre: "Plan", anchos: [28, 100], filas: fin }] };
+  }
+  return { graficas, lecturas, errores, elecciones, filas, kpis, plan, excel, aviso: "Son estimaciones con valores típicos. Confirma con las hojas de datos de tus equipos y con mediciones en la calle antes de construir." };
+})();
+if (typeof module !== "undefined") module.exports = { RESULTADO };
+
+const TALLER={"slug": "presupuesto-optico", "titulo": "¿Llega bien la señal a esta casa?", "datos": {"tx": {"v": 1.5, "tipo": "num", "min": -5, "max": 10, "entero": false}, "sens": {"v": -27, "tipo": "num", "min": -40, "max": -15, "entero": false}, "km": {"v": 4, "tipo": "num", "min": 0.1, "max": 60, "entero": false}, "dbkm": {"v": 0.35, "tipo": "num", "min": 0.1, "max": 2, "entero": false}, "conectores": {"v": 4, "tipo": "num", "min": 0, "max": 30, "entero": true}, "conector_db": {"v": 0.4, "tipo": "num", "min": 0, "max": 2, "entero": false}, "empalmes": {"v": 8, "tipo": "num", "min": 0, "max": 100, "entero": true}, "empalme_db": {"v": 0.1, "tipo": "num", "min": 0, "max": 1, "entero": false}, "salidas": {"v": 64, "tipo": "num", "min": 2, "max": 64, "entero": true}, "d8_perdida": {"v": 10.5, "tipo": "num", "min": 3, "max": 40, "entero": false}, "d16_perdida": {"v": 13.8, "tipo": "num", "min": 3, "max": 40, "entero": false}, "d32_perdida": {"v": 17, "tipo": "num", "min": 3, "max": 40, "entero": false}, "d64_perdida": {"v": 20.5, "tipo": "num", "min": 3, "max": 40, "entero": false}, "maximo": {"v": -8, "tipo": "num", "min": -14, "max": 5, "entero": false}, "lejos": {"v": 10, "tipo": "num", "min": 0.1, "max": 60, "entero": false}, "reserva": {"v": 3, "tipo": "num", "min": 0, "max": 15, "entero": false}, "sucio": {"v": 1.4, "tipo": "num", "min": 0, "max": 20, "entero": false}, "doblez": {"v": 3, "tipo": "num", "min": 0, "max": 30, "entero": false}, "clientes": {"v": 256, "tipo": "num", "min": 1, "max": 100000, "entero": true}, "puerto": {"v": 400, "tipo": "dinero", "min": 1, "max": 100000, "entero": false}, "visita": {"v": 45, "tipo": "dinero", "min": 1, "max": 10000, "entero": false}}, "pasos": [{"id": "presupuesto", "titulo": "Cuánta luz puedes gastar", "corto": "La luz disponible", "formula": "Presupuesto óptico = potencia que sale − sensibilidad del equipo de la casa", "resultado": 1, "decision": "¿Quién guarda en tu empresa las hojas de datos de los equipos ópticos? Anota dónde están.", "ejercicios": [{"tipo": null, "respuesta": "presupuesto", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "fuerte", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "fibra", "titulo": "Lo que se pierde en la fibra", "corto": "Los kilómetros", "formula": "Pérdida de la fibra = kilómetros de fibra × pérdida por kilómetro", "resultado": 1, "decision": "¿Los kilómetros de tu plano son medidos o estimados? Anota quién puede confirmarlos.", "ejercicios": [{"tipo": null, "respuesta": "fibra", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "km_solos", "formato": "num1", "sin_solucion": null, "tolerancia": null}]}, {"id": "uniones", "titulo": "Lo que se pierde en cada unión", "corto": "Las uniones", "formula": "Pérdida de las uniones = conectores × pérdida de cada uno + empalmes × pérdida de cada uno", "resultado": 1, "decision": "¿Hay algún conector en tu ruta que podría ser un empalme? Anota cuál y para qué se usa.", "ejercicios": [{"tipo": null, "respuesta": "uniones", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "uniones_km", "formato": "num1", "sin_solucion": null, "tolerancia": null}]}, {"id": "divisor", "titulo": "Lo que se pierde al repartir", "corto": "El divisor", "formula": "Pérdida ideal del divisor = 3 dB × veces que se parte en dos", "resultado": 2, "decision": "¿Cuántas casas por puerto usa hoy tu red? Anota quién eligió ese número y por qué.", "ejercicios": [{"tipo": null, "respuesta": "mitades", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "ideal", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "mayor", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "llega", "titulo": "Cuánta señal llega y cuánta sobra", "corto": "La señal que llega", "formula": "Potencia que llega = potencia que sale − (fibra + uniones + divisor)", "resultado": 1, "decision": "¿El técnico anota la potencia que midió al terminar cada instalación? Escribe dónde queda guardada.", "ejercicios": [{"tipo": null, "respuesta": "llega", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "margen", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "lejana", "titulo": "La casa que decide el diseño", "corto": "La casa más lejana", "formula": "Alcance = (presupuesto − uniones − divisor − reserva) entre pérdida por kilómetro", "resultado": 2, "decision": "¿Cuál es la casa más lejana de tu zona? Escribe su dirección o su caja y pide que la midan.", "ejercicios": [{"tipo": null, "respuesta": "lejos_margen", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "alcance", "formato": "num1", "sin_solucion": null, "tolerancia": null}]}, {"id": "fallas", "titulo": "Un conector sucio y una fibra doblada", "corto": "Cuando algo falla", "formula": "Margen con fallas = margen − (conector sucio + fibra doblada)", "resultado": 1, "decision": "¿Tus técnicos llevan limpiador de conectores y lo usan siempre antes de enchufar? Anota qué falta.", "ejercicios": [{"tipo": null, "respuesta": "margen_falla", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "sucio_km", "formato": "num1", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "apaga", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "recomendado", "titulo": "Qué divisor conviene", "corto": "El divisor recomendado", "formula": "Cupo para el divisor = presupuesto − fibra hasta la casa más lejana − uniones − reserva", "resultado": 1, "decision": "¿Usarías el mismo divisor en toda la zona, o uno distinto para las calles más lejanas?", "ejercicios": [{"tipo": null, "respuesta": "cupo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "rec", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "costo", "titulo": "Lo que cuesta diseñar con holgura", "corto": "Lo que cuesta", "formula": "Visitas que pagan la diferencia = puertos de más × costo de un puerto, entre costo de una visita", "resultado": 3, "decision": "¿Cuántas visitas por señal baja tuviste el último año? Compáralas con las que pagan la diferencia.", "ejercicios": [{"tipo": null, "respuesta": "puertos", "formato": "num", "sin_solucion": "Con tus datos ningún divisor deja la reserva, así que todavía no hay un número de puertos. Revisa el paso 8.", "tolerancia": null}, {"tipo": null, "respuesta": "extra", "formato": "dinero", "sin_solucion": "Con tus datos ningún divisor deja la reserva: no hay nada que comparar todavía. Revisa el paso 8.", "tolerancia": null}, {"tipo": null, "respuesta": "visitas", "formato": "num1", "sin_solucion": "Con tus datos ningún divisor deja la reserva: no hay nada que comparar todavía. Revisa el paso 8.", "tolerancia": null}]}]};
+/* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
+(() => {
+  const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
+  let E = inicial(), D = {}, R = {};
+
+  /* ---------- Estado ---------- */
+  function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
+    const e = inicial(); if (!o || typeof o !== "object") return e;
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const p of TALLER.pasos) {
+      p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
+      const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
+    }
+    if (typeof o.moneda === "string" && o.moneda.trim()) e.moneda = o.moneda.trim().slice(0, 5);
+    return e;
+  }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
+  function error(k, v) {
+    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
+    if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
+    if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
+    if (c.entero && !Number.isInteger(Number(v))) return "Usa un número entero.";
+    return "";
+  }
+
+  /* ---------- Pintar ---------- */
+  const hecho = p => p.ejercicios.every((_, i) => E.hechos[p.id + "-" + (i + 1)]);
+  const valor = k => k in R ? R[k] : D[k];
+  function calcularTodo() {
+    MONEDA = E.moneda; D = {};
+    for (const k in TALLER.datos) D[k] = TALLER.datos[k].tipo === "pct" ? E.datos[k] / 100 : E.datos[k];
+    R = calcular(D);
+  }
+  function pintar() {
+    calcularTodo();
+    $$("[data-v]").forEach(e => { const t = F[e.dataset.f](valor(e.dataset.v)); if (e.textContent !== t) e.textContent = t; });
+    $$(".moneda").forEach(e => { e.textContent = E.moneda; });
+    let n = 0;
+    for (const p of TALLER.pasos) {
+      const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
+      sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
+      a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
+      const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
+      inc.textContent = E.hechos[p.id + "-" + p.resultado] ? F[x.formato](valor(x.respuesta)) : "?";
+      if (ok) { G_paso(p); $(".lectura", sec).textContent = RESULTADO.lecturas[p.id](D, R, F); }
+    }
+    $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
+    $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
+    const faltan = TALLER.pasos.length - n;
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
+    $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
+  function llenar() { // campos <- estado
+    $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
+    $$("small.mal").forEach(m => { m.hidden = true; });
+    $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
+  }
+
+  /* ---------- Datos y notas ---------- */
+  document.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.dataset.dato) {
+      const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
+      t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
+      aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
+      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+    } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
+    else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
+  });
+
+  /* ---------- Ejercicios ---------- */
+  function lecturasDe(texto) { // «1.500» puede ser mil quinientos o uno y medio: se prueban las dos
+    const t = texto.replace(/[^\d.,-]/g, ""); if (!/\d/.test(t)) return [];
+    return [...new Set([t.replace(/\./g, "").replace(",", "."), t.replace(/,/g, "")].map(Number).filter(isFinite))];
+  }
+  const cerca = (a, b, t = .015) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, .006);
+  function decir(ej, bien, texto) { const v = $(".veredicto", ej); v.hidden = false; v.classList.toggle("bien", bien); v.textContent = texto; }
+  const ejercicioDe = el => { const caja = el.closest("[data-ej]"), id = caja.dataset.ej, c = id.lastIndexOf("-"), p = TALLER.pasos.find(q => q.id === id.slice(0, c)); return { caja, id, p, x: p.ejercicios[id.slice(c + 1) - 1] }; };
+  function marcar(id, como) { if (E.hechos[id] !== "propio") E.hechos[id] = como; guardar(); pintar(); }
+
+  function comprobar({ caja, id, p, x }) {
+    const meta = valor(x.respuesta);
+    if (!isFinite(meta)) { decir(caja, false, x.sin_solucion || "Con estos datos la cuenta no tiene resultado. Revisa los datos."); marcar(id, "ayuda"); return; }
+    const lect = lecturasDe($("[data-resp]", caja).value), esperado = x.formato === "pct" ? meta * 100 : meta;
+    if (!lect.length) return decir(caja, false, "Escribe tu resultado con números.");
+    if (lect.some(v => cerca(v, esperado, x.tolerancia))) { decir(caja, true, "Correcto: " + F[x.formato](meta) + "."); marcar(id, "propio"); return; }
+    const propio = RESULTADO.errores[id], pista = propio && lect.map(v => propio(v, D, R, cerca)).find(Boolean);
+    if (pista) return decir(caja, false, pista);
+    if (lect.some(v => cerca(v * 100, esperado) || cerca(v / 100, esperado))) return decir(caja, false, "Casi: el resultado está corrido cien veces. Revisa cómo escribiste el porcentaje (2 % es 0,02).");
+    if (lect.some(v => cerca(-v, esperado))) return decir(caja, false, "El número es correcto, pero el signo no.");
+    decir(caja, false, lect.every(v => v < esperado) ? "Todavía no: te dio menos de lo que es. Revisa la fórmula con tus números." : "Todavía no: te dio más de lo que es. Revisa la fórmula con tus números.");
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    else if (b.dataset.op) {
+      const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
+      $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      decir(q.caja, bien, RESULTADO.elecciones[q.id](b.dataset.op, D, R, F)); if (bien) marcar(q.id, "propio");
+    } else if (b.hasAttribute("data-solucion")) {
+      const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
+      if (!s.hidden) marcar(q.id, "ayuda");
+    } else if (b.hasAttribute("data-repetir")) {
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
+      $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
+      guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
+    } else if (b.dataset.bajar) bajar(b.dataset.bajar);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("[data-resp]")) comprobar(ejercicioDe(ev.target)); });
+
+  /* ---------- Empezar de nuevo ---------- */
+  const avisoIni = t => { $(".aviso-arranque").textContent = t; };
+  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  let seguro = 0;
+  $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
+    const b = ev.currentTarget; clearTimeout(seguro);
+    if (b.dataset.listo) { delete b.dataset.listo; b.textContent = "Empezar de cero"; E = inicial(); guardar(); llenar(); pintar(); avisoIni("Listo: datos, avance y notas en blanco."); return; }
+    b.dataset.listo = "1"; b.textContent = "Toca otra vez para borrar todo"; seguro = setTimeout(() => { delete b.dataset.listo; b.textContent = "Empezar de cero"; }, 5000);
+  });
+
+  /* ---------- Descargas ---------- */
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function archivo(datos, tipo, ext) {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([datos], { type: tipo }));
+    a.href = u; a.download = "taller-" + TALLER.slug + "-" + hoy() + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    $(".aviso-final").textContent = "Descargado: " + a.download;
+  }
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function informe() {
+    const estado = p => !hecho(p) ? "Sin resolver" : p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda") ? "Resuelto con ayuda" : "Resuelto por tu cuenta";
+    const pasos = TALLER.pasos.map((p, i) => `<section><h2>${i + 1}. ${x(p.titulo)}</h2><p class="g">${x(p.formula)} <small>(${estado(p)})</small></p><table>${RESULTADO.filas[p.id](D, R, F).map(([a, b]) => `<tr><td>${x(a)}</td><td class="n">${x(b)}</td></tr>`).join("")}</table><p>${x(RESULTADO.lecturas[p.id](D, R, F))}</p>${E.notas[p.id] ? `<p class="nota"><b>Tu decisión:</b> ${x(E.notas[p.id]).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("");
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${x(TALLER.titulo)} · ${hoy()}</title><style>
+body{font:16px/1.5 Georgia,serif;color:#172036;max-width:760px;margin:0 auto;padding:32px 20px}h1,h2,.k b,.k span,th{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}.g{color:#56607a;margin:0 0 8px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.k div{border:1px solid #d2d9e6;border-radius:8px;padding:10px 12px}.k span{display:block;font-size:13px;color:#56607a}.k b{font-size:21px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #d2d9e6;padding:5px 4px}.n{text-align:right;font-variant-numeric:tabular-nums}.nota{background:#e4eaff;padding:10px 12px;border-radius:8px}section{break-inside:avoid}li{margin-bottom:6px}footer{margin-top:32px;font-size:13px;color:#56607a}@media print{body{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+<h1>${x(TALLER.titulo)}</h1><p class="g">Resultado del taller, ${hoy()}</p><div class="k">${RESULTADO.kpis(D, R, F).map(([t, v]) => `<div><span>${x(t)}</span><b>${x(v)}</b></div>`).join("")}</div>
+<h2>El plan</h2><ol>${RESULTADO.plan(D, R, F).map(t => `<li>${x(t)}</li>`).join("")}</ol>${pasos}<footer>${x(RESULTADO.aviso)} Hecho con el taller de https://aaramirez.github.io/talleres/${TALLER.slug}/ (CC BY-SA 4.0).</footer></body></html>`;
+  }
+  function bajar(que) {
+    if (que === "excel") { const l = RESULTADO.excel(D, R, F, TALLER, E); archivo(XLSX_MINI(l.hojas, l.nombres, E.moneda), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"); }
+    else if (que === "informe") archivo(informe(), "text/html;charset=utf-8", ".html");
+    else if (que === "copia") archivo(JSON.stringify({ taller: TALLER.slug, ...E }, null, 1), "application/json", ".json");
+    else if (que === "pdf") {
+      const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = () => { f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500); f.contentWindow.focus(); f.contentWindow.print(); };
+      f.srcdoc = informe(); document.body.append(f); $(".aviso-final").textContent = "En la ventana de impresión, elige «Guardar como PDF».";
+    }
+  }
+  $("#abrir").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return; const aviso = $(".aviso-final");
+    try { const o = JSON.parse(await f.text()); if (!o || o.taller !== TALLER.slug) throw 0; E = limpiar(o); guardar(); llenar(); pintar(); aviso.textContent = "Copia abierta: seguiste donde estabas."; }
+    catch (_) { aviso.textContent = "Ese archivo no es una copia de este taller. Usa el .json que descargaste aquí."; }
+    ev.target.value = "";
+  });
+
+  /* ---------- Ruta de pasos ---------- */
+  const ruta = $(".toc .ruta"), angosto = matchMedia("(max-width:900px)");
+  const MENU = "talleres-menu"; // en escritorio, plegar el menú le da su espacio al contenido, y se recuerda
+  const cerrado = () => { try { return localStorage.getItem(MENU) === "0"; } catch (_) { return false; } };
+  const plegar = () => { ruta.open = !angosto.matches && !cerrado(); acomodar(); };
+  function acomodar() { // cambia el ancho del contenido: hay que volver a dibujar las gráficas
+    const c = $(".layout"), antes = c.classList.contains("toc-cerrada"), ahora = !angosto.matches && !ruta.open;
+    if (antes !== ahora) { c.classList.toggle("toc-cerrada", ahora); pintar(); }
+  }
+  ruta.addEventListener("toggle", acomodar);
+  $("summary", ruta).addEventListener("click", () => { // solo se recuerda lo que elige la persona; aquí todavía no cambió
+    if (!angosto.matches) try { localStorage.setItem(MENU, ruta.open ? "0" : "1"); } catch (_) { /* sin almacenamiento */ }
+  });
+  angosto.addEventListener("change", plegar);
+  $$(".toc a").forEach(a => a.addEventListener("click", () => { if (angosto.matches) ruta.open = false; }));
+  const secciones = [...TALLER.pasos.map(p => document.getElementById(p.id)), $("#resultado")];
+  function aqui() {
+    let k = -1; secciones.forEach((q, i) => { if (q.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    $$(".toc a").forEach((a, i) => { a.classList.toggle("active", i === k); i === k ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    $(".aqui").textContent = k < 0 ? "Inicio" : k < TALLER.pasos.length ? k + 1 + ". " + TALLER.pasos[k].corto : "Tu resultado";
+  }
+  let pend = 0; addEventListener("scroll", () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; aqui(); }); }, { passive: true });
+  let ancho = innerWidth, espera = 0; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 150); } });
+
+  try { E = limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch (_) { E = inicial(); }
+  llenar(); pintar(); plegar(); aqui();
+})();
+
+</script>
+</body>
+</html>
