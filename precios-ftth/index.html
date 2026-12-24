@@ -552,7 +552,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .paso:not(.hecho) .res{display:none}
 @media (max-width:760px){
   .tabla-datos thead{display:none}
-  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos input[type=text],.tabla-datos select{min-width:0}
   .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
   .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
   .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
@@ -576,6 +576,27 @@ button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
 button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
 .veredicto.bien{background:var(--good-soft)}
+select{font:500 .95rem var(--f-display);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-height:42px;width:100%;max-width:340px;min-width:0}
+.tabla-datos select{min-width:150px;max-width:none}
+
+/* Preguntas con puntaje: se comprueban una vez y quedan fijas */
+.antes,.test{width:100%}
+.test{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.test fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;min-width:0;display:grid;gap:10px}
+.test legend{float:left;width:100%;padding:0;font:600 1rem/1.45 var(--f-display)}
+.test .ops{display:grid;gap:6px}
+.test .ops.cortas{display:flex;flex-wrap:wrap}
+.test .ops label{display:flex;gap:10px;align-items:center;min-height:42px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font:500 .95rem/1.4 var(--f-display)}
+.test .ops input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.test .ops label:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.test .ops label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.test .ops label:has(:disabled){cursor:default}
+.porque{padding:8px 12px;border-radius:8px;background:var(--warm-soft);font-size:.96rem}
+.porque.bien{background:var(--good-soft)}
+.porque.bien .era{display:none}
+.espera .numeros,.espera [data-test]~.cuenta-ej,[data-test].listo [data-corregir]{display:none}
+.despues{min-width:0}
+@media (max-width:760px){.tabla-datos td:has(select){grid-template-columns:minmax(0,1fr);gap:4px}.despues table{min-width:0;font-size:.84rem;hyphens:auto}.despues th,.despues td{padding:7px 4px}}
 .solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
 .solucion>b{font-family:var(--f-display)}
 .revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
@@ -1334,17 +1355,19 @@ const RESULTADO = (() => {
 })();
 if (typeof module !== "undefined") module.exports = { RESULTADO };
 
-const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", "datos": {"clientes": {"v": 9000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "cuota": {"v": 25, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "margen": {"v": 60, "tipo": "pct", "min": 1, "max": 100, "entero": false}, "aumento": {"v": 3, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "prueba": {"v": 1000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "bajas_nuevo": {"v": 120, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "bajas_igual": {"v": 60, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "p1_nombre": {"v": "Pequeño", "tipo": "texto", "min": null, "max": null, "entero": false}, "p1_aumento": {"v": 1, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p1_extra": {"v": 1, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "p2_nombre": {"v": "Mediano", "tipo": "texto", "min": null, "max": null, "entero": false}, "p2_aumento": {"v": 3, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p2_extra": {"v": 6, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "p3_nombre": {"v": "Grande", "tipo": "texto", "min": null, "max": null, "entero": false}, "p3_aumento": {"v": 6, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p3_extra": {"v": 22, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g1_nombre": {"v": "Menos de 1 año", "tipo": "texto", "min": null, "max": null, "entero": false}, "g1_clientes": {"v": 2000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g1_extra": {"v": 18, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g2_nombre": {"v": "De 1 a 3 años", "tipo": "texto", "min": null, "max": null, "entero": false}, "g2_clientes": {"v": 3000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g2_extra": {"v": 4, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g3_nombre": {"v": "Más de 3 años", "tipo": "texto", "min": null, "max": null, "entero": false}, "g3_clientes": {"v": 4000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g3_extra": {"v": 1.5, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "mej_ofreces": {"v": 2000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "mej_parte": {"v": 25, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "mej_precio": {"v": 5, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "mej_costo": {"v": 1, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "mej_cambio": {"v": 12, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "rebaja": {"v": 3, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}}, "pasos": [{"id": "hoy", "titulo": "Lo que te queda hoy", "corto": "Lo que queda hoy", "formula": "Lo que queda al mes = clientes × cuota × parte que queda", "resultado": 2, "decision": "¿Qué gasto por cliente no estás contando? Anota uno para averiguarlo.", "ejercicios": [{"tipo": null, "respuesta": "queda", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "queda_total", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "aumento", "titulo": "Lo que ganas si nadie se va", "corto": "Si nadie se va", "formula": "Lo que ganas de más al mes = clientes × aumento", "resultado": 1, "decision": "¿Cuándo subiste el precio por última vez y cuánto subieron tus costos desde entonces?", "ejercicios": [{"tipo": null, "respuesta": "nadie", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "queda_sube", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "aguante", "titulo": "Cuántas bajas aguanta", "corto": "Bajas que aguanta", "formula": "Bajas que aguanta = clientes × aumento entre lo que te quedará de cada cliente", "resultado": 1, "decision": "Antes de esta cuenta, ¿cuántas bajas creías que aguantaba? Anota la diferencia.", "ejercicios": [{"tipo": null, "respuesta": "aguanta", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "aguanta_pct", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "prueba", "titulo": "Lo que la gente hace de verdad", "corto": "Lo que hace la gente", "formula": "Elasticidad = porcentaje de clientes que se fue por el aumento entre porcentaje que subió el precio", "resultado": 1, "decision": "¿A cuántos clientes sortearías para la prueba, y qué le dirías a quien pregunte por qué paga más?", "ejercicios": [{"tipo": null, "respuesta": "elasticidad", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "prueba_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "cuanto", "titulo": "Cuánto subir", "corto": "Cuánto subir", "formula": "Ganancia = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que queda hoy", "resultado": 1, "decision": "¿Cuál de los tres te atreverías a probar primero, y por qué?", "ejercicios": [{"tipo": null, "respuesta": "p3_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "precio_mejor", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "grupos", "titulo": "A quién subirle", "corto": "A quién subirle", "formula": "Ganancia del grupo = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que ese grupo deja hoy", "resultado": 1, "decision": "¿Qué le darías a un cliente de muchos años junto con el aumento? Por ejemplo, un equipo nuevo o más velocidad.", "ejercicios": [{"tipo": null, "respuesta": "g1_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "grupos_convienen", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "mejora", "titulo": "Vender más velocidad", "corto": "Vender más velocidad", "formula": "Ganancia al mes = clientes a los que ofreces × parte que acepta × (lo que pagan de más − lo que te cuesta de más)", "resultado": 1, "decision": "¿Qué ofrecerías además de velocidad? Por ejemplo, mejor wifi en toda la casa.", "ejercicios": [{"tipo": null, "respuesta": "mej_mes", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "mej_meses", "formato": "meses", "sin_solucion": "Con tus datos, el plan mejor te cuesta igual o más de lo que cobras de más: el cambio no se recupera nunca. Sube la diferencia de precio o baja el costo.", "tolerancia": null}]}, {"id": "rebaja", "titulo": "Qué pasa si bajas el precio", "corto": "Bajar el precio", "formula": "Clientes nuevos para empatar = clientes × rebaja entre lo que te quedará de cada uno", "resultado": 1, "decision": "¿Qué podrías ofrecer solo a quien piensa irse, en lugar de bajarles el precio a todos?", "ejercicios": [{"tipo": null, "respuesta": "faltan", "formato": "num", "sin_solucion": "Con esa rebaja no te queda nada de cada cliente: ninguna cantidad de clientes nuevos lo arregla. Prueba con una rebaja menor.", "tolerancia": null}, {"tipo": "eleccion", "respuesta": "baja_resultado", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "anual", "titulo": "Tu límite de bajas y tu meta", "corto": "Límite y meta", "formula": "Ganancia del año = 12 × (ganancia mensual del aumento + ganancia mensual de la mejora) − costo de los cambios de plan", "resultado": 2, "decision": "¿Quién va a mirar las bajas cada semana y quién puede detener el aumento?", "ejercicios": [{"tipo": null, "respuesta": "limite", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "plan_anual", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}]};
+const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", "pendiente": null, "datos": {"clientes": {"v": 9000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "cuota": {"v": 25, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "margen": {"v": 60, "tipo": "pct", "min": 1, "max": 100, "entero": false}, "aumento": {"v": 3, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "prueba": {"v": 1000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "bajas_nuevo": {"v": 120, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "bajas_igual": {"v": 60, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "p1_nombre": {"v": "Pequeño", "tipo": "texto", "min": null, "max": null, "entero": false}, "p1_aumento": {"v": 1, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p1_extra": {"v": 1, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "p2_nombre": {"v": "Mediano", "tipo": "texto", "min": null, "max": null, "entero": false}, "p2_aumento": {"v": 3, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p2_extra": {"v": 6, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "p3_nombre": {"v": "Grande", "tipo": "texto", "min": null, "max": null, "entero": false}, "p3_aumento": {"v": 6, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p3_extra": {"v": 22, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g1_nombre": {"v": "Menos de 1 año", "tipo": "texto", "min": null, "max": null, "entero": false}, "g1_clientes": {"v": 2000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g1_extra": {"v": 18, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g2_nombre": {"v": "De 1 a 3 años", "tipo": "texto", "min": null, "max": null, "entero": false}, "g2_clientes": {"v": 3000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g2_extra": {"v": 4, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g3_nombre": {"v": "Más de 3 años", "tipo": "texto", "min": null, "max": null, "entero": false}, "g3_clientes": {"v": 4000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g3_extra": {"v": 1.5, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "mej_ofreces": {"v": 2000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "mej_parte": {"v": 25, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "mej_precio": {"v": 5, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "mej_costo": {"v": 1, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "mej_cambio": {"v": 12, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "rebaja": {"v": 3, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}}, "pasos": [{"id": "hoy", "titulo": "Lo que te queda hoy", "corto": "Lo que queda hoy", "formula": "Lo que queda al mes = clientes × cuota × parte que queda", "resultado": 2, "decision": "¿Qué gasto por cliente no estás contando? Anota uno para averiguarlo.", "ejercicios": [{"tipo": null, "respuesta": "queda", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "queda_total", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "aumento", "titulo": "Lo que ganas si nadie se va", "corto": "Si nadie se va", "formula": "Lo que ganas de más al mes = clientes × aumento", "resultado": 1, "decision": "¿Cuándo subiste el precio por última vez y cuánto subieron tus costos desde entonces?", "ejercicios": [{"tipo": null, "respuesta": "nadie", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "queda_sube", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "aguante", "titulo": "Cuántas bajas aguanta", "corto": "Bajas que aguanta", "formula": "Bajas que aguanta = clientes × aumento entre lo que te quedará de cada cliente", "resultado": 1, "decision": "Antes de esta cuenta, ¿cuántas bajas creías que aguantaba? Anota la diferencia.", "ejercicios": [{"tipo": null, "respuesta": "aguanta", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "aguanta_pct", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "prueba", "titulo": "Lo que la gente hace de verdad", "corto": "Lo que hace la gente", "formula": "Elasticidad = porcentaje de clientes que se fue por el aumento entre porcentaje que subió el precio", "resultado": 1, "decision": "¿A cuántos clientes sortearías para la prueba, y qué le dirías a quien pregunte por qué paga más?", "ejercicios": [{"tipo": null, "respuesta": "elasticidad", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "prueba_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "cuanto", "titulo": "Cuánto subir", "corto": "Cuánto subir", "formula": "Ganancia = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que queda hoy", "resultado": 1, "decision": "¿Cuál de los tres te atreverías a probar primero, y por qué?", "ejercicios": [{"tipo": null, "respuesta": "p3_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "precio_mejor", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "grupos", "titulo": "A quién subirle", "corto": "A quién subirle", "formula": "Ganancia del grupo = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que ese grupo deja hoy", "resultado": 1, "decision": "¿Qué le darías a un cliente de muchos años junto con el aumento? Por ejemplo, un equipo nuevo o más velocidad.", "ejercicios": [{"tipo": null, "respuesta": "g1_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "grupos_convienen", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "mejora", "titulo": "Vender más velocidad", "corto": "Vender más velocidad", "formula": "Ganancia al mes = clientes a los que ofreces × parte que acepta × (lo que pagan de más − lo que te cuesta de más)", "resultado": 1, "decision": "¿Qué ofrecerías además de velocidad? Por ejemplo, mejor wifi en toda la casa.", "ejercicios": [{"tipo": null, "respuesta": "mej_mes", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "mej_meses", "formato": "meses", "sin_solucion": "Con tus datos, el plan mejor te cuesta igual o más de lo que cobras de más: el cambio no se recupera nunca. Sube la diferencia de precio o baja el costo.", "tolerancia": null}]}, {"id": "rebaja", "titulo": "Qué pasa si bajas el precio", "corto": "Bajar el precio", "formula": "Clientes nuevos para empatar = clientes × rebaja entre lo que te quedará de cada uno", "resultado": 1, "decision": "¿Qué podrías ofrecer solo a quien piensa irse, en lugar de bajarles el precio a todos?", "ejercicios": [{"tipo": null, "respuesta": "faltan", "formato": "num", "sin_solucion": "Con esa rebaja no te queda nada de cada cliente: ninguna cantidad de clientes nuevos lo arregla. Prueba con una rebaja menor.", "tolerancia": null}, {"tipo": "eleccion", "respuesta": "baja_resultado", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "anual", "titulo": "Tu límite de bajas y tu meta", "corto": "Límite y meta", "formula": "Ganancia del año = 12 × (ganancia mensual del aumento + ganancia mensual de la mejora) − costo de los cambios de plan", "resultado": 2, "decision": "¿Quién va a mirar las bajas cada semana y quién puede detener el aumento?", "ejercicios": [{"tipo": null, "respuesta": "limite", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "plan_anual", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}]};
 /* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
 (() => {
   const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const esTexto = c => c.tipo === "texto" || c.tipo === "opcion"; // lo demás es un número
+  const TEST = new Set(TALLER.pasos.flatMap(p => p.ejercicios.flatMap(x => x.preguntas || []))); // respuestas de los test: no son datos del ejemplo que se cambian a mano
   const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
   let E = inicial(), D = {}, R = {};
 
   /* ---------- Estado ---------- */
   function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
     const e = inicial(); if (!o || typeof o !== "object") return e;
-    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = esTexto(TALLER.datos[k]) ? String(v).slice(0, 40) : Number(v); }
     for (const p of TALLER.pasos) {
       p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
       const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
@@ -1354,7 +1377,7 @@ const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", 
   }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
   function error(k, v) {
-    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    const c = TALLER.datos[k]; if (c.tipo === "opcion") return c.valores.includes(v) ? "" : "Elige una opción."; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
     if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
     if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
     if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
@@ -1378,6 +1401,8 @@ const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", 
     for (const p of TALLER.pasos) {
       const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
       sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      sec.classList.toggle("espera", p.ejercicios.some((x, i) => x.preguntas && !E.hechos[p.id + "-" + (i + 1)]));
+      p.ejercicios.forEach((x, i) => { if (x.preguntas) pintarTest(p.id + "-" + (i + 1), x); });
       const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
       a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
       const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
@@ -1387,16 +1412,24 @@ const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", 
     $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
     $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
     const faltan = TALLER.pasos.length - n;
-    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " " + (TALLER.pendiente || "El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo.") : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
     $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
     $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function pintarTest(id, x) {
+    const caja = $(`[data-ej="${id}"]`), listo = !!E.hechos[id]; caja.classList.toggle("listo", listo);
+    for (const k of x.preguntas) {
+      const f = $(`[data-pregunta="${k}"]`, caja), q = $(".porque", f), bien = E.datos[k] === f.dataset.ok;
+      $$("input", f).forEach(i => { i.disabled = listo; if (listo) i.checked = i.value === E.datos[k]; });
+      q.hidden = !listo; q.classList.toggle("bien", bien); $("b", q).textContent = bien ? "Correcto." : "Incorrecto.";
+    }
   }
   function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
   function llenar() { // campos <- estado
     $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
     $$("small.mal").forEach(m => { m.hidden = true; });
     $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
-    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$("[data-pregunta] input").forEach(i => { i.checked = false; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
     $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
   }
 
@@ -1407,7 +1440,7 @@ const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", 
       const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
       t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
       aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
-      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+      if (!m) { E.datos[k] = esTexto(TALLER.datos[k]) ? t.value : Number(t.value); guardar(); pintar(); }
     } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
     else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
   });
@@ -1436,7 +1469,12 @@ const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", 
   }
   document.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b) return;
-    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    if (b.hasAttribute("data-corregir")) {
+      const { caja, id, x } = ejercicioDe(b), dadas = x.preguntas.map(k => $(`[data-pregunta="${k}"] input:checked`, caja)), faltan = dadas.filter(i => !i).length;
+      if (faltan) return decir(caja, false, faltan === 1 ? "Te falta 1 por contestar." : "Te faltan " + faltan + " por contestar.");
+      dadas.forEach((i, n) => { E.datos[x.preguntas[n]] = i.value; }); marcar(id, "propio");
+      decir(caja, true, "Acertaste " + x.preguntas.filter(k => E.datos[k] === $(`[data-pregunta="${k}"]`, caja).dataset.ok).length + " de " + x.preguntas.length + ". Debajo de cada una está el porqué.");
+    } else if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
     else if (b.dataset.op) {
       const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
       $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
@@ -1445,7 +1483,8 @@ const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", 
       const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
       if (!s.hidden) marcar(q.id, "ayuda");
     } else if (b.hasAttribute("data-repetir")) {
-      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((q, i) => { delete E.hechos[p.id + "-" + (i + 1)]; (q.preguntas || []).forEach(k => { E.datos[k] = TALLER.datos[k].v; }); });
+      $$("[data-pregunta] input", p).forEach(i => { i.checked = false; });
       $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
       $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
       guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
@@ -1455,7 +1494,7 @@ const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", 
 
   /* ---------- Empezar de nuevo ---------- */
   const avisoIni = t => { $(".aviso-arranque").textContent = t; };
-  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  $("#ejemplo").addEventListener("click", () => { const mias = Object.fromEntries([...TEST].map(k => [k, E.datos[k]])); E.datos = { ...inicial().datos, ...mias }; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
   let seguro = 0;
   $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
     const b = ev.currentTarget; clearTimeout(seguro);

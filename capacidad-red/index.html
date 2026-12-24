@@ -552,7 +552,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .paso:not(.hecho) .res{display:none}
 @media (max-width:760px){
   .tabla-datos thead{display:none}
-  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos input[type=text],.tabla-datos select{min-width:0}
   .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
   .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
   .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
@@ -576,6 +576,27 @@ button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
 button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
 .veredicto.bien{background:var(--good-soft)}
+select{font:500 .95rem var(--f-display);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-height:42px;width:100%;max-width:340px;min-width:0}
+.tabla-datos select{min-width:150px;max-width:none}
+
+/* Preguntas con puntaje: se comprueban una vez y quedan fijas */
+.antes,.test{width:100%}
+.test{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.test fieldset{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;min-width:0;display:grid;gap:10px}
+.test legend{float:left;width:100%;padding:0;font:600 1rem/1.45 var(--f-display)}
+.test .ops{display:grid;gap:6px}
+.test .ops.cortas{display:flex;flex-wrap:wrap}
+.test .ops label{display:flex;gap:10px;align-items:center;min-height:42px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;font:500 .95rem/1.4 var(--f-display)}
+.test .ops input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.test .ops label:has(:checked){border-color:var(--accent);background:var(--accent-soft)}
+.test .ops label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.test .ops label:has(:disabled){cursor:default}
+.porque{padding:8px 12px;border-radius:8px;background:var(--warm-soft);font-size:.96rem}
+.porque.bien{background:var(--good-soft)}
+.porque.bien .era{display:none}
+.espera .numeros,.espera [data-test]~.cuenta-ej,[data-test].listo [data-corregir]{display:none}
+.despues{min-width:0}
+@media (max-width:760px){.tabla-datos td:has(select){grid-template-columns:minmax(0,1fr);gap:4px}.despues table{min-width:0;font-size:.84rem;hyphens:auto}.despues th,.despues td{padding:7px 4px}}
 .solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
 .solucion>b{font-family:var(--f-display)}
 .revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
@@ -1367,17 +1388,19 @@ const RESULTADO = (() => {
 })();
 if (typeof module !== "undefined") module.exports = { RESULTADO };
 
-const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puerto?", "datos": {"cap": {"v": 10, "tipo": "num", "min": 0.1, "max": 1000, "entero": false}, "limite": {"v": 80, "tipo": "pct", "min": 10, "max": 100, "entero": false}, "video": {"v": 5, "tipo": "num", "min": 0.5, "max": 100, "entero": false}, "clientes": {"v": 3000, "tipo": "num", "min": 1, "max": 1000000, "entero": true}, "plan": {"v": 100, "tipo": "num", "min": 1, "max": 10000, "entero": false}, "pico": {"v": 6, "tipo": "num", "min": 0.01, "max": 1000, "entero": false}, "crec_clientes": {"v": 1, "tipo": "pct", "min": -10, "max": 20, "entero": false}, "crec_uso": {"v": 2, "tipo": "pct", "min": -10, "max": 20, "entero": false}, "aprobar": {"v": 1, "tipo": "num", "min": 0, "max": 24, "entero": false}, "entrega": {"v": 3, "tipo": "num", "min": 0, "max": 24, "entero": false}, "instalar": {"v": 1, "tipo": "num", "min": 0, "max": 24, "entero": false}, "mes": {"v": 1, "tipo": "num", "min": 1, "max": 12, "entero": true}, "anio": {"v": 2027, "tipo": "num", "min": 2020, "max": 2100, "entero": true}, "horizonte": {"v": 24, "tipo": "num", "min": 1, "max": 120, "entero": false}, "mover_parte": {"v": 25, "tipo": "pct", "min": 0, "max": 90, "entero": false}, "mover_costo": {"v": 600, "tipo": "dinero", "min": 0, "max": 10000000, "entero": false}, "segundo_gbps": {"v": 10, "tipo": "num", "min": 0.1, "max": 1000, "entero": false}, "segundo_costo": {"v": 2400, "tipo": "dinero", "min": 0, "max": 10000000, "entero": false}, "grande_gbps": {"v": 100, "tipo": "num", "min": 0.1, "max": 10000, "entero": false}, "grande_costo": {"v": 14000, "tipo": "dinero", "min": 0, "max": 10000000, "entero": false}, "baja_extra": {"v": 1, "tipo": "pct", "min": 0, "max": 50, "entero": false}, "valor": {"v": 500, "tipo": "dinero", "min": 0, "max": 100000, "entero": false}, "dinero_mes": {"v": 1, "tipo": "pct", "min": 0, "max": 20, "entero": false}}, "pasos": [{"id": "capacidad", "titulo": "Cuánto cabe en el puerto", "corto": "Lo que cabe", "formula": "Techo de trabajo = capacidad del puerto × parte que aceptas usar", "resultado": 1, "decision": "¿Tu empresa tiene escrito a qué porcentaje se amplía un puerto? Anota el número y quién lo decidió.", "ejercicios": [{"tipo": null, "respuesta": "techo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "videos", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "vendida", "titulo": "Cuánta velocidad vendiste", "corto": "Lo que vendiste", "formula": "Sobresuscripción = clientes × velocidad del plan, entre capacidad del puerto", "resultado": 2, "decision": "¿Cómo le explicarías esto a un cliente que pregunta si su velocidad es solo para él? Escribe una frase.", "ejercicios": [{"tipo": null, "respuesta": "vendida", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "sobreventa", "formato": "num1", "sin_solucion": null, "tolerancia": null}]}, {"id": "uso", "titulo": "Lo que se usa en la peor hora", "corto": "La peor hora", "formula": "Uso por cliente = tráfico en la hora pico entre clientes", "resultado": 1, "decision": "¿A qué hora es el pico de tu red, y quién lo mira? Anótalo.", "ejercicios": [{"tipo": null, "respuesta": "uso", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "uso_parte", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "mirar", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "ocupacion", "titulo": "Qué tan lleno está hoy", "corto": "Qué tan lleno está", "formula": "Ocupación = tráfico en la hora pico entre capacidad", "resultado": 1, "decision": "¿Ventas sabe cuántos clientes caben en cada zona? Anota cómo se lo harías saber.", "ejercicios": [{"tipo": null, "respuesta": "ocupacion", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "caben", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "crecimiento", "titulo": "Cuánto crece cada mes", "corto": "Lo que crece", "formula": "Crecimiento al mes = (1 + crecimiento de clientes) × (1 + crecimiento del uso) − 1", "resultado": 1, "decision": "¿Qué puede acelerar tu tráfico este año: una promoción, planes más rápidos, un evento? Anótalo.", "ejercicios": [{"tipo": null, "respuesta": "crece", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "anio_trafico", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "dobla_en", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "saturacion", "titulo": "En qué mes llega al techo", "corto": "El mes del límite", "formula": "Meses = log(techo entre tráfico de hoy) entre log(1 + crecimiento)", "resultado": 2, "decision": "¿Qué puerto de tu red está más cerca de su techo? Anota cuál crees que es y a quién le vas a pedir el dato.", "ejercicios": [{"tipo": null, "respuesta": "veces", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "satura", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece, así que no llega al techo. No hay fecha que calcular. Repite la cuenta cada pocos meses.", "tolerancia": 0.1}, {"tipo": null, "respuesta": "lleno", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece, así que el puerto no se llena.", "tolerancia": 0.1}]}, {"id": "pedir", "titulo": "En qué mes hay que pedir el equipo", "corto": "Cuándo pedir", "formula": "Meses para pedir = meses hasta el techo − (aprobar + entrega + instalar)", "resultado": 1, "decision": "¿Cuánto tardó de verdad tu última compra de red, desde la idea hasta que funcionó? Anota los meses.", "ejercicios": [{"tipo": null, "respuesta": "pedir", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece: no hay nada que pedir todavía.", "tolerancia": 0.05}, {"tipo": "eleccion", "respuesta": "doble", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "opciones", "titulo": "Ampliar, mover clientes o esperar", "corto": "Las opciones", "formula": "Meses que dura = log(techo nuevo entre tráfico) entre log(1 + crecimiento)", "resultado": 2, "decision": "¿Hay en tu red un puerto con espacio que pueda recibir clientes? Anota cuál y quién puede confirmarlo.", "ejercicios": [{"tipo": null, "respuesta": "segundo_techo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "segundo_dura", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece: el segundo puerto no llegaría a su techo.", "tolerancia": 0.1}, {"tipo": "eleccion", "respuesta": "rec", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "atraso", "titulo": "Lo que cuesta llegar tarde", "corto": "Tarde o temprano", "formula": "Costo de un mes tarde = clientes × parte que se va por la mala calidad × valor de un cliente", "resultado": 1, "decision": "¿Quién aprueba una compra así en tu empresa? Escribe la frase con la que le explicarías las dos cifras.", "ejercicios": [{"tipo": null, "respuesta": "tarde", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "temprano", "formato": "dinero", "sin_solucion": "Con tus datos ninguna opción dura lo suficiente, así que no hay un costo que comparar. Revisa el paso 8.", "tolerancia": null}, {"tipo": "eleccion", "respuesta": "conviene", "formato": null, "sin_solucion": null, "tolerancia": null}]}]};
+const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puerto?", "pendiente": null, "datos": {"cap": {"v": 10, "tipo": "num", "min": 0.1, "max": 1000, "entero": false}, "limite": {"v": 80, "tipo": "pct", "min": 10, "max": 100, "entero": false}, "video": {"v": 5, "tipo": "num", "min": 0.5, "max": 100, "entero": false}, "clientes": {"v": 3000, "tipo": "num", "min": 1, "max": 1000000, "entero": true}, "plan": {"v": 100, "tipo": "num", "min": 1, "max": 10000, "entero": false}, "pico": {"v": 6, "tipo": "num", "min": 0.01, "max": 1000, "entero": false}, "crec_clientes": {"v": 1, "tipo": "pct", "min": -10, "max": 20, "entero": false}, "crec_uso": {"v": 2, "tipo": "pct", "min": -10, "max": 20, "entero": false}, "aprobar": {"v": 1, "tipo": "num", "min": 0, "max": 24, "entero": false}, "entrega": {"v": 3, "tipo": "num", "min": 0, "max": 24, "entero": false}, "instalar": {"v": 1, "tipo": "num", "min": 0, "max": 24, "entero": false}, "mes": {"v": 1, "tipo": "num", "min": 1, "max": 12, "entero": true}, "anio": {"v": 2027, "tipo": "num", "min": 2020, "max": 2100, "entero": true}, "horizonte": {"v": 24, "tipo": "num", "min": 1, "max": 120, "entero": false}, "mover_parte": {"v": 25, "tipo": "pct", "min": 0, "max": 90, "entero": false}, "mover_costo": {"v": 600, "tipo": "dinero", "min": 0, "max": 10000000, "entero": false}, "segundo_gbps": {"v": 10, "tipo": "num", "min": 0.1, "max": 1000, "entero": false}, "segundo_costo": {"v": 2400, "tipo": "dinero", "min": 0, "max": 10000000, "entero": false}, "grande_gbps": {"v": 100, "tipo": "num", "min": 0.1, "max": 10000, "entero": false}, "grande_costo": {"v": 14000, "tipo": "dinero", "min": 0, "max": 10000000, "entero": false}, "baja_extra": {"v": 1, "tipo": "pct", "min": 0, "max": 50, "entero": false}, "valor": {"v": 500, "tipo": "dinero", "min": 0, "max": 100000, "entero": false}, "dinero_mes": {"v": 1, "tipo": "pct", "min": 0, "max": 20, "entero": false}}, "pasos": [{"id": "capacidad", "titulo": "Cuánto cabe en el puerto", "corto": "Lo que cabe", "formula": "Techo de trabajo = capacidad del puerto × parte que aceptas usar", "resultado": 1, "decision": "¿Tu empresa tiene escrito a qué porcentaje se amplía un puerto? Anota el número y quién lo decidió.", "ejercicios": [{"tipo": null, "respuesta": "techo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "videos", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "vendida", "titulo": "Cuánta velocidad vendiste", "corto": "Lo que vendiste", "formula": "Sobresuscripción = clientes × velocidad del plan, entre capacidad del puerto", "resultado": 2, "decision": "¿Cómo le explicarías esto a un cliente que pregunta si su velocidad es solo para él? Escribe una frase.", "ejercicios": [{"tipo": null, "respuesta": "vendida", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "sobreventa", "formato": "num1", "sin_solucion": null, "tolerancia": null}]}, {"id": "uso", "titulo": "Lo que se usa en la peor hora", "corto": "La peor hora", "formula": "Uso por cliente = tráfico en la hora pico entre clientes", "resultado": 1, "decision": "¿A qué hora es el pico de tu red, y quién lo mira? Anótalo.", "ejercicios": [{"tipo": null, "respuesta": "uso", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "uso_parte", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "mirar", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "ocupacion", "titulo": "Qué tan lleno está hoy", "corto": "Qué tan lleno está", "formula": "Ocupación = tráfico en la hora pico entre capacidad", "resultado": 1, "decision": "¿Ventas sabe cuántos clientes caben en cada zona? Anota cómo se lo harías saber.", "ejercicios": [{"tipo": null, "respuesta": "ocupacion", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "caben", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "crecimiento", "titulo": "Cuánto crece cada mes", "corto": "Lo que crece", "formula": "Crecimiento al mes = (1 + crecimiento de clientes) × (1 + crecimiento del uso) − 1", "resultado": 1, "decision": "¿Qué puede acelerar tu tráfico este año: una promoción, planes más rápidos, un evento? Anótalo.", "ejercicios": [{"tipo": null, "respuesta": "crece", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "anio_trafico", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "dobla_en", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "saturacion", "titulo": "En qué mes llega al techo", "corto": "El mes del límite", "formula": "Meses = log(techo entre tráfico de hoy) entre log(1 + crecimiento)", "resultado": 2, "decision": "¿Qué puerto de tu red está más cerca de su techo? Anota cuál crees que es y a quién le vas a pedir el dato.", "ejercicios": [{"tipo": null, "respuesta": "veces", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "satura", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece, así que no llega al techo. No hay fecha que calcular. Repite la cuenta cada pocos meses.", "tolerancia": 0.1}, {"tipo": null, "respuesta": "lleno", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece, así que el puerto no se llena.", "tolerancia": 0.1}]}, {"id": "pedir", "titulo": "En qué mes hay que pedir el equipo", "corto": "Cuándo pedir", "formula": "Meses para pedir = meses hasta el techo − (aprobar + entrega + instalar)", "resultado": 1, "decision": "¿Cuánto tardó de verdad tu última compra de red, desde la idea hasta que funcionó? Anota los meses.", "ejercicios": [{"tipo": null, "respuesta": "pedir", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece: no hay nada que pedir todavía.", "tolerancia": 0.05}, {"tipo": "eleccion", "respuesta": "doble", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "opciones", "titulo": "Ampliar, mover clientes o esperar", "corto": "Las opciones", "formula": "Meses que dura = log(techo nuevo entre tráfico) entre log(1 + crecimiento)", "resultado": 2, "decision": "¿Hay en tu red un puerto con espacio que pueda recibir clientes? Anota cuál y quién puede confirmarlo.", "ejercicios": [{"tipo": null, "respuesta": "segundo_techo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "segundo_dura", "formato": "num1", "sin_solucion": "Con tus datos el tráfico no crece: el segundo puerto no llegaría a su techo.", "tolerancia": 0.1}, {"tipo": "eleccion", "respuesta": "rec", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "atraso", "titulo": "Lo que cuesta llegar tarde", "corto": "Tarde o temprano", "formula": "Costo de un mes tarde = clientes × parte que se va por la mala calidad × valor de un cliente", "resultado": 1, "decision": "¿Quién aprueba una compra así en tu empresa? Escribe la frase con la que le explicarías las dos cifras.", "ejercicios": [{"tipo": null, "respuesta": "tarde", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "temprano", "formato": "dinero", "sin_solucion": "Con tus datos ninguna opción dura lo suficiente, así que no hay un costo que comparar. Revisa el paso 8.", "tolerancia": null}, {"tipo": "eleccion", "respuesta": "conviene", "formato": null, "sin_solucion": null, "tolerancia": null}]}]};
 /* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
 (() => {
   const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const esTexto = c => c.tipo === "texto" || c.tipo === "opcion"; // lo demás es un número
+  const TEST = new Set(TALLER.pasos.flatMap(p => p.ejercicios.flatMap(x => x.preguntas || []))); // respuestas de los test: no son datos del ejemplo que se cambian a mano
   const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
   let E = inicial(), D = {}, R = {};
 
   /* ---------- Estado ---------- */
   function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
     const e = inicial(); if (!o || typeof o !== "object") return e;
-    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = esTexto(TALLER.datos[k]) ? String(v).slice(0, 40) : Number(v); }
     for (const p of TALLER.pasos) {
       p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
       const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
@@ -1387,7 +1410,7 @@ const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puert
   }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
   function error(k, v) {
-    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    const c = TALLER.datos[k]; if (c.tipo === "opcion") return c.valores.includes(v) ? "" : "Elige una opción."; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
     if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
     if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
     if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
@@ -1411,6 +1434,8 @@ const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puert
     for (const p of TALLER.pasos) {
       const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
       sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      sec.classList.toggle("espera", p.ejercicios.some((x, i) => x.preguntas && !E.hechos[p.id + "-" + (i + 1)]));
+      p.ejercicios.forEach((x, i) => { if (x.preguntas) pintarTest(p.id + "-" + (i + 1), x); });
       const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
       a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
       const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
@@ -1420,16 +1445,24 @@ const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puert
     $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
     $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
     const faltan = TALLER.pasos.length - n;
-    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " " + (TALLER.pendiente || "El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo.") : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
     $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
     $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function pintarTest(id, x) {
+    const caja = $(`[data-ej="${id}"]`), listo = !!E.hechos[id]; caja.classList.toggle("listo", listo);
+    for (const k of x.preguntas) {
+      const f = $(`[data-pregunta="${k}"]`, caja), q = $(".porque", f), bien = E.datos[k] === f.dataset.ok;
+      $$("input", f).forEach(i => { i.disabled = listo; if (listo) i.checked = i.value === E.datos[k]; });
+      q.hidden = !listo; q.classList.toggle("bien", bien); $("b", q).textContent = bien ? "Correcto." : "Incorrecto.";
+    }
   }
   function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
   function llenar() { // campos <- estado
     $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
     $$("small.mal").forEach(m => { m.hidden = true; });
     $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
-    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$("[data-pregunta] input").forEach(i => { i.checked = false; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
     $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
   }
 
@@ -1440,7 +1473,7 @@ const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puert
       const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
       t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
       aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
-      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+      if (!m) { E.datos[k] = esTexto(TALLER.datos[k]) ? t.value : Number(t.value); guardar(); pintar(); }
     } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
     else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
   });
@@ -1469,7 +1502,12 @@ const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puert
   }
   document.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b) return;
-    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    if (b.hasAttribute("data-corregir")) {
+      const { caja, id, x } = ejercicioDe(b), dadas = x.preguntas.map(k => $(`[data-pregunta="${k}"] input:checked`, caja)), faltan = dadas.filter(i => !i).length;
+      if (faltan) return decir(caja, false, faltan === 1 ? "Te falta 1 por contestar." : "Te faltan " + faltan + " por contestar.");
+      dadas.forEach((i, n) => { E.datos[x.preguntas[n]] = i.value; }); marcar(id, "propio");
+      decir(caja, true, "Acertaste " + x.preguntas.filter(k => E.datos[k] === $(`[data-pregunta="${k}"]`, caja).dataset.ok).length + " de " + x.preguntas.length + ". Debajo de cada una está el porqué.");
+    } else if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
     else if (b.dataset.op) {
       const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
       $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
@@ -1478,7 +1516,8 @@ const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puert
       const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
       if (!s.hidden) marcar(q.id, "ayuda");
     } else if (b.hasAttribute("data-repetir")) {
-      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((q, i) => { delete E.hechos[p.id + "-" + (i + 1)]; (q.preguntas || []).forEach(k => { E.datos[k] = TALLER.datos[k].v; }); });
+      $$("[data-pregunta] input", p).forEach(i => { i.checked = false; });
       $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
       $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
       guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
@@ -1488,7 +1527,7 @@ const TALLER={"slug": "capacidad-red", "titulo": "¿Cuándo se satura este puert
 
   /* ---------- Empezar de nuevo ---------- */
   const avisoIni = t => { $(".aviso-arranque").textContent = t; };
-  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  $("#ejemplo").addEventListener("click", () => { const mias = Object.fromEntries([...TEST].map(k => [k, E.datos[k]])); E.datos = { ...inicial().datos, ...mias }; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
   let seguro = 0;
   $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
     const b = ev.currentTarget; clearTimeout(seguro);
