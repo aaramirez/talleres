@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Los números para captar clientes de fibra · Taller</title>
+<meta name="description" content="Calcula cuánto vale un cliente de fibra, cuánto puedes pagar por captarlo, en qué zona vender primero y qué promoción conviene. Diez pasos, con tus números y un Excel con las fórmulas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Cuaderno cuadriculado: índice lateral fijo (ruta de aprendizaje) + columna de lectura con laboratorios interactivos */
+:root{
+  --paper:#f4f6fa; --card:#ffffff; --ink:#172036; --muted:#56607a; --line:#d2d9e6; --grid:#e2e7f0;
+  --accent:#2a4fd6; --accent-soft:#e4eaff; --warm:#d4492f; --warm-soft:#fde7e1; --good:#16845a; --good-soft:#dff3ea;
+  --mark:rgba(255,206,46,.5);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+    --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+    --mark:rgba(240,196,40,.32); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+  --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+  --mark:rgba(240,196,40,.32); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font:400 17px/1.62 var(--f-body);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+var,.v{font-family:var(--f-body);font-style:italic}
+.bf{font-weight:700;font-style:normal}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code,pre,.mono{font-variant-ligatures:none}
+blockquote{margin:0;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .1em}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;gap:18px;padding-block:12px 34px}
+.hero .lede{font-size:1.15rem;color:var(--ink)}
+.eq-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin-top:8px;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eq-hero .op{font:400 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--muted);padding-top:2px}
+.tk{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:2px 6px 6px;border-radius:8px;transition:background .15s}
+.tk:hover{background:var(--accent-soft)}
+.tk .sym{font:italic 600 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--accent)}
+.tk .sym.bf{font-style:normal}
+.tk .lab{font:600 .72rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;border-top:2px solid var(--accent);padding-top:5px}
+.eq-hero .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px;font-family:var(--f-display)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.toc a:hover{background:var(--card)}
+.toc a.active{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.toc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}
+.toc a.done .ck{background:var(--good);border-color:var(--good)}
+.prog{display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .toc .ruta>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:4px 0}
+  .toc .ruta>summary .aqui{min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc .ruta>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+  .toc .ruta[open]>summary::after{content:"▴"}
+  .toc .ruta[open]{max-height:72vh;overflow-y:auto;padding-bottom:8px}
+}
+
+/* Secciones */
+main{display:grid;gap:30px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.prose{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.fact h3{font-size:1rem}
+.fact .ex{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.fact p{font-size:.94rem}
+.eq{font-size:1.25rem;padding:12px 16px;background:var(--paper);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.eq small{font-size:.8rem;color:var(--muted);font-family:var(--f-display);margin-left:10px;white-space:normal}
+.ml{border-left:4px solid var(--good);background:var(--good-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.ml>b{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td .sym{font-size:1.2rem}
+
+/* Laboratorios */
+.lab{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lab-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.lab-title h3{font-size:1.05rem}
+.lab canvas{width:100%;display:block;border-radius:8px;background:var(--card)}
+.lab .hint{font-size:.9rem;color:var(--muted)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font:500 .86rem var(--f-display)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 .86rem var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.readout{font-family:var(--f-mono);font-size:.88rem;background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:3px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.readout .big{font-size:1.05rem;color:var(--accent);font-weight:600}
+.readout .warn{color:var(--warm);font-weight:600}
+.readout .ok{color:var(--good);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Fracción */
+.fbar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);gap:2px;background:var(--line)}
+.fbar span{flex:1;background:var(--card)}
+.fbar span.on{background:var(--accent)}
+.trio{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--f-mono);font-size:1.25rem}
+.trio em{font-style:normal;font-family:var(--f-display);font-size:.75rem;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+
+/* Matriz de confusión */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-family:var(--f-display);font-size:.82rem;max-width:380px}
+.cm .h{color:var(--muted);text-align:center;align-self:end;padding:4px}
+.cm .rh{color:var(--muted);align-self:center;padding-right:6px;text-align:right}
+.cm label{display:grid;gap:2px;padding:8px;border-radius:8px;font-weight:600}
+.cm label.t{background:var(--good-soft)} .cm label.f{background:var(--warm-soft)}
+.cm input{width:100%;font:600 1rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;font-family:var(--f-display)}
+.meter .track{height:10px;background:var(--paper);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.meter .track i{display:block;height:100%;background:var(--accent)}
+.meter output{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Multiplicación de matrices */
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-mono);overflow-x:auto}
+.mat{display:grid;gap:3px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px}
+.mat span{min-width:36px;text-align:center;padding:5px 4px;border-radius:5px;font-variant-numeric:tabular-nums}
+.mat span.row{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mat span.col{background:var(--warm-soft);color:var(--warm);font-weight:600}
+.mat span.cell{background:var(--good-soft);color:var(--good);font-weight:600}
+.mat span.q{color:var(--muted)}
+.mm .x{font-size:1.3rem;color:var(--muted)}
+.mm .dim{display:block;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Cadena */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.chain .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--card);text-align:center}
+.chain .box small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.72rem}
+.chain .arr{color:var(--muted);text-align:center;font-size:.8rem}
+.chain .arr b{display:block;color:var(--warm);font-weight:600}
+
+/* Neurona */
+.neuron svg{width:100%;height:auto;display:block}
+.neuron text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.neuron .lbl{font-family:var(--f-display);font-size:11px;fill:var(--muted);letter-spacing:.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .82rem var(--f-display);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Softmax */
+.sm{display:grid;gap:8px}
+.sm-row{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font:500 .9rem var(--f-display)}
+.sm-row .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sm-row .track i{display:block;height:100%;background:var(--accent);transition:width .15s}
+.sm-row output{font-family:var(--f-mono);text-align:right}
+
+/* Pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 .9rem var(--f-mono);color:var(--card);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+
+/* Quiz */
+.quiz{display:grid;gap:8px}
+.quiz h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--good);font-family:var(--f-mono);font-size:.9rem}
+
+/* Videos */
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vids>span{font:600 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.vid{display:inline-flex;align-items:center;gap:7px;font:500 .86rem var(--f-display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;background:var(--paper)}
+.vid::before{content:"";width:0;height:0;border-left:8px solid var(--warm);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid:hover{border-color:var(--warm)}
+.vid small{color:var(--muted);font-size:.74rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.chan a{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}
+.chan a:hover{border-color:var(--warm)}
+.chan b{font-family:var(--f-display);font-size:1.02rem}
+.chan .lang{font:600 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.chan p{font-size:.9rem;color:var(--muted)}
+
+.got{display:flex;align-items:center;gap:10px;font:600 .92rem var(--f-display);border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.got input{width:20px;height:20px;accent-color:var(--good)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+/* ---- Sitio de varias páginas ---- */
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar .al-sitio{font:600 .8rem var(--f-display);color:var(--accent);text-decoration:none;white-space:nowrap}
+.topbar .al-sitio:hover{text-decoration:underline}
+.brand{font:800 1.3rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.layout{margin-top:26px}
+.toc ol{position:relative}
+.toc details{border:0;border-radius:0;padding:0;background:none}
+.toc summary{color:inherit;font-weight:inherit}
+.toc{grid-template-columns:minmax(0,1fr)}
+.toc .ruta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.toc summary{list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .ruta>summary{display:flex;align-items:baseline}
+@media (min-width:901px){.toc .ruta>summary{cursor:pointer;padding-bottom:4px;gap:8px}.toc .ruta>summary .aqui{display:none}.toc .ruta>summary::after{content:"«";color:var(--muted);font:600 .9rem var(--f-mono)}.toc .ruta:not([open])>summary::after{content:"»"}.toc .ruta>summary:hover .eyebrow{color:var(--accent)}.layout.toc-cerrada{grid-template-columns:auto minmax(0,1fr)}}
+.toc .etapa>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.toc .etapa>summary::before{content:"▸";display:inline-block;width:12px;transition:transform .15s}
+.toc .etapa[open]>summary::before{transform:rotate(90deg)}
+.toc .etapa>summary>span:first-child{flex:1}
+.toc .etapa>summary:hover{background:var(--card);color:var(--ink)}
+.toc .etapa[open]>summary{color:var(--ink)}
+.toc .etapa .cuenta{font:500 .72rem var(--f-mono);color:var(--muted)}
+.toc .etapa>ol{padding-left:6px;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){.toc .etapa>summary::before{transition:none}}
+.page-head{display:grid;gap:10px;padding-block:2px 4px}
+.page-head .num{font:600 .8rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.page-head .lede{font-size:1.12rem}
+/* Descargas en Markdown, para leer el curso con un asistente de IA */
+.descargas{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+.descargas a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;overflow-wrap:anywhere}
+.descargas a:hover{border-bottom-style:solid}
+.descargas.para-ia{margin-top:14px}
+main section>h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
+figure{margin:0}
+.fig{display:grid;gap:6px;min-width:0}
+.cap{font:600 .8rem/1.35 var(--f-display);letter-spacing:.02em;color:var(--muted)}
+.cap .fa{color:var(--accent)} .cap .fw{color:var(--warm)}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.twin{grid-template-columns:minmax(0,1fr)}}
+.got{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--card)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font:700 1rem var(--f-display)}
+.pager a small{font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.pager a.next{grid-column:2;text-align:right}
+.pager a:hover{border-color:var(--accent)}
+.stage{display:grid;gap:12px}
+details.stage{display:block;border:0;border-radius:0;padding:0;background:none}
+details.stage>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+details.stage>summary::-webkit-details-marker{display:none}
+details.stage>summary::before{content:"▸";color:var(--accent);font-size:1rem;transition:transform .15s}
+details.stage[open]>summary::before{transform:rotate(90deg)}
+details.stage>summary>h2{flex:1;min-width:0;font-size:1.25rem}
+details.stage>summary:hover h2{color:var(--accent)}
+details.stage .cuenta{font:500 .8rem var(--f-mono);color:var(--muted)}
+details.stage>.mods{margin-top:14px}
+details.stage+details.stage{margin-top:-20px}
+@media (prefers-reduced-motion: reduce){details.stage>summary::before{transition:none}}
+.stage>h2{font-size:1.25rem}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mod{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);position:relative}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font:600 .8rem var(--f-mono);color:var(--accent)}
+.mod b{font:700 1.08rem var(--f-display)}
+.mod p{font-size:.92rem;color:var(--muted)}
+.mod.done{border-color:var(--good)}
+.mod.done::after{content:"Lo tengo claro";position:absolute;top:15px;right:16px;font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.ref3b{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ref3b-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--accent-soft)}
+.ref3b-h b{font:700 .95rem var(--f-display);color:var(--accent)}
+.ref3b-h span{font:500 .78rem var(--f-display);color:var(--muted)}
+.ref3b ul{list-style:none;margin:0;padding:0}
+.ref3b li{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line)}
+.ref3b li a{font:600 .95rem var(--f-display);text-decoration:none}
+.ref3b li a:hover{text-decoration:underline}
+.ref3b li span{font-size:.9rem;color:var(--muted)}
+.compare td:first-child{font-family:var(--f-display);font-weight:600;color:var(--muted);font-size:.85rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* ---- Ejercicios resueltos ---- */
+.ej-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ej-q{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.ej-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+.ej-q>div{min-width:0}
+.ej-q>div>b{display:block;font-family:var(--f-display);margin-bottom:4px}
+.ej-sol{background:var(--card)}
+.ej-sol p{color:inherit;font-family:var(--f-body);font-size:1rem}
+.ej-steps{margin:10px 0 0 1.3em;display:grid;gap:8px}
+.ej-steps .eq{font-size:1.05rem;margin-top:6px;white-space:normal}
+.ej-sol p.ej-res{font-family:var(--f-mono);color:var(--good);font-weight:600;font-size:.95rem}
+.ej-sol p.ej-ml{border-left:3px solid var(--warm);padding-left:10px;color:var(--muted)}
+
+/* Curso telco: el viaje de un clic y capítulos en preparación */
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hop{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.hop:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hop b{font:700 1rem var(--f-display)}
+.hop small{font:500 .72rem var(--f-display);color:var(--muted)}
+.trip .arr{color:var(--accent);font:600 1.1rem var(--f-mono)}
+.trip .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:6px 0 0}
+.stage h2 .pn{display:block;font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage{scroll-margin-top:72px}
+.mod.soon .n::after{content:" · En preparación";font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc .soon{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:.95rem;font-weight:500;cursor:default}
+.toc .soon .n{font:600 .78rem var(--f-mono)}
+.toc .soon .ck{visibility:hidden}
+@media (max-width:900px){.toc .soon{grid-template-columns:auto auto 12px;white-space:nowrap;padding:6px 10px;font-size:.88rem}}
+
+/* ===== Biblioteca visual del libro (ver docs/biblioteca-visual.md) ===== */
+:root{
+  --c-fis:#b86a00; --c-fis-s:#fff0d4; --c-enl:#13804f; --c-enl-s:#dcf2e7; --c-red:#2a4fd6; --c-red-s:#e4eaff;
+  --c-tra:#7a3fc4; --c-tra-s:#efe5fb; --c-apl:#c2185b; --c-apl-s:#fbe3ee;
+  --d-casa:#0b7f86; --d-casa-s:#d9f1f2; --d-oper:#2a4fd6; --d-oper-s:#e4eaff; --d-inet:#56607a; --d-inet-s:#e8ebf2;
+  --d-sis:#b8461f; --d-sis-s:#fbe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+    --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+    --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+    --d-sis:#ff9a73; --d-sis-s:#3a2219;
+  }
+}
+:root[data-theme="dark"]{
+  --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+  --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+  --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+  --d-sis:#ff9a73; --d-sis-s:#3a2219;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.analogia{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.analogia>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.caso{border-left:4px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.caso>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.analogia p,.caso p,.ml p{margin:0}
+.fig{margin:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* Buena práctica: la figura se reduce al ancho de la pantalla, nunca se desliza de lado dentro de su recuadro.
+   Anula el min-width que traen en línea las figuras antiguas. */
+.fig .lienzo{overflow:hidden}
+.fig .lienzo svg:not(.katex svg){min-width:0 !important;max-width:100%}
+/* :not(.katex svg): las fórmulas de los pies de figura dibujan la raíz con SVG propio de KaTeX */
+.fig svg:not(.katex svg){display:block;width:100%;height:auto;font-family:var(--f-display)}
+.fig figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
+.fig .falta{color:var(--muted);font-style:italic}
+.fig .t{fill:var(--ink);font-size:13px}
+.fig .t-b{font-weight:700}
+.fig .t-m{fill:var(--muted)}
+.fig .t-s{font-size:11px}
+.fig .t-xs{font-size:10px;letter-spacing:.06em}
+.fig .t-mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.fig .caja{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.fig .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig .ln-d{stroke-dasharray:4 4}
+.fig .ico{color:var(--ink)}
+.fig .fl-muted{fill:var(--muted)}
+.fig .vida{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+.fig a:hover .caja,.fig a:focus .caja{stroke:var(--accent);stroke-width:2}
+.fig .pkt{fill:var(--warm)}
+@media (prefers-reduced-motion: reduce){.fig .pkt{display:none}}
+.fig .c-fis{fill:var(--c-fis-s);stroke:var(--c-fis)} .fig .k-fis{fill:var(--c-fis)} .fig .s-fis{stroke:var(--c-fis)}
+.fig .c-enl{fill:var(--c-enl-s);stroke:var(--c-enl)} .fig .k-enl{fill:var(--c-enl)} .fig .s-enl{stroke:var(--c-enl)}
+.fig .c-red{fill:var(--c-red-s);stroke:var(--c-red)} .fig .k-red{fill:var(--c-red)} .fig .s-red{stroke:var(--c-red)}
+.fig .c-tra{fill:var(--c-tra-s);stroke:var(--c-tra)} .fig .k-tra{fill:var(--c-tra)} .fig .s-tra{stroke:var(--c-tra)}
+.fig .c-apl{fill:var(--c-apl-s);stroke:var(--c-apl)} .fig .k-apl{fill:var(--c-apl)} .fig .s-apl{stroke:var(--c-apl)}
+.fig .d-casa{fill:var(--d-casa-s);stroke:var(--d-casa)} .fig .k-casa{fill:var(--d-casa)}
+.fig .d-oper{fill:var(--d-oper-s);stroke:var(--d-oper)} .fig .k-oper{fill:var(--d-oper)}
+.fig .d-inet{fill:var(--d-inet-s);stroke:var(--d-inet)} .fig .k-inet{fill:var(--d-inet)}
+.fig .d-sis{fill:var(--d-sis-s);stroke:var(--d-sis)} .fig .k-sis{fill:var(--d-sis)}
+.fig .apagado{opacity:.28}
+/* Lab cronómetro del clic */
+.crono-bar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.crono-bar i{display:block;height:100%;transition:width .3s ease;min-width:2px}
+@media (prefers-reduced-motion: reduce){.crono-bar i{transition:none}}
+.crono-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+.crono-ley span{display:flex;align-items:center;gap:8px}
+.crono-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+.crono-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.crono-total{font:700 1.6rem var(--f-display)}
+.crono-total small{font:500 .9rem var(--f-body);color:var(--muted);display:block}
+.lab select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.lab .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab .opciones label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+section{grid-template-columns:minmax(0,1fr)}
+.fig{grid-template-columns:minmax(0,1fr)}
+.fig .lienzo{min-width:0}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab select{width:100%}
+.lab .opciones label{min-width:0}
+.prose code,.practica code,.investiga code,.pruebate code,.analogia code,.caso code,.ml code,.analogia a,.caso a,.ml a,.practica a,.investiga a,.pruebate a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.lab>*{min-width:0}
+.fig .k-warm{fill:var(--warm)} .fig .s-warm{stroke:var(--warm)}
+.readout.texto{font-family:var(--f-body);white-space:normal}
+
+/* ---- Prácticas y preguntas para investigar ---- */
+.practica{border:1.5px dashed var(--good);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.practica-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.practica-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--good);color:var(--card);padding:3px 8px;border-radius:4px}
+.practica-title h3{font-size:1.05rem}
+.practica pre{max-width:100%;overflow-x:auto}
+.practica ol.steps,.practica ul{margin:0}
+.investiga{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.investiga h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.investiga ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.investiga li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+/* ---- Comandos: pestañas por sistema y copiar por línea ---- */
+.cmds{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.cmd-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--card);padding:4px 6px 0}
+.cmd-tabs [role="tab"]{font:600 .8rem var(--f-display);padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0}
+.cmd-tabs [role="tab"]:hover{color:var(--ink)}
+.cmd-tabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.cmd-panel{display:grid;gap:6px;padding:10px 12px;min-width:0}
+.cmd-panel[hidden]{display:none}
+.cmd-nota{font-size:.82rem;color:var(--muted);margin:0}
+.cmd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cmd-l code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font-size:.85rem;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cmd-c{font:.8rem var(--f-mono);color:var(--muted);padding:2px 2px 0;overflow-wrap:anywhere;font-variant-ligatures:none}
+.copiar{flex:none;font:600 .74rem var(--f-display);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.copiar:hover,.copiar:focus-visible{border-color:var(--good)}
+.copiar.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+.code-copia{position:relative;min-width:0}
+.code-copia pre{max-width:100%;overflow-x:auto}
+.code-copia .copiar-todo{position:static;display:block;width:fit-content;margin:0 0 6px auto}
+.code-lineas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px}
+.code-lineas pre{flex:1 0 100%;margin:0;font-size:.86em;line-height:1.5;max-height:calc(30em + 18px);overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:8px 12px 8px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.code-lineas pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-lineas pre::-webkit-scrollbar{width:8px;height:8px}
+.code-lineas pre::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.code-lineas.abierto pre{max-height:none}
+.code-lineas code{font-size:1em;counter-reset:ln}
+.code-lineas .copiar-todo{margin:0}
+.code-lineas .ver-todo{font-size:.78rem}
+.code-lineas .ln{counter-increment:ln}
+.code-lineas .ln::before{content:counter(ln);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+
+/* ---- Libros de matemática: fórmulas, enunciados, demostraciones, ejercicios y prompts ---- */
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:4px 0;text-align:center}
+.math-display .katex-display{margin:0}
+.math-display.con-numero{display:flex;align-items:center;gap:10px;overflow:visible;padding:6px 0}
+.math-display.con-numero .formula{flex:1 1 0;width:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+.math-display.con-numero .eq-num{flex:none;font:500 .92rem var(--f-mono);color:var(--muted)}
+.math-display:not([data-tex]),.math:not([data-tex]){font-family:var(--f-mono);font-size:.92em}
+.enunciado{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+.enunciado-definicion{border-left-color:var(--good)}
+.enunciado-ejemplo{border-left-color:var(--warm)}
+.enunciado-observacion{border-left-color:var(--line)}
+.enunciado-teorema,.enunciado-proposicion,.enunciado-corolario,.enunciado-lema{background:var(--accent-soft)}
+.enunciado p,.ejercicio p{margin:0}
+.enunciado-t{font-family:var(--f-display)}
+.enunciado-t b{font-weight:700}
+.enunciado-t .nombre,.enunciado-t .nivel{color:var(--muted);font-weight:500}
+.enunciado-t .nivel{letter-spacing:.1em}
+.ejercicio{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--card);display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+details.demostracion,details.pista,details.solucion{background:var(--card);border-style:solid}
+details.demostracion summary,details.pista summary,details.solucion summary{cursor:pointer;font:600 .95rem var(--f-display)}
+details.demostracion p,details.pista p,details.solucion p{color:var(--ink);font-family:var(--f-body);font-size:1rem;margin-top:8px}
+details.demostracion .qed{text-align:right;color:var(--muted)}
+details.pista,details.solucion{margin-top:-8px}
+.ref{white-space:nowrap}
+.ref.falta{color:var(--warm);font-family:var(--f-mono);font-size:.9em}
+.prompt{border:1.5px dashed var(--accent);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.prompt-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prompt-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.prompt pre{white-space:pre-wrap}
+.indice-enunciados{list-style:none;padding:0;display:grid;gap:4px}
+.indice-enunciados a{text-decoration:none}
+
+/* ---- Aviso del curso (por ejemplo, material en proceso de curado) ---- */
+.aviso-curado{margin:0 0 16px;padding:10px 14px;border:1px solid var(--warm);border-left:4px solid var(--warm);border-radius:8px;background:var(--card);font:500 .92rem var(--f-display);color:var(--ink)}
+
+/* ===== Talleres: una página, paso a paso (se suma a curso.css del motor) ===== */
+:root{--s1:#2a4fd6;--s2:#d4492f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#6d8cf5;--s2:#e8654a}}
+:root[data-theme="dark"]{--s1:#6d8cf5;--s2:#e8654a}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{grid-template-columns:minmax(0,1fr)}
+.fact ul{margin:0;padding-left:1.1em;font-size:.94rem}
+.toc a.visto .ck{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}
+.pregunta{font-size:1.1rem;color:var(--muted)}
+.prose ul{margin:0;padding-left:1.2em}
+
+/* Fórmula en tres niveles: palabras, símbolos, tus números */
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.rot{font:700 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palabras{font:600 1.08rem/1.4 var(--f-display)}
+.simbolos{font-size:1.5rem;font-style:italic;text-align:center;padding:4px 0;overflow-x:auto}
+.simbolos sub{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.formula dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;font-size:.93rem}
+.formula dl div{display:flex;gap:8px;align-items:baseline}
+.formula dt{font-style:italic;font-weight:600;color:var(--accent);flex:none}
+.formula dd{margin:0}
+.numeros{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cuenta-viva{font-family:var(--f-mono);font-size:1rem}
+.incognita{font-weight:600;color:var(--accent)}
+
+/* Tu turno */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+.dato{display:grid;gap:4px;align-content:start}
+.dato label{font:600 .92rem var(--f-display)}
+.dato small,.hint{color:var(--muted);font-size:.86rem;line-height:1.4}
+small.mal{color:var(--warm)!important;font-weight:600}
+.campo{display:inline-flex;align-items:center;gap:6px;font:500 .92rem var(--f-display);color:var(--muted)}
+input[type=number],input[type=text]{font:600 1rem var(--f-mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%;max-width:170px;min-height:42px}
+#moneda{width:5.5em}
+input[aria-invalid=true]{border-color:var(--warm)}
+textarea{font:400 1rem/1.5 var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trae{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+.ficha{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:4px 10px}
+.tabla-datos td input{max-width:none}
+.tabla-datos td .campo{width:100%}
+.tabla-datos td{vertical-align:middle;padding-inline:5px}
+.tabla-datos th{padding-inline:5px;vertical-align:bottom}
+.tabla-datos th .moneda{white-space:nowrap}
+.tabla-datos input{padding-inline:8px}
+.tabla-datos input[type=text]{min-width:148px;font-family:var(--f-display)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+@media (min-width:761px){.tabla-datos td .moneda{display:none}}
+.tabla-datos td.res .vivo{font-family:var(--f-mono);white-space:nowrap}
+.paso:not(.hecho) .res{display:none}
+@media (max-width:760px){
+  .tabla-datos thead{display:none}
+  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
+  .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
+  .paso:not(.hecho) .tabla-datos td.res{display:none}
+  .tabla-datos td::before{content:attr(data-t);font:500 .86rem var(--f-display);color:var(--muted)}
+}
+.cuenta-ej{display:grid;gap:10px;justify-items:start;border-top:1px dashed var(--line);padding-top:14px}
+.consigna{font:600 1.05rem/1.45 var(--f-display)}
+.responder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
+.toc button{min-height:0}
+.boton{font:600 .95rem/1.5 var(--f-display);background:var(--accent);color:var(--card);border-radius:7px;text-decoration:none}
+.boton-archivo{font:600 .86rem/1.7 var(--f-display);border:1px solid var(--line);background:var(--paper);border-radius:7px;cursor:pointer}
+.boton-archivo:hover{border-color:var(--accent)}
+.boton-archivo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.boton-archivo input{position:absolute;width:1px;height:1px;opacity:0}
+button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
+.veredicto.bien{background:var(--good-soft)}
+.solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
+.solucion>b{font-family:var(--f-display)}
+.revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.sigue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.decision{display:grid;gap:8px}
+.limite{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.limite summary{cursor:pointer;font:600 .95rem var(--f-display)}
+.limite p{margin-top:8px}
+.arranque{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.arranque label{display:flex;align-items:center;gap:8px;font:600 .92rem var(--f-display)}
+
+/* Gráficas */
+.grafica{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grafica figcaption{font:600 1.02rem var(--f-display)}
+.dibujo{position:relative;min-width:0;display:grid;gap:12px}
+.dibujo svg{display:block;width:100%}
+.dibujo svg text{font:500 12px var(--f-display);fill:var(--muted)}
+.dibujo svg text.fuerte{fill:var(--ink);font-weight:700}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .86rem var(--f-display)}
+.leyenda i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.leyenda i.raya{height:3px;vertical-align:middle}
+.globo{position:absolute;pointer-events:none;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .84rem/1.4 var(--f-display);box-shadow:0 4px 14px rgba(0,0,0,.14);width:max-content;max-width:220px}
+.globo b{display:block}
+.barras{display:grid;gap:12px}
+.barra{display:grid;gap:4px;font:500 .9rem var(--f-display);border-radius:6px}
+.barra .via{position:relative;height:20px;display:flex;align-items:center;gap:8px}
+.barra .via i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0}
+.barra .via b{font-family:var(--f-mono);font-size:.88rem;white-space:nowrap}
+.barra:hover i,.barra:focus-visible i{filter:brightness(1.15)}
+.barra small{color:var(--muted)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dos h4{margin:0 0 10px;font:600 .92rem var(--f-display)}
+.partida{display:flex;gap:2px;height:48px}
+.partida span{display:block;border-radius:4px;min-width:2px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.casas svg{aspect-ratio:1}
+.datos-grafica{font-size:.88rem}
+.datos-grafica summary{cursor:pointer;color:var(--muted);font:500 .86rem var(--f-display)}
+
+/* Resultado */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);display:grid;gap:2px;align-content:start}
+.kpi span{font:600 .84rem var(--f-display);color:var(--muted)}
+.kpi b{font:800 1.5rem var(--f-display);overflow-wrap:anywhere}
+.descargar{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi b{font-size:1.25rem}.casas{gap:2px}.simbolos{font-size:1.25rem}}
+.toc a[data-ir="resultado"] .ck{display:none}
+.page-head+main{margin-top:20px}
+.topbar+.page-head{padding-top:24px}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header class="topbar"><a class="brand" href="#inicio">Taller · <b>Captación en fibra</b></a><span class="eyebrow">Telco</span><a class="al-sitio" href="../">← Todos los talleres</a></header>
+<div class="layout">
+<nav class="toc" aria-label="Pasos del taller"><details class="ruta" open><summary><span class="eyebrow">Pasos</span><span class="aqui"></span></summary>
+<div class="prog"><span class="avance">0 de 10 pasos resueltos</span><div class="bar"><i></i></div></div>
+<ol><li><a href="#margen" data-ir="margen"><span class="n">01</span><span>Margen mensual</span><span class="ck"></span></a></li><li><a href="#vida" data-ir="vida"><span class="n">02</span><span>Vida del cliente</span><span class="ck"></span></a></li><li><a href="#valor" data-ir="valor"><span class="n">03</span><span>Valor del cliente</span><span class="ck"></span></a></li><li><a href="#costo" data-ir="costo"><span class="n">04</span><span>Costo de captarlo</span><span class="ck"></span></a></li><li><a href="#recuperacion" data-ir="recuperacion"><span class="n">05</span><span>Recuperar el gasto</span><span class="ck"></span></a></li><li><a href="#penetracion" data-ir="penetracion"><span class="n">06</span><span>Penetración mínima</span><span class="ck"></span></a></li><li><a href="#zonas" data-ir="zonas"><span class="n">07</span><span>Zonas</span><span class="ck"></span></a></li><li><a href="#canales" data-ir="canales"><span class="n">08</span><span>Canales</span><span class="ck"></span></a></li><li><a href="#promocion" data-ir="promocion"><span class="n">09</span><span>Promoción</span><span class="ck"></span></a></li><li><a href="#techo" data-ir="techo"><span class="n">10</span><span>Techo de crecimiento</span><span class="ck"></span></a></li><li><a href="#resultado" data-ir="resultado"><span class="n">★</span><span>Tu resultado</span><span class="ck"></span></a></li></ol></details></nav>
+<main>
+<header class="page-head" id="inicio"><span class="num">TALLER · 10 PASOS · 60 MINUTOS</span><h1>Los números para captar clientes de fibra</h1><p class="lede">Vas a responder, con tus propios números, tres preguntas que toda empresa de fibra se hace: dónde vender primero, cuánto pagar por cada cliente nuevo y qué hacer para seguir creciendo.</p></header>
+<section>
+<div class="cards">
+<div class="fact"><h3>Qué te llevas</h3><p>Un plan de captación en seis puntos, un informe con tus decisiones y un Excel que se recalcula solo.</p></div>
+<div class="fact"><h3>Qué necesitas</h3><ul><li>Sumar, restar, multiplicar y dividir. Nada más.</li><li>Tus datos de ventas, si los tienes. Si no, usa los del ejemplo.</li><li>Una calculadora.</li></ul></div>
+<div class="fact"><h3>Cómo se hace</h3><p>En cada paso lees la idea, miras la fórmula, haces la cuenta (sirve la calculadora del teléfono) y anotas una decisión.</p></div>
+</div>
+<p>Los campos ya traen los datos de un operador pequeño inventado, con cifras redondas. <b>Haz primero el recorrido con ellos</b> y después cámbialos por los tuyos: todo se recalcula.</p>
+<div class="arranque"><label>Moneda <input type="text" id="moneda" maxlength="5" size="5" value="US$"></label>
+<a class="boton" href="#margen">Empezar</a>
+<button type="button" id="ejemplo">Volver a los datos del ejemplo</button>
+<button type="button" id="borrar">Empezar de cero</button>
+<span class="aviso-arranque hint" role="status" aria-live="polite"></span></div>
+<p class="hint">Tus números se guardan solo en este navegador. La página no los envía a ningún sitio.</p>
+</section>
+
+<section class="paso" id="margen" data-paso="margen">
+<div class="sec-head"><span class="num">PASO 1 DE 10</span><h2>Lo que deja un cliente cada mes</h2><p class="pregunta">De la cuota que paga, ¿cuánto te queda?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una panadería vende un pan a un dólar, pero no gana un dólar: antes pagó la harina y el gas. Con la cuota del cliente pasa lo mismo.</p></div>
+<div class="prose"><p>De cada cuota sale primero lo que cuesta atender a <b>ese</b> cliente: la capacidad de Internet que usa, el soporte, el cobro, los impuestos. Lo que queda es el <b>margen de contribución</b> (<i>contribution margin</i>): el dinero con que cada cliente ayuda a pagar la red, las oficinas y la ganancia.</p><p>La cuota promedio por cliente se conoce como <b>ARPU</b> (<i>average revenue per user</i>, ingreso promedio por usuario).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Margen mensual = cuota mensual × parte que queda</p>
+<p class="simbolos">m = p × g</p>
+<dl><div><dt>m</dt><dd>margen mensual por cliente</dd></div><div><dt>p</dt><dd>cuota mensual promedio (ARPU)</dd></div><div><dt>g</dt><dd>parte de la cuota que queda, en porcentaje</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="cuota" data-f="dinero">…</span> × <span class="vivo" data-v="margen_pct" data-f="pct">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-cuota">Cuota mensual promedio</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-cuota" data-dato="cuota" value="25" min="0.01" max="1000000" aria-label="Cuota mensual promedio"></span><small>Lo facturado en el mes entre el número de clientes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-margen_pct">Parte de la cuota que queda</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-margen_pct" data-dato="margen_pct" value="60" min="1" max="100" aria-label="Parte de la cuota que queda">%</span><small>Pídela a finanzas. Quita solo los costos que crecen con cada cliente.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="margen-1"><p class="consigna">¿Cuánto deja cada cliente al mes?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Escribe el porcentaje como número: <span class="vivo" data-v="margen_pct" data-f="pct">…</span> es <span class="vivo" data-v="margen_pct" data-f="num">…</span>.</span></li><li><span>Multiplica: <span class="vivo" data-v="cuota" data-f="dinero">…</span> × <span class="vivo" data-v="margen_pct" data-f="num">…</span> = <b><span class="vivo" data-v="margen" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Cómo se reparte la cuota de un mes</figcaption><div class="dibujo" data-grafica="margen"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="margen"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Es un promedio. Un cliente del plan caro y uno del barato dejan márgenes distintos. Si tus planes son muy diferentes, haz el taller una vez por plan.</p></details>
+<div class="decision"><label for="n-margen"><b>Tu decisión</b> ¿Qué costo por cliente podrías bajar sin que el cliente lo note?</label>
+<textarea id="n-margen" data-nota="margen" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#vida">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="vida" data-paso="vida">
+<div class="sec-head"><span class="num">PASO 2 DE 10</span><h2>Cuánto tiempo se queda un cliente</h2><p class="pregunta">Si cada mes se va una parte, ¿cuánto dura uno en promedio?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un balde con un hueco pequeño. Si cada mes se escapa una de cada cincuenta gotas, una gota pasa dentro cincuenta meses en promedio.</p></div>
+<div class="prose"><p>El porcentaje de clientes que se va cada mes se llama <b>churn</b> (<i>churn rate</i>, tasa de cancelación). Si tenías 1.000 clientes y se fueron 20, el churn es del 2 %.</p><p>Al darle la vuelta a ese número sale la <b>vida media</b> (<i>average lifetime</i>): los meses que un cliente se queda en promedio.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Vida media = 1 entre el churn mensual</p>
+<p class="simbolos">vida = <span class="frac"><span>1</span><span class="oculto"> entre </span><span>c</span></span></p>
+<dl><div><dt>vida</dt><dd>meses que se queda un cliente, en promedio</dd></div><div><dt>c</dt><dd>churn mensual, escrito como número (2 % es 0,02)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span>1</span><span class="oculto"> entre </span><span><span class="vivo" data-v="churn" data-f="pct">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-churn">Churn mensual</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-churn" data-dato="churn" value="2" min="0.05" max="60" aria-label="Churn mensual">%</span><small>Las bajas del mes entre los clientes que había al empezar el mes.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="vida-1"><p class="consigna">¿Cuántos meses se queda un cliente, en promedio?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">meses</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Pasa el churn a número: <span class="vivo" data-v="churn" data-f="pct">…</span> entre 100. Por ejemplo, 2 % es 0,02.</span></li><li><span>Divide 1 entre ese número: el resultado es <b><span class="vivo" data-v="vida" data-f="meses">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De cada 100 clientes que entran hoy, cuántos siguen cada mes</figcaption><div class="dibujo" data-grafica="vida"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="vida"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone que el churn es igual todos los meses. En la práctica muchos se van al principio o al terminar una promoción. Si puedes, mide el churn de los clientes nuevos por separado.</p></details>
+<div class="decision"><label for="n-vida"><b>Tu decisión</b> ¿Por qué se van tus clientes? Anota las dos razones que más se repiten.</label>
+<textarea id="n-vida" data-nota="vida" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#valor">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="valor" data-paso="valor">
+<div class="sec-head"><span class="num">PASO 3 DE 10</span><h2>Lo que vale un cliente en toda su vida</h2><p class="pregunta">Si hoy entra un cliente, ¿cuánto dinero trae en total?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un árbol de mangos no vale por la cosecha de este año, sino por todas las que dará. Y un mango hoy vale más que la promesa de uno dentro de cinco años.</p></div>
+<div class="prose"><p>El <b>LTV</b> (<i>lifetime value</i>, valor del cliente en toda su vida) suma lo que deja un cliente mes a mes hasta que se va.</p><p>Hay un ajuste más. El dinero futuro vale menos que el de hoy, porque hoy podrías usarlo o invertirlo. La <b>tasa de descuento</b> (<i>discount rate</i>) dice cuánto menos por cada mes de espera. En la fórmula se suma al churn, porque las dos cosas achican el valor de los meses lejanos.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Valor del cliente = margen mensual entre (churn + descuento)</p>
+<p class="simbolos">LTV = <span class="frac"><span>m</span><span class="oculto"> entre </span><span>c + d</span></span></p>
+<dl><div><dt>LTV</dt><dd>valor del cliente en toda su vida, en dinero de hoy</dd></div><div><dt>m</dt><dd>margen mensual (paso 1)</dd></div><div><dt>c</dt><dd>churn mensual (paso 2)</dd></div><div><dt>d</dt><dd>tasa de descuento mensual</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="margen" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="churn" data-f="pct">…</span> + <span class="vivo" data-v="descuento" data-f="pct">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Margen mensual: <span class="vivo" data-v="margen" data-f="dinero">…</span></span><span class="ficha">Churn: <span class="vivo" data-v="churn" data-f="pct">…</span></span></p><div class="datos"><div class="dato"><label for="d-descuento">Tasa de descuento mensual</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-descuento" data-dato="descuento" value="1" min="0" max="20" aria-label="Tasa de descuento mensual">%</span><small>Lo que te cuesta el dinero. Si no la sabes, usa 1 % al mes (cerca de 12 % al año).</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="valor-1"><p class="consigna">¿Cuánto vale un cliente nuevo, en dinero de hoy?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Suma los dos porcentajes: <span class="vivo" data-v="churn" data-f="pct">…</span> + <span class="vivo" data-v="descuento" data-f="pct">…</span>. Escríbelos como números antes de dividir.</span></li><li><span>Divide el margen, <span class="vivo" data-v="margen" data-f="dinero">…</span>, entre esa suma.</span></li><li><span>El valor del cliente es <b><span class="vivo" data-v="ltv" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Valor que acumula un cliente, mes a mes, en dinero de hoy</figcaption><div class="dibujo" data-grafica="valor"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="valor"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone que la cuota y el margen no cambian. Una subida de precio, una venta adicional o un cambio de plan mueven este número.</p></details>
+<div class="decision"><label for="n-valor"><b>Tu decisión</b> ¿Qué subiría más este valor en tu empresa: cobrar más, gastar menos o retener mejor?</label>
+<textarea id="n-valor" data-nota="valor" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#costo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="costo" data-paso="costo">
+<div class="sec-head"><span class="num">PASO 4 DE 10</span><h2>Lo que cuesta conseguir un cliente</h2><p class="pregunta">Entre vender e instalar, ¿cuánto pagas por cada alta?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Para pescar necesitas la carnada y también el bote. La carnada es la venta; el bote, la instalación. Quien cuenta solo la carnada cree que el pescado le sale barato.</p></div>
+<div class="prose"><p>El <b>CAC</b> (<i>customer acquisition cost</i>, costo de captar un cliente) suma dos partes:</p><ul><li><b>La venta:</b> publicidad, comisiones y sueldos de vendedores, repartidos entre las altas del mes.</li><li><b>La instalación:</b> la visita, el cable hasta la casa y la <b>ONT</b> (<i>Optical Network Terminal</i>, el equipo de fibra que queda en la casa).</li></ul><p>Al restar el CAC del valor del cliente queda el <b>valor neto por alta</b>: lo que ganas de verdad con cada cliente nuevo. Es el número más importante del taller.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo de captar = gasto de ventas entre altas + instalación</p>
+<p class="simbolos">CAC = <span class="frac"><span>V</span><span class="oculto"> entre </span><span>A</span></span> + I</p>
+<dl><div><dt>V</dt><dd>gasto de ventas del mes</dd></div><div><dt>A</dt><dd>altas (clientes nuevos) del mes</dd></div><div><dt>I</dt><dd>costo de instalar a un cliente</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="gasto_ventas" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="altas_mes" data-f="num">…</span></span></span> + <span class="vivo" data-v="instalacion" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Valor del cliente: <span class="vivo" data-v="ltv" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-gasto_ventas">Gasto de ventas del mes</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-gasto_ventas" data-dato="gasto_ventas" value="12000" min="0" max="1000000000" aria-label="Gasto de ventas del mes"></span><small>Publicidad, comisiones, sueldos y materiales del equipo de ventas.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-altas_mes">Altas del mes</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-altas_mes" data-dato="altas_mes" value="300" min="1" max="10000000" aria-label="Altas del mes"></span><small>Clientes nuevos ya instalados, no solo vendidos.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-instalacion">Costo de instalar a un cliente</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-instalacion" data-dato="instalacion" value="80" min="0" max="1000000" aria-label="Costo de instalar a un cliente"></span><small>Visita, cable y equipo. Resta lo que el cliente paga por la instalación.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="costo-1"><p class="consigna">¿Cuánto cuesta captar a un cliente?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Costo de venta por alta: <span class="vivo" data-v="gasto_ventas" data-f="dinero">…</span> entre <span class="vivo" data-v="altas_mes" data-f="num">…</span> = <span class="vivo" data-v="cac_venta" data-f="dinero">…</span>.</span></li><li><span>Suma la instalación: <span class="vivo" data-v="cac_venta" data-f="dinero">…</span> + <span class="vivo" data-v="instalacion" data-f="dinero">…</span> = <b><span class="vivo" data-v="cac" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="costo-2"><p class="consigna">¿Cuánto ganas con cada cliente nuevo? Resta ese costo al valor del cliente (<span class="vivo" data-v="ltv" data-f="dinero">…</span>).</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Valor neto = valor del cliente − costo de captar.</span></li><li><span><span class="vivo" data-v="ltv" data-f="dinero">…</span> − <span class="vivo" data-v="cac" data-f="dinero">…</span> = <b><span class="vivo" data-v="neto" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Del valor del cliente al valor neto por alta</figcaption><div class="dibujo" data-grafica="costo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="costo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>No incluye construir la red (eso es el paso 6) ni los gastos fijos de la empresa. Un valor neto positivo dice que conviene conectar a un cliente más, no que toda la empresa gane.</p></details>
+<div class="decision"><label for="n-costo"><b>Tu decisión</b> ¿Qué parte del costo de captar vas a atacar primero: la venta o la instalación?</label>
+<textarea id="n-costo" data-nota="costo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#recuperacion">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="recuperacion" data-paso="recuperacion">
+<div class="sec-head"><span class="num">PASO 5 DE 10</span><h2>Cuándo recuperas lo que gastaste</h2><p class="pregunta">¿En qué mes deja de costarte un cliente nuevo?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Prestas dinero a un amigo y te lo devuelve en cuotas. Mientras no termine de pagar, si desaparece, pierdes tú.</p></div>
+<div class="prose"><p>El <b>periodo de recuperación</b> (<i>payback period</i>) son los meses de margen que hacen falta para cubrir el costo de captar.</p><p>Si el cliente se va antes de ese mes, perdiste dinero con él. Por eso este número sirve para fijar la permanencia mínima y para decidir <b>cuándo pagar las comisiones</b> de venta.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Meses para recuperar = costo de captar entre margen mensual</p>
+<p class="simbolos">meses = <span class="frac"><span>CAC</span><span class="oculto"> entre </span><span>m</span></span></p>
+<dl><div><dt>CAC</dt><dd>costo de captar un cliente (paso 4)</dd></div><div><dt>m</dt><dd>margen mensual (paso 1)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="cac" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="margen" data-f="dinero">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Costo de captar: <span class="vivo" data-v="cac" data-f="dinero">…</span></span><span class="ficha">Margen mensual: <span class="vivo" data-v="margen" data-f="dinero">…</span></span></p>
+<div class="cuenta-ej" data-ej="recuperacion-1"><p class="consigna">¿Cuántos meses tarda un cliente en devolverte lo que costó?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">meses</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Cada mes el cliente devuelve <span class="vivo" data-v="margen" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="cac" data-f="dinero">…</span> entre <span class="vivo" data-v="margen" data-f="dinero">…</span> = <b><span class="vivo" data-v="recupera" data-f="meses">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Saldo de un cliente que se queda: empieza en rojo y sube cada mes</figcaption><div class="dibujo" data-grafica="recuperacion"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="recuperacion"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Es la versión simple: mira a un cliente que no se va. Si cuentas a los que se van en el camino, el grupo completo tarda un poco más.</p></details>
+<div class="decision"><label for="n-recuperacion"><b>Tu decisión</b> ¿Qué parte de la comisión pagarías solo cuando el cliente pase ese mes?</label>
+<textarea id="n-recuperacion" data-nota="recuperacion" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#penetracion">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="penetracion" data-paso="penetracion">
+<div class="sec-head"><span class="num">PASO 6 DE 10</span><h2>Cuántas casas tienes que conectar</h2><p class="pregunta">Si pasas fibra frente a 100 casas, ¿cuántas deben contratar?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un autobús gasta casi lo mismo lleno que vacío. La pregunta es cuántos pasajes hacen falta para pagar el viaje.</p></div>
+<div class="prose"><p>Una <b>casa pasada</b> (<i>home passed</i>) es una casa que ya tiene la fibra en su calle y se puede conectar. Pasar la red frente a cada una cuesta dinero, contrate o no. Es una inversión, o <b>CAPEX</b> (<i>capital expenditure</i>, gasto de capital).</p><p>La <b>penetración</b> (<i>take rate</i>) es el porcentaje de casas pasadas que son clientes. La mínima es la que alcanza para pagar la red con el valor neto de cada alta.</p><p>Cuidado con una diferencia. En una zona <b>por construir</b>, esta cuenta decide si se construye. En una zona <b>ya construida</b>, la red está pagada: allí conviene conectar a cualquier cliente con valor neto positivo.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Penetración mínima = costo por casa pasada entre valor neto por alta</p>
+<p class="simbolos">P<sub>mín</sub> = <span class="frac"><span>K</span><span class="oculto"> entre </span><span>N</span></span></p>
+<dl><div><dt>K</dt><dd>costo de pasar la red frente a una casa</dd></div><div><dt>N</dt><dd>valor neto por alta (paso 4)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="costo_casa" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="neto" data-f="dinero">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Valor neto por alta: <span class="vivo" data-v="neto" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-costo_casa">Costo por casa pasada</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-costo_casa" data-dato="costo_casa" value="100" min="0.01" max="1000000" aria-label="Costo por casa pasada"></span><small>Lo que costó la red de una zona entre las casas que cubre.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-casas">Casas pasadas</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-casas" data-dato="casas" value="30000" min="1" max="1000000000" aria-label="Casas pasadas"></span><small>Todas las que hoy podrías conectar, sean clientes o no.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-clientes">Clientes activos</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-clientes" data-dato="clientes" value="9000" min="0" max="1000000000" aria-label="Clientes activos"></span><small>Los que tienes hoy en esas casas.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="penetracion-1"><p class="consigna">¿Qué porcentaje de las casas debe contratar para pagar la red?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Divide <span class="vivo" data-v="costo_casa" data-f="dinero">…</span> entre <span class="vivo" data-v="neto" data-f="dinero">…</span>.</span></li><li><span>Multiplica por 100 para verlo en porcentaje: <b><span class="vivo" data-v="pen_min" data-f="pct">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De cada 100 casas pasadas</figcaption><div class="dibujo" data-grafica="penetracion"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="penetracion"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>No dice <b>cuándo</b> llegas a esa penetración. Si tardas cinco años, el dinero estuvo parado cinco años y la zona necesita algo más que el mínimo.</p></details>
+<div class="decision"><label for="n-penetracion"><b>Tu decisión</b> ¿Construir una zona nueva o llenar las que ya tienes? Escribe por qué.</label>
+<textarea id="n-penetracion" data-nota="penetracion" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#zonas">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="zonas" data-paso="zonas">
+<div class="sec-head"><span class="num">PASO 7 DE 10</span><h2>En qué zona vender primero</h2><p class="pregunta">Con un solo equipo de ventas, ¿a dónde lo mandas mañana?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Tres campos para cosechar. El que da más frutas no siempre es el mejor: en uno, la fruta se daña antes de llegar al mercado.</p></div>
+<div class="prose"><p>Un <b>puerto libre</b> es una conexión de la red que está lista y sin usar. La <b>conversión</b> (<i>conversion rate</i>) es el porcentaje de esos puertos que esperas vender en la campaña.</p><p>Con esos dos números salen las altas. Pero las altas no bastan: donde los clientes se van pronto, cada alta vale menos. Por eso cada zona lleva <b>su propio churn</b> y su propio valor neto.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Valor de la zona = puertos libres × conversión × valor neto por alta en esa zona</p>
+<p class="simbolos">Z = L × q × (LTV<sub>zona</sub> − CAC)</p>
+<dl><div><dt>L</dt><dd>puertos libres de la zona</dd></div><div><dt>q</dt><dd>conversión esperada</dd></div><div><dt>LTV<sub>zona</sub></dt><dd>valor del cliente, con el churn de esa zona</dd></div><div><dt>CAC</dt><dd>costo de captar (paso 4)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="z1_puertos" data-f="num">…</span> × <span class="vivo" data-v="z1_conv" data-f="pct">…</span> × (<span class="vivo" data-v="z1_ltv" data-f="dinero">…</span> − <span class="vivo" data-v="cac" data-f="dinero">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Margen mensual: <span class="vivo" data-v="margen" data-f="dinero">…</span></span><span class="ficha">Descuento: <span class="vivo" data-v="descuento" data-f="pct">…</span></span><span class="ficha">Costo de captar: <span class="vivo" data-v="cac" data-f="dinero">…</span></span></p><div class="tabla-datos"><table><thead><tr><th>Zona</th><th>Puertos libres</th><th>Conversión</th><th>Churn mensual</th><th class="res">Altas</th><th class="res">Valor neto por alta</th><th class="res">Valor de la zona</th></tr></thead><tbody><tr><td data-t="Zona"><input type="text" id="d-z1_nombre" data-dato="z1_nombre" maxlength="40" value="Zona A" aria-label="Zona, z1"></td><td data-t="Puertos libres"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z1_puertos" data-dato="z1_puertos" value="200" min="0" max="10000000" aria-label="Puertos libres, z1"></span></td><td data-t="Conversión"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z1_conv" data-dato="z1_conv" value="10" min="0" max="100" aria-label="Conversión, z1">%</span></td><td data-t="Churn mensual"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z1_churn" data-dato="z1_churn" value="2" min="0.05" max="60" aria-label="Churn mensual, z1">%</span></td><td class="res" data-t="Altas"><span class="vivo" data-v="z1_altas" data-f="num">…</span></td><td class="res" data-t="Valor neto por alta"><span class="vivo" data-v="z1_neto" data-f="dinero">…</span></td><td class="res" data-t="Valor de la zona"><span class="vivo" data-v="z1_valor" data-f="dinero">…</span></td></tr><tr><td data-t="Zona"><input type="text" id="d-z2_nombre" data-dato="z2_nombre" maxlength="40" value="Zona B" aria-label="Zona, z2"></td><td data-t="Puertos libres"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z2_puertos" data-dato="z2_puertos" value="300" min="0" max="10000000" aria-label="Puertos libres, z2"></span></td><td data-t="Conversión"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z2_conv" data-dato="z2_conv" value="12" min="0" max="100" aria-label="Conversión, z2">%</span></td><td data-t="Churn mensual"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z2_churn" data-dato="z2_churn" value="5" min="0.05" max="60" aria-label="Churn mensual, z2">%</span></td><td class="res" data-t="Altas"><span class="vivo" data-v="z2_altas" data-f="num">…</span></td><td class="res" data-t="Valor neto por alta"><span class="vivo" data-v="z2_neto" data-f="dinero">…</span></td><td class="res" data-t="Valor de la zona"><span class="vivo" data-v="z2_valor" data-f="dinero">…</span></td></tr><tr><td data-t="Zona"><input type="text" id="d-z3_nombre" data-dato="z3_nombre" maxlength="40" value="Zona C" aria-label="Zona, z3"></td><td data-t="Puertos libres"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z3_puertos" data-dato="z3_puertos" value="150" min="0" max="10000000" aria-label="Puertos libres, z3"></span></td><td data-t="Conversión"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z3_conv" data-dato="z3_conv" value="8" min="0" max="100" aria-label="Conversión, z3">%</span></td><td data-t="Churn mensual"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-z3_churn" data-dato="z3_churn" value="1.5" min="0.05" max="60" aria-label="Churn mensual, z3">%</span></td><td class="res" data-t="Altas"><span class="vivo" data-v="z3_altas" data-f="num">…</span></td><td class="res" data-t="Valor neto por alta"><span class="vivo" data-v="z3_neto" data-f="dinero">…</span></td><td class="res" data-t="Valor de la zona"><span class="vivo" data-v="z3_valor" data-f="dinero">…</span></td></tr></tbody></table></div><small class="mal mal-tabla" hidden></small><p class="hint">Cambia los nombres por los de tus zonas. Los puertos libres los sabe el área de red; la conversión y el churn salen de campañas y bajas anteriores.</p>
+<div class="cuenta-ej" data-ej="zonas-1"><p class="consigna">¿Cuánto vale la campaña en <span class="vivo" data-v="z1_nombre" data-f="texto">…</span>?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Altas: <span class="vivo" data-v="z1_puertos" data-f="num">…</span> × <span class="vivo" data-v="z1_conv" data-f="pct">…</span> = <span class="vivo" data-v="z1_altas" data-f="num">…</span>.</span></li><li><span>Valor del cliente en la zona: <span class="vivo" data-v="margen" data-f="dinero">…</span> entre (<span class="vivo" data-v="z1_churn" data-f="pct">…</span> + <span class="vivo" data-v="descuento" data-f="pct">…</span>) = <span class="vivo" data-v="z1_ltv" data-f="dinero">…</span>.</span></li><li><span>Valor neto por alta: <span class="vivo" data-v="z1_ltv" data-f="dinero">…</span> − <span class="vivo" data-v="cac" data-f="dinero">…</span> = <span class="vivo" data-v="z1_neto" data-f="dinero">…</span>.</span></li><li><span>Valor de la zona: <span class="vivo" data-v="z1_altas" data-f="num">…</span> × <span class="vivo" data-v="z1_neto" data-f="dinero">…</span> = <b><span class="vivo" data-v="z1_valor" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="zonas-2"><p class="consigna">Haz la misma cuenta con las otras dos. ¿A cuál mandas primero al equipo?</p><div class="btns opciones-ej"><button type="button" data-op="z1" aria-pressed="false"><span class="vivo" data-v="z1_nombre" data-f="texto">…</span></button><button type="button" data-op="z2" aria-pressed="false"><span class="vivo" data-v="z2_nombre" data-f="texto">…</span></button><button type="button" data-op="z3" aria-pressed="false"><span class="vivo" data-v="z3_nombre" data-f="texto">…</span></button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="z1_nombre" data-f="texto">…</span>: <span class="vivo" data-v="z1_altas" data-f="num">…</span> altas × <span class="vivo" data-v="z1_neto" data-f="dinero">…</span> = <span class="vivo" data-v="z1_valor" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="z2_nombre" data-f="texto">…</span>: <span class="vivo" data-v="z2_altas" data-f="num">…</span> altas × <span class="vivo" data-v="z2_neto" data-f="dinero">…</span> = <span class="vivo" data-v="z2_valor" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="z3_nombre" data-f="texto">…</span>: <span class="vivo" data-v="z3_altas" data-f="num">…</span> altas × <span class="vivo" data-v="z3_neto" data-f="dinero">…</span> = <span class="vivo" data-v="z3_valor" data-f="dinero">…</span>.</span></li><li><span>Primero va la de mayor <b>valor</b>, aunque otra traiga más altas.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Las mismas zonas, vistas por altas y por valor</figcaption><div class="dibujo" data-grafica="zonas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="zonas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Usa el mismo margen y el mismo costo de captar en todas. Si en una zona se venden planes más caros o instalar cuesta más, ajústalo.</p></details>
+<div class="decision"><label for="n-zonas"><b>Tu decisión</b> ¿Qué harías en la zona de peor churn antes de vender más ahí?</label>
+<textarea id="n-zonas" data-nota="zonas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#canales">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="canales" data-paso="canales">
+<div class="sec-head"><span class="num">PASO 8 DE 10</span><h2>Cuánto gastar en cada canal</h2><p class="pregunta">Si te dan más presupuesto, ¿dónde lo pones?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Exprimir una naranja. El primer apretón saca mucho jugo; el último, unas gotas. Antes de apretar más, conviene tomar otra naranja.</p></div>
+<div class="prose"><p>Un canal de venta también se agota: las primeras altas son fáciles y las siguientes, cada vez más caras. El promedio esconde eso.</p><p>Lo que decide es el <b>costo marginal</b> (<i>marginal cost</i>): lo que cuesta <b>cada alta adicional</b> cuando subes el gasto. El dinero nuevo va al canal con el costo marginal más bajo, y nunca a uno que cueste más de lo que el cliente puede pagar.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo de cada alta adicional = gasto adicional entre altas adicionales</p>
+<p class="simbolos">C<sub>ad</sub> = <span class="frac"><span>G<sub>2</sub> − G<sub>1</sub></span><span class="oculto"> entre </span><span>A<sub>2</sub> − A<sub>1</sub></span></span></p>
+<dl><div><dt>G<sub>1</sub>, A<sub>1</sub></dt><dd>gasto y altas de hoy</dd></div><div><dt>G<sub>2</sub>, A<sub>2</sub></dt><dd>gasto y altas si subes el presupuesto</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="k1_gasto2" data-f="dinero">…</span> − <span class="vivo" data-v="k1_gasto" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="k1_altas2" data-f="num">…</span> − <span class="vivo" data-v="k1_altas" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Lo máximo que puede costar vender una alta: <span class="vivo" data-v="ltv" data-f="dinero">…</span> − <span class="vivo" data-v="instalacion" data-f="dinero">…</span> = <span class="vivo" data-v="tope" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-extra">Presupuesto adicional</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-extra" data-dato="extra" value="5000" min="0" max="1000000000" aria-label="Presupuesto adicional"></span><small>El dinero nuevo que quieres repartir este mes.</small><small class="mal" hidden></small></div></div><div class="tabla-datos"><table><thead><tr><th>Canal</th><th>Gasto hoy (<span class="moneda">US$</span>)</th><th>Altas hoy</th><th>Gasto si sube (<span class="moneda">US$</span>)</th><th>Altas si sube</th><th class="res">Costo promedio</th><th class="res">Costo de cada alta adicional</th></tr></thead><tbody><tr><td data-t="Canal"><input type="text" id="d-k1_nombre" data-dato="k1_nombre" maxlength="40" value="Puerta a puerta" aria-label="Canal, k1"></td><td data-t="Gasto hoy"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-k1_gasto" data-dato="k1_gasto" value="4000" min="0" max="1000000000" aria-label="Gasto hoy, k1"></span></td><td data-t="Altas hoy"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-k1_altas" data-dato="k1_altas" value="100" min="1" max="10000000" aria-label="Altas hoy, k1"></span></td><td data-t="Gasto si sube"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-k1_gasto2" data-dato="k1_gasto2" value="8000" min="0" max="1000000000" aria-label="Gasto si sube, k1"></span></td><td data-t="Altas si sube"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-k1_altas2" data-dato="k1_altas2" value="140" min="1" max="10000000" aria-label="Altas si sube, k1"></span></td><td class="res" data-t="Costo promedio"><span class="vivo" data-v="k1_prom" data-f="dinero">…</span></td><td class="res" data-t="Costo de cada alta adicional"><span class="vivo" data-v="k1_ultima" data-f="dinero">…</span></td></tr><tr><td data-t="Canal"><input type="text" id="d-k2_nombre" data-dato="k2_nombre" maxlength="40" value="Redes sociales" aria-label="Canal, k2"></td><td data-t="Gasto hoy"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-k2_gasto" data-dato="k2_gasto" value="6000" min="0" max="1000000000" aria-label="Gasto hoy, k2"></span></td><td data-t="Altas hoy"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-k2_altas" data-dato="k2_altas" value="130" min="1" max="10000000" aria-label="Altas hoy, k2"></span></td><td data-t="Gasto si sube"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-k2_gasto2" data-dato="k2_gasto2" value="8000" min="0" max="1000000000" aria-label="Gasto si sube, k2"></span></td><td data-t="Altas si sube"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-k2_altas2" data-dato="k2_altas2" value="134" min="1" max="10000000" aria-label="Altas si sube, k2"></span></td><td class="res" data-t="Costo promedio"><span class="vivo" data-v="k2_prom" data-f="dinero">…</span></td><td class="res" data-t="Costo de cada alta adicional"><span class="vivo" data-v="k2_ultima" data-f="dinero">…</span></td></tr><tr><td data-t="Canal"><input type="text" id="d-k3_nombre" data-dato="k3_nombre" maxlength="40" value="Referidos" aria-label="Canal, k3"></td><td data-t="Gasto hoy"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-k3_gasto" data-dato="k3_gasto" value="2000" min="0" max="1000000000" aria-label="Gasto hoy, k3"></span></td><td data-t="Altas hoy"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-k3_altas" data-dato="k3_altas" value="70" min="1" max="10000000" aria-label="Altas hoy, k3"></span></td><td data-t="Gasto si sube"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-k3_gasto2" data-dato="k3_gasto2" value="3000" min="0" max="1000000000" aria-label="Gasto si sube, k3"></span></td><td data-t="Altas si sube"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-k3_altas2" data-dato="k3_altas2" value="95" min="1" max="10000000" aria-label="Altas si sube, k3"></span></td><td class="res" data-t="Costo promedio"><span class="vivo" data-v="k3_prom" data-f="dinero">…</span></td><td class="res" data-t="Costo de cada alta adicional"><span class="vivo" data-v="k3_ultima" data-f="dinero">…</span></td></tr></tbody></table></div><small class="mal mal-tabla" hidden></small><p class="hint">«Si sube» es tu mejor estimación. La forma segura de saberlo es subir el gasto en una zona pequeña y medir.</p>
+<div class="cuenta-ej" data-ej="canales-1"><p class="consigna">En <span class="vivo" data-v="k1_nombre" data-f="texto">…</span>, ¿cuánto cuesta cada alta adicional?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Gasto adicional: <span class="vivo" data-v="k1_gasto2" data-f="dinero">…</span> − <span class="vivo" data-v="k1_gasto" data-f="dinero">…</span> = <span class="vivo" data-v="k1_mas_gasto" data-f="dinero">…</span>.</span></li><li><span>Altas adicionales: <span class="vivo" data-v="k1_altas2" data-f="num">…</span> − <span class="vivo" data-v="k1_altas" data-f="num">…</span> = <span class="vivo" data-v="k1_mas_altas" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="k1_mas_gasto" data-f="dinero">…</span> entre <span class="vivo" data-v="k1_mas_altas" data-f="num">…</span> = <b><span class="vivo" data-v="k1_ultima" data-f="dinero">…</span></b> por cada alta adicional.</span></li></ol></div></div><div class="cuenta-ej" data-ej="canales-2"><p class="consigna">¿Qué canal recibe primero el dinero nuevo?</p><div class="btns opciones-ej"><button type="button" data-op="k1" aria-pressed="false"><span class="vivo" data-v="k1_nombre" data-f="texto">…</span></button><button type="button" data-op="k2" aria-pressed="false"><span class="vivo" data-v="k2_nombre" data-f="texto">…</span></button><button type="button" data-op="k3" aria-pressed="false"><span class="vivo" data-v="k3_nombre" data-f="texto">…</span></button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="k1_nombre" data-f="texto">…</span>: cada alta adicional cuesta <span class="vivo" data-v="k1_ultima" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="k2_nombre" data-f="texto">…</span>: cada alta adicional cuesta <span class="vivo" data-v="k2_ultima" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="k3_nombre" data-f="texto">…</span>: cada alta adicional cuesta <span class="vivo" data-v="k3_ultima" data-f="dinero">…</span>.</span></li><li><span>Gana el más bajo. Y si alguno pasa de <span class="vivo" data-v="tope" data-f="dinero">…</span>, no recibe nada.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Costo promedio de hoy y costo de cada alta adicional</figcaption><div class="dibujo" data-grafica="canales"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="canales"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Los canales se ayudan entre sí: alguien ve un anuncio y luego compra en la puerta. Esta cuenta se lo apunta todo al último canal.</p></details>
+<div class="decision"><label for="n-canales"><b>Tu decisión</b> ¿A qué canal le quitarías dinero este mes?</label>
+<textarea id="n-canales" data-nota="canales" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#promocion">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="promocion" data-paso="promocion">
+<div class="sec-head"><span class="num">PASO 9 DE 10</span><h2>Si una promoción conviene</h2><p class="pregunta">¿Cuántas altas más tiene que traer para no perder dinero?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una tienda pone todo a mitad de precio y se llena. La pregunta no es si se llenó, sino si vendió lo suficiente para compensar la rebaja.</p></div>
+<div class="prose"><p>Una promoción baja el valor de <b>cada</b> alta por dos lados. Uno se ve: los meses gratis. El otro se olvida: quien entra solo por la oferta suele irse antes, así que el churn sube.</p><p>El <b>punto de equilibrio</b> (<i>break-even point</i>) es el aumento de altas que deja las cosas igual que sin promoción. Por debajo, la promoción pierde dinero aunque el equipo celebre más ventas.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Altas adicionales para empatar = valor neto sin promoción entre valor neto con promoción, menos 1</p>
+<p class="simbolos">x = <span class="frac"><span>N</span><span class="oculto"> entre </span><span>N<sub>promo</sub></span></span> − 1</p>
+<dl><div><dt>N</dt><dd>valor neto por alta, sin promoción (paso 4)</dd></div><div><dt>N<sub>promo</sub></dt><dd>valor neto por alta, con promoción</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="neto" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="neto_promo" data-f="dinero">…</span></span></span> − 1 = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Valor neto sin promoción: <span class="vivo" data-v="neto" data-f="dinero">…</span></span><span class="ficha">Altas sin promoción: <span class="vivo" data-v="altas_mes" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-promo_meses">Meses gratis</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-promo_meses" data-dato="promo_meses" value="1" min="0" max="24" aria-label="Meses gratis"></span><small>Si es un descuento, súmalo: 50 % por dos meses es 1 mes gratis.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-promo_churn">Churn de los que entran con promoción</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-promo_churn" data-dato="promo_churn" value="2.2" min="0.05" max="60" aria-label="Churn de los que entran con promoción">%</span><small>Mira una promoción anterior. Si no tienes, prueba con un poco más que tu churn.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-promo_altas">Altas que esperas con la promoción</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-promo_altas" data-dato="promo_altas" value="330" min="0" max="10000000" aria-label="Altas que esperas con la promoción"></span><small>En el mes, contando las que habrías tenido sin ella.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="promocion-1"><p class="consigna">Cada alta con promoción deja menos valor neto. ¿Cuánto? Usa el nuevo churn y resta el costo de captar (<span class="vivo" data-v="cac" data-f="dinero">…</span>) y los meses gratis (<span class="vivo" data-v="costo_promo" data-f="dinero">…</span>).</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Valor del cliente con el nuevo churn: <span class="vivo" data-v="margen" data-f="dinero">…</span> entre (<span class="vivo" data-v="promo_churn" data-f="pct">…</span> + <span class="vivo" data-v="descuento" data-f="pct">…</span>) = <span class="vivo" data-v="ltv_promo" data-f="dinero">…</span>.</span></li><li><span>Meses gratis: <span class="vivo" data-v="promo_meses" data-f="num">…</span> × <span class="vivo" data-v="cuota" data-f="dinero">…</span> = <span class="vivo" data-v="costo_promo" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="ltv_promo" data-f="dinero">…</span> − <span class="vivo" data-v="cac" data-f="dinero">…</span> − <span class="vivo" data-v="costo_promo" data-f="dinero">…</span> = <b><span class="vivo" data-v="neto_promo" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="promocion-2"><p class="consigna">¿En qué porcentaje deben subir las altas para empatar?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Divide <span class="vivo" data-v="neto" data-f="dinero">…</span> entre <span class="vivo" data-v="neto_promo" data-f="dinero">…</span>.</span></li><li><span>Resta 1 y pasa a porcentaje: <b><span class="vivo" data-v="extra_min" data-f="pct">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Valor total de las altas del mes, sin y con promoción</figcaption><div class="dibujo" data-grafica="promocion"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="promocion"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Compara un mes contra otro. Parte de las altas con promoción pueden ser ventas adelantadas del mes siguiente. Para saberlo, prueba la promoción en unas zonas y compáralas con otras parecidas sin ella.</p></details>
+<div class="decision"><label for="n-promocion"><b>Tu decisión</b> ¿Lanzas la promoción, la cambias o la descartas? ¿Qué condición le pondrías?</label>
+<textarea id="n-promocion" data-nota="promocion" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#techo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="techo" data-paso="techo">
+<div class="sec-head"><span class="num">PASO 10 DE 10</span><h2>Hasta dónde puedes crecer</h2><p class="pregunta">Si vendes siempre lo mismo, ¿por qué un día dejas de crecer?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una bañera con el grifo abierto y el tapón flojo. El agua sube hasta que sale tanta como entra. Para tener más agua puedes abrir más el grifo o ajustar el tapón.</p></div>
+<div class="prose"><p>Mientras más clientes tienes, más se van cada mes, porque el churn es un porcentaje. Llega un punto en que las bajas igualan a las altas y la base deja de crecer. Es el <b>estado estable</b> (<i>steady state</i>): el techo con tu ritmo actual.</p><p>Bajar el churn sube el techo sin vender ni una alta más. Por eso retener también es captar.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Techo de clientes = altas al mes entre churn mensual</p>
+<p class="simbolos">B<sub>máx</sub> = <span class="frac"><span>A</span><span class="oculto"> entre </span><span>c</span></span></p>
+<dl><div><dt>B<sub>máx</sub></dt><dd>clientes a los que te acercas si nada cambia</dd></div><div><dt>A</dt><dd>altas al mes (paso 4)</dd></div><div><dt>c</dt><dd>churn mensual (paso 2)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="altas_mes" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="churn" data-f="pct">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Altas al mes: <span class="vivo" data-v="altas_mes" data-f="num">…</span></span><span class="ficha">Churn: <span class="vivo" data-v="churn" data-f="pct">…</span></span><span class="ficha">Clientes hoy: <span class="vivo" data-v="clientes" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-churn_meta">Churn al que quieres llegar</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-churn_meta" data-dato="churn_meta" value="1.5" min="0.05" max="60" aria-label="Churn al que quieres llegar">%</span><small>Una meta posible en un año. Medio punto menos ya cambia mucho.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="techo-1"><p class="consigna">¿Cuál es tu techo de clientes con el churn de hoy?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">clientes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Pasa el churn a número: <span class="vivo" data-v="churn" data-f="pct">…</span> entre 100.</span></li><li><span><span class="vivo" data-v="altas_mes" data-f="num">…</span> entre ese número = <b><span class="vivo" data-v="techo" data-f="num">…</span> clientes</b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="techo-2"><p class="consigna">Con el churn de la meta el techo es <span class="vivo" data-v="techo_meta" data-f="num">…</span>. Si no bajaras el churn, ¿cuántas altas <b>más</b> al mes necesitarías para llegar a ese mismo techo?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">altas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Altas para sostener <span class="vivo" data-v="techo_meta" data-f="num">…</span> clientes con el churn de hoy: <span class="vivo" data-v="techo_meta" data-f="num">…</span> × <span class="vivo" data-v="churn" data-f="pct">…</span>.</span></li><li><span>Resta las que ya haces, <span class="vivo" data-v="altas_mes" data-f="num">…</span>: faltan <b><span class="vivo" data-v="altas_equiv" data-f="num">…</span> altas al mes</b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Clientes en los próximos diez años, con el churn de hoy y con el de la meta</figcaption><div class="dibujo" data-grafica="techo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="techo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone altas constantes. El otro límite son las casas pasadas: no puedes tener más clientes que casas con red.</p></details>
+<div class="decision"><label for="n-techo"><b>Tu decisión</b> ¿Qué harías en los próximos 90 días para bajar el churn?</label>
+<textarea id="n-techo" data-nota="techo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#resultado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section id="resultado" class="final"><div class="sec-head"><span class="num">RESULTADO</span><h2>Tu resultado</h2><p class="pregunta estado-final"></p></div>
+<div class="kpis"></div>
+<div class="prose"><h3>Tu plan, según tus números</h3><ol class="steps plan"></ol></div>
+<div class="descargar"><h3>Llévatelo</h3>
+<div class="btns"><button type="button" class="primary" data-bajar="excel">Descargar Excel</button>
+<button type="button" data-bajar="informe">Descargar informe</button>
+<button type="button" data-bajar="pdf">Imprimir o guardar en PDF</button>
+<button type="button" data-bajar="copia">Guardar copia para seguir luego</button>
+<label class="boton-archivo">Abrir una copia<input type="file" id="abrir" accept=".json,application/json"></label></div>
+<p class="hint">El Excel lleva las fórmulas: si cambias un dato, se recalcula. El informe reúne tus cálculos, tus decisiones y el plan.</p>
+<p class="aviso-final hint" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+</div>
+
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script>
+/* Escribe un .xlsx mínimo sin bibliotecas: hojas con texto, números y fórmulas vivas, y nombres definidos.
+   XLSX_MINI([{nombre, anchos:[..], filas:[[celda, ...], ...]}], {nombre_definido:"'Hoja'!$B$3"}, moneda) -> Uint8Array
+   celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
+const XLSX_MINI = (() => {
+  const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1"];
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+  function estilos(moneda) {
+    const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
+      ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
+      ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4]];
+    const m = x('"' + moneda.replace(/"/g, "") + '"');
+    const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
+    const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    return `${CAB}<styleSheet ${M}><numFmts count="4"><numFmt numFmtId="164" formatCode="${m}#,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0"/><numFmt numFmtId="167" formatCode="#,##0.0"/></numFmts>`
+      + `<fonts count="6">${letra("", "172036")}<font><b/><sz val="16"/><color rgb="FF172036"/><name val="Calibri"/></font>${letra("<b/>", "FFFFFF")}${letra("", "1F3FB0")}${letra("<i/>", "56607A")}${letra("<b/>", "172036")}</fonts>`
+      + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${relleno("2A4FD6")}${relleno("FFF6D6")}${relleno("DFF3EA")}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${f.length}">` + f.map(([, n, l, r]) => `<xf numFmtId="${n}" fontId="${l}" fillId="${r}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${n || l === 1 ? "" : ' wrapText="1"'}/></xf>`).join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function hoja(h) {
+    const filas = h.filas.map((fila, i) => `<row r="${i + 1}">` + fila.map((c, j) => {
+      if (c === null || c === undefined || c === "") return "";
+      if (typeof c !== "object") c = { v: c };
+      const s = Math.max(0, ESTILOS.indexOf(c.s || "normal")), ref = col(j) + (i + 1);
+      if (c.f) {
+        const v = c.v, num = typeof v === "number" && isFinite(v);
+        return `<c r="${ref}" s="${s}"${num ? "" : ' t="str"'}><f>${x(c.f)}</f><v>${num ? v : x(typeof v === "string" ? v : "")}</v></c>`;
+      }
+      if (typeof c.v === "number") return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : "";
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    const cols = (h.anchos || []).map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("");
+    return `${CAB}<worksheet ${M}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${filas}</sheetData></worksheet>`;
+  }
+
+  const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const y of b) c = TABLA[(c ^ y) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+
+  function zip(archivos) {
+    const partes = [], centro = []; let pos = 0;
+    const cab = (firma, campos) => { // campos: [bytes, valor]
+      const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[0], 0)), v = new DataView(b.buffer);
+      v.setUint32(0, firma, true); let p = 4;
+      for (const [n, k] of campos) { n === 2 ? v.setUint16(p, k, true) : v.setUint32(p, k, true); p += n; }
+      return b;
+    };
+    for (const [nombre, texto] of archivos) {
+      const n = new TextEncoder().encode(nombre), d = new TextEncoder().encode(texto), c = crc(d);
+      const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 33], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]];
+      const local = cab(0x04034b50, comun);
+      centro.push(cab(0x02014b50, [[2, 20], ...comun, [2, 0], [2, 0], [2, 0], [4, 0], [4, pos]]), n);
+      partes.push(local, n, d); pos += local.length + n.length + d.length;
+    }
+    const largo = centro.reduce((s, b) => s + b.length, 0);
+    const fin = cab(0x06054b50, [[2, 0], [2, 0], [2, archivos.length], [2, archivos.length], [4, largo], [4, pos], [2, 0]]);
+    const todo = [...partes, ...centro, fin], r = new Uint8Array(pos + largo + fin.length); let p = 0;
+    for (const b of todo) { r.set(b, p); p += b.length; }
+    return r;
+  }
+
+  return (hojas, nombres, moneda) => {
+    const T = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    return zip([
+      ["[Content_Types].xml", `${CAB}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `${CAB}<workbook ${M} xmlns:r="${R}"><sheets>${hojas.map((h, i) => `<sheet name="${x(h.nombre)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames>${Object.entries(nombres).sort().map(([n, r]) => `<definedName name="${x(n)}">${x(r)}</definedName>`).join("")}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilos(moneda)],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hoja(h)]),
+    ]);
+  };
+})();
+
+/* Todas las cuentas del taller, sin tocar la página. Los porcentajes llegan como fracción (2 % = 0.02).
+   Cada resultado de aquí tiene su fórmula gemela en el Excel (resultado.js); tests/ comprueba que coinciden. */
+const ZONAS = ["z1", "z2", "z3"], CANALES = ["k1", "k2", "k3"];
+function calcular(d) {
+  const r = {};
+  r.margen = d.cuota * d.margen_pct;
+  r.vida = 1 / d.churn;
+  r.ltv = r.margen / (d.churn + d.descuento);
+  r.cac_venta = d.gasto_ventas / d.altas_mes;
+  r.cac = r.cac_venta + d.instalacion;
+  r.neto = r.ltv - r.cac;
+  r.razon = r.ltv / r.cac;
+  r.recupera = r.cac / r.margen;
+  r.se_van_antes = 1 - Math.pow(1 - d.churn, r.recupera);
+  r.pen_actual = d.clientes / d.casas;
+  r.pen_min = r.neto > 0 ? d.costo_casa / r.neto : Infinity;
+  for (const z of ZONAS) {
+    r[z + "_altas"] = d[z + "_puertos"] * d[z + "_conv"];
+    r[z + "_ltv"] = r.margen / (d[z + "_churn"] + d.descuento);
+    r[z + "_neto"] = r[z + "_ltv"] - r.cac;
+    r[z + "_valor"] = r[z + "_altas"] * r[z + "_neto"];
+  }
+  r.zonas_orden = [...ZONAS].sort((a, b) => r[b + "_valor"] - r[a + "_valor"]);
+  r.zona_mejor = r.zonas_orden[0];
+  r.zona_mas_altas = [...ZONAS].sort((a, b) => r[b + "_altas"] - r[a + "_altas"])[0];
+  r.tope = r.ltv - d.instalacion;
+  for (const k of CANALES) {
+    r[k + "_prom"] = d[k + "_gasto"] / d[k + "_altas"];
+    r[k + "_mas_gasto"] = d[k + "_gasto2"] - d[k + "_gasto"];
+    r[k + "_mas_altas"] = d[k + "_altas2"] - d[k + "_altas"];
+    r[k + "_ultima"] = r[k + "_mas_altas"] > 0 && r[k + "_mas_gasto"] >= 0 ? r[k + "_mas_gasto"] / r[k + "_mas_altas"] : Infinity;
+  }
+  r.canales_orden = [...CANALES].sort((a, b) => r[a + "_ultima"] === r[b + "_ultima"] ? 0 : r[a + "_ultima"] - r[b + "_ultima"]);
+  r.canal_mejor = r.canales_orden[0];
+  // El dinero extra va primero al canal cuya última alta cuesta menos, y nunca a uno que cueste más que el tope
+  let queda = d.extra; r.altas_extra = 0;
+  for (const k of r.canales_orden) {
+    const pone = r[k + "_ultima"] < r.tope ? Math.min(queda, Math.max(0, r[k + "_mas_gasto"])) : 0;
+    r[k + "_pone"] = pone; queda -= pone;
+    if (pone > 0) r.altas_extra += pone / r[k + "_ultima"];
+  }
+  r.sin_usar = queda;
+  r.costo_promo = d.promo_meses * d.cuota;
+  r.ltv_promo = r.margen / (d.promo_churn + d.descuento);
+  r.neto_promo = r.ltv_promo - r.cac - r.costo_promo;
+  r.extra_min = r.neto_promo > 0 && r.neto > 0 ? r.neto / r.neto_promo - 1 : Infinity;
+  r.extra_esperado = d.promo_altas / d.altas_mes - 1;
+  r.valor_sin = d.altas_mes * r.neto;
+  r.valor_con = d.promo_altas * r.neto_promo;
+  r.techo = d.altas_mes / d.churn;
+  r.techo_meta = d.altas_mes / d.churn_meta;
+  r.altas_equiv = r.techo_meta * d.churn - d.altas_mes;
+  r.mes_comision = Math.ceil(r.recupera - 1e-9);
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calcular, ZONAS, CANALES };
+
+/* Formatos y gráficas comunes. Cada función de G dibuja dentro de `el`. Textos siempre con textContent. */
+let MONEDA = "US$";
+const F = (() => {
+  const n = (x, d) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, "−");
+  const seguro = f => x => typeof x === "number" && isFinite(x) ? f(x) : "—";
+  const limpio = (x, d) => { // sin decimales si no hacen falta
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return n(r, Number.isInteger(r) ? 0 : d);
+  };
+  return {
+    dinero: seguro(x => (x < 0 ? "−" : "") + MONEDA + (Math.abs(x) >= 1000 ? n(Math.abs(x), 0) : limpio(Math.abs(x), 2))),
+    pct: seguro(x => limpio(x * 100, 1) + " %"),
+    num: seguro(x => limpio(x, Math.abs(x) < 100 ? 2 : 0)),
+    num1: seguro(x => limpio(x, 1)),
+    veces: seguro(x => limpio(x, 1) + " veces"),
+    meses: seguro(x => { const t = limpio(x, 1); return t + (t === "1" ? " mes" : " meses"); }),
+    texto: x => String(x ?? ""),
+  };
+})();
+
+const G = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const h = (tag, atr = {}, texto) => { const e = document.createElement(tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+  const s = (tag, atr = {}, texto) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+
+  function bonitos(a, b, n) { // marcas redondas de un eje
+    const bruto = (b - a) / n || 1, p = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= bruto);
+    const r = []; for (let v = Math.ceil(a / paso) * paso; v <= b + paso * 1e-6; v += paso) r.push(Math.abs(v) < paso * 1e-6 ? 0 : v); return r;
+  }
+  function leyenda(items, raya) {
+    const l = h("div", { class: "leyenda" });
+    for (const [t, c] of items) { const sp = h("span"); sp.append(h("i", { style: `background:${c}`, class: raya ? "raya" : "" }), t); l.append(sp); }
+    return l;
+  }
+  function tabla(cab, filas) {
+    const d = h("details", { class: "datos-grafica" }); d.append(h("summary", {}, "Ver los datos en una tabla"));
+    const c = h("div", { class: "tbl" }), t = h("table"), tr = h("tr");
+    cab.forEach(x => tr.append(h("th", {}, x))); const th = h("thead"); th.append(tr); const tb = h("tbody");
+    filas.forEach(f => { const r = h("tr"); f.forEach(x => r.append(h("td", {}, x))); tb.append(r); });
+    t.append(th, tb); c.append(t); d.append(c); return d;
+  }
+
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto}], cada} */
+  function lineas(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), izq = 66, der = 18, arr = 26, aba = 42;
+    const xs = o.series[0].puntos.map(p => p[0]), ys = o.series.flatMap(q => q.puntos.map(p => p[1])).concat((o.guias || []).map(g => g.y));
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1; y1 += (y1 - y0) * .08;
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = v => izq + (v - x0) / (x1 - x0 || 1) * (W - izq - der), Y = v => H - aba - (v - y0) / (y1 - y0) * (H - arr - aba);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: "0", "aria-label": o.aria });
+    for (const v of bonitos(y0, y1, 4)) g.append(s("line", { x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--line)" }), s("text", { x: izq - 8, y: Y(v) + 4, "text-anchor": "end" }, o.fy(v)));
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) g.append(s("text", { x: X(v), y: H - aba + 18, "text-anchor": "middle" }, String(v)));
+    g.append(s("text", { x: (izq + W - der) / 2, y: H - 6, "text-anchor": "middle" }, o.ejeX));
+    for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
+    for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
+      const derecha = X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+    }
+    const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
+    g.append(cruz); let i = -1;
+    const ver = k => {
+      i = Math.max(0, Math.min(xs.length - 1, k)); const px = X(xs[i]);
+      cruz.setAttribute("x1", px); cruz.setAttribute("x2", px); cruz.setAttribute("visibility", "visible");
+      globo.replaceChildren(h("span", {}, o.fx(xs[i])));
+      for (const q of o.series) { globo.append(h("b", {}, o.fy(q.puntos[i][1]))); if (o.series.length > 1) { const n = h("span"); n.append(h("i", { style: `display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:${q.color}` }), q.nombre); globo.append(n); } }
+      globo.hidden = false; globo.style.top = "8px";
+      const a = el.clientWidth / W, izqda = px * a > el.clientWidth / 2;
+      globo.style.left = izqda ? "auto" : px * a + 12 + "px"; globo.style.right = izqda ? el.clientWidth - px * a + 12 + "px" : "auto";
+    };
+    const fuera = () => { cruz.setAttribute("visibility", "hidden"); globo.hidden = true; };
+    g.addEventListener("pointermove", ev => { const r = g.getBoundingClientRect(), v = x0 + ((ev.clientX - r.left) / r.width * W - izq) / (W - izq - der) * (x1 - x0); let m = 0; xs.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(xs[m] - v)) m = k; }); ver(m); });
+    g.addEventListener("pointerleave", fuera); g.addEventListener("blur", fuera); g.addEventListener("focus", () => ver(i < 0 ? xs.length - 1 : i));
+    g.addEventListener("keydown", ev => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); ver(i + d); } });
+    if (o.series.length > 1) el.append(leyenda(o.series.map(q => [q.nombre, q.color]), true));
+    const paso = Math.max(1, Math.round(xs.length / 12));
+    el.append(g, globo, tabla([o.ejeX, ...o.series.map(q => q.nombre)], xs.map((x, k) => [String(x), ...o.series.map(q => o.fy(q.puntos[k][1]))]).filter((_, k) => k % paso === 0 || k === xs.length - 1)));
+  }
+
+  /* filas: [{nombre, valor, color, detalle}]; el detalle se ve siempre bajo la barra */
+  function barras(el, filas, f, vaciar = true) {
+    if (vaciar) el.replaceChildren();
+    const max = Math.max(...filas.map(b => isFinite(b.valor) ? Math.abs(b.valor) : 0), 1e-9), c = h("div", { class: "barras" });
+    for (const b of filas) {
+      const d = h("div", { class: "barra" }), v = h("div", { class: "via" });
+      v.append(h("i", { style: `width:${(isFinite(b.valor) ? Math.abs(b.valor) : 0) / max * 68}%;background:${b.color || "var(--s1)"}` }), h("b", {}, f(b.valor)));
+      d.append(h("span", {}, b.nombre), v); if (b.detalle) d.append(h("small", {}, b.detalle)); c.append(d);
+    }
+    el.append(c);
+  }
+  function dos(el, a, b) { // dos grupos de barras, cada uno con su escala
+    el.replaceChildren(); const c = h("div", { class: "dos" });
+    for (const q of [a, b]) { const d = h("div"); d.append(h("h4", {}, q.titulo)); barras(d, q.filas, q.f, false); c.append(d); }
+    el.append(c);
+  }
+  function partida(el, partes, f) { // un total repartido en trozos
+    el.replaceChildren(); const c = h("div", { class: "partida", role: "img", "aria-label": partes.map(p => p.nombre + ": " + f(p.valor)).join("; ") });
+    for (const p of partes) c.append(h("span", { style: `flex:${Math.max(p.valor, 0)} 1 0;background:${p.color}` }));
+    el.append(c, leyenda(partes.map(p => [p.nombre + ": " + f(p.valor), p.color])));
+  }
+  function casas(el, llenas, meta, textos) { // 100 casas: conectadas, las que faltan para la meta y el resto
+    el.replaceChildren(); const c = h("div", { class: "casas", role: "img", "aria-label": textos.aria });
+    for (let i = 0; i < 100; i++) {
+      const on = i < llenas, falta = !on && i < meta, g = s("svg", { viewBox: "0 0 20 20" });
+      g.append(s("path", { d: "M10 2 L19 10 H16 V18 H4 V10 H1 Z", "stroke-width": 1.5, fill: on ? "var(--s1)" : falta ? "var(--s2)" : "none", stroke: on ? "var(--s1)" : falta ? "var(--s2)" : "var(--line)" })); c.append(g);
+    }
+    el.append(c, leyenda(textos.leyenda));
+  }
+  return { lineas, barras, dos, partida, casas, h };
+})();
+
+/* Lo propio de este taller: gráficas, lecturas, pistas de error, plan, informe y Excel. */
+const RESULTADO = (() => {
+  const A = "var(--s1)", B = "var(--s2)", GRIS = "var(--muted)";
+  const rango = (n, f, paso = 1) => Array.from({ length: Math.floor(n / paso) + 1 }, (_, i) => [i * paso, f(i * paso)]);
+  const horizonte = (x, min, max) => Math.max(min, Math.min(max, Math.ceil(x / 12) * 12));
+  const lista = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+  const altasF = (F, x) => F.num(Math.round(x));
+
+  const graficas = {
+    margen: (el, d, r, F, G) => G.partida(el, [{ nombre: "Queda (margen)", valor: r.margen, color: A }, { nombre: "Costos de atenderlo", valor: d.cuota - r.margen, color: B }], F.dinero),
+    vida: (el, d, r, F, G) => {
+      const n = horizonte(r.vida * 2, 12, 240), q = x => 100 * Math.pow(1 - d.churn, x);
+      G.lineas(el, { aria: "Clientes que siguen, de cada 100, mes a mes", ejeX: "Meses desde el alta", fx: x => "Mes " + x, fy: y => F.num(Math.round(y)), series: [{ nombre: "Clientes que siguen", color: A, puntos: rango(n, q) }], hitos: [{ x: Math.round(r.vida), y: q(Math.round(r.vida)), texto: "Vida media: " + F.meses(r.vida) }] });
+    },
+    valor: (el, d, r, F, G) => {
+      const k = (1 - d.churn) / (1 + d.descuento), n = horizonte(3.5 / (d.churn + d.descuento), 12, 240), q = x => r.ltv * (1 - Math.pow(k, x));
+      G.lineas(el, { aria: "Valor acumulado de un cliente mes a mes", ejeX: "Meses desde el alta", fx: x => "Mes " + x, fy: F.dinero, series: [{ nombre: "Valor acumulado", color: A, puntos: rango(n, q) }], guias: [{ y: r.ltv, texto: "Valor del cliente: " + F.dinero(r.ltv) }] });
+    },
+    costo: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Valor del cliente", valor: r.ltv, color: A }, { nombre: "Menos la venta", valor: -r.cac_venta, color: B },
+      { nombre: "Menos la instalación", valor: -d.instalacion, color: B }, { nombre: "Valor neto por alta", valor: r.neto, color: r.neto >= 0 ? A : B }], F.dinero),
+    recuperacion: (el, d, r, F, G) => {
+      const n = horizonte(r.recupera * 2, 12, 240);
+      G.lineas(el, { aria: "Saldo de un cliente mes a mes", ejeX: "Meses desde el alta", fx: x => "Mes " + x, fy: F.dinero, series: [{ nombre: "Saldo", color: A, puntos: rango(n, x => x * r.margen - r.cac) }], hitos: [{ x: r.mes_comision, y: r.mes_comision * r.margen - r.cac, texto: "Recuperado: mes " + r.mes_comision }] });
+    },
+    penetracion: (el, d, r, F, G) => {
+      const hoy = Math.min(100, Math.round(r.pen_actual * 100)), meta = isFinite(r.pen_min) ? Math.min(100, Math.ceil(r.pen_min * 100 - 1e-9)) : 100, falta = Math.max(0, meta - hoy);
+      G.casas(el, hoy, meta, { aria: hoy + " casas conectadas de cada 100; el mínimo es " + F.pct(r.pen_min), leyenda: [["Conectadas hoy: " + hoy, A], [falta ? "Faltan para el mínimo: " + falta : "Mínimo: " + F.pct(r.pen_min) + ", ya cubierto", falta ? B : "var(--line)"]] });
+    },
+    zonas: (el, d, r, F, G) => {
+      const fila = c => ZONAS.map(z => ({ nombre: d[z + "_nombre"], valor: r[z + c], color: r[z + c] < 0 ? B : A }));
+      G.dos(el, { titulo: "Altas de la campaña", filas: fila("_altas"), f: x => altasF(F, x) }, { titulo: "Valor de la zona", filas: fila("_valor"), f: F.dinero });
+    },
+    canales: (el, d, r, F, G) => {
+      const fila = (c, tope) => CANALES.map(k => ({ nombre: d[k + "_nombre"], valor: r[k + c], color: tope && !(r[k + c] < r.tope) ? B : A, detalle: tope && !(r[k + c] < r.tope) ? "No conviene: pasa de " + F.dinero(r.tope) : "" }));
+      G.dos(el, { titulo: "Promedio de hoy, por alta", filas: fila("_prom"), f: F.dinero }, { titulo: "Cada alta adicional", filas: fila("_ultima", true), f: x => isFinite(x) ? F.dinero(x) : "sin altas nuevas" });
+    },
+    promocion: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Sin promoción", valor: r.valor_sin, color: A, detalle: F.num(d.altas_mes) + " altas × " + F.dinero(r.neto) },
+      { nombre: "Con promoción", valor: r.valor_con, color: B, detalle: F.num(d.promo_altas) + " altas × " + F.dinero(r.neto_promo) }], F.dinero),
+    techo: (el, d, r, F, G) => {
+      const q = c => x => d.altas_mes / c + (d.clientes - d.altas_mes / c) * Math.pow(1 - c, x);
+      const max = Math.max(r.techo, r.techo_meta, d.clientes), guias = d.casas <= max * 1.3 ? [{ y: d.casas, texto: "Casas pasadas: " + F.num(d.casas) }] : [];
+      G.lineas(el, { aria: "Clientes en los próximos 120 meses con dos niveles de churn", ejeX: "Meses desde hoy", fx: x => "Mes " + x, fy: y => F.num(Math.round(y)), series: [
+        { nombre: "Con el churn de hoy (" + F.pct(d.churn) + ")", color: A, puntos: rango(120, q(d.churn), 2) }, { nombre: "Con el de la meta (" + F.pct(d.churn_meta) + ")", color: B, puntos: rango(120, q(d.churn_meta), 2) }], guias });
+    },
+  };
+
+  const lecturas = {
+    margen: (d, r, F) => `Cada cliente deja ${F.dinero(r.margen)} al mes. Los otros ${F.dinero(d.cuota - r.margen)} se van en atenderlo.`,
+    vida: (d, r, F) => `Un cliente se queda ${F.meses(r.vida)} en promedio, cerca de ${F.num1(r.vida / 12)} años. Es un promedio: al llegar a ese mes todavía siguen unos ${F.num(Math.round(100 * Math.pow(1 - d.churn, r.vida)))} de cada 100.`,
+    valor: (d, r, F) => `Un cliente nuevo vale ${F.dinero(r.ltv)} en dinero de hoy. La curva sube rápido al principio y luego se aplana: los primeros meses pesan más que los lejanos.`,
+    costo: (d, r, F) => r.neto <= 0 ? `Cada alta pierde ${F.dinero(-r.neto)}. Vender más empeora las cosas: antes hay que bajar el costo de captar o subir el valor del cliente.`
+      : `Ganas ${F.dinero(r.neto)} con cada alta. El cliente vale ${F.veces(r.razon)} lo que cuesta captarlo. ` + (r.razon < 3 ? "Como regla del mercado se busca que sean 3 o más: hay poco espacio para errores." : "Como regla del mercado se busca que sean 3 o más: lo cumples."),
+    recuperacion: (d, r, F) => `Recuperas el gasto en ${F.meses(r.recupera)}. Con tu churn, cerca del ${F.pct(r.se_van_antes)} de los clientes se va antes, y con ellos pierdes dinero.`,
+    penetracion: (d, r, F) => r.neto <= 0 ? "Cada alta pierde dinero, así que ninguna penetración paga la red. Corrige primero el paso 4."
+      : r.pen_min > 1 ? `Harían falta más clientes que casas (${F.pct(r.pen_min)}). Con estos números la red no se paga sola.`
+      : `Necesitas conectar el ${F.pct(r.pen_min)} de las casas para pagar la red y hoy tienes el ${F.pct(r.pen_actual)}. ` + (r.pen_actual > 1 ? "Ojo: hay más clientes que casas pasadas; revisa esos datos." : r.pen_actual >= r.pen_min ? "La red que tienes ya se paga." : `Te faltan unos ${F.num(Math.ceil((r.pen_min - r.pen_actual) * d.casas))} clientes.`),
+    zonas: (d, r, F) => {
+      const m = r.zona_mejor, a = r.zona_mas_altas, n = z => d[z + "_nombre"];
+      if (r[m + "_valor"] <= 0) return "Ninguna zona gana dinero con estos datos. No conviene hacer campaña todavía.";
+      return m === a ? `${n(m)} gana en altas y también en valor: ${F.dinero(r[m + "_valor"])}. Es la primera.`
+        : `${n(a)} trae más altas (${altasF(F, r[a + "_altas"])}), pero ${n(m)} vale más: ${F.dinero(r[m + "_valor"])} contra ${F.dinero(r[a + "_valor"])}. Si pagas la comisión solo por alta, el equipo irá a ${n(a)}.`;
+    },
+    canales: (d, r, F) => {
+      const con = r.canales_orden.filter(k => r[k + "_pone"] > 0), no = CANALES.filter(k => !(r[k + "_ultima"] < r.tope));
+      const suma = CANALES.reduce((s, k) => s + d[k + "_gasto"], 0);
+      return (con.length ? `Reparte los ${F.dinero(d.extra)} así: ${lista(con.map(k => F.dinero(r[k + "_pone"]) + " a " + d[k + "_nombre"]))}. Deberías lograr unas ${altasF(F, r.altas_extra)} altas más. ` : "No hay dónde poner más dinero con ganancia. ")
+        + (no.length ? `Sin dinero nuevo: ${lista(no.map(k => d[k + "_nombre"]))}. ` : "") + (con.length && r.sin_usar > 0.5 ? `Sobran ${F.dinero(r.sin_usar)}: no los gastes por gastar. ` : "")
+        + (Math.abs(suma - d.gasto_ventas) > d.gasto_ventas * .02 ? `Aviso: tus canales suman ${F.dinero(suma)} y en el paso 4 pusiste ${F.dinero(d.gasto_ventas)}.` : "");
+    },
+    promocion: (d, r, F) => !isFinite(r.extra_min) ? "Cada alta con esta promoción pierde dinero. No la lances así."
+      : `Para empatar, las altas deben subir ${F.pct(r.extra_min)}; esperas ${F.pct(r.extra_esperado)}. ` + (r.valor_con > r.valor_sin ? `La promoción conviene: suma ${F.dinero(r.valor_con - r.valor_sin)}.` : r.valor_con === r.valor_sin ? "La promoción empata." : `La promoción pierde ${F.dinero(r.valor_sin - r.valor_con)}, aunque vendas más.`),
+    techo: (d, r, F) => `Con el churn de hoy, tu techo son ${F.num(Math.round(r.techo))} clientes. ` + (d.churn_meta < d.churn ? `Con la meta sube a ${F.num(Math.round(r.techo_meta))}: lo mismo que vender ${altasF(F, r.altas_equiv)} altas más cada mes. ` : "Tu meta no baja el churn de hoy, así que el techo no sube. ")
+      + (d.clientes > r.techo ? "Hoy estás por encima de ese techo: si nada cambia, vas a perder clientes. " : "") + (Math.max(r.techo, r.techo_meta) > d.casas ? `Pero solo tienes ${F.num(d.casas)} casas pasadas: antes te frena la red.` : ""),
+  };
+
+  const errores = {
+    "margen-1": (v, d, r, c) => c(v, d.cuota - r.margen) ? "Eso es lo que se va en costos. Buscamos lo que queda." : "",
+    "vida-1": (v, d, r, c) => c(v, 1 / (d.churn * 100)) ? "Dividiste entre el porcentaje como número entero. Pásalo primero: 2 % es 0,02." : "",
+    "valor-1": (v, d, r, c) => c(v, r.margen / d.churn) && d.descuento > 0 ? "Ese es el valor sin descuento. Suma el descuento al churn antes de dividir." : c(v, r.ltv / 100) ? "Dividiste entre el porcentaje como número entero. 3 % es 0,03." : "",
+    "costo-1": (v, d, r, c) => c(v, r.cac_venta) ? "Esa es solo la venta. Falta sumar la instalación." : "",
+    "costo-2": (v, d, r, c) => c(v, r.razon) ? "Eso es cuántas veces cabe el costo en el valor. Aquí hay que restar." : "",
+    "recuperacion-1": (v, d, r, c) => c(v, 1 / r.recupera) ? "Está al revés: divide el costo entre el margen." : c(v, r.cac / d.cuota) ? "Usaste la cuota completa. Solo el margen paga lo que gastaste." : "",
+    "penetracion-1": (v, d, r, c) => c(v, 1 / r.pen_min) ? "Está al revés: divide el costo por casa entre el valor neto." : c(v, d.costo_casa / r.ltv * 100) ? "Usaste el valor del cliente. Antes hay que restarle el costo de captar." : "",
+    "zonas-1": (v, d, r, c) => c(v, r.z1_altas) ? "Esas son las altas. Multiplícalas por el valor neto de cada una." : c(v, r.z1_altas * r.z1_ltv) ? "Falta restar el costo de captar a cada alta." : "",
+    "canales-1": (v, d, r, c) => c(v, d.k1_gasto2 / d.k1_altas2) || c(v, r.k1_prom) ? "Ese es un promedio. Mira solo lo que se agrega: gasto adicional entre altas adicionales." : "",
+    "promocion-1": (v, d, r, c) => c(v, r.ltv_promo - r.cac) ? "Falta restar los meses gratis." : c(v, r.neto - r.costo_promo) ? "Usaste el churn normal. Quien entra con promoción tiene su propio churn." : "",
+    "promocion-2": (v, d, r, c) => c(v, (r.extra_min + 1) * 100) || c(v, r.extra_min + 1) ? "Falta restar 1: queremos solo lo que aumenta." : c(v, r.costo_promo / r.neto * 100) ? "Compara contra el valor neto con promoción, no contra el normal." : "",
+    "techo-1": (v, d, r, c) => c(v, d.altas_mes * d.churn) ? "Multiplicaste. Hay que dividir las altas entre el churn." : "",
+    "techo-2": (v, d, r, c) => c(v, r.techo_meta * d.churn) ? "Esas son las altas totales. Resta las que ya haces." : c(v, r.techo_meta - r.techo) ? "Eso son clientes. La pregunta es por altas al mes." : "",
+  };
+  const elecciones = {
+    "zonas-2": (o, d, r, F) => o === r.zona_mejor ? `Correcto: ${d[o + "_nombre"]} es la que más vale, ${F.dinero(r[o + "_valor"])}.`
+      : o === r.zona_mas_altas ? `${d[o + "_nombre"]} trae más altas, pero sus clientes se van antes. Compara el valor, no las altas.` : `${d[o + "_nombre"]} vale menos que otra. Haz la cuenta de las tres.`,
+    "canales-2": (o, d, r, F) => o === r.canal_mejor ? `Correcto: en ${d[o + "_nombre"]} cada alta adicional cuesta ${F.dinero(r[o + "_ultima"])}, la más barata.` : `En ${d[o + "_nombre"]} cada alta adicional cuesta más que en otro canal. Calcula las tres.`,
+  };
+
+  const filas = {
+    margen: (d, r, F) => [["Cuota mensual promedio", F.dinero(d.cuota)], ["Parte que queda", F.pct(d.margen_pct)], ["Margen mensual", F.dinero(r.margen)]],
+    vida: (d, r, F) => [["Churn mensual", F.pct(d.churn)], ["Vida media", F.meses(r.vida)]],
+    valor: (d, r, F) => [["Descuento mensual", F.pct(d.descuento)], ["Valor del cliente (LTV)", F.dinero(r.ltv)]],
+    costo: (d, r, F) => [["Gasto de ventas del mes", F.dinero(d.gasto_ventas)], ["Altas del mes", F.num(d.altas_mes)], ["Instalación", F.dinero(d.instalacion)], ["Costo de captar (CAC)", F.dinero(r.cac)], ["Valor neto por alta", F.dinero(r.neto)]],
+    recuperacion: (d, r, F) => [["Meses para recuperar", F.meses(r.recupera)]],
+    penetracion: (d, r, F) => [["Costo por casa pasada", F.dinero(d.costo_casa)], ["Penetración mínima", isFinite(r.pen_min) ? F.pct(r.pen_min) : "No se alcanza"], ["Penetración de hoy", F.pct(r.pen_actual)]],
+    zonas: (d, r, F) => r.zonas_orden.map(z => [`${d[z + "_nombre"]}: ${F.num1(r[z + "_altas"])} altas × ${F.dinero(r[z + "_neto"])}`, F.dinero(r[z + "_valor"])]),
+    canales: (d, r, F) => r.canales_orden.map(k => [`${d[k + "_nombre"]}: costo de cada alta adicional`, isFinite(r[k + "_ultima"]) ? F.dinero(r[k + "_ultima"]) : "Sin altas nuevas"]),
+    promocion: (d, r, F) => [["Valor neto por alta con promoción", F.dinero(r.neto_promo)], ["Aumento de altas para empatar", isFinite(r.extra_min) ? F.pct(r.extra_min) : "No empata"], ["Aumento esperado", F.pct(r.extra_esperado)], ["Valor total sin promoción", F.dinero(r.valor_sin)], ["Valor total con promoción", F.dinero(r.valor_con)]],
+    techo: (d, r, F) => [["Techo con el churn de hoy", F.num(Math.round(r.techo))], ["Techo con la meta de " + F.pct(d.churn_meta), F.num(Math.round(r.techo_meta))]],
+  };
+
+  const kpis = (d, r, F) => [["Valor de un cliente", F.dinero(r.ltv)], ["Costo de captarlo", F.dinero(r.cac)], ["Valor neto por alta", F.dinero(r.neto)], ["Recuperas en", F.meses(r.recupera)], ["Penetración mínima", isFinite(r.pen_min) ? F.pct(r.pen_min) : "No se alcanza"], ["Techo de clientes", F.num(Math.round(r.techo))]];
+
+  function plan(d, r, F) {
+    const n = z => d[z + "_nombre"], buenas = r.zonas_orden.filter(z => r[z + "_valor"] > 0), malas = r.zonas_orden.filter(z => r[z + "_valor"] <= 0);
+    return [
+      r.neto > 0 ? `Paga hasta ${F.dinero(Math.max(0, r.tope))} por vender una alta; más que eso es pérdida. Hoy pagas ${F.dinero(r.cac_venta)}.` : `Frena la captación: cada alta pierde ${F.dinero(-r.neto)}. Primero baja el costo de captar o el churn.`,
+      buenas.length ? `Vende en este orden: ${lista(buenas.map(n))}.` + (malas.length ? ` Deja fuera por ahora: ${lista(malas.map(n))}.` : "") : "No hagas campaña en estas zonas: ninguna gana dinero con los datos actuales.",
+      lecturas.canales(d, r, F).trim(),
+      lecturas.promocion(d, r, F),
+      `Paga una parte de la comisión cuando el cliente cumpla ${r.mes_comision === 1 ? "su primer mes" : r.mes_comision + " meses"}: ahí recuperas lo que costó.`,
+      (d.churn_meta < d.churn ? `Baja el churn de ${F.pct(d.churn)} a ${F.pct(d.churn_meta)}: vale lo mismo que ${altasF(F, r.altas_equiv)} altas más cada mes.` : "Ponte una meta de churn más baja que la de hoy: es la forma más barata de crecer.")
+        + (r.neto > 0 && r.pen_min <= 1 ? ` Construye zonas nuevas solo donde esperes pasar del ${F.pct(r.pen_min)} de penetración.` : " No construyas zonas nuevas hasta corregir los números."),
+    ];
+  }
+
+  function excel(d, r, F, T, E) {
+    const nombres = {}, q = s => "'" + s + "'!";
+    const H1 = "Datos", H2 = "Cálculos", H3 = "Zonas", H4 = "Canales";
+    const datos = [[{ v: T.titulo, s: "titulo" }], [{ v: "Cambia las celdas amarillas. Lo demás se recalcula solo.", s: "nota" }], [], ["Dato", "Valor"].map(v => ({ v, s: "cabeza" }))];
+    const dato = (t, k, s) => { datos.push([t, { v: d[k], s }]); nombres[k] = q(H1) + "$B$" + datos.length; };
+    [["Cuota mensual promedio", "cuota", "in_dinero"], ["Parte de la cuota que queda", "margen_pct", "in_pct"], ["Churn mensual", "churn", "in_pct"], ["Tasa de descuento mensual", "descuento", "in_pct"], ["Gasto de ventas del mes", "gasto_ventas", "in_dinero"], ["Altas del mes", "altas_mes", "in_num"], ["Costo de instalar a un cliente", "instalacion", "in_dinero"], ["Costo por casa pasada", "costo_casa", "in_dinero"], ["Casas pasadas", "casas", "in_num"], ["Clientes activos", "clientes", "in_num"], ["Presupuesto adicional de ventas", "extra", "in_dinero"], ["Promoción: meses gratis", "promo_meses", "in_num"], ["Promoción: churn de quienes entran", "promo_churn", "in_pct"], ["Promoción: altas que esperas", "promo_altas", "in_num"], ["Churn al que quieres llegar", "churn_meta", "in_pct"]].forEach(a => dato(...a));
+
+    const calc = [[{ v: "Los cálculos, paso a paso", s: "titulo" }], [], ["Paso", "Resultado", "Valor", "Cómo se calcula"].map(v => ({ v, s: "cabeza" }))];
+    const cuenta = (p, t, n, f, v, s, como) => { calc.push([p, t, { f, v: isFinite(v) ? v : "No se alcanza", s: "res_" + s }, { v: como, s: "nota" }]); nombres[n] = q(H2) + "$C$" + calc.length; };
+    cuenta(1, "Margen mensual", "margen_mes", "cuota*margen_pct", r.margen, "dinero", "Cuota × parte que queda");
+    cuenta(2, "Vida media (meses)", "vida_media", "1/churn", r.vida, "num1", "1 entre el churn");
+    cuenta(3, "Valor del cliente (LTV)", "valor_cliente", "margen_mes/(churn+descuento)", r.ltv, "dinero", "Margen entre (churn + descuento)");
+    cuenta(4, "Costo de venta por alta", "costo_venta", "gasto_ventas/altas_mes", r.cac_venta, "dinero", "Gasto de ventas entre altas");
+    cuenta(4, "Costo de captar (CAC)", "costo_captar", "costo_venta+instalacion", r.cac, "dinero", "Venta + instalación");
+    cuenta(4, "Valor neto por alta", "valor_neto", "valor_cliente-costo_captar", r.neto, "dinero", "Valor del cliente − costo de captar");
+    cuenta(5, "Meses para recuperar", "meses_recuperar", "costo_captar/margen_mes", r.recupera, "num1", "Costo de captar entre margen");
+    cuenta(6, "Penetración mínima", "penetracion_minima", 'IF(valor_neto>0,costo_casa/valor_neto,"No se alcanza")', r.pen_min, "pct", "Costo por casa pasada entre valor neto");
+    cuenta(6, "Penetración de hoy", "penetracion_hoy", "clientes/casas", r.pen_actual, "pct", "Clientes entre casas pasadas");
+    cuenta(8, "Máximo que puede costar vender una alta", "tope_venta", "valor_cliente-instalacion", r.tope, "dinero", "Valor del cliente − instalación");
+    cuenta(9, "Valor neto por alta con promoción", "neto_con_promo", "margen_mes/(promo_churn+descuento)-costo_captar-promo_meses*cuota", r.neto_promo, "dinero", "LTV con el nuevo churn − CAC − meses gratis");
+    cuenta(9, "Aumento de altas para empatar", "aumento_empate", 'IF(AND(neto_con_promo>0,valor_neto>0),valor_neto/neto_con_promo-1,"No se alcanza")', r.extra_min, "pct", "Valor neto sin promoción entre valor neto con promoción, menos 1");
+    cuenta(9, "Aumento de altas que esperas", "aumento_esperado", "promo_altas/altas_mes-1", r.extra_esperado, "pct", "Altas con promoción entre altas de hoy, menos 1");
+    cuenta(9, "Ganancia o pérdida de la promoción", "saldo_promo", "promo_altas*neto_con_promo-altas_mes*valor_neto", r.valor_con - r.valor_sin, "dinero", "Valor total con promoción − sin promoción");
+    cuenta(10, "Techo de clientes", "techo_hoy", "altas_mes/churn", r.techo, "num", "Altas al mes entre churn");
+    cuenta(10, "Techo con la meta de churn", "techo_meta", "altas_mes/churn_meta", r.techo_meta, "num", "Altas al mes entre churn de la meta");
+    cuenta(10, "Altas al mes que equivalen a esa meta", "altas_equivalentes", "techo_meta*churn-altas_mes", r.altas_equiv, "num", "Techo de la meta × churn de hoy − altas de hoy");
+
+    const zonas = [[{ v: "Zonas: dónde vender primero", s: "titulo" }], [], ["Zona", "Puertos libres", "Conversión", "Churn mensual", "Altas", "Valor neto por alta", "Valor de la zona"].map(v => ({ v, s: "cabeza" }))];
+    ZONAS.forEach(z => { const i = zonas.length + 1; zonas.push([{ v: d[z + "_nombre"], s: "in_texto" }, { v: d[z + "_puertos"], s: "in_num" }, { v: d[z + "_conv"], s: "in_pct" }, { v: d[z + "_churn"], s: "in_pct" }, { f: `B${i}*C${i}`, v: r[z + "_altas"], s: "num1" }, { f: `margen_mes/(D${i}+descuento)-costo_captar`, v: r[z + "_neto"], s: "dinero" }, { f: `E${i}*F${i}`, v: r[z + "_valor"], s: "res_dinero" }]); });
+    const canales = [[{ v: "Canales: dónde poner el dinero nuevo", s: "titulo" }], [], ["Canal", "Gasto hoy", "Altas hoy", "Gasto si sube", "Altas si sube", "Costo promedio de hoy", "Costo de cada alta adicional", "¿Conviene?"].map(v => ({ v, s: "cabeza" }))];
+    CANALES.forEach(k => { const i = canales.length + 1; canales.push([{ v: d[k + "_nombre"], s: "in_texto" }, { v: d[k + "_gasto"], s: "in_dinero" }, { v: d[k + "_altas"], s: "in_num" }, { v: d[k + "_gasto2"], s: "in_dinero" }, { v: d[k + "_altas2"], s: "in_num" }, { f: `B${i}/C${i}`, v: r[k + "_prom"], s: "dinero" }, { f: `IF(AND(E${i}>C${i},D${i}>=B${i}),(D${i}-B${i})/(E${i}-C${i}),"Sin altas nuevas")`, v: isFinite(r[k + "_ultima"]) ? r[k + "_ultima"] : "Sin altas nuevas", s: "res_dinero" }, { f: `IF(ISNUMBER(G${i}),IF(G${i}<tope_venta,"Sí","No"),"No")`, v: r[k + "_ultima"] < r.tope ? "Sí" : "No", s: "texto" }]); });
+
+    const fin = [[{ v: "Tu plan y tus decisiones", s: "titulo" }], [{ v: "Este texto es una foto del momento en que lo descargaste: no cambia con las fórmulas.", s: "nota" }], [], [{ v: "El plan", s: "cabeza" }, { v: "", s: "cabeza" }]];
+    plan(d, r, F).forEach((t, i) => fin.push([i + 1, { v: t, s: "texto" }]));
+    fin.push([], [{ v: "Paso", s: "cabeza" }, { v: "Tu decisión", s: "cabeza" }]);
+    T.pasos.forEach((p, i) => fin.push([{ v: (i + 1) + ". " + p.corto, s: "texto" }, { v: E.notas[p.id] || "(sin anotar)", s: "texto" }]));
+    fin.push([], [null, { v: RESULTADO.aviso, s: "nota" }]);
+    return { nombres, hojas: [{ nombre: H1, anchos: [42, 18], filas: datos }, { nombre: H2, anchos: [8, 42, 20, 62], filas: calc }, { nombre: H3, anchos: [24, 16, 14, 16, 12, 22, 20], filas: zonas }, { nombre: H4, anchos: [24, 14, 12, 16, 14, 24, 28, 14], filas: canales }, { nombre: "Plan", anchos: [24, 100], filas: fin }] };
+  }
+  return { graficas, lecturas, errores, elecciones, filas, kpis, plan, excel, aviso: "Son estimaciones con promedios. Compruébalas con tus datos reales antes de comprometer dinero." };
+})();
+if (typeof module !== "undefined") module.exports = { RESULTADO };
+
+const TALLER={"slug": "captacion-ftth", "titulo": "Los números para captar clientes de fibra", "datos": {"cuota": {"v": 25, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "margen_pct": {"v": 60, "tipo": "pct", "min": 1, "max": 100, "entero": false}, "churn": {"v": 2, "tipo": "pct", "min": 0.05, "max": 60, "entero": false}, "descuento": {"v": 1, "tipo": "pct", "min": 0, "max": 20, "entero": false}, "gasto_ventas": {"v": 12000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "altas_mes": {"v": 300, "tipo": "num", "min": 1, "max": 10000000, "entero": false}, "instalacion": {"v": 80, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "costo_casa": {"v": 100, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "casas": {"v": 30000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "clientes": {"v": 9000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "z1_nombre": {"v": "Zona A", "tipo": "texto", "min": null, "max": null, "entero": false}, "z1_puertos": {"v": 200, "tipo": "num", "min": 0, "max": 10000000, "entero": false}, "z1_conv": {"v": 10, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "z1_churn": {"v": 2, "tipo": "pct", "min": 0.05, "max": 60, "entero": false}, "z2_nombre": {"v": "Zona B", "tipo": "texto", "min": null, "max": null, "entero": false}, "z2_puertos": {"v": 300, "tipo": "num", "min": 0, "max": 10000000, "entero": false}, "z2_conv": {"v": 12, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "z2_churn": {"v": 5, "tipo": "pct", "min": 0.05, "max": 60, "entero": false}, "z3_nombre": {"v": "Zona C", "tipo": "texto", "min": null, "max": null, "entero": false}, "z3_puertos": {"v": 150, "tipo": "num", "min": 0, "max": 10000000, "entero": false}, "z3_conv": {"v": 8, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "z3_churn": {"v": 1.5, "tipo": "pct", "min": 0.05, "max": 60, "entero": false}, "extra": {"v": 5000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "k1_nombre": {"v": "Puerta a puerta", "tipo": "texto", "min": null, "max": null, "entero": false}, "k1_gasto": {"v": 4000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "k1_altas": {"v": 100, "tipo": "num", "min": 1, "max": 10000000, "entero": false}, "k1_gasto2": {"v": 8000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "k1_altas2": {"v": 140, "tipo": "num", "min": 1, "max": 10000000, "entero": false}, "k2_nombre": {"v": "Redes sociales", "tipo": "texto", "min": null, "max": null, "entero": false}, "k2_gasto": {"v": 6000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "k2_altas": {"v": 130, "tipo": "num", "min": 1, "max": 10000000, "entero": false}, "k2_gasto2": {"v": 8000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "k2_altas2": {"v": 134, "tipo": "num", "min": 1, "max": 10000000, "entero": false}, "k3_nombre": {"v": "Referidos", "tipo": "texto", "min": null, "max": null, "entero": false}, "k3_gasto": {"v": 2000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "k3_altas": {"v": 70, "tipo": "num", "min": 1, "max": 10000000, "entero": false}, "k3_gasto2": {"v": 3000, "tipo": "dinero", "min": 0, "max": 1000000000, "entero": false}, "k3_altas2": {"v": 95, "tipo": "num", "min": 1, "max": 10000000, "entero": false}, "promo_meses": {"v": 1, "tipo": "num", "min": 0, "max": 24, "entero": false}, "promo_churn": {"v": 2.2, "tipo": "pct", "min": 0.05, "max": 60, "entero": false}, "promo_altas": {"v": 330, "tipo": "num", "min": 0, "max": 10000000, "entero": false}, "churn_meta": {"v": 1.5, "tipo": "pct", "min": 0.05, "max": 60, "entero": false}}, "pasos": [{"id": "margen", "titulo": "Lo que deja un cliente cada mes", "corto": "Margen mensual", "pregunta": "De la cuota que paga, ¿cuánto te queda?", "formula": "Margen mensual = cuota mensual × parte que queda", "resultado": 1, "decision": "¿Qué costo por cliente podrías bajar sin que el cliente lo note?", "ejercicios": [{"tipo": null, "respuesta": "margen", "formato": "dinero", "sin_solucion": null}]}, {"id": "vida", "titulo": "Cuánto tiempo se queda un cliente", "corto": "Vida del cliente", "pregunta": "Si cada mes se va una parte, ¿cuánto dura uno en promedio?", "formula": "Vida media = 1 entre el churn mensual", "resultado": 1, "decision": "¿Por qué se van tus clientes? Anota las dos razones que más se repiten.", "ejercicios": [{"tipo": null, "respuesta": "vida", "formato": "meses", "sin_solucion": null}]}, {"id": "valor", "titulo": "Lo que vale un cliente en toda su vida", "corto": "Valor del cliente", "pregunta": "Si hoy entra un cliente, ¿cuánto dinero trae en total?", "formula": "Valor del cliente = margen mensual entre (churn + descuento)", "resultado": 1, "decision": "¿Qué subiría más este valor en tu empresa: cobrar más, gastar menos o retener mejor?", "ejercicios": [{"tipo": null, "respuesta": "ltv", "formato": "dinero", "sin_solucion": null}]}, {"id": "costo", "titulo": "Lo que cuesta conseguir un cliente", "corto": "Costo de captarlo", "pregunta": "Entre vender e instalar, ¿cuánto pagas por cada alta?", "formula": "Costo de captar = gasto de ventas entre altas + instalación", "resultado": 1, "decision": "¿Qué parte del costo de captar vas a atacar primero: la venta o la instalación?", "ejercicios": [{"tipo": null, "respuesta": "cac", "formato": "dinero", "sin_solucion": null}, {"tipo": null, "respuesta": "neto", "formato": "dinero", "sin_solucion": null}]}, {"id": "recuperacion", "titulo": "Cuándo recuperas lo que gastaste", "corto": "Recuperar el gasto", "pregunta": "¿En qué mes deja de costarte un cliente nuevo?", "formula": "Meses para recuperar = costo de captar entre margen mensual", "resultado": 1, "decision": "¿Qué parte de la comisión pagarías solo cuando el cliente pase ese mes?", "ejercicios": [{"tipo": null, "respuesta": "recupera", "formato": "meses", "sin_solucion": null}]}, {"id": "penetracion", "titulo": "Cuántas casas tienes que conectar", "corto": "Penetración mínima", "pregunta": "Si pasas fibra frente a 100 casas, ¿cuántas deben contratar?", "formula": "Penetración mínima = costo por casa pasada entre valor neto por alta", "resultado": 1, "decision": "¿Construir una zona nueva o llenar las que ya tienes? Escribe por qué.", "ejercicios": [{"tipo": null, "respuesta": "pen_min", "formato": "pct", "sin_solucion": "Con tus datos, cada alta pierde dinero: no hay penetración que pague la red. Vuelve al paso 4 y baja el costo de captar o sube el valor del cliente."}]}, {"id": "zonas", "titulo": "En qué zona vender primero", "corto": "Zonas", "pregunta": "Con un solo equipo de ventas, ¿a dónde lo mandas mañana?", "formula": "Valor de la zona = puertos libres × conversión × valor neto por alta en esa zona", "resultado": 1, "decision": "¿Qué harías en la zona de peor churn antes de vender más ahí?", "ejercicios": [{"tipo": null, "respuesta": "z1_valor", "formato": "dinero", "sin_solucion": null}, {"tipo": "eleccion", "respuesta": "zona_mejor", "formato": null, "sin_solucion": null}]}, {"id": "canales", "titulo": "Cuánto gastar en cada canal", "corto": "Canales", "pregunta": "Si te dan más presupuesto, ¿dónde lo pones?", "formula": "Costo de cada alta adicional = gasto adicional entre altas adicionales", "resultado": 1, "decision": "¿A qué canal le quitarías dinero este mes?", "ejercicios": [{"tipo": null, "respuesta": "k1_ultima", "formato": "dinero", "sin_solucion": "Con tus datos, gastar más en este canal no trae altas nuevas. Revisa las columnas «si sube»."}, {"tipo": "eleccion", "respuesta": "canal_mejor", "formato": null, "sin_solucion": null}]}, {"id": "promocion", "titulo": "Si una promoción conviene", "corto": "Promoción", "pregunta": "¿Cuántas altas más tiene que traer para no perder dinero?", "formula": "Altas adicionales para empatar = valor neto sin promoción entre valor neto con promoción, menos 1", "resultado": 2, "decision": "¿Lanzas la promoción, la cambias o la descartas? ¿Qué condición le pondrías?", "ejercicios": [{"tipo": null, "respuesta": "neto_promo", "formato": "dinero", "sin_solucion": null}, {"tipo": null, "respuesta": "extra_min", "formato": "pct", "sin_solucion": "Con tus datos, cada alta con esta promoción pierde dinero: no hay aumento de ventas que la salve."}]}, {"id": "techo", "titulo": "Hasta dónde puedes crecer", "corto": "Techo de crecimiento", "pregunta": "Si vendes siempre lo mismo, ¿por qué un día dejas de crecer?", "formula": "Techo de clientes = altas al mes entre churn mensual", "resultado": 1, "decision": "¿Qué harías en los próximos 90 días para bajar el churn?", "ejercicios": [{"tipo": null, "respuesta": "techo", "formato": "num", "sin_solucion": null}, {"tipo": null, "respuesta": "altas_equiv", "formato": "num", "sin_solucion": null}]}]};
+/* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
+(() => {
+  const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
+  let E = inicial(), D = {}, R = {};
+
+  /* ---------- Estado ---------- */
+  function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
+    const e = inicial(); if (!o || typeof o !== "object") return e;
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const p of TALLER.pasos) {
+      p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
+      const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
+    }
+    if (typeof o.moneda === "string" && o.moneda.trim()) e.moneda = o.moneda.trim().slice(0, 5);
+    return e;
+  }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
+  function error(k, v) {
+    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
+    if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
+    if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
+    if (c.entero && !Number.isInteger(Number(v))) return "Usa un número entero.";
+    return "";
+  }
+
+  /* ---------- Pintar ---------- */
+  const hecho = p => p.ejercicios.every((_, i) => E.hechos[p.id + "-" + (i + 1)]);
+  const valor = k => k in R ? R[k] : D[k];
+  function calcularTodo() {
+    MONEDA = E.moneda; D = {};
+    for (const k in TALLER.datos) D[k] = TALLER.datos[k].tipo === "pct" ? E.datos[k] / 100 : E.datos[k];
+    R = calcular(D);
+  }
+  function pintar() {
+    calcularTodo();
+    $$("[data-v]").forEach(e => { const t = F[e.dataset.f](valor(e.dataset.v)); if (e.textContent !== t) e.textContent = t; });
+    $$(".moneda").forEach(e => { e.textContent = E.moneda; });
+    let n = 0;
+    for (const p of TALLER.pasos) {
+      const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
+      sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
+      a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
+      const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
+      inc.textContent = E.hechos[p.id + "-" + p.resultado] ? F[x.formato](valor(x.respuesta)) : "?";
+      if (ok) { G_paso(p); $(".lectura", sec).textContent = RESULTADO.lecturas[p.id](D, R, F); }
+    }
+    $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
+    $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
+    const faltan = TALLER.pasos.length - n;
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
+    $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
+  function llenar() { // campos <- estado
+    $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
+    $$("small.mal").forEach(m => { m.hidden = true; });
+    $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
+  }
+
+  /* ---------- Datos y notas ---------- */
+  document.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.dataset.dato) {
+      const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
+      t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
+      aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
+      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+    } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
+    else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
+  });
+
+  /* ---------- Ejercicios ---------- */
+  function lecturasDe(texto) { // «1.500» puede ser mil quinientos o uno y medio: se prueban las dos
+    const t = texto.replace(/[^\d.,-]/g, ""); if (!/\d/.test(t)) return [];
+    return [...new Set([t.replace(/\./g, "").replace(",", "."), t.replace(/,/g, "")].map(Number).filter(isFinite))];
+  }
+  const cerca = (a, b) => Math.abs(a - b) <= Math.max(Math.abs(b) * .015, .006);
+  function decir(ej, bien, texto) { const v = $(".veredicto", ej); v.hidden = false; v.classList.toggle("bien", bien); v.textContent = texto; }
+  const ejercicioDe = el => { const caja = el.closest("[data-ej]"), id = caja.dataset.ej, c = id.lastIndexOf("-"), p = TALLER.pasos.find(q => q.id === id.slice(0, c)); return { caja, id, p, x: p.ejercicios[id.slice(c + 1) - 1] }; };
+  function marcar(id, como) { if (E.hechos[id] !== "propio") E.hechos[id] = como; guardar(); pintar(); }
+
+  function comprobar({ caja, id, p, x }) {
+    const meta = valor(x.respuesta);
+    if (!isFinite(meta)) { decir(caja, false, x.sin_solucion || "Con estos datos la cuenta no tiene resultado. Revisa los datos."); marcar(id, "ayuda"); return; }
+    const lect = lecturasDe($("[data-resp]", caja).value), esperado = x.formato === "pct" ? meta * 100 : meta;
+    if (!lect.length) return decir(caja, false, "Escribe tu resultado con números.");
+    if (lect.some(v => cerca(v, esperado))) { decir(caja, true, "Correcto: " + F[x.formato](meta) + "."); marcar(id, "propio"); return; }
+    const propio = RESULTADO.errores[id], pista = propio && lect.map(v => propio(v, D, R, cerca)).find(Boolean);
+    if (pista) return decir(caja, false, pista);
+    if (lect.some(v => cerca(v * 100, esperado) || cerca(v / 100, esperado))) return decir(caja, false, "Casi: el resultado está corrido cien veces. Revisa cómo escribiste el porcentaje (2 % es 0,02).");
+    if (lect.some(v => cerca(-v, esperado))) return decir(caja, false, "El número es correcto, pero el signo no.");
+    decir(caja, false, lect.every(v => v < esperado) ? "Todavía no: te dio menos de lo que es. Revisa la fórmula con tus números." : "Todavía no: te dio más de lo que es. Revisa la fórmula con tus números.");
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    else if (b.dataset.op) {
+      const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
+      $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      decir(q.caja, bien, RESULTADO.elecciones[q.id](b.dataset.op, D, R, F)); if (bien) marcar(q.id, "propio");
+    } else if (b.hasAttribute("data-solucion")) {
+      const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
+      if (!s.hidden) marcar(q.id, "ayuda");
+    } else if (b.hasAttribute("data-repetir")) {
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
+      $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
+      guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
+    } else if (b.dataset.bajar) bajar(b.dataset.bajar);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("[data-resp]")) comprobar(ejercicioDe(ev.target)); });
+
+  /* ---------- Empezar de nuevo ---------- */
+  const avisoIni = t => { $(".aviso-arranque").textContent = t; };
+  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  let seguro = 0;
+  $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
+    const b = ev.currentTarget; clearTimeout(seguro);
+    if (b.dataset.listo) { delete b.dataset.listo; b.textContent = "Empezar de cero"; E = inicial(); guardar(); llenar(); pintar(); avisoIni("Listo: datos, avance y notas en blanco."); return; }
+    b.dataset.listo = "1"; b.textContent = "Toca otra vez para borrar todo"; seguro = setTimeout(() => { delete b.dataset.listo; b.textContent = "Empezar de cero"; }, 5000);
+  });
+
+  /* ---------- Descargas ---------- */
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function archivo(datos, tipo, ext) {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([datos], { type: tipo }));
+    a.href = u; a.download = "taller-" + TALLER.slug + "-" + hoy() + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    $(".aviso-final").textContent = "Descargado: " + a.download;
+  }
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function informe() {
+    const estado = p => !hecho(p) ? "Sin resolver" : p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda") ? "Resuelto con ayuda" : "Resuelto por tu cuenta";
+    const pasos = TALLER.pasos.map((p, i) => `<section><h2>${i + 1}. ${x(p.titulo)}</h2><p class="g">${x(p.formula)} <small>(${estado(p)})</small></p><table>${RESULTADO.filas[p.id](D, R, F).map(([a, b]) => `<tr><td>${x(a)}</td><td class="n">${x(b)}</td></tr>`).join("")}</table><p>${x(RESULTADO.lecturas[p.id](D, R, F))}</p>${E.notas[p.id] ? `<p class="nota"><b>Tu decisión:</b> ${x(E.notas[p.id]).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("");
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${x(TALLER.titulo)} · ${hoy()}</title><style>
+body{font:16px/1.5 Georgia,serif;color:#172036;max-width:760px;margin:0 auto;padding:32px 20px}h1,h2,.k b,.k span,th{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}.g{color:#56607a;margin:0 0 8px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.k div{border:1px solid #d2d9e6;border-radius:8px;padding:10px 12px}.k span{display:block;font-size:13px;color:#56607a}.k b{font-size:21px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #d2d9e6;padding:5px 4px}.n{text-align:right;font-variant-numeric:tabular-nums}.nota{background:#e4eaff;padding:10px 12px;border-radius:8px}section{break-inside:avoid}li{margin-bottom:6px}footer{margin-top:32px;font-size:13px;color:#56607a}@media print{body{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+<h1>${x(TALLER.titulo)}</h1><p class="g">Resultado del taller, ${hoy()}</p><div class="k">${RESULTADO.kpis(D, R, F).map(([t, v]) => `<div><span>${x(t)}</span><b>${x(v)}</b></div>`).join("")}</div>
+<h2>El plan</h2><ol>${RESULTADO.plan(D, R, F).map(t => `<li>${x(t)}</li>`).join("")}</ol>${pasos}<footer>${x(RESULTADO.aviso)} Hecho con el taller de https://aaramirez.github.io/talleres/${TALLER.slug}/ (CC BY-SA 4.0).</footer></body></html>`;
+  }
+  function bajar(que) {
+    if (que === "excel") { const l = RESULTADO.excel(D, R, F, TALLER, E); archivo(XLSX_MINI(l.hojas, l.nombres, E.moneda), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"); }
+    else if (que === "informe") archivo(informe(), "text/html;charset=utf-8", ".html");
+    else if (que === "copia") archivo(JSON.stringify({ taller: TALLER.slug, ...E }, null, 1), "application/json", ".json");
+    else if (que === "pdf") {
+      const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = () => { f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500); f.contentWindow.focus(); f.contentWindow.print(); };
+      f.srcdoc = informe(); document.body.append(f); $(".aviso-final").textContent = "En la ventana de impresión, elige «Guardar como PDF».";
+    }
+  }
+  $("#abrir").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return; const aviso = $(".aviso-final");
+    try { const o = JSON.parse(await f.text()); if (!o || o.taller !== TALLER.slug) throw 0; E = limpiar(o); guardar(); llenar(); pintar(); aviso.textContent = "Copia abierta: seguiste donde estabas."; }
+    catch (_) { aviso.textContent = "Ese archivo no es una copia de este taller. Usa el .json que descargaste aquí."; }
+    ev.target.value = "";
+  });
+
+  /* ---------- Ruta de pasos ---------- */
+  const ruta = $(".toc .ruta"), angosto = matchMedia("(max-width:900px)");
+  const plegar = () => { ruta.open = !angosto.matches; }; plegar(); angosto.addEventListener("change", plegar);
+  $$(".toc a").forEach(a => a.addEventListener("click", () => { if (angosto.matches) ruta.open = false; }));
+  const secciones = [...TALLER.pasos.map(p => document.getElementById(p.id)), $("#resultado")];
+  function aqui() {
+    let k = -1; secciones.forEach((q, i) => { if (q.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    $$(".toc a").forEach((a, i) => { a.classList.toggle("active", i === k); i === k ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    $(".aqui").textContent = k < 0 ? "Inicio" : k < TALLER.pasos.length ? k + 1 + ". " + TALLER.pasos[k].corto : "Tu resultado";
+  }
+  let pend = 0; addEventListener("scroll", () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; aqui(); }); }, { passive: true });
+  let ancho = innerWidth, espera = 0; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 150); } });
+
+  try { E = limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch (_) { E = inicial(); }
+  llenar(); pintar(); aqui();
+})();
+
+</script>
+</body>
+</html>
