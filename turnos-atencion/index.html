@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cuántos agentes por turno? · Taller</title>
+<meta name="description" content="Calcula cuántos agentes necesitas a cada hora, cuánto espera quien llama, cuántos cuelgan, qué llamadas puedes evitar y cómo repartir los turnos del día. Nueve pasos, con tus números y un Excel con las fórmulas para descargar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Cuaderno cuadriculado: índice lateral fijo (ruta de aprendizaje) + columna de lectura con laboratorios interactivos */
+:root{
+  --paper:#f4f6fa; --card:#ffffff; --ink:#172036; --muted:#56607a; --line:#d2d9e6; --grid:#e2e7f0;
+  --accent:#2a4fd6; --accent-soft:#e4eaff; --warm:#d4492f; --warm-soft:#fde7e1; --good:#16845a; --good-soft:#dff3ea;
+  --mark:rgba(255,206,46,.5);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+    --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+    --mark:rgba(240,196,40,.32); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+  --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+  --mark:rgba(240,196,40,.32); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font:400 17px/1.62 var(--f-body);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+var,.v{font-family:var(--f-body);font-style:italic}
+.bf{font-weight:700;font-style:normal}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code,pre,.mono{font-variant-ligatures:none}
+blockquote{margin:0;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .1em}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;gap:18px;padding-block:12px 34px}
+.hero .lede{font-size:1.15rem;color:var(--ink)}
+.eq-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin-top:8px;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eq-hero .op{font:400 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--muted);padding-top:2px}
+.tk{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:2px 6px 6px;border-radius:8px;transition:background .15s}
+.tk:hover{background:var(--accent-soft)}
+.tk .sym{font:italic 600 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--accent)}
+.tk .sym.bf{font-style:normal}
+.tk .lab{font:600 .72rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;border-top:2px solid var(--accent);padding-top:5px}
+.eq-hero .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px;font-family:var(--f-display)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.toc a:hover{background:var(--card)}
+.toc a.active{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.toc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}
+.toc a.done .ck{background:var(--good);border-color:var(--good)}
+.prog{display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .toc .ruta>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:4px 0}
+  .toc .ruta>summary .aqui{min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc .ruta>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+  .toc .ruta[open]>summary::after{content:"▴"}
+  .toc .ruta[open]{max-height:72vh;overflow-y:auto;padding-bottom:8px}
+}
+
+/* Secciones */
+main{display:grid;gap:30px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.prose{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.fact h3{font-size:1rem}
+.fact .ex{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.fact p{font-size:.94rem}
+.eq{font-size:1.25rem;padding:12px 16px;background:var(--paper);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.eq small{font-size:.8rem;color:var(--muted);font-family:var(--f-display);margin-left:10px;white-space:normal}
+.ml{border-left:4px solid var(--good);background:var(--good-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.ml>b{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td .sym{font-size:1.2rem}
+
+/* Laboratorios */
+.lab{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lab-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.lab-title h3{font-size:1.05rem}
+.lab canvas{width:100%;display:block;border-radius:8px;background:var(--card)}
+.lab .hint{font-size:.9rem;color:var(--muted)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font:500 .86rem var(--f-display)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 .86rem var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.readout{font-family:var(--f-mono);font-size:.88rem;background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:3px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.readout .big{font-size:1.05rem;color:var(--accent);font-weight:600}
+.readout .warn{color:var(--warm);font-weight:600}
+.readout .ok{color:var(--good);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Fracción */
+.fbar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);gap:2px;background:var(--line)}
+.fbar span{flex:1;background:var(--card)}
+.fbar span.on{background:var(--accent)}
+.trio{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--f-mono);font-size:1.25rem}
+.trio em{font-style:normal;font-family:var(--f-display);font-size:.75rem;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+
+/* Matriz de confusión */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-family:var(--f-display);font-size:.82rem;max-width:380px}
+.cm .h{color:var(--muted);text-align:center;align-self:end;padding:4px}
+.cm .rh{color:var(--muted);align-self:center;padding-right:6px;text-align:right}
+.cm label{display:grid;gap:2px;padding:8px;border-radius:8px;font-weight:600}
+.cm label.t{background:var(--good-soft)} .cm label.f{background:var(--warm-soft)}
+.cm input{width:100%;font:600 1rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;font-family:var(--f-display)}
+.meter .track{height:10px;background:var(--paper);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.meter .track i{display:block;height:100%;background:var(--accent)}
+.meter output{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Multiplicación de matrices */
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-mono);overflow-x:auto}
+.mat{display:grid;gap:3px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px}
+.mat span{min-width:36px;text-align:center;padding:5px 4px;border-radius:5px;font-variant-numeric:tabular-nums}
+.mat span.row{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mat span.col{background:var(--warm-soft);color:var(--warm);font-weight:600}
+.mat span.cell{background:var(--good-soft);color:var(--good);font-weight:600}
+.mat span.q{color:var(--muted)}
+.mm .x{font-size:1.3rem;color:var(--muted)}
+.mm .dim{display:block;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Cadena */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.chain .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--card);text-align:center}
+.chain .box small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.72rem}
+.chain .arr{color:var(--muted);text-align:center;font-size:.8rem}
+.chain .arr b{display:block;color:var(--warm);font-weight:600}
+
+/* Neurona */
+.neuron svg{width:100%;height:auto;display:block}
+.neuron text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.neuron .lbl{font-family:var(--f-display);font-size:11px;fill:var(--muted);letter-spacing:.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .82rem var(--f-display);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Softmax */
+.sm{display:grid;gap:8px}
+.sm-row{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font:500 .9rem var(--f-display)}
+.sm-row .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sm-row .track i{display:block;height:100%;background:var(--accent);transition:width .15s}
+.sm-row output{font-family:var(--f-mono);text-align:right}
+
+/* Pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 .9rem var(--f-mono);color:var(--card);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+
+/* Quiz */
+.quiz{display:grid;gap:8px}
+.quiz h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--good);font-family:var(--f-mono);font-size:.9rem}
+
+/* Videos */
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vids>span{font:600 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.vid{display:inline-flex;align-items:center;gap:7px;font:500 .86rem var(--f-display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;background:var(--paper)}
+.vid::before{content:"";width:0;height:0;border-left:8px solid var(--warm);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid:hover{border-color:var(--warm)}
+.vid small{color:var(--muted);font-size:.74rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.chan a{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}
+.chan a:hover{border-color:var(--warm)}
+.chan b{font-family:var(--f-display);font-size:1.02rem}
+.chan .lang{font:600 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.chan p{font-size:.9rem;color:var(--muted)}
+
+.got{display:flex;align-items:center;gap:10px;font:600 .92rem var(--f-display);border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.got input{width:20px;height:20px;accent-color:var(--good)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+/* ---- Sitio de varias páginas ---- */
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar .al-sitio{font:600 .8rem var(--f-display);color:var(--accent);text-decoration:none;white-space:nowrap}
+.topbar .al-sitio:hover{text-decoration:underline}
+.brand{font:800 1.3rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.layout{margin-top:26px}
+.toc ol{position:relative}
+.toc details{border:0;border-radius:0;padding:0;background:none}
+.toc summary{color:inherit;font-weight:inherit}
+.toc{grid-template-columns:minmax(0,1fr)}
+.toc .ruta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.toc summary{list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .ruta>summary{display:flex;align-items:baseline}
+@media (min-width:901px){.toc .ruta>summary{cursor:pointer;padding-bottom:4px;gap:8px}.toc .ruta>summary .aqui{display:none}.toc .ruta>summary::after{content:"«";color:var(--muted);font:600 .9rem var(--f-mono)}.toc .ruta:not([open])>summary::after{content:"»"}.toc .ruta>summary:hover .eyebrow{color:var(--accent)}.layout.toc-cerrada{grid-template-columns:auto minmax(0,1fr)}}
+.toc .etapa>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.toc .etapa>summary::before{content:"▸";display:inline-block;width:12px;transition:transform .15s}
+.toc .etapa[open]>summary::before{transform:rotate(90deg)}
+.toc .etapa>summary>span:first-child{flex:1}
+.toc .etapa>summary:hover{background:var(--card);color:var(--ink)}
+.toc .etapa[open]>summary{color:var(--ink)}
+.toc .etapa .cuenta{font:500 .72rem var(--f-mono);color:var(--muted)}
+.toc .etapa>ol{padding-left:6px;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){.toc .etapa>summary::before{transition:none}}
+.page-head{display:grid;gap:10px;padding-block:2px 4px}
+.page-head .num{font:600 .8rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.page-head .lede{font-size:1.12rem}
+/* Descargas en Markdown, para leer el curso con un asistente de IA */
+.descargas{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+.descargas a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;overflow-wrap:anywhere}
+.descargas a:hover{border-bottom-style:solid}
+.descargas.para-ia{margin-top:14px}
+main section>h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
+figure{margin:0}
+.fig{display:grid;gap:6px;min-width:0}
+.cap{font:600 .8rem/1.35 var(--f-display);letter-spacing:.02em;color:var(--muted)}
+.cap .fa{color:var(--accent)} .cap .fw{color:var(--warm)}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.twin{grid-template-columns:minmax(0,1fr)}}
+.got{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--card)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font:700 1rem var(--f-display)}
+.pager a small{font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.pager a.next{grid-column:2;text-align:right}
+.pager a:hover{border-color:var(--accent)}
+.stage{display:grid;gap:12px}
+details.stage{display:block;border:0;border-radius:0;padding:0;background:none}
+details.stage>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+details.stage>summary::-webkit-details-marker{display:none}
+details.stage>summary::before{content:"▸";color:var(--accent);font-size:1rem;transition:transform .15s}
+details.stage[open]>summary::before{transform:rotate(90deg)}
+details.stage>summary>h2{flex:1;min-width:0;font-size:1.25rem}
+details.stage>summary:hover h2{color:var(--accent)}
+details.stage .cuenta{font:500 .8rem var(--f-mono);color:var(--muted)}
+details.stage>.mods{margin-top:14px}
+details.stage+details.stage{margin-top:-20px}
+@media (prefers-reduced-motion: reduce){details.stage>summary::before{transition:none}}
+.stage>h2{font-size:1.25rem}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mod{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);position:relative}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font:600 .8rem var(--f-mono);color:var(--accent)}
+.mod b{font:700 1.08rem var(--f-display)}
+.mod p{font-size:.92rem;color:var(--muted)}
+.mod.done{border-color:var(--good)}
+.mod.done::after{content:"Lo tengo claro";position:absolute;top:15px;right:16px;font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.ref3b{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ref3b-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--accent-soft)}
+.ref3b-h b{font:700 .95rem var(--f-display);color:var(--accent)}
+.ref3b-h span{font:500 .78rem var(--f-display);color:var(--muted)}
+.ref3b ul{list-style:none;margin:0;padding:0}
+.ref3b li{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line)}
+.ref3b li a{font:600 .95rem var(--f-display);text-decoration:none}
+.ref3b li a:hover{text-decoration:underline}
+.ref3b li span{font-size:.9rem;color:var(--muted)}
+.compare td:first-child{font-family:var(--f-display);font-weight:600;color:var(--muted);font-size:.85rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* ---- Ejercicios resueltos ---- */
+.ej-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ej-q{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.ej-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+.ej-q>div{min-width:0}
+.ej-q>div>b{display:block;font-family:var(--f-display);margin-bottom:4px}
+.ej-sol{background:var(--card)}
+.ej-sol p{color:inherit;font-family:var(--f-body);font-size:1rem}
+.ej-steps{margin:10px 0 0 1.3em;display:grid;gap:8px}
+.ej-steps .eq{font-size:1.05rem;margin-top:6px;white-space:normal}
+.ej-sol p.ej-res{font-family:var(--f-mono);color:var(--good);font-weight:600;font-size:.95rem}
+.ej-sol p.ej-ml{border-left:3px solid var(--warm);padding-left:10px;color:var(--muted)}
+
+/* Curso telco: el viaje de un clic y capítulos en preparación */
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hop{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.hop:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hop b{font:700 1rem var(--f-display)}
+.hop small{font:500 .72rem var(--f-display);color:var(--muted)}
+.trip .arr{color:var(--accent);font:600 1.1rem var(--f-mono)}
+.trip .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:6px 0 0}
+.stage h2 .pn{display:block;font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage{scroll-margin-top:72px}
+.mod.soon .n::after{content:" · En preparación";font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc .soon{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:.95rem;font-weight:500;cursor:default}
+.toc .soon .n{font:600 .78rem var(--f-mono)}
+.toc .soon .ck{visibility:hidden}
+@media (max-width:900px){.toc .soon{grid-template-columns:auto auto 12px;white-space:nowrap;padding:6px 10px;font-size:.88rem}}
+
+/* ===== Biblioteca visual del libro (ver docs/biblioteca-visual.md) ===== */
+:root{
+  --c-fis:#b86a00; --c-fis-s:#fff0d4; --c-enl:#13804f; --c-enl-s:#dcf2e7; --c-red:#2a4fd6; --c-red-s:#e4eaff;
+  --c-tra:#7a3fc4; --c-tra-s:#efe5fb; --c-apl:#c2185b; --c-apl-s:#fbe3ee;
+  --d-casa:#0b7f86; --d-casa-s:#d9f1f2; --d-oper:#2a4fd6; --d-oper-s:#e4eaff; --d-inet:#56607a; --d-inet-s:#e8ebf2;
+  --d-sis:#b8461f; --d-sis-s:#fbe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+    --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+    --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+    --d-sis:#ff9a73; --d-sis-s:#3a2219;
+  }
+}
+:root[data-theme="dark"]{
+  --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+  --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+  --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+  --d-sis:#ff9a73; --d-sis-s:#3a2219;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.analogia{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.analogia>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.caso{border-left:4px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.caso>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.analogia p,.caso p,.ml p{margin:0}
+.fig{margin:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* Buena práctica: la figura se reduce al ancho de la pantalla, nunca se desliza de lado dentro de su recuadro.
+   Anula el min-width que traen en línea las figuras antiguas. */
+.fig .lienzo{overflow:hidden}
+.fig .lienzo svg:not(.katex svg){min-width:0 !important;max-width:100%}
+/* :not(.katex svg): las fórmulas de los pies de figura dibujan la raíz con SVG propio de KaTeX */
+.fig svg:not(.katex svg){display:block;width:100%;height:auto;font-family:var(--f-display)}
+.fig figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
+.fig .falta{color:var(--muted);font-style:italic}
+.fig .t{fill:var(--ink);font-size:13px}
+.fig .t-b{font-weight:700}
+.fig .t-m{fill:var(--muted)}
+.fig .t-s{font-size:11px}
+.fig .t-xs{font-size:10px;letter-spacing:.06em}
+.fig .t-mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.fig .caja{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.fig .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig .ln-d{stroke-dasharray:4 4}
+.fig .ico{color:var(--ink)}
+.fig .fl-muted{fill:var(--muted)}
+.fig .vida{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+.fig a:hover .caja,.fig a:focus .caja{stroke:var(--accent);stroke-width:2}
+.fig .pkt{fill:var(--warm)}
+@media (prefers-reduced-motion: reduce){.fig .pkt{display:none}}
+.fig .c-fis{fill:var(--c-fis-s);stroke:var(--c-fis)} .fig .k-fis{fill:var(--c-fis)} .fig .s-fis{stroke:var(--c-fis)}
+.fig .c-enl{fill:var(--c-enl-s);stroke:var(--c-enl)} .fig .k-enl{fill:var(--c-enl)} .fig .s-enl{stroke:var(--c-enl)}
+.fig .c-red{fill:var(--c-red-s);stroke:var(--c-red)} .fig .k-red{fill:var(--c-red)} .fig .s-red{stroke:var(--c-red)}
+.fig .c-tra{fill:var(--c-tra-s);stroke:var(--c-tra)} .fig .k-tra{fill:var(--c-tra)} .fig .s-tra{stroke:var(--c-tra)}
+.fig .c-apl{fill:var(--c-apl-s);stroke:var(--c-apl)} .fig .k-apl{fill:var(--c-apl)} .fig .s-apl{stroke:var(--c-apl)}
+.fig .d-casa{fill:var(--d-casa-s);stroke:var(--d-casa)} .fig .k-casa{fill:var(--d-casa)}
+.fig .d-oper{fill:var(--d-oper-s);stroke:var(--d-oper)} .fig .k-oper{fill:var(--d-oper)}
+.fig .d-inet{fill:var(--d-inet-s);stroke:var(--d-inet)} .fig .k-inet{fill:var(--d-inet)}
+.fig .d-sis{fill:var(--d-sis-s);stroke:var(--d-sis)} .fig .k-sis{fill:var(--d-sis)}
+.fig .apagado{opacity:.28}
+/* Lab cronómetro del clic */
+.crono-bar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.crono-bar i{display:block;height:100%;transition:width .3s ease;min-width:2px}
+@media (prefers-reduced-motion: reduce){.crono-bar i{transition:none}}
+.crono-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+.crono-ley span{display:flex;align-items:center;gap:8px}
+.crono-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+.crono-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.crono-total{font:700 1.6rem var(--f-display)}
+.crono-total small{font:500 .9rem var(--f-body);color:var(--muted);display:block}
+.lab select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.lab .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab .opciones label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+section{grid-template-columns:minmax(0,1fr)}
+.fig{grid-template-columns:minmax(0,1fr)}
+.fig .lienzo{min-width:0}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab select{width:100%}
+.lab .opciones label{min-width:0}
+.prose code,.practica code,.investiga code,.pruebate code,.analogia code,.caso code,.ml code,.analogia a,.caso a,.ml a,.practica a,.investiga a,.pruebate a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.lab>*{min-width:0}
+.fig .k-warm{fill:var(--warm)} .fig .s-warm{stroke:var(--warm)}
+.readout.texto{font-family:var(--f-body);white-space:normal}
+
+/* ---- Prácticas y preguntas para investigar ---- */
+.practica{border:1.5px dashed var(--good);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.practica-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.practica-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--good);color:var(--card);padding:3px 8px;border-radius:4px}
+.practica-title h3{font-size:1.05rem}
+.practica pre{max-width:100%;overflow-x:auto}
+.practica ol.steps,.practica ul{margin:0}
+.investiga{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.investiga h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.investiga ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.investiga li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+/* ---- Comandos: pestañas por sistema y copiar por línea ---- */
+.cmds{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.cmd-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--card);padding:4px 6px 0}
+.cmd-tabs [role="tab"]{font:600 .8rem var(--f-display);padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0}
+.cmd-tabs [role="tab"]:hover{color:var(--ink)}
+.cmd-tabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.cmd-panel{display:grid;gap:6px;padding:10px 12px;min-width:0}
+.cmd-panel[hidden]{display:none}
+.cmd-nota{font-size:.82rem;color:var(--muted);margin:0}
+.cmd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cmd-l code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font-size:.85rem;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cmd-c{font:.8rem var(--f-mono);color:var(--muted);padding:2px 2px 0;overflow-wrap:anywhere;font-variant-ligatures:none}
+.copiar{flex:none;font:600 .74rem var(--f-display);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.copiar:hover,.copiar:focus-visible{border-color:var(--good)}
+.copiar.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+.code-copia{position:relative;min-width:0}
+.code-copia pre{max-width:100%;overflow-x:auto}
+.code-copia .copiar-todo{position:static;display:block;width:fit-content;margin:0 0 6px auto}
+.code-lineas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px}
+.code-lineas pre{flex:1 0 100%;margin:0;font-size:.86em;line-height:1.5;max-height:calc(30em + 18px);overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:8px 12px 8px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.code-lineas pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-lineas pre::-webkit-scrollbar{width:8px;height:8px}
+.code-lineas pre::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.code-lineas.abierto pre{max-height:none}
+.code-lineas code{font-size:1em;counter-reset:ln}
+.code-lineas .copiar-todo{margin:0}
+.code-lineas .ver-todo{font-size:.78rem}
+.code-lineas .ln{counter-increment:ln}
+.code-lineas .ln::before{content:counter(ln);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+
+/* ---- Libros de matemática: fórmulas, enunciados, demostraciones, ejercicios y prompts ---- */
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:4px 0;text-align:center}
+.math-display .katex-display{margin:0}
+.math-display.con-numero{display:flex;align-items:center;gap:10px;overflow:visible;padding:6px 0}
+.math-display.con-numero .formula{flex:1 1 0;width:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+.math-display.con-numero .eq-num{flex:none;font:500 .92rem var(--f-mono);color:var(--muted)}
+.math-display:not([data-tex]),.math:not([data-tex]){font-family:var(--f-mono);font-size:.92em}
+.enunciado{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+.enunciado-definicion{border-left-color:var(--good)}
+.enunciado-ejemplo{border-left-color:var(--warm)}
+.enunciado-observacion{border-left-color:var(--line)}
+.enunciado-teorema,.enunciado-proposicion,.enunciado-corolario,.enunciado-lema{background:var(--accent-soft)}
+.enunciado p,.ejercicio p{margin:0}
+.enunciado-t{font-family:var(--f-display)}
+.enunciado-t b{font-weight:700}
+.enunciado-t .nombre,.enunciado-t .nivel{color:var(--muted);font-weight:500}
+.enunciado-t .nivel{letter-spacing:.1em}
+.ejercicio{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--card);display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+details.demostracion,details.pista,details.solucion{background:var(--card);border-style:solid}
+details.demostracion summary,details.pista summary,details.solucion summary{cursor:pointer;font:600 .95rem var(--f-display)}
+details.demostracion p,details.pista p,details.solucion p{color:var(--ink);font-family:var(--f-body);font-size:1rem;margin-top:8px}
+details.demostracion .qed{text-align:right;color:var(--muted)}
+details.pista,details.solucion{margin-top:-8px}
+.ref{white-space:nowrap}
+.ref.falta{color:var(--warm);font-family:var(--f-mono);font-size:.9em}
+.prompt{border:1.5px dashed var(--accent);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.prompt-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prompt-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.prompt pre{white-space:pre-wrap}
+.indice-enunciados{list-style:none;padding:0;display:grid;gap:4px}
+.indice-enunciados a{text-decoration:none}
+
+/* ---- Aviso del curso (por ejemplo, material en proceso de curado) ---- */
+.aviso-curado{margin:0 0 16px;padding:10px 14px;border:1px solid var(--warm);border-left:4px solid var(--warm);border-radius:8px;background:var(--card);font:500 .92rem var(--f-display);color:var(--ink)}
+
+/* ===== Talleres: una página, paso a paso (se suma a curso.css del motor) ===== */
+:root{--s1:#2a4fd6;--s2:#d4492f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#6d8cf5;--s2:#e8654a}}
+:root[data-theme="dark"]{--s1:#6d8cf5;--s2:#e8654a}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{grid-template-columns:minmax(0,1fr)}
+.fact ul{margin:0;padding-left:1.1em;font-size:.94rem}
+.toc a.visto .ck{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}
+.pregunta{font-size:1.1rem;color:var(--muted)}
+.prose ul{margin:0;padding-left:1.2em}
+
+/* Fórmula en tres niveles: palabras, símbolos, tus números */
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.rot{font:700 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palabras{font:600 1.08rem/1.4 var(--f-display)}
+.simbolos{font-size:1.5rem;font-style:italic;text-align:center;padding:4px 0;overflow-x:auto}
+.simbolos sub{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.formula dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;font-size:.93rem}
+.formula dl div{display:flex;gap:8px;align-items:baseline}
+.formula dt{font-style:italic;font-weight:600;color:var(--accent);flex:none}
+.formula dd{margin:0}
+.numeros{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cuenta-viva{font-family:var(--f-mono);font-size:1rem}
+.incognita{font-weight:600;color:var(--accent)}
+
+/* Tu turno */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+.dato{display:grid;gap:4px;align-content:start}
+.dato label{font:600 .92rem var(--f-display)}
+.dato small,.hint{color:var(--muted);font-size:.86rem;line-height:1.4}
+small.mal{color:var(--warm)!important;font-weight:600}
+.campo{display:inline-flex;align-items:center;gap:6px;font:500 .92rem var(--f-display);color:var(--muted)}
+input[type=number],input[type=text]{font:600 1rem var(--f-mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%;max-width:170px;min-height:42px}
+#moneda{width:5.5em}
+input[aria-invalid=true]{border-color:var(--warm)}
+textarea{font:400 1rem/1.5 var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trae{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+.ficha{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:4px 10px}
+.tabla-datos td input{max-width:none}
+.tabla-datos td .campo{width:100%}
+.tabla-datos td{vertical-align:middle;padding-inline:5px}
+.tabla-datos th{padding-inline:5px;vertical-align:bottom}
+.tabla-datos th .moneda{white-space:nowrap}
+.tabla-datos input{padding-inline:8px}
+.tabla-datos input[type=text]{min-width:148px;font-family:var(--f-display)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+@media (min-width:761px){.tabla-datos td .moneda{display:none}}
+.tabla-datos td.res .vivo{font-family:var(--f-mono);white-space:nowrap}
+.paso:not(.hecho) .res{display:none}
+@media (max-width:760px){
+  .tabla-datos thead{display:none}
+  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
+  .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
+  .paso:not(.hecho) .tabla-datos td.res{display:none}
+  .tabla-datos td::before{content:attr(data-t);font:500 .86rem var(--f-display);color:var(--muted)}
+}
+.tabla-leer table{width:100%}
+.tabla-leer th{vertical-align:bottom}
+.tabla-leer td{font-family:var(--f-mono);overflow-wrap:anywhere}
+.tabla-leer td:first-child{min-width:6.2em}
+.cuenta-ej{display:grid;gap:10px;justify-items:start;border-top:1px dashed var(--line);padding-top:14px}
+.consigna{font:600 1.05rem/1.45 var(--f-display)}
+.responder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
+.toc button{min-height:0}
+.boton{font:600 .95rem/1.5 var(--f-display);background:var(--accent);color:var(--card);border-radius:7px;text-decoration:none}
+.boton-archivo{font:600 .86rem/1.7 var(--f-display);border:1px solid var(--line);background:var(--paper);border-radius:7px;cursor:pointer}
+.boton-archivo:hover{border-color:var(--accent)}
+.boton-archivo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.boton-archivo input{position:absolute;width:1px;height:1px;opacity:0}
+button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
+.veredicto.bien{background:var(--good-soft)}
+.solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
+.solucion>b{font-family:var(--f-display)}
+.revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.sigue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.decision{display:grid;gap:8px}
+.limite{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.limite summary{cursor:pointer;font:600 .95rem var(--f-display)}
+.limite p{margin-top:8px}
+.arranque{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.arranque label{display:flex;align-items:center;gap:8px;font:600 .92rem var(--f-display)}
+
+/* Gráficas */
+.grafica{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grafica figcaption{font:600 1.02rem var(--f-display)}
+.dibujo{position:relative;min-width:0;display:grid;gap:12px}
+.dibujo svg{display:block;width:100%}
+.dibujo svg text{font:500 12px var(--f-display);fill:var(--muted)}
+.dibujo svg text.fuerte{fill:var(--ink);font-weight:700}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .86rem var(--f-display)}
+.leyenda i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.leyenda i.raya{height:3px;vertical-align:middle}
+.globo{position:absolute;pointer-events:none;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .84rem/1.4 var(--f-display);box-shadow:0 4px 14px rgba(0,0,0,.14);width:max-content;max-width:220px}
+.globo b{display:block}
+.barras{display:grid;gap:12px}
+.barra{display:grid;gap:4px;font:500 .9rem var(--f-display);border-radius:6px}
+.barra .via{position:relative;height:20px;display:flex;align-items:center;gap:8px}
+.barra .via i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0}
+.barra .via b{font-family:var(--f-mono);font-size:.88rem;white-space:nowrap}
+.barra:hover i,.barra:focus-visible i{filter:brightness(1.15)}
+.barra small{color:var(--muted)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dos h4{margin:0 0 10px;font:600 .92rem var(--f-display)}
+.partida{display:flex;gap:2px;height:48px}
+.partida span{display:block;border-radius:4px;min-width:2px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.casas svg{aspect-ratio:1}
+.datos-grafica{font-size:.88rem}
+.datos-grafica summary{cursor:pointer;color:var(--muted);font:500 .86rem var(--f-display)}
+
+/* Resultado */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);display:grid;gap:2px;align-content:start}
+.kpi span{font:600 .84rem var(--f-display);color:var(--muted)}
+.kpi b{font:800 1.5rem var(--f-display);overflow-wrap:anywhere}
+.descargar{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 10px}.kpi b{font-size:1.1rem}.casas{gap:2px}.simbolos{font-size:1.25rem}}
+.toc a[data-ir="resultado"] .ck{display:none}
+.page-head+main{margin-top:20px}
+.topbar+.page-head{padding-top:24px}
+.rangos{list-style:none;margin:0 0 10px;padding:0;font:500 .92rem var(--f-display)}
+.rangos li{margin:0 0 4px}
+.rangos i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header class="topbar"><a class="brand" href="#inicio">Taller · <b>Turnos de atención</b></a><span class="eyebrow">Telco</span><a class="al-sitio" href="../">← Todos los talleres</a></header>
+<div class="layout">
+<nav class="toc" aria-label="Pasos del taller"><details class="ruta" open><summary><span class="eyebrow">Pasos</span><span class="aqui"></span></summary>
+<div class="prog"><span class="avance">0 de 9 pasos resueltos</span><div class="bar"><i></i></div></div>
+<ol><li><a href="#llamadas" data-ir="llamadas"><span class="n">01</span><span>Las llamadas del día</span><span class="ck"></span></a></li><li><a href="#carga" data-ir="carga"><span class="n">02</span><span>El trabajo que traen</span><span class="ck"></span></a></li><li><a href="#minimo" data-ir="minimo"><span class="n">03</span><span>Los agentes mínimos</span><span class="ck"></span></a></li><li><a href="#espera" data-ir="espera"><span class="n">04</span><span>La espera</span><span class="ck"></span></a></li><li><a href="#cuelgan" data-ir="cuelgan"><span class="n">05</span><span>Los que cuelgan</span><span class="ck"></span></a></li><li><a href="#pausas" data-ir="pausas"><span class="n">06</span><span>Pausas y ausencias</span><span class="ck"></span></a></li><li><a href="#evitables" data-ir="evitables"><span class="n">07</span><span>Llamadas evitables</span><span class="ck"></span></a></li><li><a href="#turnos" data-ir="turnos"><span class="n">08</span><span>Los turnos del día</span><span class="ck"></span></a></li><li><a href="#costo" data-ir="costo"><span class="n">09</span><span>Lo que cuesta</span><span class="ck"></span></a></li><li><a href="#resultado" data-ir="resultado"><span class="n">★</span><span>Tu resultado</span><span class="ck"></span></a></li></ol></details></nav>
+<main>
+<header class="page-head" id="inicio"><span class="num">TALLER · 9 PASOS · 60 MINUTOS</span><h1>¿Cuántos agentes por turno?</h1><p class="lede">Vas a decidir, con tus propios números, cuántas personas poner en cada turno para contestar a tiempo. También sabrás por qué una sola persona cambia tanto la espera y qué arreglar antes de contratar.</p></header>
+<section>
+<div class="cards">
+<div class="fact"><h3>Qué te llevas</h3><p>Tus turnos del día, un plan en seis puntos, un informe con tus decisiones y un Excel que se recalcula solo.</p></div>
+<div class="fact"><h3>Qué necesitas</h3><ul><li>Sumar, restar, multiplicar y dividir. La única cuenta larga la hace la página.</li><li>Las llamadas por hora de una semana y cuánto dura cada una. Si no las tienes, usa las del ejemplo.</li><li>Una calculadora.</li></ul></div>
+<div class="fact"><h3>Cómo se hace</h3><p>En cada paso lees la idea, miras la fórmula, haces la cuenta (sirve la calculadora del teléfono) y anotas una decisión.</p></div>
+</div>
+<p>Los campos ya traen los datos de un operador pequeño inventado, el mismo del taller de <a href="../cuadrillas-ftth/">cuadrillas</a>: tiene 9.000 clientes y abre su línea de 8 de la mañana a 8 de la noche. <b>Haz primero el recorrido con ellos</b> y después cámbialos por los tuyos: todo se recalcula.</p>
+<div class="arranque"><label>Moneda <input type="text" id="moneda" maxlength="5" size="5" value="US$"></label>
+<a class="boton" href="#llamadas">Empezar</a>
+<button type="button" id="ejemplo">Volver a los datos del ejemplo</button>
+<button type="button" id="borrar">Empezar de cero</button>
+<span class="aviso-arranque hint" role="status" aria-live="polite"></span></div>
+<p class="hint">Tus números se guardan solo en este navegador. La página no los envía a ningún sitio.</p>
+</section>
+
+<section class="paso" id="llamadas" data-paso="llamadas">
+<div class="sec-head"><span class="num">PASO 1 DE 9</span><h2>A qué hora llaman</h2><p class="pregunta">¿Cuántas llamadas entran, y cuándo?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una panadería vende casi todo a las siete de la mañana y a las cinco de la tarde. Si pone la misma gente todo el día, a las siete hay cola y a las once hay brazos cruzados.</p></div>
+<div class="prose"><p>Las llamadas no llegan parejas. Hay una <b>hora pico</b> (<i>peak hour</i>) y horas flojas. Por eso el día se corta en <b>franjas</b> (<i>intervals</i>) y se cuenta cada una por separado.</p><p>Aquí usamos cuatro franjas iguales. Un centro grande corta el día en medias horas, pero la cuenta es la misma.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Llamadas al día = suma de las llamadas por hora de las cuatro franjas × horas de cada franja</p>
+<p class="simbolos">L = (L<sub>1</sub> + L<sub>2</sub> + L<sub>3</sub> + L<sub>4</sub>) × h</p>
+<dl><div><dt>L<sub>1</sub> … L<sub>4</sub></dt><dd>llamadas por hora en cada franja</dd></div><div><dt>h</dt><dd>horas que dura cada franja</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">(<span class="vivo" data-v="f1_llamadas" data-f="num">…</span> + <span class="vivo" data-v="f2_llamadas" data-f="num">…</span> + <span class="vivo" data-v="f3_llamadas" data-f="num">…</span> + <span class="vivo" data-v="f4_llamadas" data-f="num">…</span>) × <span class="vivo" data-v="horas" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-horas">Horas de cada franja</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-horas" data-dato="horas" value="3" min="0.5" max="4" aria-label="Horas de cada franja"></span><small>Las horas que abres, entre cuatro. De 8 a 20 son 12 horas: 3 por franja.</small><small class="mal" hidden></small></div></div><div class="tabla-datos"><table><thead><tr><th>Franja</th><th>Llamadas por hora</th></tr></thead><tbody><tr><td data-t="Franja"><input type="text" id="d-f1_nombre" data-dato="f1_nombre" maxlength="40" value="8 a 11" aria-label="Franja, f1"></td><td data-t="Llamadas por hora"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-f1_llamadas" data-dato="f1_llamadas" value="30" min="1" max="1000" aria-label="Llamadas por hora, f1"></span></td></tr><tr><td data-t="Franja"><input type="text" id="d-f2_nombre" data-dato="f2_nombre" maxlength="40" value="11 a 14" aria-label="Franja, f2"></td><td data-t="Llamadas por hora"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-f2_llamadas" data-dato="f2_llamadas" value="48" min="1" max="1000" aria-label="Llamadas por hora, f2"></span></td></tr><tr><td data-t="Franja"><input type="text" id="d-f3_nombre" data-dato="f3_nombre" maxlength="40" value="14 a 17" aria-label="Franja, f3"></td><td data-t="Llamadas por hora"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-f3_llamadas" data-dato="f3_llamadas" value="24" min="1" max="1000" aria-label="Llamadas por hora, f3"></span></td></tr><tr><td data-t="Franja"><input type="text" id="d-f4_nombre" data-dato="f4_nombre" maxlength="40" value="17 a 20" aria-label="Franja, f4"></td><td data-t="Llamadas por hora"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-f4_llamadas" data-dato="f4_llamadas" value="18" min="1" max="1000" aria-label="Llamadas por hora, f4"></span></td></tr></tbody></table></div><small class="mal mal-tabla" hidden></small><p class="hint">Sale del reporte de tu central telefónica. Cuenta todas las que entraron, también las que nadie contestó: esas personas también llamaron.</p>
+<div class="cuenta-ej" data-ej="llamadas-1"><p class="consigna">¿Cuántas llamadas entran en un día?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">llamadas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Suma una hora de cada franja: <span class="vivo" data-v="f1_llamadas" data-f="num">…</span> + <span class="vivo" data-v="f2_llamadas" data-f="num">…</span> + <span class="vivo" data-v="f3_llamadas" data-f="num">…</span> + <span class="vivo" data-v="f4_llamadas" data-f="num">…</span> = <span class="vivo" data-v="suma" data-f="num">…</span>.</span></li><li><span>Cada franja dura <span class="vivo" data-v="horas" data-f="num">…</span> horas: <span class="vivo" data-v="suma" data-f="num">…</span> × <span class="vivo" data-v="horas" data-f="num">…</span> = <b><span class="vivo" data-v="dia" data-f="num">…</span></b> llamadas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="llamadas-2"><p class="consigna">En promedio, ¿cuántas llamadas entran por hora?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">por hora</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Las cuatro franjas duran lo mismo: <span class="vivo" data-v="suma" data-f="num">…</span> entre 4 = <b><span class="vivo" data-v="media" data-f="num1">…</span></b>.</span></li><li><span>Compáralo con la hora más cargada, que tiene <span class="vivo" data-v="pico" data-f="num">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Llamadas por hora en cada franja</figcaption><div class="dibujo" data-grafica="llamadas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="llamadas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Es un día normal. Los lunes, los días de vencimiento de la factura y las averías grandes traen mucho más. Si un día de la semana es siempre distinto, haz el taller aparte para ese día.</p></details>
+<div class="decision"><label for="n-llamadas"><b>Tu decisión</b> ¿Qué día y a qué hora te llaman más? Anota por qué crees que pasa.</label>
+<textarea id="n-llamadas" data-nota="llamadas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#carga">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="carga" data-paso="carga">
+<div class="sec-head"><span class="num">PASO 2 DE 9</span><h2>De llamadas a trabajo</h2><p class="pregunta">¿Cuántas conversaciones hay al mismo tiempo?</p></div>
+<div class="analogia"><b>Para empezar</b><p>En una peluquería importa cuántos clientes entran, pero también cuánto dura cada corte. Con cuatro clientes por hora y media hora cada uno, siempre hay dos sillas ocupadas.</p></div>
+<div class="prose"><p>Contar llamadas no basta: hay que saber cuánto ocupan. La <b>duración</b> (<i>average handling time</i>, AHT) es lo que se habla más lo que el agente anota después de colgar.</p><p>Al multiplicar las dos cosas sale la <b>carga</b> (<i>workload</i>): cuántas llamadas están en curso a la vez, en promedio. Se mide en <b>erlangs</b>, por el matemático danés que la estudió. Un erlang es una persona ocupada sin parar.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Carga = llamadas por hora × minutos de cada llamada entre 60</p>
+<p class="simbolos">a = <span class="frac"><span>L<sub>p</sub> × D</span><span class="oculto"> entre </span><span>60</span></span></p>
+<dl><div><dt>L<sub>p</sub></dt><dd>llamadas por hora en la franja pico (paso 1)</dd></div><div><dt>D</dt><dd>minutos que ocupa cada llamada</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="pico" data-f="num">…</span> × <span class="vivo" data-v="duracion" data-f="num">…</span></span><span class="oculto"> entre </span><span>60</span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Franja pico: <span class="vivo" data-v="pico_nombre" data-f="texto">…</span></span><span class="ficha">Llamadas por hora en el pico: <span class="vivo" data-v="pico" data-f="num">…</span></span><span class="ficha">Llamadas al día: <span class="vivo" data-v="dia" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-duracion">Minutos de cada llamada</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-duracion" data-dato="duracion" value="5" min="0.5" max="30" aria-label="Minutos de cada llamada"></span><small>Conversación más el tiempo de anotar el caso. Suele salir como AHT en el reporte. Cinco minutos y medio son 5,5.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="carga-1"><p class="consigna">¿Qué carga hay en la franja pico?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">erlangs</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Minutos de trabajo que entran en una hora: <span class="vivo" data-v="pico" data-f="num">…</span> × <span class="vivo" data-v="duracion" data-f="num">…</span>.</span></li><li><span>Divide entre los 60 minutos de la hora: <b><span class="vivo" data-v="carga" data-f="num">…</span></b> llamadas a la vez.</span></li></ol></div></div><div class="cuenta-ej" data-ej="carga-2"><p class="consigna">En todo el día, ¿cuántas horas de atención piden las llamadas?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="dia" data-f="num">…</span> llamadas × <span class="vivo" data-v="duracion" data-f="num">…</span> minutos, entre 60 = <b><span class="vivo" data-v="horas_hablar" data-f="num">…</span></b> horas.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Llamadas en curso a la vez, en promedio</figcaption><div class="dibujo" data-grafica="carga"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="carga"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Usa una duración promedio. Si las llamadas de averías duran el triple que las de pagos, y llegan a horas distintas, calcula la duración de cada franja.</p></details>
+<div class="decision"><label for="n-carga"><b>Tu decisión</b> ¿Qué parte de cada llamada se va en buscar datos o en anotar? Ahí se puede ahorrar tiempo sin apurar al cliente.</label>
+<textarea id="n-carga" data-nota="carga" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#minimo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="minimo" data-paso="minimo">
+<div class="sec-head"><span class="num">PASO 3 DE 9</span><h2>El mínimo para que la cola no crezca</h2><p class="pregunta">Si hay trabajo para cuatro personas, ¿alcanza con cuatro?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una bañera con el desagüe del mismo tamaño que el grifo parece en equilibrio. Pero cada chorro de más se queda, y nunca hay un momento para recuperarse.</p></div>
+<div class="prose"><p>La <b>ocupación</b> (<i>occupancy</i>) es la parte del tiempo en que un agente conectado está atendiendo. Es la carga repartida entre los agentes.</p><p>Con una ocupación del 100 % no queda ni un minuto libre. Y como las llamadas llegan a ratos juntas y a ratos separadas, los minutos perdidos en un rato vacío no se recuperan. La cola crece sin fin. Por eso los agentes tienen que ser <b>más</b> que la carga, no iguales.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Ocupación = carga entre agentes conectados</p>
+<p class="simbolos">o = <span class="frac"><span>a</span><span class="oculto"> entre </span><span>n</span></span></p>
+<dl><div><dt>a</dt><dd>carga en el pico, en erlangs (paso 2)</dd></div><div><dt>n</dt><dd>agentes conectados a la vez</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="carga" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="agentes" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Carga en el pico: <span class="vivo" data-v="carga" data-f="num">…</span> erlangs</span></p><div class="datos"><div class="dato"><label for="d-agentes">Agentes conectados hoy en el pico</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-agentes" data-dato="agentes" value="5" min="1" max="500" aria-label="Agentes conectados hoy en el pico"></span><small>Los que de verdad están contestando a la vez, no los que figuran en la lista.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="minimo-1"><p class="consigna">¿Qué ocupación tienen hoy tus agentes en el pico?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="carga" data-f="num">…</span> entre <span class="vivo" data-v="agentes" data-f="num">…</span> = <b><span class="vivo" data-v="ocupacion" data-f="pct">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="minimo-2"><p class="consigna">¿Cuál es el menor número entero de agentes con el que la cola no crece sin fin?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">agentes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Tiene que ser más que la carga, no igual: el primer entero mayor que <span class="vivo" data-v="carga" data-f="num">…</span>.</span></li><li><span>Son <b><span class="vivo" data-v="minimo" data-f="num">…</span></b> agentes.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Ocupación, según cuántos agentes conectes</figcaption><div class="dibujo" data-grafica="minimo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="minimo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Dice si la cola se puede vaciar, no cuánto espera la gente. Eso viene ahora. Y una ocupación de más del 85 o 90 % todo el día agota a las personas, aunque los números cierren.</p></details>
+<div class="decision"><label for="n-minimo"><b>Tu decisión</b> ¿Quién mira hoy, en vivo, cuántos agentes están conectados en el pico?</label>
+<textarea id="n-minimo" data-nota="minimo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#espera">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="espera" data-paso="espera">
+<div class="sec-head"><span class="num">PASO 4 DE 9</span><h2>Cuánto espera quien llama</h2><p class="pregunta">¿Qué cambia si pongo una persona más?</p></div>
+<div class="analogia"><b>Para empezar</b><p>En el supermercado hay cinco cajas y todas tienen cola. Abren una sexta y la cola casi desaparece. La sexta caja no trabaja más que las otras: es la que da espacio.</p></div>
+<div class="prose"><p>Primero hay que saber qué parte de las llamadas encuentra a todos ocupados. Esa cuenta es larga y se llama <b>Erlang C</b>. La hace la página por ti, con la carga y los agentes.</p><p>Con ese dato, el resto es corto. Lo que manda es cuántos agentes hay <b>por encima</b> de la carga: si pasas de uno a dos, tienes el doble de espacio.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Espera promedio = parte que encuentra a todos ocupados × duración entre agentes que sobran</p>
+<p class="simbolos">E = <span class="frac"><span>P × D</span><span class="oculto"> entre </span><span>n − a</span></span></p>
+<dl><div><dt>P</dt><dd>parte de las llamadas que encuentra a todos ocupados (la calcula la página)</dd></div><div><dt>D</dt><dd>duración de la llamada, en segundos</dd></div><div><dt>n − a</dt><dd>agentes conectados menos la carga (paso 3)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="prob" data-f="pct">…</span> × <span class="vivo" data-v="dur_seg" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="agentes" data-f="num">…</span> − <span class="vivo" data-v="carga" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Encuentra a todos ocupados: <span class="vivo" data-v="prob" data-f="pct">…</span></span><span class="ficha">Duración: <span class="vivo" data-v="dur_seg" data-f="num">…</span> segundos</span><span class="ficha">Agentes: <span class="vivo" data-v="agentes" data-f="num">…</span></span><span class="ficha">Carga: <span class="vivo" data-v="carga" data-f="num">…</span></span></p>
+<div class="cuenta-ej" data-ej="espera-1"><p class="consigna">¿Cuántos segundos se espera en el pico, en promedio? Vale una respuesta aproximada.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">segundos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Agentes que sobran: <span class="vivo" data-v="agentes" data-f="num">…</span> − <span class="vivo" data-v="carga" data-f="num">…</span> = <span class="vivo" data-v="sobran" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="prob" data-f="pct">…</span> × <span class="vivo" data-v="dur_seg" data-f="num">…</span>, entre <span class="vivo" data-v="sobran" data-f="num">…</span> = <b><span class="vivo" data-v="espera" data-f="num1">…</span></b> segundos.</span></li></ol></div></div><div class="cuenta-ej" data-ej="espera-2"><p class="consigna">Puedes sumar una sola persona. ¿Dónde baja más la espera, si en las dos franjas hay <span class="vivo" data-v="agentes" data-f="num">…</span> agentes?</p><div class="btns opciones-ej"><button type="button" data-op="igual" aria-pressed="false">Da casi lo mismo: es la misma persona</button><button type="button" data-op="floja" aria-pressed="false">En la franja más floja</button><button type="button" data-op="pico" aria-pressed="false">En la franja pico</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>En el pico, la espera pasa de <span class="vivo" data-v="espera" data-f="num1">…</span> a <span class="vivo" data-v="espera_mas" data-f="num1">…</span> segundos.</span></li><li><span>En la franja floja (<span class="vivo" data-v="floja_nombre" data-f="texto">…</span>), pasa de <span class="vivo" data-v="espera_floja" data-f="num1">…</span> a <span class="vivo" data-v="espera_floja_mas" data-f="num1">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Espera promedio en el pico, según cuántos agentes conectes</figcaption><div class="dibujo" data-grafica="espera"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="espera"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Erlang C supone que las llamadas llegan al azar, que cualquier agente atiende cualquier llamada y que <b>nadie cuelga</b>. Como en la vida real algunos cuelgan, la espera verdadera es algo menor. Con una avería grande, cuando todos llaman a la vez, la fórmula no sirve.</p></details>
+<div class="decision"><label for="n-espera"><b>Tu decisión</b> ¿Quién podría conectarse una hora en el pico, aunque su trabajo principal sea otro?</label>
+<textarea id="n-espera" data-nota="espera" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#cuelgan">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="cuelgan" data-paso="cuelgan">
+<div class="sec-head"><span class="num">PASO 5 DE 9</span><h2>Los que no esperan</h2><p class="pregunta">¿Cuánta gente se cansa antes de que le contesten?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Si el autobús no pasa en diez minutos, unos siguen esperando y otros se van en taxi. El conductor nunca se entera de los que se fueron.</p></div>
+<div class="prose"><p>Cada persona tiene una <b>paciencia</b> (<i>patience</i>). Si la espera es más larga, cuelga: es una <b>llamada abandonada</b> (<i>abandoned call</i>). Muchos vuelven a llamar, y esa segunda llamada también ocupa a un agente.</p><p>Para evitarlo se fija una meta: qué parte de las llamadas debe contestarse a tiempo. Se llama <b>nivel de servicio</b> (<i>service level</i>). Una meta muy conocida es contestar el 80 % en 20 segundos, pero la correcta depende de tus clientes.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Llamadas en riesgo de colgar = llamadas de la franja pico × parte que espera más que su paciencia</p>
+<p class="simbolos">Q = L<sub>p</sub> × h × T</p>
+<dl><div><dt>L<sub>p</sub></dt><dd>llamadas por hora en el pico (paso 1)</dd></div><div><dt>h</dt><dd>horas de la franja (paso 1)</dd></div><div><dt>T</dt><dd>parte que espera más que su paciencia (la calcula la página)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="pico" data-f="num">…</span> × <span class="vivo" data-v="horas" data-f="num">…</span> × <span class="vivo" data-v="tarde" data-f="pct">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Llamadas por hora en el pico: <span class="vivo" data-v="pico" data-f="num">…</span></span><span class="ficha">Horas de la franja: <span class="vivo" data-v="horas" data-f="num">…</span></span><span class="ficha">Con <span class="vivo" data-v="agentes" data-f="num">…</span> agentes, espera más que su paciencia: <span class="vivo" data-v="tarde" data-f="pct">…</span></span></p><div class="datos"><div class="dato"><label for="d-paciencia">Minutos que aguanta un cliente</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-paciencia" data-dato="paciencia" value="2" min="0.1" max="30" aria-label="Minutos que aguanta un cliente"></span><small>Mira a los cuántos minutos cuelgan los que abandonan. Suele estar en el reporte de la central. 20 segundos son 0,33.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-meta">Parte que quieres contestar a tiempo</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-meta" data-dato="meta" value="90" min="10" max="99" aria-label="Parte que quieres contestar a tiempo">%</span><small>Antes de que se acabe esa paciencia. Empieza con 90 y mira cuántos agentes pide.</small><small class="mal" hidden></small></div></div><div class="tabla-leer"><table><thead><tr><th>Agentes en el pico</th><th>Encuentra a todos ocupados</th><th>Contestadas a tiempo</th></tr></thead><tbody><tr><td><span class="vivo" data-v="a1_agentes" data-f="num">…</span></td><td><span class="vivo" data-v="a1_espera" data-f="pct">…</span></td><td><span class="vivo" data-v="a1_tiempo" data-f="pct">…</span></td></tr><tr><td><span class="vivo" data-v="a2_agentes" data-f="num">…</span></td><td><span class="vivo" data-v="a2_espera" data-f="pct">…</span></td><td><span class="vivo" data-v="a2_tiempo" data-f="pct">…</span></td></tr><tr><td><span class="vivo" data-v="a3_agentes" data-f="num">…</span></td><td><span class="vivo" data-v="a3_espera" data-f="pct">…</span></td><td><span class="vivo" data-v="a3_tiempo" data-f="pct">…</span></td></tr><tr><td><span class="vivo" data-v="a4_agentes" data-f="num">…</span></td><td><span class="vivo" data-v="a4_espera" data-f="pct">…</span></td><td><span class="vivo" data-v="a4_tiempo" data-f="pct">…</span></td></tr><tr><td><span class="vivo" data-v="a5_agentes" data-f="num">…</span></td><td><span class="vivo" data-v="a5_espera" data-f="pct">…</span></td><td><span class="vivo" data-v="a5_tiempo" data-f="pct">…</span></td></tr><tr><td><span class="vivo" data-v="a6_agentes" data-f="num">…</span></td><td><span class="vivo" data-v="a6_espera" data-f="pct">…</span></td><td><span class="vivo" data-v="a6_tiempo" data-f="pct">…</span></td></tr></tbody></table></div><p class="hint">Esta tabla la llena la página con Erlang C. Tú solo la lees.</p>
+<div class="cuenta-ej" data-ej="cuelgan-1"><p class="consigna">Hoy, ¿cuántas llamadas al día están en riesgo de colgar en la franja pico?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">llamadas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Llamadas de la franja: <span class="vivo" data-v="pico" data-f="num">…</span> × <span class="vivo" data-v="horas" data-f="num">…</span> = <span class="vivo" data-v="pico_dia" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="pico_dia" data-f="num">…</span> × <span class="vivo" data-v="tarde" data-f="pct">…</span> = <b><span class="vivo" data-v="cuelgan" data-f="num1">…</span></b> llamadas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="cuelgan-2"><p class="consigna">Lee la tabla: ¿cuál es el menor número de agentes que cumple tu meta del <span class="vivo" data-v="meta" data-f="pct">…</span>?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">agentes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Baja por la última columna hasta el primer número que llegue al <span class="vivo" data-v="meta" data-f="pct">…</span>.</span></li><li><span>Está en la fila de <b><span class="vivo" data-v="pico_n" data-f="num">…</span></b> agentes: <span class="vivo" data-v="pico_tiempo" data-f="pct">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De cada 100 llamadas del pico, cuántas esperan más que su paciencia</figcaption><div class="dibujo" data-grafica="cuelgan"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="cuelgan"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Cuenta como perdidas todas las que esperan de más. En la realidad, cada persona que cuelga acorta la cola de las demás, así que serán menos. Tómalo como el techo, y corrígelo con las llamadas abandonadas de tu reporte.</p></details>
+<div class="decision"><label for="n-cuelgan"><b>Tu decisión</b> ¿Qué haces hoy con quien colgó? Por ejemplo, ¿alguien le devuelve la llamada?</label>
+<textarea id="n-cuelgan" data-nota="cuelgan" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#pausas">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="pausas" data-paso="pausas">
+<div class="sec-head"><span class="num">PASO 6 DE 9</span><h2>Conectados no es lo mismo que contratados</h2><p class="pregunta">Si necesito siete contestando, ¿a cuántos pongo en el turno?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Para una foto con siete personas citas a nueve: una llega tarde y otra no viene. Si citas a siete, la foto sale incompleta.</p></div>
+<div class="prose"><p>Un agente con turno no contesta todo el tiempo. Tiene pausas, reuniones y capacitación. Y algunos días no viene: vacaciones, enfermedad, permisos.</p><p>La parte del tiempo pagado en que no está conectado se llama <b>reductor</b> (<i>shrinkage</i>). Para compensarlo se <b>divide</b> entre lo que queda. Sumar el porcentaje es un error muy común y te deja corto.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Personas en el turno = agentes conectados entre (parte del turno sin pausas × parte de los días que viene)</p>
+<p class="simbolos">G = <span class="frac"><span>n</span><span class="oculto"> entre </span><span>(1 − p) × (1 − f)</span></span></p>
+<dl><div><dt>n</dt><dd>agentes conectados que pide tu meta (paso 5)</dd></div><div><dt>p</dt><dd>parte del turno en pausas y reuniones</dd></div><div><dt>f</dt><dd>parte de los días en que no viene</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="pico_n" data-f="num">…</span></span><span class="oculto"> entre </span><span>(1 − <span class="vivo" data-v="pausas" data-f="pct">…</span>) × (1 − <span class="vivo" data-v="ausencias" data-f="pct">…</span>)</span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Agentes conectados en el pico: <span class="vivo" data-v="pico_n" data-f="num">…</span></span><span class="ficha">Cada turno dura dos franjas: <span class="vivo" data-v="turno" data-f="num">…</span> horas</span></p><div class="datos"><div class="dato"><label for="d-pausas">Parte del turno en pausas</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-pausas" data-dato="pausas" value="10" min="0" max="60" aria-label="Parte del turno en pausas">%</span><small>Descansos, baño, reuniones y capacitación. En un turno de 6 horas, 36 minutos son el 10 %.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-ausencias">Días en que no viene</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-ausencias" data-dato="ausencias" value="10" min="0" max="60" aria-label="Días en que no viene">%</span><small>Vacaciones, enfermedad y permisos. Si abres más días de los que trabaja cada persona, suma también sus días libres.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="pausas-1"><p class="consigna">De cada 100 horas de turno que programas, ¿qué parte está de verdad conectada?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Quita las pausas: 100 % − <span class="vivo" data-v="pausas" data-f="pct">…</span>. Quita las ausencias: 100 % − <span class="vivo" data-v="ausencias" data-f="pct">…</span>.</span></li><li><span>Multiplica las dos partes que quedan: <b><span class="vivo" data-v="efectivo" data-f="pct">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="pausas-2"><p class="consigna">Entonces, ¿cuántas personas pones en el turno para el pico? Escribe el resultado con dos decimales, sin redondear.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">personas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="pico_n" data-f="num">…</span> entre <span class="vivo" data-v="efectivo" data-f="pct">…</span> = <b><span class="vivo" data-v="programar" data-f="num">…</span></b>. En la práctica se redondea hacia arriba: <span class="vivo" data-v="programar_n" data-f="num">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De las horas del turno a las horas conectadas</figcaption><div class="dibujo" data-grafica="pausas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="pausas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Es un promedio. Si todos salen a almorzar a la misma hora, el número no sirve: las pausas también se programan, fuera del pico. Y los descansos no son un ahorro: la ley de tu país fija un mínimo.</p></details>
+<div class="decision"><label for="n-pausas"><b>Tu decisión</b> ¿Quién decide a qué hora sale cada uno a su pausa? Escribe una regla para el pico.</label>
+<textarea id="n-pausas" data-nota="pausas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#evitables">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="evitables" data-paso="evitables">
+<div class="sec-head"><span class="num">PASO 7 DE 9</span><h2>Las llamadas que no deberían existir</h2><p class="pregunta">¿Contrato a alguien o hago que llamen menos?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Si diez personas al día entran a tu tienda a preguntar la hora, no contratas a alguien para decirla. Cuelgas un reloj.</p></div>
+<div class="prose"><p>Muchas llamadas son preguntas que se podían responder antes: «¿a qué hora viene el técnico?», «¿ya entró mi pago?», «¿hay una avería en mi zona?». Son <b>llamadas evitables</b> (<i>avoidable contacts</i>).</p><p>Un mensaje a tiempo las quita. Y como quitan carga justo en el pico, la espera baja mucho más de lo que parece.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Carga nueva = carga de hoy × (1 − parte de llamadas que evitas)</p>
+<p class="simbolos">a<sub>e</sub> = a × (1 − e)</p>
+<dl><div><dt>a</dt><dd>carga en el pico (paso 2)</dd></div><div><dt>e</dt><dd>parte de las llamadas que evitas</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="carga" data-f="num">…</span> × (1 − <span class="vivo" data-v="evita" data-f="pct">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Carga en el pico: <span class="vivo" data-v="carga" data-f="num">…</span> erlangs</span><span class="ficha">Llamadas al día: <span class="vivo" data-v="dia" data-f="num">…</span></span><span class="ficha">Agentes en el pico, hoy: <span class="vivo" data-v="agentes" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-evita">Parte que puedes evitar</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-evita" data-dato="evita" value="25" min="0" max="95" aria-label="Parte que puedes evitar">%</span><small>Escucha cincuenta llamadas y marca las que un mensaje a tiempo habría evitado. Usa la mitad de lo que marques: no todos leen los mensajes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-dias">Días que abres al mes</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-dias" data-dato="dias" value="25" min="1" max="31" aria-label="Días que abres al mes"></span><small>De lunes a sábado son unos 25. Todos los días, 30.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="evitables-1"><p class="consigna">¿Cuántas llamadas evitas al mes?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">llamadas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Llamadas al mes: <span class="vivo" data-v="dia" data-f="num">…</span> × <span class="vivo" data-v="dias" data-f="num">…</span> = <span class="vivo" data-v="mes" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="mes" data-f="num">…</span> × <span class="vivo" data-v="evita" data-f="pct">…</span> = <b><span class="vivo" data-v="evitas" data-f="num">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="evitables-2"><p class="consigna">¿Qué carga queda en el pico?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">erlangs</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Queda el 100 % − <span class="vivo" data-v="evita" data-f="pct">…</span> de las llamadas.</span></li><li><span><span class="vivo" data-v="carga" data-f="num">…</span> × esa parte = <b><span class="vivo" data-v="carga_evita" data-f="num">…</span></b> erlangs.</span></li></ol></div></div><div class="cuenta-ej" data-ej="evitables-3"><p class="consigna">Hay tres caminos para bajar la espera del pico. ¿Cuál la baja más?</p><div class="btns opciones-ej"><button type="button" data-op="apurar" aria-pressed="false">Pedir a los agentes llamadas un 10 % más cortas</button><button type="button" data-op="mas" aria-pressed="false">Conectar a una persona más</button><button type="button" data-op="evitar" aria-pressed="false">Evitar esas llamadas</button><button type="button" data-op="ninguno" aria-pressed="false">Ninguno alcanza por sí solo</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Hoy se esperan <span class="vivo" data-v="espera" data-f="num1">…</span> segundos. Una raya quiere decir que la cola crece sin fin.</span></li><li><span>Llamadas más cortas: <span class="vivo" data-v="espera_corta" data-f="num1">…</span> segundos.</span></li><li><span>Una persona más: <span class="vivo" data-v="espera_mas" data-f="num1">…</span> segundos.</span></li><li><span>Evitar llamadas: <span class="vivo" data-v="espera_evita" data-f="num1">…</span> segundos.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Espera promedio en el pico con cada camino</figcaption><div class="dibujo" data-grafica="evitables"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="evitables"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Las llamadas que evitas suelen ser las cortas, así que las que quedan durarán un poco más: vuelve a medir la duración. Y evitar no es esconder el número de teléfono. Eso no quita la duda del cliente, solo lo enoja.</p></details>
+<div class="decision"><label for="n-evitables"><b>Tu decisión</b> ¿Cuál es la pregunta que más se repite, y qué mensaje la contestaría antes de que llamen?</label>
+<textarea id="n-evitables" data-nota="evitables" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#turnos">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="turnos" data-paso="turnos">
+<div class="sec-head"><span class="num">PASO 8 DE 9</span><h2>Armar los turnos</h2><p class="pregunta">¿Quién entra a qué hora?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un restaurante no tiene a todos los meseros desde que abre. Unos abren, otros cierran, y al mediodía se cruzan con un refuerzo.</p></div>
+<div class="prose"><p>Cada franja pide un número distinto de personas, pero nadie viene a trabajar tres horas. Un turno cubre <b>dos franjas seguidas</b>: mañana (primera y segunda), refuerzo (segunda y tercera) y tarde (tercera y cuarta).</p><p>La primera franja solo la cubre la mañana y la última solo la cubre la tarde: esos dos números ya están fijos. El <b>refuerzo</b> (<i>overlapping shift</i>) llena lo que falte en el medio.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Refuerzo = lo que más falte en el medio: segunda franja − mañana, o tercera franja − tarde</p>
+<p class="simbolos">R = mayor de (G<sub>2</sub> − G<sub>1</sub>) y (G<sub>3</sub> − G<sub>4</sub>)</p>
+<dl><div><dt>G<sub>1</sub> … G<sub>4</sub></dt><dd>personas que pide cada franja, ya con pausas y ausencias</dd></div><div><dt>R</dt><dd>personas del refuerzo; si las dos restas dan cero o menos, es 0</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">mayor de (<span class="vivo" data-v="f2_gente" data-f="num">…</span> − <span class="vivo" data-v="f1_gente" data-f="num">…</span>) y (<span class="vivo" data-v="f3_gente" data-f="num">…</span> − <span class="vivo" data-v="f4_gente" data-f="num">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Llamadas que evitas: <span class="vivo" data-v="evita" data-f="pct">…</span></span><span class="ficha">Meta: <span class="vivo" data-v="meta" data-f="pct">…</span> a tiempo</span><span class="ficha">Parte conectada: <span class="vivo" data-v="efectivo" data-f="pct">…</span></span></p><div class="tabla-leer"><table><thead><tr><th>Franja</th><th>Agentes conectados</th><th>Personas en el turno</th></tr></thead><tbody><tr><td><span class="vivo" data-v="f1_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="f1_con" data-f="num">…</span></td><td><span class="vivo" data-v="f1_gente" data-f="num">…</span></td></tr><tr><td><span class="vivo" data-v="f2_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="f2_con" data-f="num">…</span></td><td><span class="vivo" data-v="f2_gente" data-f="num">…</span></td></tr><tr><td><span class="vivo" data-v="f3_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="f3_con" data-f="num">…</span></td><td><span class="vivo" data-v="f3_gente" data-f="num">…</span></td></tr><tr><td><span class="vivo" data-v="f4_nombre" data-f="texto">…</span></td><td><span class="vivo" data-v="f4_con" data-f="num">…</span></td><td><span class="vivo" data-v="f4_gente" data-f="num">…</span></td></tr></tbody></table></div><p class="hint">La página repitió los pasos 2, 5 y 6 para cada franja, ya sin las llamadas evitables. La última columna está redondeada hacia arriba.</p>
+<div class="cuenta-ej" data-ej="turnos-1"><p class="consigna">¿Cuántas personas van en el refuerzo?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">personas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Mañana: <span class="vivo" data-v="manana" data-f="num">…</span>, las que pide la primera franja. Tarde: <span class="vivo" data-v="tarde_n" data-f="num">…</span>, las que pide la última.</span></li><li><span>En la segunda franja faltan <span class="vivo" data-v="f2_gente" data-f="num">…</span> − <span class="vivo" data-v="manana" data-f="num">…</span> = <span class="vivo" data-v="falta2" data-f="num">…</span>. En la tercera, <span class="vivo" data-v="f3_gente" data-f="num">…</span> − <span class="vivo" data-v="tarde_n" data-f="num">…</span> = <span class="vivo" data-v="falta3" data-f="num">…</span>.</span></li><li><span>Toma el mayor; si ninguno pasa de cero, es 0: <b><span class="vivo" data-v="refuerzo" data-f="num">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="turnos-2"><p class="consigna">¿Cuántas personas programas en todo el día?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">personas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="manana" data-f="num">…</span> + <span class="vivo" data-v="refuerzo" data-f="num">…</span> + <span class="vivo" data-v="tarde_n" data-f="num">…</span> = <b><span class="vivo" data-v="personas" data-f="num">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Personas que pide cada franja y personas que cubren los turnos</figcaption><div class="dibujo" data-grafica="turnos"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="turnos"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone turnos iguales, de dos franjas. Con medios turnos o turnos partidos se ajusta mejor, pero son más difíciles de cubrir. Y si en una franja queda una sola persona conectada, nadie contesta mientras ella toma su pausa.</p></details>
+<div class="decision"><label for="n-turnos"><b>Tu decisión</b> ¿Quién haría el refuerzo del medio? Es el turno más cómodo para quien estudia o lleva niños a la escuela.</label>
+<textarea id="n-turnos" data-nota="turnos" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#costo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="costo" data-paso="costo">
+<div class="sec-head"><span class="num">PASO 9 DE 9</span><h2>Lo que cuesta cada forma de cubrir el día</h2><p class="pregunta">¿Atender mejor sale más caro?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Dejar todas las luces encendidas por si acaso también ilumina la casa. Encender solo las del cuarto donde estás ilumina igual y cuesta menos.</p></div>
+<div class="prose"><p>Hay tres formas de cumplir la misma meta. La primera es poner <b>todo el día</b> la gente que pide el pico. La segunda es repartirla en turnos. La tercera es evitar llamadas y después armar los turnos.</p><p>Las tres contestan a tiempo. Lo que cambia es cuántas personas necesitan. Repartirlas según la demanda se llama <b>gestión de la fuerza de trabajo</b> (<i>workforce management</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo al mes = personas × costo de cada una + costo de evitar llamadas</p>
+<p class="simbolos">K = G × s + m</p>
+<dl><div><dt>G</dt><dd>personas del día (paso 8)</dd></div><div><dt>s</dt><dd>costo mensual de una persona</dd></div><div><dt>m</dt><dd>costo mensual de evitar llamadas</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="personas" data-f="num">…</span> × <span class="vivo" data-v="costo" data-f="dinero">…</span> + <span class="vivo" data-v="evita_costo" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Con turnos y menos llamadas: <span class="vivo" data-v="personas" data-f="num">…</span> personas</span><span class="ficha">Solo con turnos: <span class="vivo" data-v="hoy_total" data-f="num">…</span> personas</span><span class="ficha">La gente del pico, todo el día: 2 turnos de <span class="vivo" data-v="programar_n" data-f="num">…</span> personas</span></p><div class="datos"><div class="dato"><label for="d-costo">Costo mensual de una persona</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-costo" data-dato="costo" value="600" min="1" max="1000000" aria-label="Costo mensual de una persona"></span><small>Sueldo del turno con sus cargas, puesto, licencia del sistema y supervisión.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-evita_costo">Costo mensual de evitar llamadas</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-evita_costo" data-dato="evita_costo" value="500" min="0" max="100000000" aria-label="Costo mensual de evitar llamadas"></span><small>Mensajes automáticos, y las horas de quien los escribe y avisa de las averías.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="costo-1"><p class="consigna">¿Cuánto cuesta al mes evitar llamadas y armar los turnos?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Personas: <span class="vivo" data-v="personas" data-f="num">…</span> × <span class="vivo" data-v="costo" data-f="dinero">…</span> = <span class="vivo" data-v="con_sueldos" data-f="dinero">…</span>.</span></li><li><span>Suma lo que cuesta evitar llamadas: <b><span class="vivo" data-v="evitar_costo" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="costo-2"><p class="consigna">¿Cuánto ahorras en un año frente a poner la gente del pico todo el día? Si cuesta más, escribe el número con signo menos.</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>La gente del pico todo el día: 2 × <span class="vivo" data-v="programar_n" data-f="num">…</span> = <span class="vivo" data-v="parejo" data-f="num">…</span> personas, <span class="vivo" data-v="parejo_costo" data-f="dinero">…</span> al mes.</span></li><li><span>Diferencia al mes: <span class="vivo" data-v="parejo_costo" data-f="dinero">…</span> − <span class="vivo" data-v="evitar_costo" data-f="dinero">…</span> = <span class="vivo" data-v="ahorro_mes" data-f="dinero">…</span>.</span></li><li><span>Por 12 meses: <b><span class="vivo" data-v="ahorro_anual" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="costo-3"><p class="consigna">Las tres cumplen la meta. ¿Cuál cuesta menos?</p><div class="btns opciones-ej"><button type="button" data-op="parejo" aria-pressed="false">La gente del pico, todo el día</button><button type="button" data-op="turnos" aria-pressed="false">Solo armar turnos</button><button type="button" data-op="evitar" aria-pressed="false">Evitar llamadas y armar turnos</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>La gente del pico, todo el día: <span class="vivo" data-v="parejo_costo" data-f="dinero">…</span>.</span></li><li><span>Solo turnos: <span class="vivo" data-v="hoy_total" data-f="num">…</span> × <span class="vivo" data-v="costo" data-f="dinero">…</span> = <span class="vivo" data-v="turnos_costo" data-f="dinero">…</span>.</span></li><li><span>Evitar llamadas y turnos: <span class="vivo" data-v="evitar_costo" data-f="dinero">…</span>. Si dos cuestan igual, prefiere la que ahorra llamadas al cliente.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Costo al mes de cada forma de cumplir la meta</figcaption><div class="dibujo" data-grafica="costo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="costo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>No cuenta lo que cuesta atender mal: clientes que se van y ventas que no entran. Para ponerle precio, usa el taller de <a href="../retencion-ftth/">retención</a>. Tampoco cuenta el cansancio: quien atiende sin respiro dura poco en el puesto.</p></details>
+<div class="decision"><label for="n-costo"><b>Tu decisión</b> ¿Qué día empiezas los turnos nuevos, y con cuánta anticipación avisas a tu equipo?</label>
+<textarea id="n-costo" data-nota="costo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#resultado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section id="resultado" class="final"><div class="sec-head"><span class="num">RESULTADO</span><h2>Tu resultado</h2><p class="pregunta estado-final"></p></div>
+<div class="kpis"></div>
+<div class="prose"><h3>Tu plan, según tus números</h3><ol class="steps plan"></ol></div>
+<div class="descargar"><h3>Llévatelo</h3>
+<div class="btns"><button type="button" class="primary" data-bajar="excel">Descargar Excel</button>
+<button type="button" data-bajar="informe">Descargar informe</button>
+<button type="button" data-bajar="pdf">Imprimir o guardar en PDF</button>
+<button type="button" data-bajar="copia">Guardar copia para seguir luego</button>
+<label class="boton-archivo">Abrir una copia<input type="file" id="abrir" accept=".json,application/json"></label></div>
+<p class="hint">El Excel lleva las fórmulas: si cambias un dato, se recalcula. El informe reúne tus cálculos, tus decisiones y el plan.</p>
+<p class="aviso-final hint" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+</div>
+
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script>
+/* Escribe un .xlsx mínimo sin bibliotecas: hojas con texto, números y fórmulas vivas, y nombres definidos.
+   XLSX_MINI([{nombre, anchos:[..], filas:[[celda, ...], ...]}], {nombre_definido:"'Hoja'!$B$3"}, moneda) -> Uint8Array
+   celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
+const XLSX_MINI = (() => {
+  const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1"];
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+  function estilos(moneda) {
+    const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
+      ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
+      ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4]];
+    const m = x('"' + moneda.replace(/"/g, "") + '"');
+    const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
+    const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    return `${CAB}<styleSheet ${M}><numFmts count="4"><numFmt numFmtId="164" formatCode="${m}#,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0"/><numFmt numFmtId="167" formatCode="#,##0.0"/></numFmts>`
+      + `<fonts count="6">${letra("", "172036")}<font><b/><sz val="16"/><color rgb="FF172036"/><name val="Calibri"/></font>${letra("<b/>", "FFFFFF")}${letra("", "1F3FB0")}${letra("<i/>", "56607A")}${letra("<b/>", "172036")}</fonts>`
+      + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${relleno("2A4FD6")}${relleno("FFF6D6")}${relleno("DFF3EA")}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${f.length}">` + f.map(([, n, l, r]) => `<xf numFmtId="${n}" fontId="${l}" fillId="${r}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${n || l === 1 ? "" : ' wrapText="1"'}/></xf>`).join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function hoja(h) {
+    const filas = h.filas.map((fila, i) => `<row r="${i + 1}">` + fila.map((c, j) => {
+      if (c === null || c === undefined || c === "") return "";
+      if (typeof c !== "object") c = { v: c };
+      const s = Math.max(0, ESTILOS.indexOf(c.s || "normal")), ref = col(j) + (i + 1);
+      if (c.f) {
+        const v = c.v, num = typeof v === "number" && isFinite(v);
+        return `<c r="${ref}" s="${s}"${num ? "" : ' t="str"'}><f>${x(c.f)}</f><v>${num ? v : x(typeof v === "string" ? v : "")}</v></c>`;
+      }
+      if (typeof c.v === "number") return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : "";
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    const cols = (h.anchos || []).map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("");
+    return `${CAB}<worksheet ${M}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${filas}</sheetData></worksheet>`;
+  }
+
+  const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const y of b) c = TABLA[(c ^ y) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+
+  function zip(archivos) {
+    const partes = [], centro = []; let pos = 0;
+    const cab = (firma, campos) => { // campos: [bytes, valor]
+      const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[0], 0)), v = new DataView(b.buffer);
+      v.setUint32(0, firma, true); let p = 4;
+      for (const [n, k] of campos) { n === 2 ? v.setUint16(p, k, true) : v.setUint32(p, k, true); p += n; }
+      return b;
+    };
+    for (const [nombre, texto] of archivos) {
+      const n = new TextEncoder().encode(nombre), d = new TextEncoder().encode(texto), c = crc(d);
+      const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 33], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]];
+      const local = cab(0x04034b50, comun);
+      centro.push(cab(0x02014b50, [[2, 20], ...comun, [2, 0], [2, 0], [2, 0], [4, 0], [4, pos]]), n);
+      partes.push(local, n, d); pos += local.length + n.length + d.length;
+    }
+    const largo = centro.reduce((s, b) => s + b.length, 0);
+    const fin = cab(0x06054b50, [[2, 0], [2, 0], [2, archivos.length], [2, archivos.length], [4, largo], [4, pos], [2, 0]]);
+    const todo = [...partes, ...centro, fin], r = new Uint8Array(pos + largo + fin.length); let p = 0;
+    for (const b of todo) { r.set(b, p); p += b.length; }
+    return r;
+  }
+
+  return (hojas, nombres, moneda) => {
+    const T = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    return zip([
+      ["[Content_Types].xml", `${CAB}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `${CAB}<workbook ${M} xmlns:r="${R}"><sheets>${hojas.map((h, i) => `<sheet name="${x(h.nombre)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames>${Object.entries(nombres).sort().map(([n, r]) => `<definedName name="${x(n)}">${x(r)}</definedName>`).join("")}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilos(moneda)],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hoja(h)]),
+    ]);
+  };
+})();
+
+/* Todas las cuentas del taller, sin tocar la página. Los porcentajes llegan como fracción (2 % = 0.02).
+   Cada resultado tiene su fórmula gemela en el Excel (resultado.js); scripts/verificar.py comprueba que coinciden. */
+const APURAR = 0.1, CASI = 1e-12; // llamadas 10 % más cortas, para comparar en el paso 7
+const arriba = x => Math.ceil(x - 1e-9); // sin subir uno por un error de redondeo
+// Erlang C: parte de las llamadas que encuentra a todos ocupados, con n agentes y una carga a (llamadas a la vez).
+function cola(n, a) {
+  if (n <= a) return 1;
+  let b = 1;
+  for (let k = 1; k <= n; k++) b = a * b / (k + a * b);
+  return b / (1 - a / n * (1 - b));
+}
+const segundos = (n, a, dur) => n > a ? cola(n, a) * dur * 60 / (n - a) : Infinity;
+const tarde = (n, a, dur, pac) => n > a ? cola(n, a) * Math.exp(-(n - a) * pac / dur) : 1; // espera más que su paciencia
+function minimos(a, dur, pac, meta) { // el primer número de agentes que cumple la meta
+  let b = 1;
+  for (let n = 1; ; n++) {
+    b = a * b / (n + a * b);
+    if (n > a && b / (1 - a / n * (1 - b)) * Math.exp(-(n - a) * pac / dur) <= 1 - meta + CASI) return n;
+  }
+}
+function turnos(p) { // cada turno cubre dos franjas seguidas: mañana 1-2, refuerzo 2-3, tarde 3-4
+  const refuerzo = Math.max(0, p[1] - p[0], p[2] - p[3]);
+  return { manana: p[0], refuerzo, tarde: p[3], total: p[0] + refuerzo + p[3] };
+}
+const FRANJAS = ["f1", "f2", "f3", "f4"];
+function calcular(d) {
+  const r = {}, ll = FRANJAS.map(f => d[f + "_llamadas"]), nombre = i => d[FRANJAS[i] + "_nombre"], h = d.duracion / 60;
+  r.suma = ll.reduce((a, b) => a + b, 0);
+  r.dia = r.suma * d.horas;
+  r.media = r.suma / 4;
+  r.pico = Math.max(...ll);
+  r.floja = Math.min(...ll);
+  r.pico_i = ll.indexOf(r.pico);
+  r.pico_nombre = nombre(r.pico_i);
+  r.floja_nombre = nombre(ll.indexOf(r.floja));
+  r.pico_mas = r.pico / r.media - 1;
+
+  r.carga = r.pico * h;
+  r.carga_media = r.media * h;
+  r.carga_floja = r.floja * h;
+  FRANJAS.forEach((f, i) => { r[f + "_carga"] = ll[i] * h; });
+  r.horas_hablar = r.dia * h;
+
+  r.ocupacion = r.carga / d.agentes;
+  r.minimo = Math.floor(r.carga + 1e-9) + 1;
+
+  r.mas = d.agentes + 1;
+  r.sobran = d.agentes - r.carga;
+  r.prob = cola(d.agentes, r.carga);
+  r.dur_seg = d.duracion * 60;
+  r.espera = segundos(d.agentes, r.carga, d.duracion);
+  r.espera_mas = segundos(r.mas, r.carga, d.duracion);
+  r.espera_floja = segundos(d.agentes, r.carga_floja, d.duracion);
+  r.espera_floja_mas = segundos(r.mas, r.carga_floja, d.duracion);
+  const baja = (a, b) => isFinite(a) ? a - b : isFinite(b) ? Infinity : 0;
+  const bp = baja(r.espera, r.espera_mas), bf = baja(r.espera_floja, r.espera_floja_mas);
+  r.donde = bp - bf > 1 ? "pico" : bf - bp > 1 ? "floja" : "igual"; // menos de un segundo no se nota
+
+  r.tarde = tarde(d.agentes, r.carga, d.duracion, d.paciencia);
+  r.pico_dia = r.pico * d.horas;
+  r.cuelgan = r.pico_dia * r.tarde;
+  r.pico_n = minimos(r.carga, d.duracion, d.paciencia, d.meta);
+  const desde = Math.max(r.minimo, r.pico_n - 4);
+  for (let k = 1; k <= 6; k++) {
+    const n = desde + k - 1;
+    r[`a${k}_agentes`] = n;
+    r[`a${k}_espera`] = cola(n, r.carga);
+    r[`a${k}_tiempo`] = 1 - tarde(n, r.carga, d.duracion, d.paciencia);
+  }
+  r.pico_tiempo = 1 - tarde(r.pico_n, r.carga, d.duracion, d.paciencia);
+
+  r.turno = d.horas * 2;
+  r.efectivo = (1 - d.pausas) * (1 - d.ausencias);
+  r.programar = r.pico_n / r.efectivo;
+  r.programar_n = arriba(r.programar);
+  r.hoy_personas = 2 * arriba(d.agentes / r.efectivo);
+
+  r.mes = r.dia * d.dias;
+  r.evitas = r.mes * d.evita;
+  r.carga_evita = r.carga * (1 - d.evita);
+  r.espera_evita = segundos(d.agentes, r.carga_evita, d.duracion);
+  r.dur_corta = d.duracion * (1 - APURAR);
+  r.carga_corta = r.carga * (1 - APURAR);
+  r.espera_corta = segundos(d.agentes, r.carga_corta, r.dur_corta);
+  const caminos = { evitar: r.espera_evita, mas: r.espera_mas, apurar: r.espera_corta };
+  const mejor = Object.keys(caminos).reduce((a, b) => caminos[b] < caminos[a] ? b : a);
+  r.mejor = isFinite(caminos[mejor]) ? mejor : "ninguno";
+
+  const gente = parte => FRANJAS.map(f => minimos(r[f + "_carga"] * parte, d.duracion, d.paciencia, d.meta));
+  const hoy = gente(1), con = gente(1 - d.evita);
+  FRANJAS.forEach((f, i) => {
+    r[f + "_hoy"] = hoy[i];
+    r[f + "_con"] = con[i];
+    r[f + "_gente"] = arriba(con[i] / r.efectivo);
+    r[f + "_gente_hoy"] = arriba(hoy[i] / r.efectivo);
+  });
+  const th = turnos(FRANJAS.map(f => r[f + "_gente_hoy"])), tc = turnos(FRANJAS.map(f => r[f + "_gente"]));
+  r.manana = tc.manana; r.refuerzo = tc.refuerzo; r.tarde_n = tc.tarde; r.personas = tc.total;
+  r.hoy_total = th.total;
+  r.falta2 = r.f2_gente - r.f1_gente;
+  r.falta3 = r.f3_gente - r.f4_gente;
+
+  r.parejo = 2 * r.programar_n;
+  r.parejo_costo = r.parejo * d.costo;
+  r.turnos_costo = r.hoy_total * d.costo;
+  r.con_sueldos = r.personas * d.costo;
+  r.evitar_costo = r.con_sueldos + d.evita_costo;
+  r.ahorro_mes = r.parejo_costo - r.evitar_costo;
+  r.ahorro_anual = r.ahorro_mes * 12;
+  r.elegido = r.evitar_costo <= r.turnos_costo ? "evitar" : "turnos";
+  const t = r.elegido === "evitar" ? tc : th;
+  r.plan_manana = t.manana; r.plan_refuerzo = t.refuerzo; r.plan_tarde = t.tarde; r.plan_personas = t.total;
+  r.plan_costo = Math.min(r.evitar_costo, r.turnos_costo);
+  r.plan_ahorro = (r.parejo_costo - r.plan_costo) * 12;
+  r.plan_carga = r.elegido === "evitar" ? r.carga_evita : r.carga;
+  r.plan_pico = minimos(r.plan_carga, d.duracion, d.paciencia, d.meta);
+  r.plan_espera = segundos(r.plan_pico, r.plan_carga, d.duracion);
+  r.plan_tiempo = 1 - tarde(r.plan_pico, r.plan_carga, d.duracion, d.paciencia);
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calcular, cola, segundos, tarde, minimos };
+
+/* Formatos y gráficas comunes. Cada función de G dibuja dentro de `el`. Textos siempre con textContent. */
+let MONEDA = "US$";
+const F = (() => {
+  const n = (x, d) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, "−");
+  const seguro = f => x => typeof x === "number" && isFinite(x) ? f(x) : "—";
+  const limpio = (x, d) => { // sin decimales si no hacen falta
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return n(r, Number.isInteger(r) ? 0 : d);
+  };
+  return {
+    dinero: seguro(x => (x < 0 ? "−" : "") + MONEDA + (Math.abs(x) >= 1000 ? n(Math.abs(x), 0) : limpio(Math.abs(x), 2))),
+    pct: seguro(x => limpio(x * 100, 1) + "\u00a0%"),
+    num: seguro(x => limpio(x, Math.abs(x) < 100 ? 2 : 0)),
+    num1: seguro(x => limpio(x, 1)),
+    veces: seguro(x => limpio(x, 1) + " veces"),
+    meses: seguro(x => { const t = limpio(x, 1); return t + (t === "1" ? " mes" : " meses"); }),
+    texto: x => String(x ?? ""),
+  };
+})();
+
+const G = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const h = (tag, atr = {}, texto) => { const e = document.createElement(tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+  const s = (tag, atr = {}, texto) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+
+  function bonitos(a, b, n) { // marcas redondas de un eje
+    const bruto = (b - a) / n || 1, p = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= bruto);
+    const r = []; for (let v = Math.ceil(a / paso) * paso; v <= b + paso * 1e-6; v += paso) r.push(Math.abs(v) < paso * 1e-6 ? 0 : v); return r;
+  }
+  function leyenda(items, raya) {
+    const l = h("div", { class: "leyenda" });
+    for (const [t, c] of items) { const sp = h("span"); sp.append(h("i", { style: `background:${c}`, class: raya ? "raya" : "" }), t); l.append(sp); }
+    return l;
+  }
+  function tabla(cab, filas) {
+    const d = h("details", { class: "datos-grafica" }); d.append(h("summary", {}, "Ver los datos en una tabla"));
+    const c = h("div", { class: "tbl" }), t = h("table"), tr = h("tr");
+    cab.forEach(x => tr.append(h("th", {}, x))); const th = h("thead"); th.append(tr); const tb = h("tbody");
+    filas.forEach(f => { const r = h("tr"); f.forEach(x => r.append(h("td", {}, x))); tb.append(r); });
+    t.append(th, tb); c.append(t); d.append(c); return d;
+  }
+
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto}], cada} */
+  function lineas(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), der = 18, arr = 26, aba = 42;
+    const xs = o.series[0].puntos.map(p => p[0]), ys = o.series.flatMap(q => q.puntos.map(p => p[1])).concat((o.guias || []).map(g => g.y));
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1; y1 += (y1 - y0) * .08;
+    const izq = Math.max(48, 16 + 6.8 * Math.max(...bonitos(y0, y1, 4).map(v => o.fy(v).length))); // que quepa el número más largo
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = v => izq + (v - x0) / (x1 - x0 || 1) * (W - izq - der), Y = v => H - aba - (v - y0) / (y1 - y0) * (H - arr - aba);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: "0", "aria-label": o.aria });
+    for (const v of bonitos(y0, y1, 4)) g.append(s("line", { x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--line)" }), s("text", { x: izq - 8, y: Y(v) + 4, "text-anchor": "end" }, o.fy(v)));
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (x1 - x0 < 4 || Number.isInteger(v)) g.append(s("text", { x: X(v), y: H - aba + 18, "text-anchor": "middle" }, String(v).replace(".", ",")));
+    g.append(s("text", { x: (izq + W - der) / 2, y: H - 6, "text-anchor": "middle" }, o.ejeX));
+    for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
+    for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
+      const derecha = !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (!m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+    }
+    const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
+    g.append(cruz); let i = -1;
+    const ver = k => {
+      i = Math.max(0, Math.min(xs.length - 1, k)); const px = X(xs[i]);
+      cruz.setAttribute("x1", px); cruz.setAttribute("x2", px); cruz.setAttribute("visibility", "visible");
+      globo.replaceChildren(h("span", {}, o.fx(xs[i])));
+      for (const q of o.series) { globo.append(h("b", {}, o.fy(q.puntos[i][1]))); if (o.series.length > 1) { const n = h("span"); n.append(h("i", { style: `display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:${q.color}` }), q.nombre); globo.append(n); } }
+      globo.hidden = false; globo.style.top = "8px";
+      const a = el.clientWidth / W, izqda = px * a > el.clientWidth / 2;
+      globo.style.left = izqda ? "auto" : px * a + 12 + "px"; globo.style.right = izqda ? el.clientWidth - px * a + 12 + "px" : "auto";
+    };
+    const fuera = () => { cruz.setAttribute("visibility", "hidden"); globo.hidden = true; };
+    g.addEventListener("pointermove", ev => { const r = g.getBoundingClientRect(), v = x0 + ((ev.clientX - r.left) / r.width * W - izq) / (W - izq - der) * (x1 - x0); let m = 0; xs.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(xs[m] - v)) m = k; }); ver(m); });
+    g.addEventListener("pointerleave", fuera); g.addEventListener("blur", fuera); g.addEventListener("focus", () => ver(i < 0 ? xs.length - 1 : i));
+    g.addEventListener("keydown", ev => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); ver(i + d); } });
+    if (o.series.length > 1) el.append(leyenda(o.series.map(q => [q.nombre, q.color]), true));
+    const paso = Math.max(1, Math.round(xs.length / 12));
+    el.append(g, globo, tabla([o.ejeX, ...o.series.map(q => q.nombre)], xs.map((x, k) => [String(x), ...o.series.map(q => o.fy(q.puntos[k][1]))]).filter((_, k) => k % paso === 0 || k === xs.length - 1)));
+  }
+
+  /* filas: [{nombre, valor, color, detalle}]; el detalle se ve siempre bajo la barra */
+  function barras(el, filas, f, vaciar = true) {
+    if (vaciar) el.replaceChildren();
+    const max = Math.max(...filas.map(b => isFinite(b.valor) ? Math.abs(b.valor) : 0), 1e-9), c = h("div", { class: "barras" });
+    for (const b of filas) {
+      const d = h("div", { class: "barra" }), v = h("div", { class: "via" });
+      v.append(h("i", { style: `width:${(isFinite(b.valor) ? Math.abs(b.valor) : 0) / max * 68}%;background:${b.color || "var(--s1)"}` }), h("b", {}, f(b.valor)));
+      d.append(h("span", {}, b.nombre), v); if (b.detalle) d.append(h("small", {}, b.detalle)); c.append(d);
+    }
+    el.append(c);
+  }
+  function dos(el, a, b) { // dos grupos de barras, cada uno con su escala
+    el.replaceChildren(); const c = h("div", { class: "dos" });
+    for (const q of [a, b]) { const d = h("div"); d.append(h("h4", {}, q.titulo)); barras(d, q.filas, q.f, false); c.append(d); }
+    el.append(c);
+  }
+  function partida(el, partes, f) { // un total repartido en trozos
+    el.replaceChildren(); const c = h("div", { class: "partida", role: "img", "aria-label": partes.map(p => p.nombre + ": " + f(p.valor)).join("; ") });
+    for (const p of partes) c.append(h("span", { style: `flex:${Math.max(p.valor, 0)} 1 0;background:${p.color}` }));
+    el.append(c, leyenda(partes.map(p => [p.nombre + ": " + f(p.valor), p.color])));
+  }
+  function casas(el, llenas, meta, textos) { // 100 casas: conectadas, las que faltan para la meta y el resto
+    el.replaceChildren(); const c = h("div", { class: "casas", role: "img", "aria-label": textos.aria });
+    for (let i = 0; i < 100; i++) {
+      const on = i < llenas, falta = !on && i < meta, g = s("svg", { viewBox: "0 0 20 20" });
+      g.append(s("path", { d: "M10 2 L19 10 H16 V18 H4 V10 H1 Z", "stroke-width": 1.5, fill: on ? "var(--s1)" : falta ? "var(--s2)" : "none", stroke: on ? "var(--s1)" : falta ? "var(--s2)" : "var(--line)" })); c.append(g);
+    }
+    el.append(c, leyenda(textos.leyenda));
+  }
+  /* Rangos con su valor central. filas: [{nombre, bajo, medio, alto, color}]; marcas: [{x, texto}] son líneas verticales de referencia */
+  function rangos(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), arr = 8 + 16 * o.marcas.length, fila = 46, base = arr + fila * o.filas.length + 6, H = base + 40, m = 16;
+    const vs = o.filas.flatMap(q => [q.bajo, q.alto]).concat(o.marcas.map(q => q.x)), a = Math.min(...vs), b = Math.max(...vs), aire = (b - a || 1) * .05;
+    const x0 = a - aire, x1 = b + aire, X = v => m + (v - x0) / (x1 - x0) * (W - 2 * m);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria });
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (v >= x0 && v <= x1) g.append(s("line", { x1: X(v), x2: X(v), y1: arr, y2: base, stroke: "var(--line)" }), s("text", { x: X(v), y: base + 16, "text-anchor": "middle" }, o.f(v)));
+    g.append(s("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, o.eje));
+    o.marcas.forEach((q, i) => {
+      const der = X(q.x) > W / 2;
+      g.append(s("line", { x1: X(q.x), x2: X(q.x), y1: 6 + 16 * i, y2: base, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: X(q.x) + (der ? -6 : 6), y: 14 + 16 * i, "text-anchor": der ? "end" : "start", class: "fuerte" }, q.texto));
+    });
+    o.filas.forEach((q, i) => {
+      const y = arr + fila * i + 32;
+      g.append(s("line", { x1: X(q.bajo), x2: X(q.alto), y1: y, y2: y, stroke: q.color, "stroke-width": 6, "stroke-linecap": "round" }), s("circle", { cx: X(q.medio), cy: y, r: 7, fill: q.color, stroke: "var(--card)", "stroke-width": 2 }));
+    });
+    const l = h("ul", { class: "rangos" });
+    o.filas.forEach(q => { const li = h("li"); li.append(h("i", { style: `background:${q.color}` }), h("b", {}, q.nombre + ": " + o.f(q.medio)), ` (entre ${o.f(q.bajo)} y ${o.f(q.alto)})`); l.append(li); });
+    el.append(l, g);
+  }
+  return { lineas, barras, dos, partida, casas, rangos, h };
+})();
+
+/* Lo propio de este taller: gráficas, lecturas, pistas de error, plan, informe y Excel. */
+const RESULTADO = (() => {
+  const A = "var(--s1)", B = "var(--s2)", SIN_FIN = "Crece sin fin", FR = ["f1", "f2", "f3", "f4"];
+  const uni = (t, uno, varios) => t + " " + (t === "1" ? uno : varios);
+  const age = (F, n) => uni(F.num(n), "agente", "agentes"), per = (F, n) => uni(F.num(n), "persona", "personas");
+  const lla = (F, n) => uni(F.num1(n), "llamada", "llamadas"), hor = (F, n) => uni(F.num1(n), "hora", "horas");
+  const seg = (F, x) => !isFinite(x) ? "crece sin fin" : x >= 600 ? F.num1(x / 60) + " minutos" : x > 0 && x < .1 ? "menos de 0,1 segundos" : uni(F.num1(x), "segundo", "segundos");
+  const erl = (F, x) => uni(F.num(x), "erlang", "erlangs");
+  const filasPico = r => [0, 1, 2, 3, 4].map(k => r.minimo + k);
+  const CAMINOS = { evitar: "evitar llamadas", mas: "conectar a una persona más", apurar: "pedir llamadas más cortas" };
+  const CAMPO = { evitar: "espera_evita", mas: "espera_mas", apurar: "espera_corta" };
+  const cubren = r => [r.manana, r.manana + r.refuerzo, r.refuerzo + r.tarde_n, r.tarde_n];
+
+  const graficas = {
+    llamadas: (el, d, r, F, G) => G.barras(el, FR.map(f => ({ nombre: d[f + "_nombre"], valor: d[f + "_llamadas"], color: d[f + "_llamadas"] === r.pico ? A : B })), F.num),
+    carga: (el, d, r, F, G) => G.barras(el, FR.map(f => ({ nombre: d[f + "_nombre"], valor: r[f + "_carga"], color: d[f + "_llamadas"] === r.pico ? A : B })), F.num),
+    minimo: (el, d, r, F, G) => G.barras(el, [r.minimo - 1, ...filasPico(r).slice(0, 4)].filter(n => n > 0).map(n => ({ nombre: age(F, n) + (n === d.agentes ? ", hoy" : ""), valor: r.carga / n, color: n === d.agentes ? A : B, detalle: r.carga / n >= 1 ? "La cola crece sin fin" : "" })), F.pct),
+    espera: (el, d, r, F, G) => G.barras(el, filasPico(r).map(n => ({ nombre: age(F, n) + (n === d.agentes ? ", hoy" : ""), valor: segundos(n, r.carga, d.duracion), color: n === d.agentes ? A : B })), x => seg(F, x)),
+    cuelgan: (el, d, r, F, G) => G.barras(el, [1, 2, 3, 4, 5, 6].map(k => ({ nombre: age(F, r[`a${k}_agentes`]) + (r[`a${k}_agentes`] === d.agentes ? ", hoy" : ""), valor: (1 - r[`a${k}_tiempo`]) * 100, color: r[`a${k}_agentes`] === r.pico_n ? A : B, detalle: r[`a${k}_agentes`] === r.pico_n ? "El primero que cumple tu meta" : "" })), F.num1),
+    pausas: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Turno que pagas", valor: r.turno, color: B },
+      { nombre: "Menos las pausas", valor: r.turno * (1 - d.pausas), color: B, detalle: `Quitas el ${F.pct(d.pausas)} del turno` },
+      { nombre: "Menos las ausencias: conectado", valor: r.turno * r.efectivo, color: A, detalle: `Quitas el ${F.pct(d.ausencias)} de los días` }], x => uni(F.num(x), "hora", "horas")),
+    evitables: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Hoy", valor: r.espera, color: B },
+      { nombre: "Llamadas un 10 % más cortas", valor: r.espera_corta, color: B },
+      { nombre: "Una persona más", valor: r.espera_mas, color: B, detalle: `${age(F, r.mas)} en el pico` },
+      { nombre: "Evitar llamadas", valor: r.espera_evita, color: A, detalle: `${age(F, d.agentes)}, ${F.pct(d.evita)} menos llamadas` }], x => seg(F, x)),
+    turnos: (el, d, r, F, G) => G.dos(el,
+      { titulo: "Las que pide cada franja", filas: FR.map(f => ({ nombre: d[f + "_nombre"], valor: r[f + "_gente"], color: B })), f: F.num },
+      { titulo: "Las que cubren los turnos", filas: FR.map((f, i) => ({ nombre: d[f + "_nombre"], valor: cubren(r)[i], color: A, detalle: ["Mañana", "Mañana y refuerzo", "Refuerzo y tarde", "Tarde"][i] })), f: F.num }),
+    costo: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "La gente del pico, todo el día", valor: r.parejo_costo, color: B, detalle: per(F, r.parejo) },
+      { nombre: "Solo turnos", valor: r.turnos_costo, color: r.elegido === "turnos" ? A : B, detalle: per(F, r.hoy_total) },
+      { nombre: "Menos llamadas y turnos", valor: r.evitar_costo, color: r.elegido === "evitar" ? A : B, detalle: `${per(F, r.personas)} y los mensajes` }], F.dinero),
+  };
+
+  const lecturas = {
+    llamadas: (d, r, F) => `Entran ${lla(F, r.dia)} al día, ${F.num1(r.media)} por hora en promedio. ` + (r.pico_mas > .005 ? `Pero en la franja ${r.pico_nombre} entran ${F.num(r.pico)}: un ${F.pct(r.pico_mas)} más que el promedio. Si pones la gente que pide el promedio, justo ahí no alcanza.` : "Tus cuatro franjas son iguales, algo poco común: revisa que el reporte no esté repartiendo el día en partes iguales."),
+    carga: (d, r, F) => `En el pico hay, en promedio, ${F.num(r.carga)} llamadas en curso a la vez. Con el promedio del día saldrían ${F.num(r.carga_media)}. Las llamadas de un día piden ${hor(F, r.horas_hablar)} de atención.`,
+    minimo: (d, r, F) => r.ocupacion >= 1 ? `Con ${age(F, d.agentes)} no alcanza: la carga es ${F.num(r.carga)}. La cola crece hasta que la gente se cansa y cuelga. Necesitas al menos ${F.num(r.minimo)}.`
+      : `Con ${age(F, d.agentes)}, cada uno está atendiendo el ${F.pct(r.ocupacion)} del tiempo. El mínimo es ${F.num(r.minimo)}` + (d.agentes === r.minimo ? ": estás justo en él. Parece eficiente. El paso siguiente muestra lo que paga el cliente." : ", así que tienes algo de aire."),
+    espera: (d, r, F) => !isFinite(r.espera) ? "En el pico entra más trabajo del que tus agentes pueden atender, y la cola crece sin fin. " + (isFinite(r.espera_mas) ? `Con una persona más se detiene: la espera quedaría en ${seg(F, r.espera_mas)}.` : "Ni siquiera alcanza con una persona más.")
+      : `En el pico se esperan ${seg(F, r.espera)}, en promedio. Con una persona más, ${seg(F, r.espera_mas)}. En la franja ${r.floja_nombre}, esa misma persona la baja de ${seg(F, r.espera_floja)} a ${seg(F, r.espera_floja_mas)}` + (r.donde === "pico" ? ": allí ya había espacio." : "."),
+    cuelgan: (d, r, F) => `Con ${age(F, d.agentes)}, ${lla(F, r.cuelgan)} al día esperan más de lo que la gente aguanta, solo en el pico. Para contestar a tiempo el ${F.pct(d.meta)} necesitas ${age(F, r.pico_n)} conectados` + (d.agentes >= r.pico_n ? ", y ya los tienes." : `: ${F.num(r.pico_n - d.agentes)} más que hoy. Antes de contratar, mira el paso 7.`),
+    pausas: (d, r, F) => `De cada turno de ${hor(F, r.turno)}, tienes ${uni(F.num(r.turno * r.efectivo), "hora", "horas")} de atención. Para tener ${F.num(r.pico_n)} conectados hay que programar ${per(F, r.programar_n)}. ` + (r.programar_n > r.pico_n ? `Si programas ${F.num(r.pico_n)}, casi nunca estarán todos.` : "Con tus datos casi no hay pausas ni ausencias: revísalos, porque alguna siempre hay."),
+    evitables: (d, r, F) => (r.evitas <= 0 ? "Con estos datos no evitas ninguna llamada. " : `Evitas ${lla(F, r.evitas)} al mes y la carga del pico baja de ${F.num(r.carga)} a ${F.num(r.carga_evita)}. `)
+      + (r.mejor === "ninguno" ? "Ninguno de los tres caminos alcanza por sí solo: la cola sigue creciendo. Vas a tener que combinarlos." : `De los tres caminos, el que más baja la espera es ${CAMINOS[r.mejor]}: queda en ${seg(F, r[CAMPO[r.mejor]])}.` + (r.mejor === "apurar" ? " Cuidado: si el cliente cuelga sin su respuesta, vuelve a llamar." : "")),
+    turnos: (d, r, F) => `Programas ${F.num(r.manana)} en la mañana, ${F.num(r.refuerzo)} de refuerzo y ${F.num(r.tarde_n)} en la tarde: ${per(F, r.personas)} al día. ` + (r.refuerzo === 0 ? "No hace falta refuerzo: los dos turnos ya cubren el medio del día. " : "")
+      + `Para tener hoy ${age(F, d.agentes)} todo el día se necesitan ${F.num(r.hoy_personas)}. ` + (r.personas < r.hoy_personas ? "Con menos gente, y mejor repartida, cumples tu meta." : r.personas === r.hoy_personas ? "Es la misma gente, pero mejor repartida." : "Cumplir tu meta sí pide más gente que hoy."),
+    costo: (d, r, F) => `Evitar llamadas y armar turnos cuesta ${F.dinero(r.evitar_costo)} al mes; solo turnos, ${F.dinero(r.turnos_costo)}; la gente del pico todo el día, ${F.dinero(r.parejo_costo)}. `
+      + (r.elegido === "evitar" ? "Conviene evitar llamadas primero: además, el cliente no tiene que llamar." : "Con tus números, evitar llamadas cuesta más de lo que ahorra en personas. Empieza con los turnos y busca una forma más barata de avisar."),
+  };
+
+  const errores = {
+    "llamadas-1": (v, d, r, c) => c(v, r.suma) ? "Esa es una hora de cada franja. Multiplica por las horas que dura cada una." : c(v, r.pico * d.horas * 4) ? "Usaste el pico para todo el día. Suma las cuatro franjas." : "",
+    "llamadas-2": (v, d, r, c) => c(v, r.suma) ? "Esa es la suma. Divídela entre las cuatro franjas." : c(v, r.dia / 24) ? "Divide entre las horas que abres, no entre las 24 del día." : c(v, r.pico) ? "Esa es la franja pico. Busca el promedio." : "",
+    "carga-1": (v, d, r, c) => c(v, r.pico * d.duracion) ? "Esos son los minutos de trabajo. Divide entre los 60 de la hora." : c(v, r.pico / d.duracion) ? "Multiplica por la duración: las llamadas más largas ocupan más." : c(v, 60 / d.duracion) ? "Esas son las llamadas que atiende una persona en una hora. Divide las del pico entre ese número." : c(v, r.carga_media) ? "Usaste el promedio del día. Usa la franja pico." : "",
+    "carga-2": (v, d, r, c) => c(v, r.dia * d.duracion) ? "Esos son minutos. Divide entre 60." : c(v, r.carga * d.horas * 4) ? "Usaste el pico para todo el día. Usa las llamadas del día." : "",
+    "minimo-1": (v, d, r, c) => c(v, 100 / r.ocupacion) ? "Está al revés: divide la carga entre los agentes." : c(v, 100 - r.ocupacion * 100) ? "Esa es la parte libre. Busca la ocupada." : c(v, r.pico / d.agentes) ? "Esas son las llamadas por agente. Usa la carga, no las llamadas." : "",
+    "minimo-2": (v, d, r, c) => c(v, r.minimo - 1) ? "Con ese número, la ocupación es del 100 % o más y la cola crece sin fin. Hace falta alguien más." : c(v, r.carga) ? "Esa es la carga. Busca el primer entero mayor." : "",
+    "espera-1": (v, d, r, c) => c(v, r.espera / 60) ? "Ese resultado está en minutos. Usa la duración en segundos." : c(v, r.prob * r.dur_seg / d.agentes) ? "Dividiste entre todos los agentes. Divide solo entre los que sobran: agentes menos carga." : c(v, r.dur_seg / r.sobran) ? "Falta multiplicar por la parte que encuentra a todos ocupados. Los demás no esperan nada." : c(v, r.espera * 100) ? "Escribe el porcentaje como fracción: 50 % es 0,5." : "",
+    "cuelgan-1": (v, d, r, c) => c(v, r.pico * r.tarde) ? "Esas son las de una hora. Multiplica por las horas de la franja." : c(v, r.pico_dia * r.prob) ? "Usaste a todos los que esperan. Cuenta solo a los que esperan más que su paciencia." : c(v, r.pico_dia * (1 - r.tarde)) ? "Esas son las que se contestan a tiempo. Busca las otras." : c(v, r.dia * r.tarde) ? "Usaste todas las llamadas del día. Aquí solo cuenta la franja pico." : "",
+    "cuelgan-2": (v, d, r, c) => v > r.pico_n ? "Ese número también cumple, pero hay uno menor que alcanza." : v > 0 && v < r.pico_n ? "Con ese número no llegas a la meta. Mira la última columna y baja una fila." : "",
+    "pausas-1": (v, d, r, c) => c(v, (1 - d.pausas - d.ausencias) * 100) ? "Casi: no se restan juntas. El día que no viene tampoco hace pausas. Multiplica las dos partes que quedan." : c(v, 100 - r.efectivo * 100) ? "Esa es la parte que se pierde. Busca la que queda." : "",
+    "pausas-2": (v, d, r, c) => c(v, r.pico_n * (2 - r.efectivo)) ? "Sumaste el porcentaje que falta. Así te quedas corto: divide entre la parte conectada." : c(v, r.pico_n * r.efectivo) ? "Multiplicaste. Hace falta más gente, no menos: divide." : c(v, r.programar_n) ? "Ese es el número redondeado. Escríbelo con dos decimales." : "",
+    "evitables-1": (v, d, r, c) => c(v, r.dia * d.evita) ? "Esas son las de un día. Multiplica por los días del mes." : c(v, r.mes - r.evitas) ? "Esas son las que siguen entrando. Busca las que evitas." : c(v, r.mes) ? "Esas son todas las del mes. Multiplica por la parte que evitas." : "",
+    "evitables-2": (v, d, r, c) => c(v, r.carga * d.evita) ? "Esa es la carga que quitas. Busca la que queda." : c(v, r.carga / (1 - d.evita)) ? "Dividiste. Si hay menos llamadas, la carga baja: multiplica." : "",
+    "turnos-1": (v, d, r, c) => c(v, r.f2_gente) || c(v, r.f3_gente) ? "Esas son todas las que pide la franja. Resta las que ya están en su turno." : c(v, Math.max(0, r.falta2) + Math.max(0, r.falta3)) ? "No las sumes: el refuerzo cubre las dos franjas del medio a la vez. Toma el mayor." : "Mira la última columna de la tabla. Segunda franja menos primera, y tercera menos cuarta: toma el mayor, o 0 si ninguno es positivo.",
+    "turnos-2": (v, d, r, c) => c(v, FR.reduce((s, f) => s + r[f + "_gente"], 0)) ? "Sumaste las cuatro franjas y contaste dos veces a la misma gente. Suma los tres turnos." : c(v, r.manana + r.tarde_n) ? "Falta el refuerzo." : "",
+    "costo-1": (v, d, r, c) => c(v, r.con_sueldos) ? "Falta sumar lo que cuesta evitar las llamadas." : c(v, r.turnos_costo) ? "Ese es el costo sin evitar llamadas. Usa las personas del paso 8." : "",
+    "costo-2": (v, d, r, c) => c(v, r.ahorro_mes) ? "Ese es el ahorro de un mes. Multiplica por 12." : c(v, (r.turnos_costo - r.evitar_costo) * 12) ? "Comparaste con los turnos sin evitar llamadas. Compara con la gente del pico todo el día." : c(v, (r.programar_n * d.costo - r.evitar_costo) * 12) ? "Contaste un solo turno. Para cubrir todo el día hacen falta dos." : "",
+  };
+  const elecciones = {
+    "espera-2": (o, d, r, F) => o === r.donde ? { pico: isFinite(r.espera) ? `Correcto: en el pico pasa de ${seg(F, r.espera)} a ${seg(F, r.espera_mas)}. En la floja, de ${seg(F, r.espera_floja)} a ${seg(F, r.espera_floja_mas)}.` : `Correcto: en el pico, la cola deja de crecer y la espera queda en ${seg(F, r.espera_mas)}.`, floja: "Correcto: en el pico, una persona más todavía no detiene la cola. Allí necesitas varias.", igual: "Correcto: con tus datos, la diferencia no se nota. O ya te sobra gente, o te falta más de una persona, o las franjas son iguales." }[o]
+      : o === "igual" ? "Es la misma persona, pero no el mismo efecto. Piensa en cuántos agentes sobran en cada franja." : o === "floja" ? "En la franja floja casi nadie espera: hay poco que mejorar." : "Mira los números de las dos franjas en «Ver cómo se hace».",
+    "evitables-3": (o, d, r, F) => o === r.mejor ? (o === "ninguno" ? "Correcto: con cualquiera de los tres, la cola sigue creciendo. Hay que combinarlos." : `Correcto: la espera queda en ${seg(F, r[CAMPO[o]])}.` + (o === "evitar" ? " Y no hay que contratar a nadie." : ""))
+      : r.mejor === "ninguno" ? "Con ese camino la carga sigue siendo mayor que los agentes. Haz la cuenta de los tres." : o === "mas" ? "Es lo primero que se le ocurre a casi todos, y ayuda. Pero otro camino baja más la espera." : o === "apurar" ? "Quitar unos segundos por llamada baja poco la carga, y si el cliente se queda con dudas vuelve a llamar. Compara los otros." : "Otro camino la baja más. Haz la cuenta de los tres.",
+    "costo-3": (o, d, r, F) => o === r.elegido ? `Correcto: ${F.dinero(r.plan_costo)} al mes.` : o === "parejo" ? "Así pagas todo el día la gente que solo hace falta en el pico. Mira las otras dos." : "Otra opción cuesta menos. Compara los tres totales.",
+  };
+
+  const filas = {
+    llamadas: (d, r, F) => [...FR.map(f => ["Llamadas por hora, " + d[f + "_nombre"], F.num(d[f + "_llamadas"])]), ["Llamadas al día", F.num(r.dia)]],
+    carga: (d, r, F) => [["Duración de cada llamada", F.num(d.duracion) + " minutos"], ["Carga en el pico", erl(F, r.carga)], ["Horas de atención al día", F.num(r.horas_hablar)]],
+    minimo: (d, r, F) => [["Agentes conectados hoy", F.num(d.agentes)], ["Ocupación", F.pct(r.ocupacion)], ["Mínimo para que la cola no crezca", age(F, r.minimo)]],
+    espera: (d, r, F) => [["Encuentra a todos ocupados", F.pct(r.prob)], ["Espera en el pico, hoy", seg(F, r.espera)], ["Con una persona más", seg(F, r.espera_mas)]],
+    cuelgan: (d, r, F) => [["Meta", `${F.pct(d.meta)} en ${uni(F.num(d.paciencia), "minuto", "minutos")}`], ["Hoy a tiempo, en el pico", F.pct(1 - r.tarde)], ["En riesgo de colgar al día", lla(F, r.cuelgan)], ["Agentes que cumplen la meta", F.num(r.pico_n)]],
+    pausas: (d, r, F) => [["Parte del turno conectada", F.pct(r.efectivo)], ["Personas en el turno del pico", `${F.num(r.programar)}, es decir, ${F.num(r.programar_n)}`]],
+    evitables: (d, r, F) => [["Llamadas que evitas al mes", F.num(r.evitas)], ["Carga que queda en el pico", erl(F, r.carga_evita)], ["Espera con llamadas evitadas", seg(F, r.espera_evita)], ["Espera con llamadas más cortas", seg(F, r.espera_corta)]],
+    turnos: (d, r, F) => [["Mañana", per(F, r.manana)], ["Refuerzo", per(F, r.refuerzo)], ["Tarde", per(F, r.tarde_n)], ["En total", per(F, r.personas)]],
+    costo: (d, r, F) => [["La gente del pico, todo el día", F.dinero(r.parejo_costo)], ["Solo turnos", F.dinero(r.turnos_costo)], ["Menos llamadas y turnos", F.dinero(r.evitar_costo)]],
+  };
+
+  const kpis = (d, r, F) => [["Personas al día", F.num(r.plan_personas)], ["Mañana, refuerzo, tarde", [r.plan_manana, r.plan_refuerzo, r.plan_tarde].map(F.num).join(" + ")], ["Conectados en el pico", F.num(r.plan_pico)], ["Espera en el pico, hoy", seg(F, r.espera)], ["Espera en el pico, con el plan", seg(F, r.plan_espera)], ["Costo al mes", F.dinero(r.plan_costo)]];
+
+  function plan(d, r, F) {
+    const h = d.horas, evitar = r.elegido === "evitar";
+    return [
+      `Programa ${per(F, r.plan_personas)} al día: ${F.num(r.plan_manana)} en la mañana, ${F.num(r.plan_refuerzo)} de refuerzo en el medio y ${F.num(r.plan_tarde)} en la tarde, en turnos de ${hor(F, 2 * h)}.` + (evitar && r.hoy_total > r.personas ? ` Mientras bajan las llamadas necesitas ${F.num(r.hoy_total)}: no quites a nadie antes.` : ""),
+      evitar && r.evitas > 0 ? `Evita ${F.num(Math.round(r.evitas))} llamadas al mes con mensajes a tiempo: la cita del técnico, el pago recibido y las averías por zona. Cuesta ${F.dinero(d.evita_costo)} al mes.` : "Todavía no pagues un programa para evitar llamadas: con estos datos no se paga con lo que ahorra en personas. Empieza por lo gratuito, como un mensaje grabado cuando hay una avería.",
+      `En el pico, franja ${r.pico_nombre}, mantén ${age(F, r.plan_pico)} conectados. Así contestas a tiempo el ${F.pct(r.plan_tiempo)} de las llamadas; hoy, el ${F.pct(1 - r.tarde)}.`,
+      `Programa las pausas y las reuniones fuera de la franja ${r.pico_nombre}. En esa franja, una sola persona menos cambia la espera de todos.`,
+      "No midas a los agentes por lo corta que es la llamada. Mide cuántos clientes no tuvieron que volver a llamar.",
+      `Cada semana mira tres números por franja: llamadas que entraron, contestadas a tiempo (meta ${F.pct(d.meta)}) y abandonadas. Repite este taller cada tres meses.`,
+    ];
+  }
+
+  function excel(d, r, F, T, E) {
+    const nombres = {}, q = s => "'" + s + "'!", cab = xs => xs.map(v => ({ v, s: "cabeza" })), MIN = "0.000000001";
+    const H1 = "Datos", H2 = "Cálculos", H3 = "Erlang C";
+    const datos = [[{ v: T.titulo, s: "titulo" }], [{ v: "Cambia las celdas amarillas. Lo demás se recalcula solo.", s: "nota" }], [], cab(["Dato", "Valor"])];
+    [...FR.map(f => [`Llamadas por hora, franja ${d[f + "_nombre"]}`, f + "_llamadas", "in_num"]), ["Horas de cada franja", "horas", "in_num"], ["Minutos de cada llamada", "duracion", "in_num"], ["Agentes conectados hoy en el pico", "agentes", "in_num"], ["Minutos que aguanta un cliente", "paciencia", "in_num"], ["Parte que quieres contestar a tiempo", "meta", "in_pct"], ["Parte del turno en pausas", "pausas", "in_pct"], ["Días en que no viene", "ausencias", "in_pct"], ["Parte de las llamadas que puedes evitar", "evita", "in_pct"], ["Días que abres al mes", "dias", "in_num"], ["Costo mensual de una persona", "costo", "in_dinero"], ["Costo mensual de evitar llamadas", "evita_costo", "in_dinero"]]
+      .forEach(([t, k, s]) => { datos.push([t, { v: d[k], s }]); nombres[k] = q(H1) + "$B$" + datos.length; });
+
+    /* Erlang C, fila por fila: cada número de agentes sale del anterior. Una tabla por carga. */
+    const TOPE = Math.max(60, d.agentes + 2, 20 + Math.max(...FR.map(f => r[f + "_hoy"]))), INI = 5;
+    const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+    const hoja = [[{ v: "Erlang C: la cuenta larga", s: "titulo" }], [{ v: `Cada fila agrega un agente. Llega hasta ${TOPE}: si tus datos piden más, descarga otra vez el Excel desde la página.`, s: "nota" }], [null], [{ v: "Agentes", s: "cabeza" }]];
+    for (let n = 1; n <= TOPE; n++) hoja.push([n === 1 ? { v: 1, s: "num" } : { f: `A${INI + n - 2}+1`, v: n, s: "num" }]);
+    const agrega = (titulo, clase, celda) => { // una columna; celda(n, fila) -> {f, v}
+      const i = hoja[3].length; hoja[2][i] = null; hoja[3].push({ v: titulo, s: "cabeza" });
+      for (let n = 1; n <= TOPE; n++) hoja[INI + n - 2].push({ ...celda(n, INI + n - 1, col(i)), s: clase });
+      return col(i);
+    };
+    const tabla = (titulo, nombre, a, cargaF, { meta, en = [] }) => {
+      const dur = nombre === "corta" ? "duracion*0.9" : "duracion", durV = nombre === "corta" ? r.dur_corta : d.duracion;
+      const c0 = hoja[3].length; hoja[2][c0] = { f: cargaF, v: a, s: "num1" }; const carga = "carga_" + nombre; nombres[carga] = q(H3) + `$${col(c0)}$3`;
+      let b = 1;
+      const cb = agrega(titulo + ": auxiliar", "num1", (n, i, c) => { b = a * b / (n + a * b); return { f: n === 1 ? `${carga}/(1+${carga})` : `${carga}*${c}${i - 1}/(A${i}+${carga}*${c}${i - 1})`, v: b }; });
+      hoja[2][c0] = { f: cargaF, v: a, s: "num1" };
+      const pf = i => `${cb}${i}/(1-${carga}/A${i}*(1-${cb}${i}))`;
+      if (meta) {
+        const ct = agrega(titulo + ": espera de más", "pct", (n, i) => ({ f: `IF(A${i}>${carga},${pf(i)}*EXP(-(A${i}-${carga})*paciencia/${dur}),1)`, v: tarde(n, a, durV, d.paciencia) }));
+        const cf = agrega(titulo + ": agentes para la meta", "num", (n, i, c) => { const si = `IF(${ct}${i}<=1-meta+0.000000000001,A${i},0)`; return { f: n === 1 ? si : `IF(${c}${i - 1}>0,${c}${i - 1},${si})`, v: n >= meta ? meta : 0 }; });
+        nombres["agentes_" + nombre] = q(H3) + `$${cf}$${INI + TOPE - 1}`;
+      }
+      en.forEach(k => { // el valor en la fila de los agentes de hoy (k = 0) o uno más (k = 1), arrastrado hasta abajo
+        const n0 = d.agentes + k, v = cola(n0, a), cp = agrega(titulo + (k ? ": ocupados, uno más" : ": ocupados, hoy"), "pct", (n, i, c) => ({ f: `IF(A${i}=agentes+${k},IF(A${i}>${carga},${pf(i)},1),${n === 1 ? "0" : c + (i - 1)})`, v: n >= n0 ? v : 0 }));
+        nombres[`prob_${nombre}_${k ? "mas" : "hoy"}`] = q(H3) + `$${cp}$${INI + TOPE - 1}`;
+      });
+    };
+    tabla("Pico", "pico", r.carga, "MAX(f1_llamadas,f2_llamadas,f3_llamadas,f4_llamadas)*duracion/60", { meta: r.pico_n, en: [0, 1] });
+    tabla("Floja", "floja", r.carga_floja, "MIN(f1_llamadas,f2_llamadas,f3_llamadas,f4_llamadas)*duracion/60", { en: [0, 1] });
+    tabla("Pico, menos llamadas", "menos", r.carga_evita, "carga_pico*(1-evita)", { en: [0] });
+    tabla("Pico, más cortas", "corta", r.carga_corta, "carga_pico*0.9", { en: [0] });
+    FR.forEach((f, i) => tabla(`Franja ${i + 1}`, "hoy_" + f, r[f + "_carga"], f + "_llamadas*duracion/60", { meta: r[f + "_hoy"] }));
+    FR.forEach((f, i) => tabla(`Franja ${i + 1}, menos llamadas`, "con_" + f, r[f + "_carga"] * (1 - d.evita), f + "_llamadas*duracion/60*(1-evita)", { meta: r[f + "_con"] }));
+
+    const calc = [[{ v: "Los cálculos, paso a paso", s: "titulo" }], [], cab(["Paso", "Resultado", "Valor", "Cómo se calcula"])];
+    const cuenta = (p, t, n, f, v, s, como) => { calc.push([p, t, { f, v: isFinite(v) ? v : SIN_FIN, s: "res_" + s }, { v: como, s: "nota" }]); nombres[n] = q(H2) + "$C$" + calc.length; };
+    const espera = (n, carga, prob, dur) => `IF(${n}>${carga},${prob}*${dur}*60/(${n}-${carga}),"${SIN_FIN}")`, subir = x => `ROUNDUP(${x}-${MIN},0)`;
+    cuenta(1, "Llamadas al día", "dia", "(f1_llamadas+f2_llamadas+f3_llamadas+f4_llamadas)*horas", r.dia, "num1", "Suma de las cuatro franjas × horas de cada una");
+    cuenta(1, "Promedio por hora", "media", "(f1_llamadas+f2_llamadas+f3_llamadas+f4_llamadas)/4", r.media, "num1", "Suma de las cuatro franjas entre 4");
+    cuenta(1, "Llamadas por hora en el pico", "pico", "MAX(f1_llamadas,f2_llamadas,f3_llamadas,f4_llamadas)", r.pico, "num1", "La franja más cargada");
+    cuenta(2, "Carga en el pico, en erlangs", "carga", "pico*duracion/60", r.carga, "num1", "Llamadas por hora × minutos, entre 60");
+    cuenta(2, "Horas de atención al día", "horas_hablar", "dia*duracion/60", r.horas_hablar, "num1", "Llamadas al día × minutos, entre 60");
+    cuenta(3, "Ocupación de hoy en el pico", "ocupacion", "carga/agentes", r.ocupacion, "pct", "Carga entre agentes conectados");
+    cuenta(3, "Agentes mínimos", "minimo", `ROUNDDOWN(carga+${MIN},0)+1`, r.minimo, "num1", "El primer entero mayor que la carga");
+    cuenta(4, "Encuentra a todos ocupados", "prob", "prob_pico_hoy", r.prob, "pct", "Erlang C, en la hoja «Erlang C»");
+    cuenta(4, "Espera en el pico, en segundos", "espera", espera("agentes", "carga", "prob", "duracion"), r.espera, "num1", "Parte que espera × duración, entre los agentes que sobran");
+    cuenta(4, "Con una persona más", "espera_mas", espera("(agentes+1)", "carga", "prob_pico_mas", "duracion"), r.espera_mas, "num1", "La misma cuenta con un agente más");
+    cuenta(4, "Espera en la franja floja", "espera_floja", espera("agentes", "carga_floja", "prob_floja_hoy", "duracion"), r.espera_floja, "num1", "La misma cuenta con la carga más baja");
+    cuenta(4, "Franja floja, con una persona más", "espera_floja_mas", espera("(agentes+1)", "carga_floja", "prob_floja_mas", "duracion"), r.espera_floja_mas, "num1", "Para comparar con el pico");
+    cuenta(5, "Espera más que su paciencia", "tarde", "IF(agentes>carga,prob*EXP(-(agentes-carga)*paciencia/duracion),1)", r.tarde, "pct", "Erlang C, con la paciencia del cliente");
+    cuenta(5, "En riesgo de colgar al día, en el pico", "cuelgan", "pico*horas*tarde", r.cuelgan, "num1", "Llamadas de la franja × parte que espera de más");
+    cuenta(5, "Agentes que cumplen la meta en el pico", "pico_n", "agentes_pico", r.pico_n, "num1", "El primero que cumple, en la hoja «Erlang C»");
+    cuenta(6, "Parte del turno conectada", "efectivo", "(1-pausas)*(1-ausencias)", r.efectivo, "pct", "(1 − pausas) × (1 − ausencias)");
+    cuenta(6, "Personas en el turno del pico", "programar", "pico_n/efectivo", r.programar, "num1", "Agentes conectados entre la parte conectada");
+    cuenta(6, "Redondeado hacia arriba", "programar_n", subir("programar"), r.programar_n, "num1", "No existe media persona");
+    cuenta(7, "Llamadas que evitas al mes", "evitas", "dia*dias*evita", r.evitas, "num1", "Llamadas del mes × parte que evitas");
+    cuenta(7, "Carga que queda en el pico", "carga_evita", "carga*(1-evita)", r.carga_evita, "num1", "Carga × (1 − parte que evitas)");
+    cuenta(7, "Espera si evitas llamadas", "espera_evita", espera("agentes", "carga_menos", "prob_menos_hoy", "duracion"), r.espera_evita, "num1", "Con los agentes de hoy");
+    cuenta(7, "Espera con llamadas un 10 % más cortas", "espera_corta", espera("agentes", "carga_corta", "prob_corta_hoy", "duracion*0.9"), r.espera_corta, "num1", "Con los agentes de hoy");
+    FR.forEach((f, i) => cuenta(8, `Personas, franja ${d[f + "_nombre"]}`, f + "_gente", subir(`agentes_con_${f}/efectivo`), r[f + "_gente"], "num1", "Agentes que cumplen la meta, entre la parte conectada"));
+    cuenta(8, "Turno de refuerzo", "refuerzo", "MAX(0,f2_gente-f1_gente,f3_gente-f4_gente)", r.refuerzo, "num1", "Lo que más falte en las dos franjas del medio");
+    cuenta(8, "Personas al día", "personas", "f1_gente+refuerzo+f4_gente", r.personas, "num1", "Mañana + refuerzo + tarde");
+    FR.forEach((f, i) => cuenta(9, `Sin evitar llamadas, franja ${d[f + "_nombre"]}`, f + "_gente_hoy", subir(`agentes_hoy_${f}/efectivo`), r[f + "_gente_hoy"], "num1", "La misma cuenta con todas las llamadas"));
+    cuenta(9, "Personas al día, solo con turnos", "hoy_total", "f1_gente_hoy+MAX(0,f2_gente_hoy-f1_gente_hoy,f3_gente_hoy-f4_gente_hoy)+f4_gente_hoy", r.hoy_total, "num1", "Mañana + refuerzo + tarde");
+    cuenta(9, "Costo: la gente del pico, todo el día", "parejo_costo", "2*programar_n*costo", r.parejo_costo, "dinero", "Dos turnos con la gente del pico");
+    cuenta(9, "Costo: solo turnos", "turnos_costo", "hoy_total*costo", r.turnos_costo, "dinero", "Personas × costo de cada una");
+    cuenta(9, "Costo: menos llamadas y turnos", "evitar_costo", "personas*costo+evita_costo", r.evitar_costo, "dinero", "Personas × costo + costo de evitar llamadas");
+    cuenta(9, "Ahorro en un año", "ahorro_anual", "(parejo_costo-evitar_costo)*12", r.ahorro_anual, "dinero", "Frente a la gente del pico, todo el día");
+
+    const fin = [[{ v: "Tu plan y tus decisiones", s: "titulo" }], [{ v: "Este texto es una foto del momento en que lo descargaste: no cambia con las fórmulas.", s: "nota" }], [], cab(["El plan", ""])];
+    plan(d, r, F).forEach((t, i) => fin.push([i + 1, { v: t, s: "texto" }]));
+    fin.push([], cab(["Paso", "Tu decisión"]));
+    T.pasos.forEach((p, i) => fin.push([{ v: (i + 1) + ". " + p.corto, s: "texto" }, { v: E.notas[p.id] || "(sin anotar)", s: "texto" }]));
+    fin.push([], [null, { v: RESULTADO.aviso, s: "nota" }]);
+    return { nombres, hojas: [{ nombre: H1, anchos: [42, 18], filas: datos }, { nombre: H2, anchos: [8, 46, 20, 64], filas: calc }, { nombre: H3, anchos: hoja[3].map((_, i) => i ? 17 : 10), filas: hoja }, { nombre: "Plan", anchos: [28, 100], filas: fin }] };
+  }
+  return { graficas, lecturas, errores, elecciones, filas, kpis, plan, excel, aviso: "Son estimaciones con promedios. Compáralas con el reporte de tu central durante un mes y revisa las normas de jornada y descanso de tu país antes de decidir." };
+})();
+if (typeof module !== "undefined") module.exports = { RESULTADO };
+
+const TALLER={"slug": "turnos-atencion", "titulo": "¿Cuántos agentes por turno?", "datos": {"horas": {"v": 3, "tipo": "num", "min": 0.5, "max": 4, "entero": false}, "f1_nombre": {"v": "8 a 11", "tipo": "texto", "min": null, "max": null, "entero": false}, "f1_llamadas": {"v": 30, "tipo": "num", "min": 1, "max": 1000, "entero": false}, "f2_nombre": {"v": "11 a 14", "tipo": "texto", "min": null, "max": null, "entero": false}, "f2_llamadas": {"v": 48, "tipo": "num", "min": 1, "max": 1000, "entero": false}, "f3_nombre": {"v": "14 a 17", "tipo": "texto", "min": null, "max": null, "entero": false}, "f3_llamadas": {"v": 24, "tipo": "num", "min": 1, "max": 1000, "entero": false}, "f4_nombre": {"v": "17 a 20", "tipo": "texto", "min": null, "max": null, "entero": false}, "f4_llamadas": {"v": 18, "tipo": "num", "min": 1, "max": 1000, "entero": false}, "duracion": {"v": 5, "tipo": "num", "min": 0.5, "max": 30, "entero": false}, "agentes": {"v": 5, "tipo": "num", "min": 1, "max": 500, "entero": true}, "paciencia": {"v": 2, "tipo": "num", "min": 0.1, "max": 30, "entero": false}, "meta": {"v": 90, "tipo": "pct", "min": 10, "max": 99, "entero": false}, "pausas": {"v": 10, "tipo": "pct", "min": 0, "max": 60, "entero": false}, "ausencias": {"v": 10, "tipo": "pct", "min": 0, "max": 60, "entero": false}, "evita": {"v": 25, "tipo": "pct", "min": 0, "max": 95, "entero": false}, "dias": {"v": 25, "tipo": "num", "min": 1, "max": 31, "entero": false}, "costo": {"v": 600, "tipo": "dinero", "min": 1, "max": 1000000, "entero": false}, "evita_costo": {"v": 500, "tipo": "dinero", "min": 0, "max": 100000000, "entero": false}}, "pasos": [{"id": "llamadas", "titulo": "A qué hora llaman", "corto": "Las llamadas del día", "formula": "Llamadas al día = suma de las llamadas por hora de las cuatro franjas × horas de cada franja", "resultado": 1, "decision": "¿Qué día y a qué hora te llaman más? Anota por qué crees que pasa.", "ejercicios": [{"tipo": null, "respuesta": "dia", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "media", "formato": "num1", "sin_solucion": null, "tolerancia": null}]}, {"id": "carga", "titulo": "De llamadas a trabajo", "corto": "El trabajo que traen", "formula": "Carga = llamadas por hora × minutos de cada llamada entre 60", "resultado": 1, "decision": "¿Qué parte de cada llamada se va en buscar datos o en anotar? Ahí se puede ahorrar tiempo sin apurar al cliente.", "ejercicios": [{"tipo": null, "respuesta": "carga", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "horas_hablar", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "minimo", "titulo": "El mínimo para que la cola no crezca", "corto": "Los agentes mínimos", "formula": "Ocupación = carga entre agentes conectados", "resultado": 1, "decision": "¿Quién mira hoy, en vivo, cuántos agentes están conectados en el pico?", "ejercicios": [{"tipo": null, "respuesta": "ocupacion", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "minimo", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "espera", "titulo": "Cuánto espera quien llama", "corto": "La espera", "formula": "Espera promedio = parte que encuentra a todos ocupados × duración entre agentes que sobran", "resultado": 1, "decision": "¿Quién podría conectarse una hora en el pico, aunque su trabajo principal sea otro?", "ejercicios": [{"tipo": null, "respuesta": "espera", "formato": "num1", "sin_solucion": "Con tus datos entra más trabajo del que los agentes pueden atender: la cola crece sin fin y no hay un promedio. Necesitas más agentes que la carga.", "tolerancia": 0.05}, {"tipo": "eleccion", "respuesta": "donde", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "cuelgan", "titulo": "Los que no esperan", "corto": "Los que cuelgan", "formula": "Llamadas en riesgo de colgar = llamadas de la franja pico × parte que espera más que su paciencia", "resultado": 1, "decision": "¿Qué haces hoy con quien colgó? Por ejemplo, ¿alguien le devuelve la llamada?", "ejercicios": [{"tipo": null, "respuesta": "cuelgan", "formato": "num1", "sin_solucion": null, "tolerancia": 0.03}, {"tipo": null, "respuesta": "pico_n", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "pausas", "titulo": "Conectados no es lo mismo que contratados", "corto": "Pausas y ausencias", "formula": "Personas en el turno = agentes conectados entre (parte del turno sin pausas × parte de los días que viene)", "resultado": 2, "decision": "¿Quién decide a qué hora sale cada uno a su pausa? Escribe una regla para el pico.", "ejercicios": [{"tipo": null, "respuesta": "efectivo", "formato": "pct", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "programar", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "evitables", "titulo": "Las llamadas que no deberían existir", "corto": "Llamadas evitables", "formula": "Carga nueva = carga de hoy × (1 − parte de llamadas que evitas)", "resultado": 2, "decision": "¿Cuál es la pregunta que más se repite, y qué mensaje la contestaría antes de que llamen?", "ejercicios": [{"tipo": null, "respuesta": "evitas", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "carga_evita", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "mejor", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "turnos", "titulo": "Armar los turnos", "corto": "Los turnos del día", "formula": "Refuerzo = lo que más falte en el medio: segunda franja − mañana, o tercera franja − tarde", "resultado": 1, "decision": "¿Quién haría el refuerzo del medio? Es el turno más cómodo para quien estudia o lleva niños a la escuela.", "ejercicios": [{"tipo": null, "respuesta": "refuerzo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "personas", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "costo", "titulo": "Lo que cuesta cada forma de cubrir el día", "corto": "Lo que cuesta", "formula": "Costo al mes = personas × costo de cada una + costo de evitar llamadas", "resultado": 1, "decision": "¿Qué día empiezas los turnos nuevos, y con cuánta anticipación avisas a tu equipo?", "ejercicios": [{"tipo": null, "respuesta": "evitar_costo", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "ahorro_anual", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "elegido", "formato": null, "sin_solucion": null, "tolerancia": null}]}]};
+/* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
+(() => {
+  const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
+  let E = inicial(), D = {}, R = {};
+
+  /* ---------- Estado ---------- */
+  function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
+    const e = inicial(); if (!o || typeof o !== "object") return e;
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const p of TALLER.pasos) {
+      p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
+      const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
+    }
+    if (typeof o.moneda === "string" && o.moneda.trim()) e.moneda = o.moneda.trim().slice(0, 5);
+    return e;
+  }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
+  function error(k, v) {
+    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
+    if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
+    if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
+    if (c.entero && !Number.isInteger(Number(v))) return "Usa un número entero.";
+    return "";
+  }
+
+  /* ---------- Pintar ---------- */
+  const hecho = p => p.ejercicios.every((_, i) => E.hechos[p.id + "-" + (i + 1)]);
+  const valor = k => k in R ? R[k] : D[k];
+  function calcularTodo() {
+    MONEDA = E.moneda; D = {};
+    for (const k in TALLER.datos) D[k] = TALLER.datos[k].tipo === "pct" ? E.datos[k] / 100 : E.datos[k];
+    R = calcular(D);
+  }
+  function pintar() {
+    calcularTodo();
+    $$("[data-v]").forEach(e => { const t = F[e.dataset.f](valor(e.dataset.v)); if (e.textContent !== t) e.textContent = t; });
+    $$(".moneda").forEach(e => { e.textContent = E.moneda; });
+    let n = 0;
+    for (const p of TALLER.pasos) {
+      const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
+      sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
+      a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
+      const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
+      inc.textContent = E.hechos[p.id + "-" + p.resultado] ? F[x.formato](valor(x.respuesta)) : "?";
+      if (ok) { G_paso(p); $(".lectura", sec).textContent = RESULTADO.lecturas[p.id](D, R, F); }
+    }
+    $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
+    $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
+    const faltan = TALLER.pasos.length - n;
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
+    $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
+  function llenar() { // campos <- estado
+    $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
+    $$("small.mal").forEach(m => { m.hidden = true; });
+    $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
+  }
+
+  /* ---------- Datos y notas ---------- */
+  document.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.dataset.dato) {
+      const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
+      t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
+      aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
+      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+    } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
+    else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
+  });
+
+  /* ---------- Ejercicios ---------- */
+  function lecturasDe(texto) { // «1.500» puede ser mil quinientos o uno y medio: se prueban las dos
+    const t = texto.replace(/[^\d.,-]/g, ""); if (!/\d/.test(t)) return [];
+    return [...new Set([t.replace(/\./g, "").replace(",", "."), t.replace(/,/g, "")].map(Number).filter(isFinite))];
+  }
+  const cerca = (a, b, t = .015) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, .006);
+  function decir(ej, bien, texto) { const v = $(".veredicto", ej); v.hidden = false; v.classList.toggle("bien", bien); v.textContent = texto; }
+  const ejercicioDe = el => { const caja = el.closest("[data-ej]"), id = caja.dataset.ej, c = id.lastIndexOf("-"), p = TALLER.pasos.find(q => q.id === id.slice(0, c)); return { caja, id, p, x: p.ejercicios[id.slice(c + 1) - 1] }; };
+  function marcar(id, como) { if (E.hechos[id] !== "propio") E.hechos[id] = como; guardar(); pintar(); }
+
+  function comprobar({ caja, id, p, x }) {
+    const meta = valor(x.respuesta);
+    if (!isFinite(meta)) { decir(caja, false, x.sin_solucion || "Con estos datos la cuenta no tiene resultado. Revisa los datos."); marcar(id, "ayuda"); return; }
+    const lect = lecturasDe($("[data-resp]", caja).value), esperado = x.formato === "pct" ? meta * 100 : meta;
+    if (!lect.length) return decir(caja, false, "Escribe tu resultado con números.");
+    if (lect.some(v => cerca(v, esperado, x.tolerancia))) { decir(caja, true, "Correcto: " + F[x.formato](meta) + "."); marcar(id, "propio"); return; }
+    const propio = RESULTADO.errores[id], pista = propio && lect.map(v => propio(v, D, R, cerca)).find(Boolean);
+    if (pista) return decir(caja, false, pista);
+    if (lect.some(v => cerca(v * 100, esperado) || cerca(v / 100, esperado))) return decir(caja, false, "Casi: el resultado está corrido cien veces. Revisa cómo escribiste el porcentaje (2 % es 0,02).");
+    if (lect.some(v => cerca(-v, esperado))) return decir(caja, false, "El número es correcto, pero el signo no.");
+    decir(caja, false, lect.every(v => v < esperado) ? "Todavía no: te dio menos de lo que es. Revisa la fórmula con tus números." : "Todavía no: te dio más de lo que es. Revisa la fórmula con tus números.");
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    else if (b.dataset.op) {
+      const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
+      $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      decir(q.caja, bien, RESULTADO.elecciones[q.id](b.dataset.op, D, R, F)); if (bien) marcar(q.id, "propio");
+    } else if (b.hasAttribute("data-solucion")) {
+      const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
+      if (!s.hidden) marcar(q.id, "ayuda");
+    } else if (b.hasAttribute("data-repetir")) {
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
+      $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
+      guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
+    } else if (b.dataset.bajar) bajar(b.dataset.bajar);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("[data-resp]")) comprobar(ejercicioDe(ev.target)); });
+
+  /* ---------- Empezar de nuevo ---------- */
+  const avisoIni = t => { $(".aviso-arranque").textContent = t; };
+  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  let seguro = 0;
+  $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
+    const b = ev.currentTarget; clearTimeout(seguro);
+    if (b.dataset.listo) { delete b.dataset.listo; b.textContent = "Empezar de cero"; E = inicial(); guardar(); llenar(); pintar(); avisoIni("Listo: datos, avance y notas en blanco."); return; }
+    b.dataset.listo = "1"; b.textContent = "Toca otra vez para borrar todo"; seguro = setTimeout(() => { delete b.dataset.listo; b.textContent = "Empezar de cero"; }, 5000);
+  });
+
+  /* ---------- Descargas ---------- */
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function archivo(datos, tipo, ext) {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([datos], { type: tipo }));
+    a.href = u; a.download = "taller-" + TALLER.slug + "-" + hoy() + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    $(".aviso-final").textContent = "Descargado: " + a.download;
+  }
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function informe() {
+    const estado = p => !hecho(p) ? "Sin resolver" : p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda") ? "Resuelto con ayuda" : "Resuelto por tu cuenta";
+    const pasos = TALLER.pasos.map((p, i) => `<section><h2>${i + 1}. ${x(p.titulo)}</h2><p class="g">${x(p.formula)} <small>(${estado(p)})</small></p><table>${RESULTADO.filas[p.id](D, R, F).map(([a, b]) => `<tr><td>${x(a)}</td><td class="n">${x(b)}</td></tr>`).join("")}</table><p>${x(RESULTADO.lecturas[p.id](D, R, F))}</p>${E.notas[p.id] ? `<p class="nota"><b>Tu decisión:</b> ${x(E.notas[p.id]).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("");
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${x(TALLER.titulo)} · ${hoy()}</title><style>
+body{font:16px/1.5 Georgia,serif;color:#172036;max-width:760px;margin:0 auto;padding:32px 20px}h1,h2,.k b,.k span,th{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}.g{color:#56607a;margin:0 0 8px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.k div{border:1px solid #d2d9e6;border-radius:8px;padding:10px 12px}.k span{display:block;font-size:13px;color:#56607a}.k b{font-size:21px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #d2d9e6;padding:5px 4px}.n{text-align:right;font-variant-numeric:tabular-nums}.nota{background:#e4eaff;padding:10px 12px;border-radius:8px}section{break-inside:avoid}li{margin-bottom:6px}footer{margin-top:32px;font-size:13px;color:#56607a}@media print{body{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+<h1>${x(TALLER.titulo)}</h1><p class="g">Resultado del taller, ${hoy()}</p><div class="k">${RESULTADO.kpis(D, R, F).map(([t, v]) => `<div><span>${x(t)}</span><b>${x(v)}</b></div>`).join("")}</div>
+<h2>El plan</h2><ol>${RESULTADO.plan(D, R, F).map(t => `<li>${x(t)}</li>`).join("")}</ol>${pasos}<footer>${x(RESULTADO.aviso)} Hecho con el taller de https://aaramirez.github.io/talleres/${TALLER.slug}/ (CC BY-SA 4.0).</footer></body></html>`;
+  }
+  function bajar(que) {
+    if (que === "excel") { const l = RESULTADO.excel(D, R, F, TALLER, E); archivo(XLSX_MINI(l.hojas, l.nombres, E.moneda), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"); }
+    else if (que === "informe") archivo(informe(), "text/html;charset=utf-8", ".html");
+    else if (que === "copia") archivo(JSON.stringify({ taller: TALLER.slug, ...E }, null, 1), "application/json", ".json");
+    else if (que === "pdf") {
+      const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = () => { f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500); f.contentWindow.focus(); f.contentWindow.print(); };
+      f.srcdoc = informe(); document.body.append(f); $(".aviso-final").textContent = "En la ventana de impresión, elige «Guardar como PDF».";
+    }
+  }
+  $("#abrir").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return; const aviso = $(".aviso-final");
+    try { const o = JSON.parse(await f.text()); if (!o || o.taller !== TALLER.slug) throw 0; E = limpiar(o); guardar(); llenar(); pintar(); aviso.textContent = "Copia abierta: seguiste donde estabas."; }
+    catch (_) { aviso.textContent = "Ese archivo no es una copia de este taller. Usa el .json que descargaste aquí."; }
+    ev.target.value = "";
+  });
+
+  /* ---------- Ruta de pasos ---------- */
+  const ruta = $(".toc .ruta"), angosto = matchMedia("(max-width:900px)");
+  const MENU = "talleres-menu"; // en escritorio, plegar el menú le da su espacio al contenido, y se recuerda
+  const cerrado = () => { try { return localStorage.getItem(MENU) === "0"; } catch (_) { return false; } };
+  const plegar = () => { ruta.open = !angosto.matches && !cerrado(); acomodar(); };
+  function acomodar() { // cambia el ancho del contenido: hay que volver a dibujar las gráficas
+    const c = $(".layout"), antes = c.classList.contains("toc-cerrada"), ahora = !angosto.matches && !ruta.open;
+    if (antes !== ahora) { c.classList.toggle("toc-cerrada", ahora); pintar(); }
+  }
+  ruta.addEventListener("toggle", acomodar);
+  $("summary", ruta).addEventListener("click", () => { // solo se recuerda lo que elige la persona; aquí todavía no cambió
+    if (!angosto.matches) try { localStorage.setItem(MENU, ruta.open ? "0" : "1"); } catch (_) { /* sin almacenamiento */ }
+  });
+  angosto.addEventListener("change", plegar);
+  $$(".toc a").forEach(a => a.addEventListener("click", () => { if (angosto.matches) ruta.open = false; }));
+  const secciones = [...TALLER.pasos.map(p => document.getElementById(p.id)), $("#resultado")];
+  function aqui() {
+    let k = -1; secciones.forEach((q, i) => { if (q.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    $$(".toc a").forEach((a, i) => { a.classList.toggle("active", i === k); i === k ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    $(".aqui").textContent = k < 0 ? "Inicio" : k < TALLER.pasos.length ? k + 1 + ". " + TALLER.pasos[k].corto : "Tu resultado";
+  }
+  let pend = 0; addEventListener("scroll", () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; aqui(); }); }, { passive: true });
+  let ancho = innerWidth, espera = 0; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 150); } });
+
+  try { E = limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch (_) { E = inicial(); }
+  llenar(); pintar(); plegar(); aqui();
+})();
+
+</script>
+</body>
+</html>
