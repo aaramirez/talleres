@@ -6,6 +6,7 @@ Ejercicios completos en una sola página: cada concepto explicado, la fórmula, 
 
 | Área | Taller |
 |---|---|
+| Telco | [¿Conviene llevar fibra a este barrio?](https://aaramirez.github.io/talleres/barrio-ftth/) |
 | Telco | [Los números para captar clientes de fibra](https://aaramirez.github.io/talleres/captacion-ftth/) |
 | Telco | [Los números para retener clientes de fibra](https://aaramirez.github.io/talleres/retencion-ftth/) |
 
