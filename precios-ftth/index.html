@@ -1,0 +1,1525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Subo el precio, y cuánto? · Taller</title>
+<meta name="description" content="Calcula cuántas bajas aguanta un aumento, qué precio gana más, a qué clientes subirles, cuándo vender más velocidad y por qué una rebaja casi nunca se paga. Nueve pasos, con tus números y un Excel con las fórmulas para descargar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Cuaderno cuadriculado: índice lateral fijo (ruta de aprendizaje) + columna de lectura con laboratorios interactivos */
+:root{
+  --paper:#f4f6fa; --card:#ffffff; --ink:#172036; --muted:#56607a; --line:#d2d9e6; --grid:#e2e7f0;
+  --accent:#2a4fd6; --accent-soft:#e4eaff; --warm:#d4492f; --warm-soft:#fde7e1; --good:#16845a; --good-soft:#dff3ea;
+  --mark:rgba(255,206,46,.5);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+    --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+    --mark:rgba(240,196,40,.32); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+  --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+  --mark:rgba(240,196,40,.32); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font:400 17px/1.62 var(--f-body);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+var,.v{font-family:var(--f-body);font-style:italic}
+.bf{font-weight:700;font-style:normal}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code,pre,.mono{font-variant-ligatures:none}
+blockquote{margin:0;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .1em}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;gap:18px;padding-block:12px 34px}
+.hero .lede{font-size:1.15rem;color:var(--ink)}
+.eq-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin-top:8px;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eq-hero .op{font:400 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--muted);padding-top:2px}
+.tk{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:2px 6px 6px;border-radius:8px;transition:background .15s}
+.tk:hover{background:var(--accent-soft)}
+.tk .sym{font:italic 600 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--accent)}
+.tk .sym.bf{font-style:normal}
+.tk .lab{font:600 .72rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;border-top:2px solid var(--accent);padding-top:5px}
+.eq-hero .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px;font-family:var(--f-display)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.toc a:hover{background:var(--card)}
+.toc a.active{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.toc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}
+.toc a.done .ck{background:var(--good);border-color:var(--good)}
+.prog{display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .toc .ruta>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:4px 0}
+  .toc .ruta>summary .aqui{min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc .ruta>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+  .toc .ruta[open]>summary::after{content:"▴"}
+  .toc .ruta[open]{max-height:72vh;overflow-y:auto;padding-bottom:8px}
+}
+
+/* Secciones */
+main{display:grid;gap:30px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.prose{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.fact h3{font-size:1rem}
+.fact .ex{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.fact p{font-size:.94rem}
+.eq{font-size:1.25rem;padding:12px 16px;background:var(--paper);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.eq small{font-size:.8rem;color:var(--muted);font-family:var(--f-display);margin-left:10px;white-space:normal}
+.ml{border-left:4px solid var(--good);background:var(--good-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.ml>b{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td .sym{font-size:1.2rem}
+
+/* Laboratorios */
+.lab{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lab-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.lab-title h3{font-size:1.05rem}
+.lab canvas{width:100%;display:block;border-radius:8px;background:var(--card)}
+.lab .hint{font-size:.9rem;color:var(--muted)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font:500 .86rem var(--f-display)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 .86rem var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.readout{font-family:var(--f-mono);font-size:.88rem;background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:3px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.readout .big{font-size:1.05rem;color:var(--accent);font-weight:600}
+.readout .warn{color:var(--warm);font-weight:600}
+.readout .ok{color:var(--good);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Fracción */
+.fbar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);gap:2px;background:var(--line)}
+.fbar span{flex:1;background:var(--card)}
+.fbar span.on{background:var(--accent)}
+.trio{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--f-mono);font-size:1.25rem}
+.trio em{font-style:normal;font-family:var(--f-display);font-size:.75rem;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+
+/* Matriz de confusión */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-family:var(--f-display);font-size:.82rem;max-width:380px}
+.cm .h{color:var(--muted);text-align:center;align-self:end;padding:4px}
+.cm .rh{color:var(--muted);align-self:center;padding-right:6px;text-align:right}
+.cm label{display:grid;gap:2px;padding:8px;border-radius:8px;font-weight:600}
+.cm label.t{background:var(--good-soft)} .cm label.f{background:var(--warm-soft)}
+.cm input{width:100%;font:600 1rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;font-family:var(--f-display)}
+.meter .track{height:10px;background:var(--paper);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.meter .track i{display:block;height:100%;background:var(--accent)}
+.meter output{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Multiplicación de matrices */
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-mono);overflow-x:auto}
+.mat{display:grid;gap:3px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px}
+.mat span{min-width:36px;text-align:center;padding:5px 4px;border-radius:5px;font-variant-numeric:tabular-nums}
+.mat span.row{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mat span.col{background:var(--warm-soft);color:var(--warm);font-weight:600}
+.mat span.cell{background:var(--good-soft);color:var(--good);font-weight:600}
+.mat span.q{color:var(--muted)}
+.mm .x{font-size:1.3rem;color:var(--muted)}
+.mm .dim{display:block;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Cadena */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.chain .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--card);text-align:center}
+.chain .box small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.72rem}
+.chain .arr{color:var(--muted);text-align:center;font-size:.8rem}
+.chain .arr b{display:block;color:var(--warm);font-weight:600}
+
+/* Neurona */
+.neuron svg{width:100%;height:auto;display:block}
+.neuron text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.neuron .lbl{font-family:var(--f-display);font-size:11px;fill:var(--muted);letter-spacing:.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .82rem var(--f-display);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Softmax */
+.sm{display:grid;gap:8px}
+.sm-row{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font:500 .9rem var(--f-display)}
+.sm-row .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sm-row .track i{display:block;height:100%;background:var(--accent);transition:width .15s}
+.sm-row output{font-family:var(--f-mono);text-align:right}
+
+/* Pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 .9rem var(--f-mono);color:var(--card);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+
+/* Quiz */
+.quiz{display:grid;gap:8px}
+.quiz h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--good);font-family:var(--f-mono);font-size:.9rem}
+
+/* Videos */
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vids>span{font:600 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.vid{display:inline-flex;align-items:center;gap:7px;font:500 .86rem var(--f-display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;background:var(--paper)}
+.vid::before{content:"";width:0;height:0;border-left:8px solid var(--warm);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid:hover{border-color:var(--warm)}
+.vid small{color:var(--muted);font-size:.74rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.chan a{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}
+.chan a:hover{border-color:var(--warm)}
+.chan b{font-family:var(--f-display);font-size:1.02rem}
+.chan .lang{font:600 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.chan p{font-size:.9rem;color:var(--muted)}
+
+.got{display:flex;align-items:center;gap:10px;font:600 .92rem var(--f-display);border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.got input{width:20px;height:20px;accent-color:var(--good)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+/* ---- Sitio de varias páginas ---- */
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar .al-sitio{font:600 .8rem var(--f-display);color:var(--accent);text-decoration:none;white-space:nowrap}
+.topbar .al-sitio:hover{text-decoration:underline}
+.brand{font:800 1.3rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.layout{margin-top:26px}
+.toc ol{position:relative}
+.toc details{border:0;border-radius:0;padding:0;background:none}
+.toc summary{color:inherit;font-weight:inherit}
+.toc{grid-template-columns:minmax(0,1fr)}
+.toc .ruta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.toc summary{list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .ruta>summary{display:flex;align-items:baseline}
+@media (min-width:901px){.toc .ruta>summary{cursor:pointer;padding-bottom:4px;gap:8px}.toc .ruta>summary .aqui{display:none}.toc .ruta>summary::after{content:"«";color:var(--muted);font:600 .9rem var(--f-mono)}.toc .ruta:not([open])>summary::after{content:"»"}.toc .ruta>summary:hover .eyebrow{color:var(--accent)}.layout.toc-cerrada{grid-template-columns:auto minmax(0,1fr)}}
+.toc .etapa>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.toc .etapa>summary::before{content:"▸";display:inline-block;width:12px;transition:transform .15s}
+.toc .etapa[open]>summary::before{transform:rotate(90deg)}
+.toc .etapa>summary>span:first-child{flex:1}
+.toc .etapa>summary:hover{background:var(--card);color:var(--ink)}
+.toc .etapa[open]>summary{color:var(--ink)}
+.toc .etapa .cuenta{font:500 .72rem var(--f-mono);color:var(--muted)}
+.toc .etapa>ol{padding-left:6px;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){.toc .etapa>summary::before{transition:none}}
+.page-head{display:grid;gap:10px;padding-block:2px 4px}
+.page-head .num{font:600 .8rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.page-head .lede{font-size:1.12rem}
+/* Descargas en Markdown, para leer el curso con un asistente de IA */
+.descargas{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+.descargas a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;overflow-wrap:anywhere}
+.descargas a:hover{border-bottom-style:solid}
+.descargas.para-ia{margin-top:14px}
+main section>h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
+figure{margin:0}
+.fig{display:grid;gap:6px;min-width:0}
+.cap{font:600 .8rem/1.35 var(--f-display);letter-spacing:.02em;color:var(--muted)}
+.cap .fa{color:var(--accent)} .cap .fw{color:var(--warm)}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.twin{grid-template-columns:minmax(0,1fr)}}
+.got{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--card)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font:700 1rem var(--f-display)}
+.pager a small{font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.pager a.next{grid-column:2;text-align:right}
+.pager a:hover{border-color:var(--accent)}
+.stage{display:grid;gap:12px}
+details.stage{display:block;border:0;border-radius:0;padding:0;background:none}
+details.stage>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+details.stage>summary::-webkit-details-marker{display:none}
+details.stage>summary::before{content:"▸";color:var(--accent);font-size:1rem;transition:transform .15s}
+details.stage[open]>summary::before{transform:rotate(90deg)}
+details.stage>summary>h2{flex:1;min-width:0;font-size:1.25rem}
+details.stage>summary:hover h2{color:var(--accent)}
+details.stage .cuenta{font:500 .8rem var(--f-mono);color:var(--muted)}
+details.stage>.mods{margin-top:14px}
+details.stage+details.stage{margin-top:-20px}
+@media (prefers-reduced-motion: reduce){details.stage>summary::before{transition:none}}
+.stage>h2{font-size:1.25rem}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mod{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);position:relative}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font:600 .8rem var(--f-mono);color:var(--accent)}
+.mod b{font:700 1.08rem var(--f-display)}
+.mod p{font-size:.92rem;color:var(--muted)}
+.mod.done{border-color:var(--good)}
+.mod.done::after{content:"Lo tengo claro";position:absolute;top:15px;right:16px;font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.ref3b{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ref3b-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--accent-soft)}
+.ref3b-h b{font:700 .95rem var(--f-display);color:var(--accent)}
+.ref3b-h span{font:500 .78rem var(--f-display);color:var(--muted)}
+.ref3b ul{list-style:none;margin:0;padding:0}
+.ref3b li{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line)}
+.ref3b li a{font:600 .95rem var(--f-display);text-decoration:none}
+.ref3b li a:hover{text-decoration:underline}
+.ref3b li span{font-size:.9rem;color:var(--muted)}
+.compare td:first-child{font-family:var(--f-display);font-weight:600;color:var(--muted);font-size:.85rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* ---- Ejercicios resueltos ---- */
+.ej-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ej-q{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.ej-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+.ej-q>div{min-width:0}
+.ej-q>div>b{display:block;font-family:var(--f-display);margin-bottom:4px}
+.ej-sol{background:var(--card)}
+.ej-sol p{color:inherit;font-family:var(--f-body);font-size:1rem}
+.ej-steps{margin:10px 0 0 1.3em;display:grid;gap:8px}
+.ej-steps .eq{font-size:1.05rem;margin-top:6px;white-space:normal}
+.ej-sol p.ej-res{font-family:var(--f-mono);color:var(--good);font-weight:600;font-size:.95rem}
+.ej-sol p.ej-ml{border-left:3px solid var(--warm);padding-left:10px;color:var(--muted)}
+
+/* Curso telco: el viaje de un clic y capítulos en preparación */
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hop{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.hop:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hop b{font:700 1rem var(--f-display)}
+.hop small{font:500 .72rem var(--f-display);color:var(--muted)}
+.trip .arr{color:var(--accent);font:600 1.1rem var(--f-mono)}
+.trip .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:6px 0 0}
+.stage h2 .pn{display:block;font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage{scroll-margin-top:72px}
+.mod.soon .n::after{content:" · En preparación";font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc .soon{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:.95rem;font-weight:500;cursor:default}
+.toc .soon .n{font:600 .78rem var(--f-mono)}
+.toc .soon .ck{visibility:hidden}
+@media (max-width:900px){.toc .soon{grid-template-columns:auto auto 12px;white-space:nowrap;padding:6px 10px;font-size:.88rem}}
+
+/* ===== Biblioteca visual del libro (ver docs/biblioteca-visual.md) ===== */
+:root{
+  --c-fis:#b86a00; --c-fis-s:#fff0d4; --c-enl:#13804f; --c-enl-s:#dcf2e7; --c-red:#2a4fd6; --c-red-s:#e4eaff;
+  --c-tra:#7a3fc4; --c-tra-s:#efe5fb; --c-apl:#c2185b; --c-apl-s:#fbe3ee;
+  --d-casa:#0b7f86; --d-casa-s:#d9f1f2; --d-oper:#2a4fd6; --d-oper-s:#e4eaff; --d-inet:#56607a; --d-inet-s:#e8ebf2;
+  --d-sis:#b8461f; --d-sis-s:#fbe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+    --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+    --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+    --d-sis:#ff9a73; --d-sis-s:#3a2219;
+  }
+}
+:root[data-theme="dark"]{
+  --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+  --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+  --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+  --d-sis:#ff9a73; --d-sis-s:#3a2219;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.analogia{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.analogia>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.caso{border-left:4px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.caso>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.analogia p,.caso p,.ml p{margin:0}
+.fig{margin:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* Buena práctica: la figura se reduce al ancho de la pantalla, nunca se desliza de lado dentro de su recuadro.
+   Anula el min-width que traen en línea las figuras antiguas. */
+.fig .lienzo{overflow:hidden}
+.fig .lienzo svg:not(.katex svg){min-width:0 !important;max-width:100%}
+/* :not(.katex svg): las fórmulas de los pies de figura dibujan la raíz con SVG propio de KaTeX */
+.fig svg:not(.katex svg){display:block;width:100%;height:auto;font-family:var(--f-display)}
+.fig figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
+.fig .falta{color:var(--muted);font-style:italic}
+.fig .t{fill:var(--ink);font-size:13px}
+.fig .t-b{font-weight:700}
+.fig .t-m{fill:var(--muted)}
+.fig .t-s{font-size:11px}
+.fig .t-xs{font-size:10px;letter-spacing:.06em}
+.fig .t-mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.fig .caja{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.fig .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig .ln-d{stroke-dasharray:4 4}
+.fig .ico{color:var(--ink)}
+.fig .fl-muted{fill:var(--muted)}
+.fig .vida{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+.fig a:hover .caja,.fig a:focus .caja{stroke:var(--accent);stroke-width:2}
+.fig .pkt{fill:var(--warm)}
+@media (prefers-reduced-motion: reduce){.fig .pkt{display:none}}
+.fig .c-fis{fill:var(--c-fis-s);stroke:var(--c-fis)} .fig .k-fis{fill:var(--c-fis)} .fig .s-fis{stroke:var(--c-fis)}
+.fig .c-enl{fill:var(--c-enl-s);stroke:var(--c-enl)} .fig .k-enl{fill:var(--c-enl)} .fig .s-enl{stroke:var(--c-enl)}
+.fig .c-red{fill:var(--c-red-s);stroke:var(--c-red)} .fig .k-red{fill:var(--c-red)} .fig .s-red{stroke:var(--c-red)}
+.fig .c-tra{fill:var(--c-tra-s);stroke:var(--c-tra)} .fig .k-tra{fill:var(--c-tra)} .fig .s-tra{stroke:var(--c-tra)}
+.fig .c-apl{fill:var(--c-apl-s);stroke:var(--c-apl)} .fig .k-apl{fill:var(--c-apl)} .fig .s-apl{stroke:var(--c-apl)}
+.fig .d-casa{fill:var(--d-casa-s);stroke:var(--d-casa)} .fig .k-casa{fill:var(--d-casa)}
+.fig .d-oper{fill:var(--d-oper-s);stroke:var(--d-oper)} .fig .k-oper{fill:var(--d-oper)}
+.fig .d-inet{fill:var(--d-inet-s);stroke:var(--d-inet)} .fig .k-inet{fill:var(--d-inet)}
+.fig .d-sis{fill:var(--d-sis-s);stroke:var(--d-sis)} .fig .k-sis{fill:var(--d-sis)}
+.fig .apagado{opacity:.28}
+/* Lab cronómetro del clic */
+.crono-bar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.crono-bar i{display:block;height:100%;transition:width .3s ease;min-width:2px}
+@media (prefers-reduced-motion: reduce){.crono-bar i{transition:none}}
+.crono-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+.crono-ley span{display:flex;align-items:center;gap:8px}
+.crono-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+.crono-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.crono-total{font:700 1.6rem var(--f-display)}
+.crono-total small{font:500 .9rem var(--f-body);color:var(--muted);display:block}
+.lab select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.lab .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab .opciones label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+section{grid-template-columns:minmax(0,1fr)}
+.fig{grid-template-columns:minmax(0,1fr)}
+.fig .lienzo{min-width:0}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab select{width:100%}
+.lab .opciones label{min-width:0}
+.prose code,.practica code,.investiga code,.pruebate code,.analogia code,.caso code,.ml code,.analogia a,.caso a,.ml a,.practica a,.investiga a,.pruebate a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.lab>*{min-width:0}
+.fig .k-warm{fill:var(--warm)} .fig .s-warm{stroke:var(--warm)}
+.readout.texto{font-family:var(--f-body);white-space:normal}
+
+/* ---- Prácticas y preguntas para investigar ---- */
+.practica{border:1.5px dashed var(--good);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.practica-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.practica-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--good);color:var(--card);padding:3px 8px;border-radius:4px}
+.practica-title h3{font-size:1.05rem}
+.practica pre{max-width:100%;overflow-x:auto}
+.practica ol.steps,.practica ul{margin:0}
+.investiga{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.investiga h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.investiga ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.investiga li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+/* ---- Comandos: pestañas por sistema y copiar por línea ---- */
+.cmds{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.cmd-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--card);padding:4px 6px 0}
+.cmd-tabs [role="tab"]{font:600 .8rem var(--f-display);padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0}
+.cmd-tabs [role="tab"]:hover{color:var(--ink)}
+.cmd-tabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.cmd-panel{display:grid;gap:6px;padding:10px 12px;min-width:0}
+.cmd-panel[hidden]{display:none}
+.cmd-nota{font-size:.82rem;color:var(--muted);margin:0}
+.cmd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cmd-l code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font-size:.85rem;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cmd-c{font:.8rem var(--f-mono);color:var(--muted);padding:2px 2px 0;overflow-wrap:anywhere;font-variant-ligatures:none}
+.copiar{flex:none;font:600 .74rem var(--f-display);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.copiar:hover,.copiar:focus-visible{border-color:var(--good)}
+.copiar.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+.code-copia{position:relative;min-width:0}
+.code-copia pre{max-width:100%;overflow-x:auto}
+.code-copia .copiar-todo{position:static;display:block;width:fit-content;margin:0 0 6px auto}
+.code-lineas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px}
+.code-lineas pre{flex:1 0 100%;margin:0;font-size:.86em;line-height:1.5;max-height:calc(30em + 18px);overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:8px 12px 8px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.code-lineas pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-lineas pre::-webkit-scrollbar{width:8px;height:8px}
+.code-lineas pre::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.code-lineas.abierto pre{max-height:none}
+.code-lineas code{font-size:1em;counter-reset:ln}
+.code-lineas .copiar-todo{margin:0}
+.code-lineas .ver-todo{font-size:.78rem}
+.code-lineas .ln{counter-increment:ln}
+.code-lineas .ln::before{content:counter(ln);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+
+/* ---- Libros de matemática: fórmulas, enunciados, demostraciones, ejercicios y prompts ---- */
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:4px 0;text-align:center}
+.math-display .katex-display{margin:0}
+.math-display.con-numero{display:flex;align-items:center;gap:10px;overflow:visible;padding:6px 0}
+.math-display.con-numero .formula{flex:1 1 0;width:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+.math-display.con-numero .eq-num{flex:none;font:500 .92rem var(--f-mono);color:var(--muted)}
+.math-display:not([data-tex]),.math:not([data-tex]){font-family:var(--f-mono);font-size:.92em}
+.enunciado{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+.enunciado-definicion{border-left-color:var(--good)}
+.enunciado-ejemplo{border-left-color:var(--warm)}
+.enunciado-observacion{border-left-color:var(--line)}
+.enunciado-teorema,.enunciado-proposicion,.enunciado-corolario,.enunciado-lema{background:var(--accent-soft)}
+.enunciado p,.ejercicio p{margin:0}
+.enunciado-t{font-family:var(--f-display)}
+.enunciado-t b{font-weight:700}
+.enunciado-t .nombre,.enunciado-t .nivel{color:var(--muted);font-weight:500}
+.enunciado-t .nivel{letter-spacing:.1em}
+.ejercicio{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--card);display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+details.demostracion,details.pista,details.solucion{background:var(--card);border-style:solid}
+details.demostracion summary,details.pista summary,details.solucion summary{cursor:pointer;font:600 .95rem var(--f-display)}
+details.demostracion p,details.pista p,details.solucion p{color:var(--ink);font-family:var(--f-body);font-size:1rem;margin-top:8px}
+details.demostracion .qed{text-align:right;color:var(--muted)}
+details.pista,details.solucion{margin-top:-8px}
+.ref{white-space:nowrap}
+.ref.falta{color:var(--warm);font-family:var(--f-mono);font-size:.9em}
+.prompt{border:1.5px dashed var(--accent);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.prompt-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prompt-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.prompt pre{white-space:pre-wrap}
+.indice-enunciados{list-style:none;padding:0;display:grid;gap:4px}
+.indice-enunciados a{text-decoration:none}
+
+/* ---- Aviso del curso (por ejemplo, material en proceso de curado) ---- */
+.aviso-curado{margin:0 0 16px;padding:10px 14px;border:1px solid var(--warm);border-left:4px solid var(--warm);border-radius:8px;background:var(--card);font:500 .92rem var(--f-display);color:var(--ink)}
+
+/* ===== Talleres: una página, paso a paso (se suma a curso.css del motor) ===== */
+:root{--s1:#2a4fd6;--s2:#d4492f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#6d8cf5;--s2:#e8654a}}
+:root[data-theme="dark"]{--s1:#6d8cf5;--s2:#e8654a}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{grid-template-columns:minmax(0,1fr)}
+.fact ul{margin:0;padding-left:1.1em;font-size:.94rem}
+.toc a.visto .ck{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}
+.pregunta{font-size:1.1rem;color:var(--muted)}
+.prose ul{margin:0;padding-left:1.2em}
+
+/* Fórmula en tres niveles: palabras, símbolos, tus números */
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.rot{font:700 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palabras{font:600 1.08rem/1.4 var(--f-display)}
+.simbolos{font-size:1.5rem;font-style:italic;text-align:center;padding:4px 0;overflow-x:auto}
+.simbolos sub{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.formula dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;font-size:.93rem}
+.formula dl div{display:flex;gap:8px;align-items:baseline}
+.formula dt{font-style:italic;font-weight:600;color:var(--accent);flex:none}
+.formula dd{margin:0}
+.numeros{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cuenta-viva{font-family:var(--f-mono);font-size:1rem}
+.incognita{font-weight:600;color:var(--accent)}
+
+/* Tu turno */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+.dato{display:grid;gap:4px;align-content:start}
+.dato label{font:600 .92rem var(--f-display)}
+.dato small,.hint{color:var(--muted);font-size:.86rem;line-height:1.4}
+small.mal{color:var(--warm)!important;font-weight:600}
+.campo{display:inline-flex;align-items:center;gap:6px;font:500 .92rem var(--f-display);color:var(--muted)}
+input[type=number],input[type=text]{font:600 1rem var(--f-mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%;max-width:170px;min-height:42px}
+#moneda{width:5.5em}
+input[aria-invalid=true]{border-color:var(--warm)}
+textarea{font:400 1rem/1.5 var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trae{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+.ficha{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:4px 10px}
+.tabla-datos td input{max-width:none}
+.tabla-datos td .campo{width:100%}
+.tabla-datos td{vertical-align:middle;padding-inline:5px}
+.tabla-datos th{padding-inline:5px;vertical-align:bottom}
+.tabla-datos th .moneda{white-space:nowrap}
+.tabla-datos input{padding-inline:8px}
+.tabla-datos input[type=text]{min-width:148px;font-family:var(--f-display)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+@media (min-width:761px){.tabla-datos td .moneda{display:none}}
+.tabla-datos td.res .vivo{font-family:var(--f-mono);white-space:nowrap}
+.paso:not(.hecho) .res{display:none}
+@media (max-width:760px){
+  .tabla-datos thead{display:none}
+  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
+  .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
+  .paso:not(.hecho) .tabla-datos td.res{display:none}
+  .tabla-datos td::before{content:attr(data-t);font:500 .86rem var(--f-display);color:var(--muted)}
+}
+.cuenta-ej{display:grid;gap:10px;justify-items:start;border-top:1px dashed var(--line);padding-top:14px}
+.consigna{font:600 1.05rem/1.45 var(--f-display)}
+.responder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
+.toc button{min-height:0}
+.boton{font:600 .95rem/1.5 var(--f-display);background:var(--accent);color:var(--card);border-radius:7px;text-decoration:none}
+.boton-archivo{font:600 .86rem/1.7 var(--f-display);border:1px solid var(--line);background:var(--paper);border-radius:7px;cursor:pointer}
+.boton-archivo:hover{border-color:var(--accent)}
+.boton-archivo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.boton-archivo input{position:absolute;width:1px;height:1px;opacity:0}
+button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
+.veredicto.bien{background:var(--good-soft)}
+.solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
+.solucion>b{font-family:var(--f-display)}
+.revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.sigue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.decision{display:grid;gap:8px}
+.limite{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.limite summary{cursor:pointer;font:600 .95rem var(--f-display)}
+.limite p{margin-top:8px}
+.arranque{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.arranque label{display:flex;align-items:center;gap:8px;font:600 .92rem var(--f-display)}
+
+/* Gráficas */
+.grafica{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grafica figcaption{font:600 1.02rem var(--f-display)}
+.dibujo{position:relative;min-width:0;display:grid;gap:12px}
+.dibujo svg{display:block;width:100%}
+.dibujo svg text{font:500 12px var(--f-display);fill:var(--muted)}
+.dibujo svg text.fuerte{fill:var(--ink);font-weight:700}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .86rem var(--f-display)}
+.leyenda i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.leyenda i.raya{height:3px;vertical-align:middle}
+.globo{position:absolute;pointer-events:none;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .84rem/1.4 var(--f-display);box-shadow:0 4px 14px rgba(0,0,0,.14);width:max-content;max-width:220px}
+.globo b{display:block}
+.barras{display:grid;gap:12px}
+.barra{display:grid;gap:4px;font:500 .9rem var(--f-display);border-radius:6px}
+.barra .via{position:relative;height:20px;display:flex;align-items:center;gap:8px}
+.barra .via i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0}
+.barra .via b{font-family:var(--f-mono);font-size:.88rem;white-space:nowrap}
+.barra:hover i,.barra:focus-visible i{filter:brightness(1.15)}
+.barra small{color:var(--muted)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dos h4{margin:0 0 10px;font:600 .92rem var(--f-display)}
+.partida{display:flex;gap:2px;height:48px}
+.partida span{display:block;border-radius:4px;min-width:2px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.casas svg{aspect-ratio:1}
+.datos-grafica{font-size:.88rem}
+.datos-grafica summary{cursor:pointer;color:var(--muted);font:500 .86rem var(--f-display)}
+
+/* Resultado */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);display:grid;gap:2px;align-content:start}
+.kpi span{font:600 .84rem var(--f-display);color:var(--muted)}
+.kpi b{font:800 1.5rem var(--f-display);overflow-wrap:anywhere}
+.descargar{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 10px}.kpi b{font-size:1.1rem}.casas{gap:2px}.simbolos{font-size:1.25rem}}
+.toc a[data-ir="resultado"] .ck{display:none}
+.page-head+main{margin-top:20px}
+.topbar+.page-head{padding-top:24px}
+.rangos{list-style:none;margin:0 0 10px;padding:0;font:500 .92rem var(--f-display)}
+.rangos li{margin:0 0 4px}
+.rangos i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header class="topbar"><a class="brand" href="#inicio">Taller · <b>Precios en fibra</b></a><span class="eyebrow">Telco</span><a class="al-sitio" href="../">← Todos los talleres</a></header>
+<div class="layout">
+<nav class="toc" aria-label="Pasos del taller"><details class="ruta" open><summary><span class="eyebrow">Pasos</span><span class="aqui"></span></summary>
+<div class="prog"><span class="avance">0 de 9 pasos resueltos</span><div class="bar"><i></i></div></div>
+<ol><li><a href="#hoy" data-ir="hoy"><span class="n">01</span><span>Lo que queda hoy</span><span class="ck"></span></a></li><li><a href="#aumento" data-ir="aumento"><span class="n">02</span><span>Si nadie se va</span><span class="ck"></span></a></li><li><a href="#aguante" data-ir="aguante"><span class="n">03</span><span>Bajas que aguanta</span><span class="ck"></span></a></li><li><a href="#prueba" data-ir="prueba"><span class="n">04</span><span>Lo que hace la gente</span><span class="ck"></span></a></li><li><a href="#cuanto" data-ir="cuanto"><span class="n">05</span><span>Cuánto subir</span><span class="ck"></span></a></li><li><a href="#grupos" data-ir="grupos"><span class="n">06</span><span>A quién subirle</span><span class="ck"></span></a></li><li><a href="#mejora" data-ir="mejora"><span class="n">07</span><span>Vender más velocidad</span><span class="ck"></span></a></li><li><a href="#rebaja" data-ir="rebaja"><span class="n">08</span><span>Bajar el precio</span><span class="ck"></span></a></li><li><a href="#anual" data-ir="anual"><span class="n">09</span><span>Límite y meta</span><span class="ck"></span></a></li><li><a href="#resultado" data-ir="resultado"><span class="n">★</span><span>Tu resultado</span><span class="ck"></span></a></li></ol></details></nav>
+<main>
+<header class="page-head" id="inicio"><span class="num">TALLER · 9 PASOS · 55 MINUTOS</span><h1>¿Subo el precio, y cuánto?</h1><p class="lede">Vas a decidir, con tus propios números, si subes el precio, cuánto y a quién. También sabrás cuántas bajas aguantas antes de dar marcha atrás.</p></header>
+<section>
+<div class="cards">
+<div class="fact"><h3>Qué te llevas</h3><p>Un precio nuevo con su límite de bajas, un plan en seis puntos, un informe con tus decisiones y un Excel que se recalcula solo.</p></div>
+<div class="fact"><h3>Qué necesitas</h3><ul><li>Sumar, restar, multiplicar y dividir. Nada más.</li><li>Tu número de clientes, tu cuota y lo que te cuesta atender a cada uno. Si no los tienes, usa los del ejemplo.</li><li>Una calculadora.</li></ul></div>
+<div class="fact"><h3>Cómo se hace</h3><p>En cada paso lees la idea, miras la fórmula, haces la cuenta (sirve la calculadora del teléfono) y anotas una decisión.</p></div>
+</div>
+<p>Los campos ya traen los datos de un operador pequeño inventado, el mismo del taller de <a href="../captacion-ftth/">captación</a>. <b>Haz primero el recorrido con ellos</b> y después cámbialos por los tuyos: todo se recalcula.</p>
+<div class="arranque"><label>Moneda <input type="text" id="moneda" maxlength="5" size="5" value="US$"></label>
+<a class="boton" href="#hoy">Empezar</a>
+<button type="button" id="ejemplo">Volver a los datos del ejemplo</button>
+<button type="button" id="borrar">Empezar de cero</button>
+<span class="aviso-arranque hint" role="status" aria-live="polite"></span></div>
+<p class="hint">Tus números se guardan solo en este navegador. La página no los envía a ningún sitio.</p>
+</section>
+
+<section class="paso" id="hoy" data-paso="hoy">
+<div class="sec-head"><span class="num">PASO 1 DE 9</span><h2>Lo que te queda hoy</h2><p class="pregunta">De cada factura que cobras, ¿cuánto es tuyo de verdad?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Vendes un jugo a 3 y las frutas te costaron 1. En la caja entran 3, pero ganaste 2. Si solo miras la caja, crees que ganas más de lo que ganas.</p></div>
+<div class="prose"><p>Una parte de la cuota se va en atender a ese cliente: internet que compras, soporte, cobranza. Lo que sobra es el <b>margen</b> (<i>contribution margin</i>).</p><p>El precio se decide mirando el margen, no la factura. Un cambio pequeño en el precio puede ser un cambio grande en lo que te queda.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Lo que queda al mes = clientes × cuota × parte que queda</p>
+<p class="simbolos">Q = N × p × g</p>
+<dl><div><dt>N</dt><dd>clientes</dd></div><div><dt>p</dt><dd>cuota mensual promedio</dd></div><div><dt>g</dt><dd>parte de la cuota que queda después de atender al cliente</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="cuota" data-f="dinero">…</span> × <span class="vivo" data-v="margen" data-f="pct">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-clientes">Clientes activos</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-clientes" data-dato="clientes" value="9000" min="1" max="1000000000" aria-label="Clientes activos"></span><small>Los que facturas este mes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-cuota">Cuota mensual promedio</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-cuota" data-dato="cuota" value="25" min="0.01" max="1000000" aria-label="Cuota mensual promedio"></span><small>Lo facturado en el mes, sin impuestos, entre el número de clientes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-margen">Parte que queda</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-margen" data-dato="margen" value="60" min="1" max="100" aria-label="Parte que queda">%</span><small>Resta a la cuota lo que gastas en atender a un cliente más y divide entre la cuota. Finanzas suele tenerlo.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="hoy-1"><p class="consigna">¿Cuánto te queda al mes de cada cliente?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="cuota" data-f="dinero">…</span> × <span class="vivo" data-v="margen" data-f="pct">…</span> = <b><span class="vivo" data-v="queda" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="hoy-2"><p class="consigna">¿Y de todos juntos?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="queda" data-f="dinero">…</span> = <b><span class="vivo" data-v="queda_total" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Tu facturación del mes: lo que cuesta y lo que queda</figcaption><div class="dibujo" data-grafica="hoy"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="hoy"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>No descuenta los gastos fijos, como los sueldos de oficina o la deuda de la red. Esos no cambian con el precio, así que no afectan la decisión, pero sí tu ganancia final.</p></details>
+<div class="decision"><label for="n-hoy"><b>Tu decisión</b> ¿Qué gasto por cliente no estás contando? Anota uno para averiguarlo.</label>
+<textarea id="n-hoy" data-nota="hoy" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#aumento">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="aumento" data-paso="aumento">
+<div class="sec-head"><span class="num">PASO 2 DE 9</span><h2>Lo que ganas si nadie se va</h2><p class="pregunta">Si subes un poco la cuota, ¿ganas también un poco más?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Pagas el alquiler y la comida, y de tu sueldo te sobra poco. Con un aumento pequeño, el alquiler no cambia: todo el aumento va a lo que te sobra.</p></div>
+<div class="prose"><p>Atender a un cliente cuesta casi lo mismo si paga un poco más. Por eso el aumento entero se suma al margen.</p><p>Así, un porcentaje pequeño en el precio se vuelve un porcentaje más grande en lo que te queda. A eso se le llama <b>palanca del precio</b> (<i>price leverage</i>).</p><p>Este paso es el mejor caso posible: que nadie se vaya. En el siguiente vas a contar las bajas.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Lo que ganas de más al mes = clientes × aumento</p>
+<p class="simbolos">G = N × a</p>
+<dl><div><dt>N</dt><dd>clientes (paso 1)</dd></div><div><dt>a</dt><dd>aumento de la cuota</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="aumento" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Clientes: <span class="vivo" data-v="clientes" data-f="num">…</span></span><span class="ficha">Cuota: <span class="vivo" data-v="cuota" data-f="dinero">…</span></span><span class="ficha">Queda por cliente: <span class="vivo" data-v="queda" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-aumento">Aumento que estás pensando</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-aumento" data-dato="aumento" value="3" min="0.01" max="1000000" aria-label="Aumento que estás pensando"></span><small>En dinero al mes, no en porcentaje. En el paso 5 lo comparas con otros.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="aumento-1"><p class="consigna">Si nadie se va, ¿cuánto ganas de más al mes?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="aumento" data-f="dinero">…</span> = <b><span class="vivo" data-v="nadie" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="aumento-2"><p class="consigna">¿Qué porcentaje sube lo que te queda de cada cliente?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Antes te quedaban <span class="vivo" data-v="queda" data-f="dinero">…</span> y ahora se suman <span class="vivo" data-v="aumento" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="aumento" data-f="dinero">…</span> entre <span class="vivo" data-v="queda" data-f="dinero">…</span> = <b><span class="vivo" data-v="queda_sube" data-f="pct">…</span></b>. La cuota solo sube <span class="vivo" data-v="sube_pct" data-f="pct">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Cuánto sube la cuota y cuánto sube lo que te queda</figcaption><div class="dibujo" data-grafica="aumento"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="aumento"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Algunos gastos sí crecen con el precio, como la comisión de la tarjeta o un impuesto sobre la venta. Si pesan mucho, usa como aumento lo que de verdad te llega.</p></details>
+<div class="decision"><label for="n-aumento"><b>Tu decisión</b> ¿Cuándo subiste el precio por última vez y cuánto subieron tus costos desde entonces?</label>
+<textarea id="n-aumento" data-nota="aumento" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#aguante">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="aguante" data-paso="aguante">
+<div class="sec-head"><span class="num">PASO 3 DE 9</span><h2>Cuántas bajas aguanta</h2><p class="pregunta">¿Cuántos clientes tendrían que irse para que el aumento no sirva de nada?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un mesero lleva una bandeja más cargada en cada viaje. Puede hacer algún viaje menos y servir lo mismo. Pero si hace muchos menos, la cena llega tarde.</p></div>
+<div class="prose"><p>Después del aumento, cada cliente que se queda te deja más. Eso compensa a algunos de los que se van.</p><p>Las <b>bajas de empate</b> (<i>break-even churn</i>) son el límite. Si se van menos, ganas; si se van más, pierdes. Casi todos creen que ese límite es más bajo de lo que es.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Bajas que aguanta = clientes × aumento entre lo que te quedará de cada cliente</p>
+<p class="simbolos">B = N × <span class="frac"><span>a</span><span class="oculto"> entre </span><span>q + a</span></span></p>
+<dl><div><dt>N</dt><dd>clientes</dd></div><div><dt>a</dt><dd>aumento de la cuota (paso 2)</dd></div><div><dt>q</dt><dd>lo que te queda hoy de cada cliente (paso 1)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="frac"><span><span class="vivo" data-v="aumento" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="queda" data-f="dinero">…</span> + <span class="vivo" data-v="aumento" data-f="dinero">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Clientes: <span class="vivo" data-v="clientes" data-f="num">…</span></span><span class="ficha">Aumento: <span class="vivo" data-v="aumento" data-f="dinero">…</span></span><span class="ficha">Queda por cliente: <span class="vivo" data-v="queda" data-f="dinero">…</span></span></p>
+<div class="cuenta-ej" data-ej="aguante-1"><p class="consigna">¿Cuántos clientes se pueden ir antes de que empieces a perder?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">clientes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Cada cliente te dejará <span class="vivo" data-v="queda" data-f="dinero">…</span> + <span class="vivo" data-v="aumento" data-f="dinero">…</span> = <span class="vivo" data-v="queda_nueva" data-f="dinero">…</span>.</span></li><li><span>El aumento suma <span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="aumento" data-f="dinero">…</span> = <span class="vivo" data-v="nadie" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="nadie" data-f="dinero">…</span> entre <span class="vivo" data-v="queda_nueva" data-f="dinero">…</span> = <b><span class="vivo" data-v="aguanta" data-f="num">…</span></b> clientes.</span></li></ol></div></div><div class="cuenta-ej" data-ej="aguante-2"><p class="consigna">¿Qué porcentaje de tus clientes es?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="aguanta" data-f="num">…</span> entre <span class="vivo" data-v="clientes" data-f="num">…</span> = <b><span class="vivo" data-v="aguanta_pct" data-f="pct">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Lo que ganas al mes según cuántos se vayan</figcaption><div class="dibujo" data-grafica="aguante"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="aguante"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Son bajas de más: las que causa el aumento, aparte de las de todos los meses. Y supone que perder clientes te ahorra lo que gastabas en ellos. Si no puedes recortar ese gasto, aguantas menos.</p></details>
+<div class="decision"><label for="n-aguante"><b>Tu decisión</b> Antes de esta cuenta, ¿cuántas bajas creías que aguantaba? Anota la diferencia.</label>
+<textarea id="n-aguante" data-nota="aguante" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#prueba">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="prueba" data-paso="prueba">
+<div class="sec-head"><span class="num">PASO 4 DE 9</span><h2>Lo que la gente hace de verdad</h2><p class="pregunta">Ya sabes cuántas bajas aguantas. ¿Cuántas habrá?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Para saber si la sopa está salada no te tomas la olla entera: pruebas una cucharada. Con el precio también se puede probar una cucharada.</p></div>
+<div class="prose"><p>La gente dice que se irá si subes el precio, y luego muchos se quedan. Por eso no se pregunta: se prueba.</p><p>Sortea dos grupos iguales. A uno le subes el precio y al otro no. Después de tres meses, cuenta las bajas de cada uno. La diferencia es lo que causó el aumento.</p><p>La <b>elasticidad</b> (<i>price elasticity</i>) resume el resultado: cuánto cambian los clientes, en porcentaje, por cada 1 % que cambia el precio. Con 0,5, un aumento del 10 % se lleva al 5 %. Aquí la escribimos sin el signo menos.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Elasticidad = porcentaje de clientes que se fue por el aumento entre porcentaje que subió el precio</p>
+<p class="simbolos">E = <span class="frac"><span>x</span><span class="oculto"> entre </span><span>s</span></span></p>
+<dl><div><dt>x</dt><dd>bajas de más, entre los clientes del grupo: (con precio nuevo − sin cambio) entre clientes de cada grupo</dd></div><div><dt>s</dt><dd>lo que subió la cuota, en porcentaje: aumento entre cuota</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span>(<span class="vivo" data-v="bajas_nuevo" data-f="num">…</span> − <span class="vivo" data-v="bajas_igual" data-f="num">…</span>) ÷ <span class="vivo" data-v="prueba" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="aumento" data-f="dinero">…</span> ÷ <span class="vivo" data-v="cuota" data-f="dinero">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Aumento: <span class="vivo" data-v="aumento" data-f="dinero">…</span></span><span class="ficha">Cuota: <span class="vivo" data-v="cuota" data-f="dinero">…</span></span><span class="ficha">Queda por cliente: <span class="vivo" data-v="queda" data-f="dinero">…</span></span><span class="ficha">Queda hoy, en total: <span class="vivo" data-v="queda_total" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-prueba">Clientes en cada grupo</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-prueba" data-dato="prueba" value="1000" min="1" max="1000000000" aria-label="Clientes en cada grupo"></span><small>Elegidos por sorteo, no a dedo. Los dos grupos del mismo tamaño.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-bajas_nuevo">Bajas con el precio nuevo</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-bajas_nuevo" data-dato="bajas_nuevo" value="120" min="0" max="1000000000" aria-label="Bajas con el precio nuevo"></span><small>En tres meses, en el grupo al que le subiste la cuota del paso 2.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-bajas_igual">Bajas sin cambio</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-bajas_igual" data-dato="bajas_igual" value="60" min="0" max="1000000000" aria-label="Bajas sin cambio"></span><small>En los mismos tres meses, en el grupo que siguió igual.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="prueba-1"><p class="consigna">¿Cuál es la elasticidad de tus clientes?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Bajas de más: <span class="vivo" data-v="bajas_nuevo" data-f="num">…</span> − <span class="vivo" data-v="bajas_igual" data-f="num">…</span>, entre <span class="vivo" data-v="prueba" data-f="num">…</span> = <span class="vivo" data-v="extra" data-f="pct">…</span>.</span></li><li><span>El precio subió <span class="vivo" data-v="aumento" data-f="dinero">…</span> entre <span class="vivo" data-v="cuota" data-f="dinero">…</span> = <span class="vivo" data-v="sube_pct" data-f="pct">…</span>.</span></li><li><span><span class="vivo" data-v="extra" data-f="pct">…</span> entre <span class="vivo" data-v="sube_pct" data-f="pct">…</span> = <b><span class="vivo" data-v="elasticidad" data-f="num">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="prueba-2"><p class="consigna">Si pasa lo mismo con los <span class="vivo" data-v="clientes" data-f="num">…</span> clientes, ¿cuánto ganas de más al mes? Si pierdes, escríbelo con signo menos.</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Se van <span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="extra" data-f="pct">…</span> = <span class="vivo" data-v="se_van" data-f="num">…</span>. Quedan <span class="vivo" data-v="se_quedan" data-f="num">…</span>.</span></li><li><span>Cada uno deja <span class="vivo" data-v="queda_nueva" data-f="dinero">…</span>: en total, <span class="vivo" data-v="se_quedan" data-f="num">…</span> × <span class="vivo" data-v="queda_nueva" data-f="dinero">…</span>.</span></li><li><span>Resta lo que te queda hoy, <span class="vivo" data-v="queda_total" data-f="dinero">…</span>: <b><span class="vivo" data-v="prueba_ganancia" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Las bajas de la prueba contra las que aguantas</figcaption><div class="dibujo" data-grafica="prueba"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="prueba"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Tres meses no lo dicen todo: algunos se van más tarde, cuando vence su contrato. Y dos grupos pequeños se diferencian por pura suerte. Para saber si te pasó, usa el taller para <a href="../probar-campana/">probar una campaña</a>.</p></details>
+<div class="decision"><label for="n-prueba"><b>Tu decisión</b> ¿A cuántos clientes sortearías para la prueba, y qué le dirías a quien pregunte por qué paga más?</label>
+<textarea id="n-prueba" data-nota="prueba" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#cuanto">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="cuanto" data-paso="cuanto">
+<div class="sec-head"><span class="num">PASO 5 DE 9</span><h2>Cuánto subir</h2><p class="pregunta">Si subir un poco funcionó, ¿subir más funciona mejor?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Un globo crece con cada soplo. Hay un soplo que lo deja perfecto, y otro, igual al anterior, que lo revienta.</p></div>
+<div class="prose"><p>Un aumento pequeño casi no se nota. Uno grande hace que la gente se siente a comparar con el competidor. Por eso las bajas no crecen parejas: se aceleran.</p><p>Entonces hay un <b>precio óptimo</b> (<i>optimal price</i>), donde lo que ganas con los que se quedan supera por más a lo que pierdes con los que se van. No es el más alto ni el que menos molesta.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Ganancia = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que queda hoy</p>
+<p class="simbolos">G = N × (1 − x) × (q + a) − Q</p>
+<dl><div><dt>N</dt><dd>clientes</dd></div><div><dt>x</dt><dd>parte de los clientes que se va por ese aumento</dd></div><div><dt>q</dt><dd>lo que te queda hoy de cada cliente (paso 1)</dd></div><div><dt>a</dt><dd>aumento que comparas</dd></div><div><dt>Q</dt><dd>lo que te queda hoy en total (paso 1)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="clientes" data-f="num">…</span> × (1 − <span class="vivo" data-v="p3_extra" data-f="pct">…</span>) × (<span class="vivo" data-v="queda" data-f="dinero">…</span> + <span class="vivo" data-v="p3_aumento" data-f="dinero">…</span>) − <span class="vivo" data-v="queda_total" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Clientes: <span class="vivo" data-v="clientes" data-f="num">…</span></span><span class="ficha">Queda por cliente: <span class="vivo" data-v="queda" data-f="dinero">…</span></span><span class="ficha">Queda hoy, en total: <span class="vivo" data-v="queda_total" data-f="dinero">…</span></span></p><div class="tabla-datos"><table><thead><tr><th>Opción</th><th>Aumento (<span class="moneda">US$</span>)</th><th>Se van por el aumento</th><th class="res">Ganancia al mes</th></tr></thead><tbody><tr><td data-t="Opción"><input type="text" id="d-p1_nombre" data-dato="p1_nombre" maxlength="40" value="Pequeño" aria-label="Opción, p1"></td><td data-t="Aumento"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-p1_aumento" data-dato="p1_aumento" value="1" min="0" max="1000000" aria-label="Aumento, p1"></span></td><td data-t="Se van por el aumento"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-p1_extra" data-dato="p1_extra" value="1" min="0" max="100" aria-label="Se van por el aumento, p1">%</span></td><td class="res" data-t="Ganancia al mes"><span class="vivo" data-v="p1_ganancia" data-f="dinero">…</span></td></tr><tr><td data-t="Opción"><input type="text" id="d-p2_nombre" data-dato="p2_nombre" maxlength="40" value="Mediano" aria-label="Opción, p2"></td><td data-t="Aumento"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-p2_aumento" data-dato="p2_aumento" value="3" min="0" max="1000000" aria-label="Aumento, p2"></span></td><td data-t="Se van por el aumento"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-p2_extra" data-dato="p2_extra" value="6" min="0" max="100" aria-label="Se van por el aumento, p2">%</span></td><td class="res" data-t="Ganancia al mes"><span class="vivo" data-v="p2_ganancia" data-f="dinero">…</span></td></tr><tr><td data-t="Opción"><input type="text" id="d-p3_nombre" data-dato="p3_nombre" maxlength="40" value="Grande" aria-label="Opción, p3"></td><td data-t="Aumento"><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-p3_aumento" data-dato="p3_aumento" value="6" min="0" max="1000000" aria-label="Aumento, p3"></span></td><td data-t="Se van por el aumento"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-p3_extra" data-dato="p3_extra" value="22" min="0" max="100" aria-label="Se van por el aumento, p3">%</span></td><td class="res" data-t="Ganancia al mes"><span class="vivo" data-v="p3_ganancia" data-f="dinero">…</span></td></tr></tbody></table></div><small class="mal mal-tabla" hidden></small><p class="hint">Cada fila es una prueba como la del paso 4, con otro aumento. Una de ellas es la que ya hiciste.</p>
+<div class="cuenta-ej" data-ej="cuanto-1"><p class="consigna">¿Cuánto ganas de más al mes con la opción «<span class="vivo" data-v="p3_nombre" data-f="texto">…</span>»? Si pierdes, escríbelo con signo menos.</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Se quedan <span class="vivo" data-v="clientes" data-f="num">…</span> × (100 % − <span class="vivo" data-v="p3_extra" data-f="pct">…</span>) = <span class="vivo" data-v="p3_quedan" data-f="num">…</span> clientes.</span></li><li><span>Cada uno deja <span class="vivo" data-v="queda" data-f="dinero">…</span> + <span class="vivo" data-v="p3_aumento" data-f="dinero">…</span> = <span class="vivo" data-v="p3_por_cliente" data-f="dinero">…</span>.</span></li><li><span>Multiplica y resta <span class="vivo" data-v="queda_total" data-f="dinero">…</span>: <b><span class="vivo" data-v="p3_ganancia" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="cuanto-2"><p class="consigna">Haz la cuenta con las otras dos. ¿Con cuál ganas más?</p><div class="btns opciones-ej"><button type="button" data-op="p1" aria-pressed="false"><span class="vivo" data-v="p1_nombre" data-f="texto">…</span></button><button type="button" data-op="p2" aria-pressed="false"><span class="vivo" data-v="p2_nombre" data-f="texto">…</span></button><button type="button" data-op="p3" aria-pressed="false"><span class="vivo" data-v="p3_nombre" data-f="texto">…</span></button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="p1_nombre" data-f="texto">…</span>: <span class="vivo" data-v="p1_ganancia" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="p2_nombre" data-f="texto">…</span>: <span class="vivo" data-v="p2_ganancia" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="p3_nombre" data-f="texto">…</span>: <span class="vivo" data-v="p3_ganancia" data-f="dinero">…</span>.</span></li><li><span>Gana la de mayor resultado, no la de mayor precio.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Lo que gana al mes cada aumento</figcaption><div class="dibujo" data-grafica="cuanto"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="cuanto"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Compara solo tres precios. El mejor puede estar en medio de dos. Y los clientes nuevos también miran la cuota: vigila si después del aumento bajan las altas.</p></details>
+<div class="decision"><label for="n-cuanto"><b>Tu decisión</b> ¿Cuál de los tres te atreverías a probar primero, y por qué?</label>
+<textarea id="n-cuanto" data-nota="cuanto" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#grupos">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="grupos" data-paso="grupos">
+<div class="sec-head"><span class="num">PASO 6 DE 9</span><h2>A quién subirle</h2><p class="pregunta">¿El mismo aumento para todos?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una misma talla de camisa no le queda a toda la familia. El promedio dice que sí; el espejo dice otra cosa.</p></div>
+<div class="prose"><p>El promedio esconde diferencias. Quien acaba de firmar todavía recuerda los precios que comparó. Quien lleva años valora que todo funcione y se cambia menos.</p><p>Separar a los clientes en grupos que reaccionan distinto se llama <b>segmentación</b> (<i>segmentation</i>). La misma cuenta, hecha grupo por grupo, puede mostrar que con uno de ellos pierdes dinero.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Ganancia del grupo = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que ese grupo deja hoy</p>
+<p class="simbolos">G<sub>grupo</sub> = n × (1 − x) × (q + a) − n × q</p>
+<dl><div><dt>n</dt><dd>clientes del grupo</dd></div><div><dt>x</dt><dd>parte del grupo que se va por el aumento</dd></div><div><dt>q</dt><dd>lo que te queda hoy de cada cliente (paso 1)</dd></div><div><dt>a</dt><dd>aumento de la cuota (paso 2)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="g1_clientes" data-f="num">…</span> × (1 − <span class="vivo" data-v="g1_extra" data-f="pct">…</span>) × (<span class="vivo" data-v="queda" data-f="dinero">…</span> + <span class="vivo" data-v="aumento" data-f="dinero">…</span>) − <span class="vivo" data-v="g1_clientes" data-f="num">…</span> × <span class="vivo" data-v="queda" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Aumento: <span class="vivo" data-v="aumento" data-f="dinero">…</span></span><span class="ficha">Queda por cliente: <span class="vivo" data-v="queda" data-f="dinero">…</span></span></p><div class="tabla-datos"><table><thead><tr><th>Grupo</th><th>Clientes</th><th>Se van por el aumento</th><th class="res">Se van</th><th class="res">Ganancia al mes</th></tr></thead><tbody><tr><td data-t="Grupo"><input type="text" id="d-g1_nombre" data-dato="g1_nombre" maxlength="40" value="Menos de 1 año" aria-label="Grupo, g1"></td><td data-t="Clientes"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-g1_clientes" data-dato="g1_clientes" value="2000" min="0" max="1000000000" aria-label="Clientes, g1"></span></td><td data-t="Se van por el aumento"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-g1_extra" data-dato="g1_extra" value="18" min="0" max="100" aria-label="Se van por el aumento, g1">%</span></td><td class="res" data-t="Se van"><span class="vivo" data-v="g1_van" data-f="num">…</span></td><td class="res" data-t="Ganancia al mes"><span class="vivo" data-v="g1_ganancia" data-f="dinero">…</span></td></tr><tr><td data-t="Grupo"><input type="text" id="d-g2_nombre" data-dato="g2_nombre" maxlength="40" value="De 1 a 3 años" aria-label="Grupo, g2"></td><td data-t="Clientes"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-g2_clientes" data-dato="g2_clientes" value="3000" min="0" max="1000000000" aria-label="Clientes, g2"></span></td><td data-t="Se van por el aumento"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-g2_extra" data-dato="g2_extra" value="4" min="0" max="100" aria-label="Se van por el aumento, g2">%</span></td><td class="res" data-t="Se van"><span class="vivo" data-v="g2_van" data-f="num">…</span></td><td class="res" data-t="Ganancia al mes"><span class="vivo" data-v="g2_ganancia" data-f="dinero">…</span></td></tr><tr><td data-t="Grupo"><input type="text" id="d-g3_nombre" data-dato="g3_nombre" maxlength="40" value="Más de 3 años" aria-label="Grupo, g3"></td><td data-t="Clientes"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-g3_clientes" data-dato="g3_clientes" value="4000" min="0" max="1000000000" aria-label="Clientes, g3"></span></td><td data-t="Se van por el aumento"><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-g3_extra" data-dato="g3_extra" value="1.5" min="0" max="100" aria-label="Se van por el aumento, g3">%</span></td><td class="res" data-t="Se van"><span class="vivo" data-v="g3_van" data-f="num">…</span></td><td class="res" data-t="Ganancia al mes"><span class="vivo" data-v="g3_ganancia" data-f="dinero">…</span></td></tr></tbody></table></div><small class="mal mal-tabla" hidden></small><p class="hint">Separa los resultados de la prueba del paso 4 según la antigüedad. También puedes separar por plan o por zona.</p>
+<div class="cuenta-ej" data-ej="grupos-1"><p class="consigna">¿Cuánto ganas de más al mes con el grupo «<span class="vivo" data-v="g1_nombre" data-f="texto">…</span>»? Si pierdes, escríbelo con signo menos.</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Hoy deja <span class="vivo" data-v="g1_clientes" data-f="num">…</span> × <span class="vivo" data-v="queda" data-f="dinero">…</span> = <span class="vivo" data-v="g1_hoy" data-f="dinero">…</span>.</span></li><li><span>Con el aumento se quedan <span class="vivo" data-v="g1_quedan" data-f="num">…</span>, y cada uno deja <span class="vivo" data-v="queda_nueva" data-f="dinero">…</span>: <span class="vivo" data-v="g1_despues" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="g1_despues" data-f="dinero">…</span> − <span class="vivo" data-v="g1_hoy" data-f="dinero">…</span> = <b><span class="vivo" data-v="g1_ganancia" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="grupos-2"><p class="consigna">Haz la cuenta con los otros dos. ¿A cuántos de los tres grupos te conviene subirles?</p><div class="btns opciones-ej"><button type="button" data-op="n3" aria-pressed="false">A los tres</button><button type="button" data-op="n2" aria-pressed="false">A dos</button><button type="button" data-op="n1" aria-pressed="false">A uno</button><button type="button" data-op="n0" aria-pressed="false">A ninguno</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="g1_nombre" data-f="texto">…</span>: <span class="vivo" data-v="g1_ganancia" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="g2_nombre" data-f="texto">…</span>: <span class="vivo" data-v="g2_ganancia" data-f="dinero">…</span>.</span></li><li><span><span class="vivo" data-v="g3_nombre" data-f="texto">…</span>: <span class="vivo" data-v="g3_ganancia" data-f="dinero">…</span>.</span></li><li><span>Conviene subirles a los que dan un número positivo.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Cada grupo: cuántos se van y cuánto ganas</figcaption><div class="dibujo" data-grafica="grupos"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="grupos"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Cobrar más a quien lleva años puede sentirse como un castigo a su lealtad, y en algunos países está regulado. Una salida justa es esperar: a los nuevos se les respeta el precio que firmaron y se les sube al cumplir un año.</p></details>
+<div class="decision"><label for="n-grupos"><b>Tu decisión</b> ¿Qué le darías a un cliente de muchos años junto con el aumento? Por ejemplo, un equipo nuevo o más velocidad.</label>
+<textarea id="n-grupos" data-nota="grupos" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#mejora">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="mejora" data-paso="mejora">
+<div class="sec-head"><span class="num">PASO 7 DE 9</span><h2>Vender más velocidad</h2><p class="pregunta">¿Y si en vez de cobrar más por lo mismo, cobras más por algo mejor?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Nadie se enoja porque el helado doble cueste más que el sencillo. Lo eligió. Se enoja si el sencillo sube de precio sin avisar.</p></div>
+<div class="prose"><p>Ofrecer un plan mejor a un precio mayor se llama <b>venta de un plan superior</b> (<i>upselling</i>). Paga más solo quien quiere, así que casi nadie se va por eso.</p><p>Tiene dos costos: uno que se repite cada mes, por ejemplo la capacidad extra, y otro que se paga una sola vez, como cambiar el equipo o visitar la casa. El primero se resta de lo que cobras de más. El segundo hay que recuperarlo.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Ganancia al mes = clientes a los que ofreces × parte que acepta × (lo que pagan de más − lo que te cuesta de más)</p>
+<p class="simbolos">G = n × c × (d − k)</p>
+<dl><div><dt>n</dt><dd>clientes a los que ofreces el cambio</dd></div><div><dt>c</dt><dd>parte de ellos que acepta</dd></div><div><dt>d</dt><dd>lo que pagan de más al mes</dd></div><div><dt>k</dt><dd>lo que te cuesta de más al mes</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="mej_ofreces" data-f="num">…</span> × <span class="vivo" data-v="mej_parte" data-f="pct">…</span> × (<span class="vivo" data-v="mej_precio" data-f="dinero">…</span> − <span class="vivo" data-v="mej_costo" data-f="dinero">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha"><span class="vivo" data-v="g1_nombre" data-f="texto">…</span>: <span class="vivo" data-v="g1_clientes" data-f="num">…</span> clientes</span><span class="ficha">Con el aumento, ese grupo te daba: <span class="vivo" data-v="g1_ganancia" data-f="dinero">…</span> al mes</span></p><div class="datos"><div class="dato"><label for="d-mej_ofreces">Clientes a los que ofreces</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-mej_ofreces" data-dato="mej_ofreces" value="2000" min="0" max="1000000000" aria-label="Clientes a los que ofreces"></span><small>Empieza por el grupo al que no te conviene subirle el precio.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-mej_parte">Parte que acepta</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-mej_parte" data-dato="mej_parte" value="25" min="0" max="100" aria-label="Parte que acepta">%</span><small>Ofrécelo a cien clientes y cuenta cuántos dicen que sí.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-mej_precio">Pagan de más al mes</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-mej_precio" data-dato="mej_precio" value="5" min="0" max="1000000" aria-label="Pagan de más al mes"></span><small>La diferencia entre los dos planes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-mej_costo">Te cuesta de más al mes</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-mej_costo" data-dato="mej_costo" value="1" min="0" max="1000000" aria-label="Te cuesta de más al mes"></span><small>La capacidad extra que compras, entre los clientes que la usan.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-mej_cambio">Costo de hacer el cambio</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-mej_cambio" data-dato="mej_cambio" value="12" min="0" max="1000000" aria-label="Costo de hacer el cambio"></span><small>Una sola vez, por cliente: la visita o el equipo. Si se cambia desde el sistema, casi cero.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="mejora-1"><p class="consigna">¿Cuánto ganas de más al mes?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Aceptan <span class="vivo" data-v="mej_ofreces" data-f="num">…</span> × <span class="vivo" data-v="mej_parte" data-f="pct">…</span> = <span class="vivo" data-v="mej_aceptan" data-f="num">…</span> clientes.</span></li><li><span>Cada uno deja <span class="vivo" data-v="mej_precio" data-f="dinero">…</span> − <span class="vivo" data-v="mej_costo" data-f="dinero">…</span> = <span class="vivo" data-v="mej_por_cliente" data-f="dinero">…</span> de más.</span></li><li><span><span class="vivo" data-v="mej_aceptan" data-f="num">…</span> × <span class="vivo" data-v="mej_por_cliente" data-f="dinero">…</span> = <b><span class="vivo" data-v="mej_mes" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="mejora-2"><p class="consigna">¿En cuántos meses recuperas lo que cuesta el cambio de cada cliente?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">meses</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Divide el costo del cambio entre lo que cada cliente deja de más al mes.</span></li><li><span><span class="vivo" data-v="mej_cambio" data-f="dinero">…</span> entre <span class="vivo" data-v="mej_por_cliente" data-f="dinero">…</span> = <b><span class="vivo" data-v="mej_meses" data-f="meses">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>El saldo de la mejora, mes a mes</figcaption><div class="dibujo" data-grafica="mejora"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="mejora"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Si más gente usa más velocidad en la hora pico, la red puede llenarse antes. Pregunta al área de red cuánto espacio queda antes de ofrecerlo a todos.</p></details>
+<div class="decision"><label for="n-mejora"><b>Tu decisión</b> ¿Qué ofrecerías además de velocidad? Por ejemplo, mejor wifi en toda la casa.</label>
+<textarea id="n-mejora" data-nota="mejora" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#rebaja">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="rebaja" data-paso="rebaja">
+<div class="sec-head"><span class="num">PASO 8 DE 9</span><h2>Qué pasa si bajas el precio</h2><p class="pregunta">El competidor bajó su cuota. ¿Lo sigues?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una panadería gana 1 por cada pan de 3. Si lo rebaja a 2,50, le queda la mitad de la ganancia: tiene que hornear el doble de panes para ganar lo mismo.</p></div>
+<div class="prose"><p>Una rebaja sale entera de tu margen, y la reciben <b>todos</b> tus clientes, también los que ya estaban contentos con el precio.</p><p>Las <b>ventas de empate</b> (<i>break-even sales</i>) dicen cuántos clientes nuevos necesitas solo para quedar igual que hoy. Siempre son más, en porcentaje, que la rebaja que diste.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Clientes nuevos para empatar = clientes × rebaja entre lo que te quedará de cada uno</p>
+<p class="simbolos">F = N × <span class="frac"><span>b</span><span class="oculto"> entre </span><span>q − b</span></span></p>
+<dl><div><dt>N</dt><dd>clientes</dd></div><div><dt>b</dt><dd>rebaja de la cuota</dd></div><div><dt>q</dt><dd>lo que te queda hoy de cada cliente (paso 1)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="frac"><span><span class="vivo" data-v="rebaja" data-f="dinero">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="queda" data-f="dinero">…</span> − <span class="vivo" data-v="rebaja" data-f="dinero">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Clientes: <span class="vivo" data-v="clientes" data-f="num">…</span></span><span class="ficha">Cuota: <span class="vivo" data-v="cuota" data-f="dinero">…</span></span><span class="ficha">Queda por cliente: <span class="vivo" data-v="queda" data-f="dinero">…</span></span><span class="ficha">Elasticidad: <span class="vivo" data-v="elasticidad" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-rebaja">Rebaja que estás pensando</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-rebaja" data-dato="rebaja" value="3" min="0.01" max="1000000" aria-label="Rebaja que estás pensando"></span><small>En dinero al mes, para todos los clientes. Prueba con el mismo monto del aumento y compara.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="rebaja-1"><p class="consigna">¿Cuántos clientes nuevos necesitas para quedar igual que hoy?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">clientes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Cada cliente te dejará <span class="vivo" data-v="queda" data-f="dinero">…</span> − <span class="vivo" data-v="rebaja" data-f="dinero">…</span> = <span class="vivo" data-v="baja_queda" data-f="dinero">…</span>.</span></li><li><span>Lo que dejas de ganar con los de hoy: <span class="vivo" data-v="clientes" data-f="num">…</span> × <span class="vivo" data-v="rebaja" data-f="dinero">…</span>.</span></li><li><span>Divide lo segundo entre lo primero: <b><span class="vivo" data-v="faltan" data-f="num">…</span></b> clientes.</span></li></ol></div></div><div class="cuenta-ej" data-ej="rebaja-2"><p class="consigna">Supón que la rebaja trae clientes al mismo ritmo de tu prueba: por cada 1 % que cambia el precio, los clientes cambian <span class="vivo" data-v="elasticidad" data-f="num">…</span> %. ¿Cómo quedas?</p><div class="btns opciones-ej"><button type="button" data-op="mas" aria-pressed="false">Vendo más y gano más que hoy</button><button type="button" data-op="menos" aria-pressed="false">Vendo más, pero no gano más que hoy</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>La rebaja es de <span class="vivo" data-v="baja_pct" data-f="pct">…</span>. Por <span class="vivo" data-v="elasticidad" data-f="num">…</span>, los clientes crecen <span class="vivo" data-v="llegan_pct" data-f="pct">…</span>: <span class="vivo" data-v="llegan" data-f="num">…</span> más.</span></li><li><span>En total te quedarían <span class="vivo" data-v="baja_total" data-f="dinero">…</span> al mes.</span></li><li><span>Hoy te quedan <span class="vivo" data-v="queda_total" data-f="dinero">…</span>. La diferencia es <span class="vivo" data-v="baja_cambio" data-f="dinero">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Lo que bajas, lo que necesitas crecer y lo que crecerías</figcaption><div class="dibujo" data-grafica="rebaja"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="rebaja"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Quien está en otro operador no reacciona igual que tus clientes: puede moverse más o menos. Además, cada cliente nuevo cuesta captarlo, y si el competidor responde con otra rebaja, los dos ganan menos.</p></details>
+<div class="decision"><label for="n-rebaja"><b>Tu decisión</b> ¿Qué podrías ofrecer solo a quien piensa irse, en lugar de bajarles el precio a todos?</label>
+<textarea id="n-rebaja" data-nota="rebaja" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#anual">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="anual" data-paso="anual">
+<div class="sec-head"><span class="num">PASO 9 DE 9</span><h2>Tu límite de bajas y tu meta</h2><p class="pregunta">¿Cuánto cambia el año, y en qué momento das marcha atrás?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Antes de meterte al mar, eliges una boya: hasta ahí llego. Elegirla en la orilla es fácil. Elegirla cuando ya estás cansado, no.</p></div>
+<div class="prose"><p>Junta lo que conviene: el aumento, solo a los grupos con los que ganas, y la mejora de plan si se paga en el año.</p><p>Y antes de empezar, escribe tu <b>límite para detenerte</b> (<i>stop rule</i>): cuántas bajas de más aceptas. Se calcula como en el paso 3, pero solo con los clientes a los que les subes. Si lo decides ahora, un mes malo no te hará decidir con miedo.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Ganancia del año = 12 × (ganancia mensual del aumento + ganancia mensual de la mejora) − costo de los cambios de plan</p>
+<p class="simbolos">G<sub>año</sub> = 12 × (G<sub>aumento</sub> + G<sub>mejora</sub>) − I</p>
+<dl><div><dt>G<sub>aumento</sub></dt><dd>ganancia mensual de los grupos a los que conviene subirles (paso 6)</dd></div><div><dt>G<sub>mejora</sub></dt><dd>ganancia mensual de la mejora, si conviene (paso 7)</dd></div><div><dt>I</dt><dd>lo que cuesta, una sola vez, cambiar de plan a los que aceptan (paso 7)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">12 × (<span class="vivo" data-v="sube_mes" data-f="dinero">…</span> + <span class="vivo" data-v="plan_mejora" data-f="dinero">…</span>) − <span class="vivo" data-v="plan_inversion" data-f="dinero">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Clientes a los que les subes: <span class="vivo" data-v="sube_clientes" data-f="num">…</span></span><span class="ficha">Aumento: <span class="vivo" data-v="aumento" data-f="dinero">…</span></span><span class="ficha">Queda por cliente: <span class="vivo" data-v="queda" data-f="dinero">…</span></span><span class="ficha">Aumento, al mes: <span class="vivo" data-v="sube_mes" data-f="dinero">…</span></span><span class="ficha">Mejora, al mes: <span class="vivo" data-v="plan_mejora" data-f="dinero">…</span></span><span class="ficha">Costo de los cambios: <span class="vivo" data-v="plan_inversion" data-f="dinero">…</span></span></p>
+<div class="cuenta-ej" data-ej="anual-1"><p class="consigna">De los <span class="vivo" data-v="sube_clientes" data-f="num">…</span> clientes a los que les subes, ¿cuántos se pueden ir por el aumento antes de que pierdas?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">clientes</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Es la fórmula del paso 3: <span class="vivo" data-v="sube_clientes" data-f="num">…</span> × <span class="vivo" data-v="aumento" data-f="dinero">…</span> entre (<span class="vivo" data-v="queda" data-f="dinero">…</span> + <span class="vivo" data-v="aumento" data-f="dinero">…</span>).</span></li><li><span>Resultado: <b><span class="vivo" data-v="limite" data-f="num">…</span></b> clientes. Esperas que se vayan <span class="vivo" data-v="sube_van" data-f="num">…</span>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="anual-2"><p class="consigna">¿Cuánto ganas de más en un año?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Al mes: <span class="vivo" data-v="sube_mes" data-f="dinero">…</span> + <span class="vivo" data-v="plan_mejora" data-f="dinero">…</span> = <span class="vivo" data-v="plan_mes" data-f="dinero">…</span>.</span></li><li><span>En doce meses: <span class="vivo" data-v="plan_mes" data-f="dinero">…</span> × 12.</span></li><li><span>Resta el costo de los cambios, <span class="vivo" data-v="plan_inversion" data-f="dinero">…</span>: <b><span class="vivo" data-v="plan_anual" data-f="dinero">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Tu límite de bajas y lo que aporta cada acción</figcaption><div class="dibujo" data-grafica="anual"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="anual"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone que el aumento empieza hoy y que las bajas de más ocurren enseguida. En la práctica hay que avisar antes, así que el primer año ganarás algo menos.</p></details>
+<div class="decision"><label for="n-anual"><b>Tu decisión</b> ¿Quién va a mirar las bajas cada semana y quién puede detener el aumento?</label>
+<textarea id="n-anual" data-nota="anual" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#resultado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section id="resultado" class="final"><div class="sec-head"><span class="num">RESULTADO</span><h2>Tu resultado</h2><p class="pregunta estado-final"></p></div>
+<div class="kpis"></div>
+<div class="prose"><h3>Tu plan, según tus números</h3><ol class="steps plan"></ol></div>
+<div class="descargar"><h3>Llévatelo</h3>
+<div class="btns"><button type="button" class="primary" data-bajar="excel">Descargar Excel</button>
+<button type="button" data-bajar="informe">Descargar informe</button>
+<button type="button" data-bajar="pdf">Imprimir o guardar en PDF</button>
+<button type="button" data-bajar="copia">Guardar copia para seguir luego</button>
+<label class="boton-archivo">Abrir una copia<input type="file" id="abrir" accept=".json,application/json"></label></div>
+<p class="hint">El Excel lleva las fórmulas: si cambias un dato, se recalcula. El informe reúne tus cálculos, tus decisiones y el plan.</p>
+<p class="aviso-final hint" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+</div>
+
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script>
+/* Escribe un .xlsx mínimo sin bibliotecas: hojas con texto, números y fórmulas vivas, y nombres definidos.
+   XLSX_MINI([{nombre, anchos:[..], filas:[[celda, ...], ...]}], {nombre_definido:"'Hoja'!$B$3"}, moneda) -> Uint8Array
+   celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
+const XLSX_MINI = (() => {
+  const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1"];
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+  function estilos(moneda) {
+    const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
+      ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
+      ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4]];
+    const m = x('"' + moneda.replace(/"/g, "") + '"');
+    const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
+    const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    return `${CAB}<styleSheet ${M}><numFmts count="4"><numFmt numFmtId="164" formatCode="${m}#,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0"/><numFmt numFmtId="167" formatCode="#,##0.0"/></numFmts>`
+      + `<fonts count="6">${letra("", "172036")}<font><b/><sz val="16"/><color rgb="FF172036"/><name val="Calibri"/></font>${letra("<b/>", "FFFFFF")}${letra("", "1F3FB0")}${letra("<i/>", "56607A")}${letra("<b/>", "172036")}</fonts>`
+      + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${relleno("2A4FD6")}${relleno("FFF6D6")}${relleno("DFF3EA")}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${f.length}">` + f.map(([, n, l, r]) => `<xf numFmtId="${n}" fontId="${l}" fillId="${r}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${n || l === 1 ? "" : ' wrapText="1"'}/></xf>`).join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function hoja(h) {
+    const filas = h.filas.map((fila, i) => `<row r="${i + 1}">` + fila.map((c, j) => {
+      if (c === null || c === undefined || c === "") return "";
+      if (typeof c !== "object") c = { v: c };
+      const s = Math.max(0, ESTILOS.indexOf(c.s || "normal")), ref = col(j) + (i + 1);
+      if (c.f) {
+        const v = c.v, num = typeof v === "number" && isFinite(v);
+        return `<c r="${ref}" s="${s}"${num ? "" : ' t="str"'}><f>${x(c.f)}</f><v>${num ? v : x(typeof v === "string" ? v : "")}</v></c>`;
+      }
+      if (typeof c.v === "number") return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : "";
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    const cols = (h.anchos || []).map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("");
+    return `${CAB}<worksheet ${M}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${filas}</sheetData></worksheet>`;
+  }
+
+  const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const y of b) c = TABLA[(c ^ y) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+
+  function zip(archivos) {
+    const partes = [], centro = []; let pos = 0;
+    const cab = (firma, campos) => { // campos: [bytes, valor]
+      const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[0], 0)), v = new DataView(b.buffer);
+      v.setUint32(0, firma, true); let p = 4;
+      for (const [n, k] of campos) { n === 2 ? v.setUint16(p, k, true) : v.setUint32(p, k, true); p += n; }
+      return b;
+    };
+    for (const [nombre, texto] of archivos) {
+      const n = new TextEncoder().encode(nombre), d = new TextEncoder().encode(texto), c = crc(d);
+      const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 33], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]];
+      const local = cab(0x04034b50, comun);
+      centro.push(cab(0x02014b50, [[2, 20], ...comun, [2, 0], [2, 0], [2, 0], [4, 0], [4, pos]]), n);
+      partes.push(local, n, d); pos += local.length + n.length + d.length;
+    }
+    const largo = centro.reduce((s, b) => s + b.length, 0);
+    const fin = cab(0x06054b50, [[2, 0], [2, 0], [2, archivos.length], [2, archivos.length], [4, largo], [4, pos], [2, 0]]);
+    const todo = [...partes, ...centro, fin], r = new Uint8Array(pos + largo + fin.length); let p = 0;
+    for (const b of todo) { r.set(b, p); p += b.length; }
+    return r;
+  }
+
+  return (hojas, nombres, moneda) => {
+    const T = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    return zip([
+      ["[Content_Types].xml", `${CAB}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `${CAB}<workbook ${M} xmlns:r="${R}"><sheets>${hojas.map((h, i) => `<sheet name="${x(h.nombre)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames>${Object.entries(nombres).sort().map(([n, r]) => `<definedName name="${x(n)}">${x(r)}</definedName>`).join("")}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilos(moneda)],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hoja(h)]),
+    ]);
+  };
+})();
+
+/* Todas las cuentas del taller, sin tocar la página. Los porcentajes llegan como fracción (2 % = 0.02).
+   Cada resultado tiene su fórmula gemela en el Excel (resultado.js); scripts/verificar.py comprueba que coinciden. */
+const PRECIOS = ["p1", "p2", "p3"], GRUPOS = ["g1", "g2", "g3"];
+function calcular(d) {
+  const r = {};
+  r.queda = d.cuota * d.margen;
+  r.queda_total = d.clientes * r.queda;
+  r.costo_total = d.clientes * d.cuota - r.queda_total;
+  // Ganancia al mes de subir `a` a `n` clientes si se va de más una parte `x`.
+  const gana = (n, x, a) => n * (1 - x) * (r.queda + a) - n * r.queda;
+  r.sube_pct = d.aumento / d.cuota;
+  r.precio_nuevo = d.cuota + d.aumento;
+  r.queda_nueva = r.queda + d.aumento;
+  r.queda_sube = d.aumento / r.queda;
+  r.nadie = d.clientes * d.aumento;
+  r.aguanta_pct = d.aumento / r.queda_nueva;
+  r.aguanta = d.clientes * r.aguanta_pct;
+  r.extra = (d.bajas_nuevo - d.bajas_igual) / d.prueba;
+  r.elasticidad = r.extra / r.sube_pct;
+  r.se_van = d.clientes * r.extra;
+  r.se_quedan = d.clientes - r.se_van;
+  r.prueba_ganancia = gana(d.clientes, r.extra, d.aumento);
+  for (const p of PRECIOS) {
+    r[p + "_quedan"] = d.clientes * (1 - d[p + "_extra"]);
+    r[p + "_por_cliente"] = r.queda + d[p + "_aumento"];
+    r[p + "_ganancia"] = gana(d.clientes, d[p + "_extra"], d[p + "_aumento"]);
+  }
+  r.precios_orden = [...PRECIOS].sort((x, y) => r[y + "_ganancia"] - r[x + "_ganancia"]);
+  r.precio_mejor = r.precios_orden[0];
+  r.sube_clientes = 0; r.sube_van = 0; r.sube_mes = 0; let n = 0;
+  for (const g of GRUPOS) {
+    r[g + "_van"] = d[g + "_clientes"] * d[g + "_extra"];
+    r[g + "_quedan"] = d[g + "_clientes"] - r[g + "_van"];
+    r[g + "_hoy"] = d[g + "_clientes"] * r.queda;
+    r[g + "_despues"] = r[g + "_quedan"] * r.queda_nueva;
+    r[g + "_ganancia"] = r[g + "_despues"] - r[g + "_hoy"];
+    if (r[g + "_ganancia"] > 0) { n++; r.sube_clientes += d[g + "_clientes"]; r.sube_van += r[g + "_van"]; r.sube_mes += r[g + "_ganancia"]; }
+  }
+  r.grupos_convienen = "n" + n;
+  r.grupos_todos = GRUPOS.reduce((s, g) => s + r[g + "_ganancia"], 0);
+  r.mej_aceptan = d.mej_ofreces * d.mej_parte;
+  r.mej_por_cliente = d.mej_precio - d.mej_costo;
+  r.mej_mes = r.mej_aceptan * r.mej_por_cliente;
+  r.mej_inversion = r.mej_aceptan * d.mej_cambio;
+  r.mej_meses = r.mej_por_cliente > 0 ? d.mej_cambio / r.mej_por_cliente : Infinity;
+  r.mej_si = r.mej_mes * 12 > r.mej_inversion;
+  r.baja_pct = d.rebaja / d.cuota;
+  r.baja_queda = r.queda - d.rebaja;
+  r.faltan = r.baja_queda > 0 ? r.queda_total / r.baja_queda - d.clientes : Infinity;
+  r.faltan_pct = r.faltan / d.clientes;
+  r.llegan_pct = r.elasticidad * r.baja_pct;
+  r.llegan = d.clientes * r.llegan_pct;
+  r.baja_total = (d.clientes + r.llegan) * r.baja_queda;
+  r.baja_cambio = r.baja_total - r.queda_total;
+  r.baja_resultado = r.baja_cambio > 0 ? "mas" : "menos";
+  r.limite = r.sube_clientes * r.aguanta_pct;
+  r.plan_mejora = r.mej_si ? r.mej_mes : 0;
+  r.plan_inversion = r.mej_si ? r.mej_inversion : 0;
+  r.plan_mes = r.sube_mes + r.plan_mejora;
+  r.plan_anual = r.plan_mes * 12 - r.plan_inversion;
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calcular, PRECIOS, GRUPOS };
+
+/* Formatos y gráficas comunes. Cada función de G dibuja dentro de `el`. Textos siempre con textContent. */
+let MONEDA = "US$";
+const F = (() => {
+  const n = (x, d) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, "−");
+  const seguro = f => x => typeof x === "number" && isFinite(x) ? f(x) : "—";
+  const limpio = (x, d) => { // sin decimales si no hacen falta
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return n(r, Number.isInteger(r) ? 0 : d);
+  };
+  return {
+    dinero: seguro(x => (x < 0 ? "−" : "") + MONEDA + (Math.abs(x) >= 1000 ? n(Math.abs(x), 0) : limpio(Math.abs(x), 2))),
+    pct: seguro(x => limpio(x * 100, 1) + "\u00a0%"),
+    num: seguro(x => limpio(x, Math.abs(x) < 100 ? 2 : 0)),
+    num1: seguro(x => limpio(x, 1)),
+    veces: seguro(x => limpio(x, 1) + " veces"),
+    meses: seguro(x => { const t = limpio(x, 1); return t + (t === "1" ? " mes" : " meses"); }),
+    texto: x => String(x ?? ""),
+  };
+})();
+
+const G = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const h = (tag, atr = {}, texto) => { const e = document.createElement(tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+  const s = (tag, atr = {}, texto) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+
+  function bonitos(a, b, n) { // marcas redondas de un eje
+    const bruto = (b - a) / n || 1, p = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= bruto);
+    const r = []; for (let v = Math.ceil(a / paso) * paso; v <= b + paso * 1e-6; v += paso) r.push(Math.abs(v) < paso * 1e-6 ? 0 : v); return r;
+  }
+  function leyenda(items, raya) {
+    const l = h("div", { class: "leyenda" });
+    for (const [t, c] of items) { const sp = h("span"); sp.append(h("i", { style: `background:${c}`, class: raya ? "raya" : "" }), t); l.append(sp); }
+    return l;
+  }
+  function tabla(cab, filas) {
+    const d = h("details", { class: "datos-grafica" }); d.append(h("summary", {}, "Ver los datos en una tabla"));
+    const c = h("div", { class: "tbl" }), t = h("table"), tr = h("tr");
+    cab.forEach(x => tr.append(h("th", {}, x))); const th = h("thead"); th.append(tr); const tb = h("tbody");
+    filas.forEach(f => { const r = h("tr"); f.forEach(x => r.append(h("td", {}, x))); tb.append(r); });
+    t.append(th, tb); c.append(t); d.append(c); return d;
+  }
+
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto}], cada} */
+  function lineas(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), der = 18, arr = 26, aba = 42;
+    const xs = o.series[0].puntos.map(p => p[0]), ys = o.series.flatMap(q => q.puntos.map(p => p[1])).concat((o.guias || []).map(g => g.y));
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1; y1 += (y1 - y0) * .08;
+    const izq = Math.max(48, 16 + 6.8 * Math.max(...bonitos(y0, y1, 4).map(v => o.fy(v).length))); // que quepa el número más largo
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = v => izq + (v - x0) / (x1 - x0 || 1) * (W - izq - der), Y = v => H - aba - (v - y0) / (y1 - y0) * (H - arr - aba);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: "0", "aria-label": o.aria });
+    for (const v of bonitos(y0, y1, 4)) g.append(s("line", { x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--line)" }), s("text", { x: izq - 8, y: Y(v) + 4, "text-anchor": "end" }, o.fy(v)));
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (x1 - x0 < 4 || Number.isInteger(v)) g.append(s("text", { x: X(v), y: H - aba + 18, "text-anchor": "middle" }, String(v).replace(".", ",")));
+    g.append(s("text", { x: (izq + W - der) / 2, y: H - 6, "text-anchor": "middle" }, o.ejeX));
+    for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
+    for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
+      const derecha = !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (!m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+    }
+    const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
+    g.append(cruz); let i = -1;
+    const ver = k => {
+      i = Math.max(0, Math.min(xs.length - 1, k)); const px = X(xs[i]);
+      cruz.setAttribute("x1", px); cruz.setAttribute("x2", px); cruz.setAttribute("visibility", "visible");
+      globo.replaceChildren(h("span", {}, o.fx(xs[i])));
+      for (const q of o.series) { globo.append(h("b", {}, o.fy(q.puntos[i][1]))); if (o.series.length > 1) { const n = h("span"); n.append(h("i", { style: `display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:${q.color}` }), q.nombre); globo.append(n); } }
+      globo.hidden = false; globo.style.top = "8px";
+      const a = el.clientWidth / W, izqda = px * a > el.clientWidth / 2;
+      globo.style.left = izqda ? "auto" : px * a + 12 + "px"; globo.style.right = izqda ? el.clientWidth - px * a + 12 + "px" : "auto";
+    };
+    const fuera = () => { cruz.setAttribute("visibility", "hidden"); globo.hidden = true; };
+    g.addEventListener("pointermove", ev => { const r = g.getBoundingClientRect(), v = x0 + ((ev.clientX - r.left) / r.width * W - izq) / (W - izq - der) * (x1 - x0); let m = 0; xs.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(xs[m] - v)) m = k; }); ver(m); });
+    g.addEventListener("pointerleave", fuera); g.addEventListener("blur", fuera); g.addEventListener("focus", () => ver(i < 0 ? xs.length - 1 : i));
+    g.addEventListener("keydown", ev => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); ver(i + d); } });
+    if (o.series.length > 1) el.append(leyenda(o.series.map(q => [q.nombre, q.color]), true));
+    const paso = Math.max(1, Math.round(xs.length / 12));
+    el.append(g, globo, tabla([o.ejeX, ...o.series.map(q => q.nombre)], xs.map((x, k) => [String(x), ...o.series.map(q => o.fy(q.puntos[k][1]))]).filter((_, k) => k % paso === 0 || k === xs.length - 1)));
+  }
+
+  /* filas: [{nombre, valor, color, detalle}]; el detalle se ve siempre bajo la barra */
+  function barras(el, filas, f, vaciar = true) {
+    if (vaciar) el.replaceChildren();
+    const max = Math.max(...filas.map(b => isFinite(b.valor) ? Math.abs(b.valor) : 0), 1e-9), c = h("div", { class: "barras" });
+    for (const b of filas) {
+      const d = h("div", { class: "barra" }), v = h("div", { class: "via" });
+      v.append(h("i", { style: `width:${(isFinite(b.valor) ? Math.abs(b.valor) : 0) / max * 68}%;background:${b.color || "var(--s1)"}` }), h("b", {}, f(b.valor)));
+      d.append(h("span", {}, b.nombre), v); if (b.detalle) d.append(h("small", {}, b.detalle)); c.append(d);
+    }
+    el.append(c);
+  }
+  function dos(el, a, b) { // dos grupos de barras, cada uno con su escala
+    el.replaceChildren(); const c = h("div", { class: "dos" });
+    for (const q of [a, b]) { const d = h("div"); d.append(h("h4", {}, q.titulo)); barras(d, q.filas, q.f, false); c.append(d); }
+    el.append(c);
+  }
+  function partida(el, partes, f) { // un total repartido en trozos
+    el.replaceChildren(); const c = h("div", { class: "partida", role: "img", "aria-label": partes.map(p => p.nombre + ": " + f(p.valor)).join("; ") });
+    for (const p of partes) c.append(h("span", { style: `flex:${Math.max(p.valor, 0)} 1 0;background:${p.color}` }));
+    el.append(c, leyenda(partes.map(p => [p.nombre + ": " + f(p.valor), p.color])));
+  }
+  function casas(el, llenas, meta, textos) { // 100 casas: conectadas, las que faltan para la meta y el resto
+    el.replaceChildren(); const c = h("div", { class: "casas", role: "img", "aria-label": textos.aria });
+    for (let i = 0; i < 100; i++) {
+      const on = i < llenas, falta = !on && i < meta, g = s("svg", { viewBox: "0 0 20 20" });
+      g.append(s("path", { d: "M10 2 L19 10 H16 V18 H4 V10 H1 Z", "stroke-width": 1.5, fill: on ? "var(--s1)" : falta ? "var(--s2)" : "none", stroke: on ? "var(--s1)" : falta ? "var(--s2)" : "var(--line)" })); c.append(g);
+    }
+    el.append(c, leyenda(textos.leyenda));
+  }
+  /* Rangos con su valor central. filas: [{nombre, bajo, medio, alto, color}]; marcas: [{x, texto}] son líneas verticales de referencia */
+  function rangos(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), arr = 8 + 16 * o.marcas.length, fila = 46, base = arr + fila * o.filas.length + 6, H = base + 40, m = 16;
+    const vs = o.filas.flatMap(q => [q.bajo, q.alto]).concat(o.marcas.map(q => q.x)), a = Math.min(...vs), b = Math.max(...vs), aire = (b - a || 1) * .05;
+    const x0 = a - aire, x1 = b + aire, X = v => m + (v - x0) / (x1 - x0) * (W - 2 * m);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria });
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (v >= x0 && v <= x1) g.append(s("line", { x1: X(v), x2: X(v), y1: arr, y2: base, stroke: "var(--line)" }), s("text", { x: X(v), y: base + 16, "text-anchor": "middle" }, o.f(v)));
+    g.append(s("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, o.eje));
+    o.marcas.forEach((q, i) => {
+      const der = X(q.x) > W / 2;
+      g.append(s("line", { x1: X(q.x), x2: X(q.x), y1: 6 + 16 * i, y2: base, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: X(q.x) + (der ? -6 : 6), y: 14 + 16 * i, "text-anchor": der ? "end" : "start", class: "fuerte" }, q.texto));
+    });
+    o.filas.forEach((q, i) => {
+      const y = arr + fila * i + 32;
+      g.append(s("line", { x1: X(q.bajo), x2: X(q.alto), y1: y, y2: y, stroke: q.color, "stroke-width": 6, "stroke-linecap": "round" }), s("circle", { cx: X(q.medio), cy: y, r: 7, fill: q.color, stroke: "var(--card)", "stroke-width": 2 }));
+    });
+    const l = h("ul", { class: "rangos" });
+    o.filas.forEach(q => { const li = h("li"); li.append(h("i", { style: `background:${q.color}` }), h("b", {}, q.nombre + ": " + o.f(q.medio)), ` (entre ${o.f(q.bajo)} y ${o.f(q.alto)})`); l.append(li); });
+    el.append(l, g);
+  }
+  return { lineas, barras, dos, partida, casas, rangos, h };
+})();
+
+/* Lo propio de este taller: gráficas, lecturas, pistas de error, plan, informe y Excel. */
+const RESULTADO = (() => {
+  const A = "var(--s1)", B = "var(--s2)", NO = "No alcanza";
+  const lista = xs => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+  const nombre = d => x => "«" + d[x + "_nombre"] + "»";
+  const ent = (F, x) => F.num(Math.round(x));
+  const cli = (F, x) => ent(F, x) + (Math.round(x) === 1 ? " cliente" : " clientes");
+  const signo = x => x > 0 ? A : B;
+  const suben = r => GRUPOS.filter(g => r[g + "_ganancia"] > 0);
+  const otroMejor = (d, r) => r[r.precio_mejor + "_ganancia"] > 0 && Math.abs(d[r.precio_mejor + "_aumento"] - d.aumento) > 1e-9;
+  const suma = d => GRUPOS.reduce((s, g) => s + d[g + "_clientes"], 0);
+
+  const graficas = {
+    hoy: (el, d, r, F, G) => G.partida(el, [{ nombre: "Cuesta atenderlos", valor: r.costo_total, color: B }, { nombre: "Te queda", valor: r.queda_total, color: A }], F.dinero),
+    aumento: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Sube la cuota", valor: r.sube_pct, color: B, detalle: `De ${F.dinero(d.cuota)} a ${F.dinero(r.precio_nuevo)}` },
+      { nombre: "Sube lo que te queda", valor: r.queda_sube, color: A, detalle: `De ${F.dinero(r.queda)} a ${F.dinero(r.queda_nueva)}` }], F.pct),
+    aguante: (el, d, r, F, G) => {
+      const n = Math.min(100, Math.max(8, Math.ceil(r.aguanta_pct * 200)));
+      G.lineas(el, { series: [{ nombre: "Ganancia al mes", color: A, puntos: Array.from({ length: n + 1 }, (_, x) => [x, d.clientes * (1 - x / 100) * r.queda_nueva - r.queda_total]) }],
+        fx: x => "Si se va el " + x + " %", fy: F.dinero, ejeX: "Clientes que se van por el aumento, en %", hitos: [{ x: r.aguanta_pct * 100, y: 0, texto: "Empate: " + F.pct(r.aguanta_pct) }],
+        aria: "Ganancia al mes según el porcentaje de clientes que se va. Llega a cero en " + F.pct(r.aguanta_pct) });
+    },
+    prueba: (el, d, r, F, G) => G.dos(el,
+      { titulo: "Bajas por el aumento", filas: [{ nombre: "En tu prueba", valor: r.extra, color: B }, { nombre: "Las que aguantas", valor: r.aguanta_pct, color: A }], f: F.pct },
+      { titulo: "Ganancia al mes", filas: [{ nombre: "Si nadie se va", valor: r.nadie, color: A }, { nombre: "Con las bajas de la prueba", valor: r.prueba_ganancia, color: signo(r.prueba_ganancia) }], f: F.dinero }),
+    cuanto: (el, d, r, F, G) => G.barras(el, PRECIOS.map(p => ({ nombre: `${d[p + "_nombre"]}: +${F.dinero(d[p + "_aumento"])}`, valor: r[p + "_ganancia"], color: signo(r[p + "_ganancia"]), detalle: `Se quedan ${cli(F, r[p + "_quedan"])} y cada uno deja ${F.dinero(r[p + "_por_cliente"])}` })), F.dinero),
+    grupos: (el, d, r, F, G) => G.dos(el,
+      { titulo: "Clientes que se van por el aumento", filas: GRUPOS.map(g => ({ nombre: d[g + "_nombre"], valor: r[g + "_van"], color: A })), f: x => ent(F, x) },
+      { titulo: "Ganancia al mes", filas: GRUPOS.map(g => ({ nombre: d[g + "_nombre"], valor: r[g + "_ganancia"], color: signo(r[g + "_ganancia"]), detalle: r[g + "_ganancia"] > 0 ? "" : "No conviene subirle" })), f: F.dinero }),
+    mejora: (el, d, r, F, G) => {
+      const n = isFinite(r.mej_meses) ? Math.min(120, Math.max(12, Math.ceil(r.mej_meses * 2))) : 12, hito = isFinite(r.mej_meses) && r.mej_mes > 0;
+      G.lineas(el, { series: [{ nombre: "Saldo", color: A, puntos: Array.from({ length: n + 1 }, (_, x) => [x, r.mej_mes * x - r.mej_inversion]) }],
+        fx: x => "Mes " + x, fy: F.dinero, ejeX: "Meses desde el cambio", hitos: hito ? [{ x: r.mej_meses, y: 0, texto: "Recuperas: " + F.meses(r.mej_meses), debajo: true }] : [],
+        aria: "Saldo de la mejora mes a mes" + (hito ? ". Se recupera en " + F.meses(r.mej_meses) : "") });
+    },
+    rebaja: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Baja la cuota", valor: r.baja_pct, color: B },
+      { nombre: "Deben crecer tus clientes", valor: r.faltan_pct, color: B, detalle: isFinite(r.faltan) ? cli(F, r.faltan) + " más, solo para empatar" : "" },
+      { nombre: "Crecerían, según tu prueba", valor: r.llegan_pct, color: A, detalle: cli(F, r.llegan) + " más" }], x => isFinite(x) ? F.pct(x) : "ninguna cantidad alcanza"),
+    anual: (el, d, r, F, G) => G.dos(el,
+      { titulo: "Bajas por el aumento", filas: [{ nombre: "Las que esperas", valor: r.sube_van, color: A }, { nombre: "Tu límite", valor: r.limite, color: B }], f: x => ent(F, x) },
+      { titulo: "Ganancia al mes de cada acción", filas: [{ nombre: "Aumento", valor: r.sube_mes, color: A }, { nombre: "Más velocidad", valor: r.plan_mejora, color: A }], f: F.dinero }),
+  };
+
+  const lecturas = {
+    hoy: (d, r, F) => `De los ${F.dinero(d.cuota)} de cada cuota te quedan ${F.dinero(r.queda)}. Con todos tus clientes son ${F.dinero(r.queda_total)} al mes. Ese es el número que el precio nuevo tiene que mejorar.`,
+    aumento: (d, r, F) => (r.queda_sube - r.sube_pct > 1e-9 ? `La cuota sube ${F.pct(r.sube_pct)}, pero lo que te queda sube ${F.pct(r.queda_sube)}, porque atender a cada cliente cuesta lo mismo.` : `La cuota y lo que te queda suben igual, ${F.pct(r.sube_pct)}, porque atender a un cliente no te cuesta nada.`) + ` Si nadie se fuera, ganarías ${F.dinero(r.nadie)} más al mes.`,
+    aguante: (d, r, F) => `Puedes perder hasta ${cli(F, r.aguanta)} de ${F.num(d.clientes)}, el ${F.pct(r.aguanta_pct)}, y quedar igual que hoy. Por debajo de ese número, el aumento gana dinero.`,
+    prueba: (d, r, F) => Math.max(d.bajas_nuevo, d.bajas_igual) > d.prueba ? "Hay más bajas que clientes en un grupo: revisa los datos de la prueba."
+      : r.extra <= 0 ? "En tu prueba, el grupo con el precio nuevo no perdió más clientes que el otro. Antes de celebrarlo, repítela con grupos más grandes: puede ser suerte."
+      : `El aumento hizo que se fuera el ${F.pct(r.extra)}, y aguantas el ${F.pct(r.aguanta_pct)}. ` + (r.prueba_ganancia > 0 ? `Por eso ganas ${F.dinero(r.prueba_ganancia)} más al mes, no los ${F.dinero(r.nadie)} del mejor caso.` : r.prueba_ganancia < 0 ? `Por eso perderías ${F.dinero(-r.prueba_ganancia)} al mes: con todos tus clientes, este aumento no conviene.` : "Quedas igual que hoy."),
+    cuanto: (d, r, F) => {
+      const n = nombre(d), p = r.precio_mejor, g = r[p + "_ganancia"], alto = PRECIOS.reduce((a, b) => d[b + "_aumento"] > d[a + "_aumento"] ? b : a);
+      if (g <= 0) return "Ninguno de estos aumentos gana dinero. Prueba con uno más pequeño, o mira los grupos por separado en el paso 6.";
+      return `Con lo que más ganas es ${n(p)}: ${F.dinero(g)} más al mes. ` + (alto !== p ? `El aumento más alto, ${n(alto)}, da ${F.dinero(r[alto + "_ganancia"])}: se van demasiados. ` : "Es también el más alto de los tres: puede que haya uno mejor todavía más arriba, pero pruébalo antes. ")
+        + (otroMejor(d, r) ? `En el paso 2 pusiste ${F.dinero(d.aumento)}. Si te quedas con este, cámbialo allí por ${F.dinero(d[p + "_aumento"])} y actualiza las bajas de los pasos 4 y 6.` : "");
+    },
+    grupos: (d, r, F) => {
+      const n = nombre(d), si = suben(r), no = GRUPOS.filter(g => !si.includes(g)), aviso = Math.abs(suma(d) - d.clientes) > d.clientes * .001 ? ` Aviso: los grupos suman ${F.num(suma(d))} clientes y en el paso 1 pusiste ${F.num(d.clientes)}.` : "";
+      if (!si.length) return "Con ninguno de los tres grupos ganas dinero. Este aumento es demasiado alto para tus clientes." + aviso;
+      if (!no.length) return `Los tres grupos ganan dinero con el aumento: ${F.dinero(r.sube_mes)} al mes entre todos.` + aviso;
+      return `Súbeles solo a ${lista(si.map(n))}: ganas ${F.dinero(r.sube_mes)} al mes. Si les subes a todos, ganas ${F.dinero(r.grupos_todos)}` + `. A ${lista(no.map(n))} es mejor no subirle: su parte es ${F.dinero(no.reduce((s, g) => s + r[g + "_ganancia"], 0))} al mes.` + aviso;
+    },
+    mejora: (d, r, F) => !isFinite(r.mej_meses) ? "El plan mejor te cuesta tanto como lo que cobras de más. Así no conviene ofrecerlo."
+      : r.mej_mes <= 0 ? "Nadie acepta el cambio con estos datos, así que no ganas nada. Prueba otra oferta."
+      : `Aceptan ${cli(F, r.mej_aceptan)} y ganas ${F.dinero(r.mej_mes)} más al mes. ` + (r.mej_inversion > 0 ? `El cambio cuesta ${F.dinero(r.mej_inversion)} y lo recuperas en ${F.meses(r.mej_meses)}.` : "El cambio no cuesta nada, así que ganas desde el primer mes.") + (r.mej_si ? "" : " Es más de un año: demasiado lento para contarlo en este plan."),
+    rebaja: (d, r, F) => !isFinite(r.faltan) ? "Con esa rebaja no te queda nada de cada cliente. Ninguna cantidad de clientes nuevos la paga."
+      : `Bajas la cuota ${F.pct(r.baja_pct)} y necesitas ${F.pct(r.faltan_pct)} más clientes solo para quedar igual. ` + (r.baja_cambio > 0 ? `Según tu prueba crecerías ${F.pct(r.llegan_pct)}: ganarías ${F.dinero(r.baja_cambio)} más al mes, antes de pagar lo que cuesta captarlos.` : `Según tu prueba crecerías ${F.pct(r.llegan_pct)}: ganarías ${F.dinero(-r.baja_cambio)} menos al mes.`)
+        + (Math.abs(d.rebaja - d.aumento) < 1e-9 ? ` Compara: subir ese mismo monto aguanta que se vayan ${ent(F, r.aguanta)}; bajarlo exige que lleguen ${ent(F, r.faltan)}.` : ""),
+    anual: (d, r, F) => r.plan_mes <= 0 ? "Con estos datos, ni el aumento ni la mejora ganan dinero. Vuelve a los pasos 5 y 7 y prueba otras opciones."
+      : (r.sube_clientes > 0 ? `Esperas que se vayan ${ent(F, r.sube_van)} y tu límite es ${ent(F, r.limite)}. ` : "No les subes a ningún grupo, así que no necesitas un límite de bajas. ")
+        + `En un año ganas ${F.dinero(r.plan_anual)} más, un ${F.pct(r.plan_anual / (r.queda_total * 12))} sobre lo que hoy te queda.`,
+  };
+
+  const errores = {
+    "hoy-1": (v, d, r, c) => c(v, d.cuota * (1 - d.margen)) ? "Eso es lo que cuesta atenderlo. Busca lo que queda." : "",
+    "hoy-2": (v, d, r, c) => c(v, d.clientes * d.cuota) ? "Eso es todo lo que facturas. Usa solo lo que te queda de cada cliente." : c(v, r.costo_total) ? "Eso es lo que cuesta atenderlos. Busca lo que queda." : "",
+    "aumento-1": (v, d, r, c) => c(v, d.clientes * r.precio_nuevo) ? "Esa es toda la facturación nueva. Busca solo lo que ganas de más." : c(v, d.clientes * d.aumento * d.margen) ? "El aumento queda entero: atender al cliente cuesta lo mismo que antes." : c(v, d.clientes * r.queda_nueva) ? "Eso es todo lo que te quedaría. Busca solo lo que ganas de más." : "",
+    "aumento-2": (v, d, r, c) => c(v, r.sube_pct * 100) ? "Eso es lo que sube la cuota. Divide entre lo que te queda, no entre la cuota." : c(v, r.aguanta_pct * 100) ? "Dividiste entre lo que te queda después del aumento. Usa lo de hoy." : c(v, r.queda_nueva / r.queda * 100) ? "Ese es el total nuevo contra el de hoy. Resta el 100 % de antes." : "",
+    "aguante-1": (v, d, r, c) => c(v, d.clientes * r.queda_sube) ? "Dividiste entre lo que te queda hoy. Los que se van ya pagaban el precio nuevo: suma el aumento." : c(v, d.clientes * d.aumento / r.precio_nuevo) ? "Dividiste entre la cuota nueva. Usa lo que te queda de cada cliente." : c(v, d.clientes * r.sube_pct) ? "Dividiste entre la cuota. Usa lo que te queda de cada cliente, con el aumento." : c(v, d.clientes - r.aguanta) ? "Esos son los que tienen que quedarse. Busca los que se pueden ir." : "",
+    "aguante-2": (v, d, r, c) => c(v, 100 - r.aguanta_pct * 100) ? "Esa es la parte que tiene que quedarse. Busca la que se puede ir." : "",
+    "prueba-1": (v, d, r, c) => c(v, r.sube_pct / r.extra) ? "Está al revés: divide el cambio en clientes entre el cambio en precio." : c(v, d.bajas_nuevo / d.prueba / r.sube_pct) ? "Falta restar las bajas del grupo sin cambio: esas iban a pasar igual." : c(v, r.extra / d.aumento) || c(v, r.extra * 100 / d.aumento) ? "Divide entre el aumento en porcentaje, no en dinero." : c(v, r.extra * 100) ? "Esas son las bajas de más, en porcentaje. Falta dividir entre lo que subió el precio." : "",
+    "prueba-2": (v, d, r, c) => c(v, r.nadie) ? "Eso ganarías si nadie se fuera. Resta a los que se van." : c(v, r.se_quedan * d.aumento) ? "Contaste el aumento de los que se quedan. Falta restar lo que dejan de darte los que se van." : c(v, r.se_quedan * r.queda_nueva) ? "Eso es todo lo que te quedaría. Resta lo que te queda hoy." : c(v, d.clientes * (1 - d.bajas_nuevo / d.prueba) * r.queda_nueva - r.queda_total) ? "Usa solo las bajas de más. Las del grupo sin cambio iban a pasar igual." : "",
+    "cuanto-1": (v, d, r, c) => c(v, d.clientes * d.p3_aumento) ? "Eso ganarías si nadie se fuera. Resta a los que se van." : c(v, r.p3_quedan * r.p3_por_cliente) ? "Eso es todo lo que te quedaría. Resta lo que te queda hoy." : c(v, r.p3_quedan * d.p3_aumento) ? "Falta restar lo que dejan de darte los que se van." : "",
+    "grupos-1": (v, d, r, c) => c(v, d.g1_clientes * d.aumento) ? "Eso ganarías si nadie se fuera. Resta a los que se van." : c(v, r.g1_despues) ? "Eso es todo lo que dejaría el grupo. Resta lo que deja hoy." : c(v, r.g1_quedan * d.aumento) ? "Falta restar lo que dejan de darte los que se van." : c(v, r.g1_despues - r.queda_total) ? "Resta lo que deja hoy este grupo, no lo que dejan todos tus clientes." : "",
+    "mejora-1": (v, d, r, c) => c(v, r.mej_aceptan * d.mej_precio) ? "Falta restar lo que te cuesta de más cada mes." : c(v, d.mej_ofreces * r.mej_por_cliente) ? "No todos aceptan. Multiplica por la parte que dice que sí." : c(v, r.mej_mes - r.mej_inversion) ? "El costo del cambio se paga una sola vez: déjalo para la pregunta siguiente." : "",
+    "mejora-2": (v, d, r, c) => c(v, d.mej_cambio / d.mej_precio) ? "Divide entre lo que de verdad te queda: resta antes el costo mensual." : c(v, r.mej_por_cliente / d.mej_cambio) ? "Está al revés: divide el costo del cambio entre lo que ganas al mes." : "",
+    "rebaja-1": (v, d, r, c) => c(v, d.clientes * d.rebaja / r.queda) ? "Dividiste entre lo que te queda hoy. Con la rebaja te queda menos: réstala." : c(v, d.clientes * r.baja_pct) ? "Dividiste entre la cuota. Usa lo que te queda de cada cliente, ya con la rebaja." : c(v, d.clientes * d.rebaja / (r.queda + d.rebaja)) ? "Sumaste la rebaja. Aquí hay que restarla: te queda menos de cada cliente." : c(v, d.clientes + r.faltan) ? "Ese es el total de clientes. Busca solo los nuevos." : "",
+    "anual-1": (v, d, r, c) => c(v, r.aguanta) ? "Ese es el límite con todos tus clientes. Usa solo a los que les subes." : c(v, r.sube_van) ? "Esas son las bajas que esperas. Busca el máximo que aguantas." : c(v, r.sube_clientes * r.queda_sube) ? "Dividiste entre lo que te queda hoy. Suma el aumento." : "",
+    "anual-2": (v, d, r, c) => c(v, r.plan_mes * 12) ? "Falta restar lo que cuestan los cambios de plan." : c(v, (r.plan_mes - r.plan_inversion) * 12) ? "Los cambios de plan se pagan una sola vez, no cada mes." : c(v, r.plan_mes) ? "Esa es la ganancia de un mes. Multiplícala por 12." : c(v, r.sube_mes * 12) ? "Falta sumar la mejora de plan." : "",
+  };
+  const elecciones = {
+    "cuanto-2": (o, d, r, F) => o === r.precio_mejor ? `Correcto: es la que da más, ${F.dinero(r[o + "_ganancia"])} al mes.` : PRECIOS.every(p => d[p + "_aumento"] <= d[o + "_aumento"]) ? "Es el que más cobra a cada uno, pero también el que más clientes pierde. Haz la cuenta completa." : "Otra opción da más. Haz la cuenta con las tres.",
+    "grupos-2": (o, d, r, F) => o === r.grupos_convienen ? (o === "n3" ? "Correcto: los tres dan un número positivo." : o === "n0" ? "Correcto: ninguno da un número positivo." : `Correcto: conviene subirle a ${lista(suben(r).map(nombre(d)))}.`) : "Todavía no. Haz la cuenta de cada grupo y cuenta los que dan un número positivo.",
+    "rebaja-2": (o, d, r, F) => o === r.baja_resultado ? (o === "mas" ? `Correcto: te quedarían ${F.dinero(r.baja_cambio)} más al mes.` : r.baja_cambio < 0 ? `Correcto: te quedarían ${F.dinero(-r.baja_cambio)} menos al mes.` : "Correcto: quedas igual que hoy.") : o === "mas" ? "Vender más no siempre es ganar más. Compara los clientes que llegarían con los que necesitas para empatar." : "Haz la cuenta: con tus datos llegan más clientes de los que necesitas para empatar.",
+  };
+
+  const filas = {
+    hoy: (d, r, F) => [["Cuota promedio", F.dinero(d.cuota)], ["Queda por cliente", F.dinero(r.queda)], ["Queda en total, al mes", F.dinero(r.queda_total)]],
+    aumento: (d, r, F) => [["Aumento", `${F.dinero(d.aumento)} (${F.pct(r.sube_pct)})`], ["Sube lo que te queda", F.pct(r.queda_sube)], ["Ganancia al mes si nadie se va", F.dinero(r.nadie)]],
+    aguante: (d, r, F) => [["Bajas que aguanta", `${ent(F, r.aguanta)} (${F.pct(r.aguanta_pct)})`]],
+    prueba: (d, r, F) => [["Se van por el aumento", F.pct(r.extra)], ["Elasticidad", F.num(r.elasticidad)], ["Ganancia al mes con todos", F.dinero(r.prueba_ganancia)]],
+    cuanto: (d, r, F) => r.precios_orden.map(p => [`${d[p + "_nombre"]}: +${F.dinero(d[p + "_aumento"])}, se va el ${F.pct(d[p + "_extra"])}`, F.dinero(r[p + "_ganancia"])]),
+    grupos: (d, r, F) => GRUPOS.map(g => [`${d[g + "_nombre"]}: ${F.num(d[g + "_clientes"])} clientes, se van ${ent(F, r[g + "_van"])}`, F.dinero(r[g + "_ganancia"])]),
+    mejora: (d, r, F) => [["Clientes que aceptan", ent(F, r.mej_aceptan)], ["Ganancia al mes", F.dinero(r.mej_mes)], ["Costo de los cambios", F.dinero(r.mej_inversion)], ["Se recupera en", isFinite(r.mej_meses) ? F.meses(r.mej_meses) : "No se recupera"]],
+    rebaja: (d, r, F) => [["Rebaja", `${F.dinero(d.rebaja)} (${F.pct(r.baja_pct)})`], ["Clientes nuevos para empatar", isFinite(r.faltan) ? `${ent(F, r.faltan)} (${F.pct(r.faltan_pct)})` : "Ninguna cantidad alcanza"], ["Cambio al mes, según tu prueba", F.dinero(r.baja_cambio)]],
+    anual: (d, r, F) => [["Bajas que esperas", ent(F, r.sube_van)], ["Límite de bajas", ent(F, r.limite)], ["Ganancia al mes", F.dinero(r.plan_mes)], ["Ganancia en un año", F.dinero(r.plan_anual)]],
+  };
+
+  const kpis = (d, r, F) => [["Precio nuevo", r.sube_clientes > 0 ? F.dinero(r.precio_nuevo) : "Sin cambio"], ["Les subes a", cli(F, r.sube_clientes)], ["Bajas que esperas", ent(F, r.sube_van)], ["Límite de bajas", r.sube_clientes > 0 ? ent(F, r.limite) : "—"], ["Clientes nuevos que exige la rebaja", isFinite(r.faltan) ? ent(F, r.faltan) : NO], ["Ganancia en un año", F.dinero(r.plan_anual)]];
+
+  function plan(d, r, F) {
+    const n = nombre(d), si = suben(r), no = GRUPOS.filter(g => !si.includes(g)), p = r.precio_mejor;
+    return [
+      !si.length ? `No subas ${F.dinero(d.aumento)}: con ningún grupo ganas dinero. Prueba con un aumento menor.`
+        : `Sube la cuota ${F.dinero(d.aumento)}: de ${F.dinero(d.cuota)} a ${F.dinero(r.precio_nuevo)}.` + (otroMejor(d, r) ? ` Antes compara con ${n(p)}, de ${F.dinero(d[p + "_aumento"])}: en el paso 5 es el que más gana.` : ""),
+      !si.length ? "No cambies el precio de nadie mientras haces otra prueba con dos grupos sorteados."
+        : `Súbeles a ${lista(si.map(n))}.` + (no.length ? ` A ${lista(no.map(n))} no: perderías dinero.` : " Con los tres grupos ganas."),
+      !si.length ? "Antes de la próxima prueba, escribe cuántas bajas de más aceptas."
+        : `Detén el aumento si se van más de ${cli(F, r.limite)} por su culpa. Esperas ${ent(F, r.sube_van)}. Para saber cuáles son por el aumento, deja un grupo pequeño con el precio de antes y compara.`,
+      r.mej_si ? `Ofrece más velocidad por ${F.dinero(d.mej_precio)} más al mes a ${cli(F, d.mej_ofreces)}, empezando por los que no reciben el aumento. Se recupera en ${F.meses(r.mej_meses)}.` : "No ofrezcas todavía el plan más rápido con este precio y este costo: en un año no se paga.",
+      r.baja_cambio > 0 ? `Una rebaja de ${F.dinero(d.rebaja)} podría ganar dinero según tu prueba. Pruébala primero en una sola zona y resta lo que cuesta captar a cada cliente nuevo.` : `No bajes el precio a todos: una rebaja de ${F.dinero(d.rebaja)} ` + (isFinite(r.faltan) ? `exige ${cli(F, r.faltan)} más solo para empatar.` : "te deja sin nada de cada cliente.") + " Si alguien piensa irse, ofrécele algo solo a esa persona.",
+      r.plan_mes > 0 ? `Tu meta es ganar ${F.dinero(r.plan_anual)} más en un año. ` + (si.length ? "Antes de empezar, revisa los contratos y el plazo de aviso que exige la ley, y explica el motivo del aumento en una frase." : "Empieza por la mejora de plan.") : "Antes de poner una meta, busca un aumento o una mejora que gane dinero.",
+    ];
+  }
+
+  function excel(d, r, F, T, E) {
+    const nombres = {}, q = s => "'" + s + "'!", cab = xs => xs.map(v => ({ v, s: "cabeza" }));
+    const H1 = "Datos", H2 = "Cálculos", H3 = "Precios", H4 = "Grupos";
+    const datos = [[{ v: T.titulo, s: "titulo" }], [{ v: "Cambia las celdas amarillas, aquí y en las hojas Precios y Grupos. Lo demás se recalcula solo.", s: "nota" }], [], cab(["Dato", "Valor"])];
+    [["Clientes activos", "clientes", "in_num"], ["Cuota mensual promedio", "cuota", "in_dinero"], ["Parte de la cuota que queda", "margen", "in_pct"], ["Aumento que estás pensando", "aumento", "in_dinero"], ["Prueba: clientes en cada grupo", "prueba", "in_num"], ["Prueba: bajas con el precio nuevo", "bajas_nuevo", "in_num"], ["Prueba: bajas sin cambio", "bajas_igual", "in_num"], ["Mejora: clientes a los que ofreces", "mej_ofreces", "in_num"], ["Mejora: parte que acepta", "mej_parte", "in_pct"], ["Mejora: pagan de más al mes", "mej_precio", "in_dinero"], ["Mejora: te cuesta de más al mes", "mej_costo", "in_dinero"], ["Mejora: costo de hacer el cambio", "mej_cambio", "in_dinero"], ["Rebaja que estás pensando", "rebaja", "in_dinero"]]
+      .forEach(([t, k, s]) => { datos.push([t, { v: d[k], s }]); nombres[k] = q(H1) + "$B$" + datos.length; });
+
+    const precios = [[{ v: "Cuánto subir", s: "titulo" }], [], cab(["Opción", "Aumento", "Se van por el aumento", "Clientes que se quedan", "Queda de cada uno", "Ganancia al mes"])];
+    PRECIOS.forEach(p => { const i = precios.length + 1; precios.push([{ v: d[p + "_nombre"], s: "in_texto" }, { v: d[p + "_aumento"], s: "in_dinero" }, { v: d[p + "_extra"], s: "in_pct" }, { f: `clientes*(1-C${i})`, v: r[p + "_quedan"], s: "num1" }, { f: `queda+B${i}`, v: r[p + "_por_cliente"], s: "dinero" }, { f: `D${i}*E${i}-queda_total`, v: r[p + "_ganancia"], s: "res_dinero" }]); });
+
+    const grupos = [[{ v: "A quién subirle", s: "titulo" }], [], cab(["Grupo", "Clientes", "Se van por el aumento", "Se van", "Ganancia al mes", "Clientes, si conviene", "Se van, si conviene", "Ganancia, si conviene"])];
+    GRUPOS.forEach(g => { const i = grupos.length + 1, si = r[g + "_ganancia"] > 0; grupos.push([{ v: d[g + "_nombre"], s: "in_texto" }, { v: d[g + "_clientes"], s: "in_num" }, { v: d[g + "_extra"], s: "in_pct" }, { f: `B${i}*C${i}`, v: r[g + "_van"], s: "num1" }, { f: `(B${i}-D${i})*(queda+aumento)-B${i}*queda`, v: r[g + "_ganancia"], s: "res_dinero" }, { f: `IF(E${i}>0,B${i},0)`, v: si ? d[g + "_clientes"] : 0, s: "num1" }, { f: `IF(E${i}>0,D${i},0)`, v: si ? r[g + "_van"] : 0, s: "num1" }, { f: `IF(E${i}>0,E${i},0)`, v: si ? r[g + "_ganancia"] : 0, s: "dinero" }]); });
+    const g0 = grupos.length - GRUPOS.length + 1, total = l => GRUPOS.map((_, i) => l + (g0 + i)).join("+");
+    grupos.push([{ v: "Total de los grupos que convienen", s: "texto" }, null, null, null, null, { f: total("F"), v: r.sube_clientes, s: "res_num1" }, { f: total("G"), v: r.sube_van, s: "res_num1" }, { f: total("H"), v: r.sube_mes, s: "res_dinero" }]);
+    [["sube_clientes", "F"], ["sube_van", "G"], ["sube_mes", "H"]].forEach(([n, l]) => { nombres[n] = q(H4) + `$${l}$${grupos.length}`; });
+
+    const calc = [[{ v: "Los cálculos, paso a paso", s: "titulo" }], [], cab(["Paso", "Resultado", "Valor", "Cómo se calcula"])];
+    const cuenta = (p, t, n, f, v, s, como) => { calc.push([p, t, { f, v: isFinite(v) ? v : NO, s: "res_" + s }, { v: como, s: "nota" }]); nombres[n] = q(H2) + "$C$" + calc.length; };
+    cuenta(1, "Queda por cliente al mes", "queda", "cuota*margen", r.queda, "dinero", "Cuota × parte que queda");
+    cuenta(1, "Queda en total al mes", "queda_total", "clientes*queda", r.queda_total, "dinero", "Clientes × lo que queda de cada uno");
+    cuenta(2, "Cuánto sube la cuota", "sube_pct", "aumento/cuota", r.sube_pct, "pct", "Aumento entre cuota");
+    cuenta(2, "Cuánto sube lo que te queda", "queda_sube", "aumento/queda", r.queda_sube, "pct", "Aumento entre lo que queda por cliente");
+    cuenta(2, "Ganancia al mes si nadie se va", "nadie_se_va", "clientes*aumento", r.nadie, "dinero", "Clientes × aumento");
+    cuenta(3, "Parte de los clientes que se puede ir", "aguanta_pct", "aumento/(queda+aumento)", r.aguanta_pct, "pct", "Aumento entre lo que te quedará de cada cliente");
+    cuenta(3, "Bajas que aguanta", "aguanta", "clientes*aguanta_pct", r.aguanta, "num1", "Clientes × la parte anterior");
+    cuenta(4, "Se van por el aumento", "extra", "(bajas_nuevo-bajas_igual)/prueba", r.extra, "pct", "Bajas de más entre clientes de cada grupo");
+    cuenta(4, "Elasticidad", "elasticidad", "extra/sube_pct", r.elasticidad, "num1", "Cambio en clientes entre cambio en precio, sin el signo");
+    cuenta(4, "Ganancia al mes con las bajas de la prueba", "prueba_ganancia", "clientes*(1-extra)*(queda+aumento)-queda_total", r.prueba_ganancia, "dinero", "Los que se quedan × lo que queda − lo de hoy");
+    cuenta(7, "Clientes que aceptan la mejora", "mej_aceptan", "mej_ofreces*mej_parte", r.mej_aceptan, "num1", "Clientes a los que ofreces × parte que acepta");
+    cuenta(7, "Ganancia de la mejora al mes", "mej_mes", "mej_aceptan*(mej_precio-mej_costo)", r.mej_mes, "dinero", "Los que aceptan × (pagan de más − te cuesta de más)");
+    cuenta(7, "Costo de los cambios de plan", "mej_inversion", "mej_aceptan*mej_cambio", r.mej_inversion, "dinero", "Los que aceptan × costo de cada cambio");
+    cuenta(7, "Meses para recuperar el cambio", "mej_meses", `IF(mej_precio>mej_costo,mej_cambio/(mej_precio-mej_costo),"${NO}")`, r.mej_meses, "num1", "Costo del cambio entre lo que deja de más al mes");
+    cuenta(8, "Clientes nuevos para empatar la rebaja", "faltan", `IF(queda>rebaja,queda_total/(queda-rebaja)-clientes,"${NO}")`, r.faltan, "num1", "Clientes × rebaja entre lo que te quedará de cada uno");
+    cuenta(8, "Clientes que llegarían, según tu prueba", "llegan", "clientes*elasticidad*rebaja/cuota", r.llegan, "num1", "Clientes × elasticidad × rebaja en porcentaje");
+    cuenta(8, "Cambio al mes con la rebaja", "baja_cambio", "(clientes+llegan)*(queda-rebaja)-queda_total", r.baja_cambio, "dinero", "Todos los clientes × lo que queda con la rebaja − lo de hoy");
+    cuenta(9, "Límite de bajas", "limite_bajas", "sube_clientes*aguanta_pct", r.limite, "num1", "Clientes a los que les subes × parte que se puede ir");
+    cuenta(9, "Mejora al mes, si conviene", "plan_mejora", "IF(mej_mes*12>mej_inversion,mej_mes,0)", r.plan_mejora, "dinero", "Solo si se paga en un año");
+    cuenta(9, "Costo de los cambios, si conviene", "plan_inversion", "IF(mej_mes*12>mej_inversion,mej_inversion,0)", r.plan_inversion, "dinero", "Se paga una sola vez");
+    cuenta(9, "Ganancia al mes", "plan_mes", "sube_mes+plan_mejora", r.plan_mes, "dinero", "Aumento + mejora. Ver la hoja Grupos");
+    cuenta(9, "Ganancia en un año", "plan_anual", "plan_mes*12-plan_inversion", r.plan_anual, "dinero", "Ganancia al mes × 12 − costo de los cambios");
+
+    const fin = [[{ v: "Tu plan y tus decisiones", s: "titulo" }], [{ v: "Este texto es una foto del momento en que lo descargaste: no cambia con las fórmulas.", s: "nota" }], [], cab(["El plan", ""])];
+    plan(d, r, F).forEach((t, i) => fin.push([i + 1, { v: t, s: "texto" }]));
+    fin.push([], cab(["Paso", "Tu decisión"]));
+    T.pasos.forEach((p, i) => fin.push([{ v: (i + 1) + ". " + p.corto, s: "texto" }, { v: E.notas[p.id] || "(sin anotar)", s: "texto" }]));
+    fin.push([], [null, { v: RESULTADO.aviso, s: "nota" }]);
+    return { nombres, hojas: [{ nombre: H1, anchos: [42, 18], filas: datos }, { nombre: H2, anchos: [8, 46, 20, 64], filas: calc }, { nombre: H3, anchos: [26, 14, 24, 24, 20, 18], filas: precios }, { nombre: H4, anchos: [36, 14, 24, 14, 18, 22, 20, 22], filas: grupos }, { nombre: "Plan", anchos: [26, 100], filas: fin }] };
+  }
+  return { graficas, lecturas, errores, elecciones, filas, kpis, plan, excel, aviso: "Son estimaciones con promedios. Compruébalas con una prueba pequeña, y revisa los contratos y las normas de tu país antes de cambiar un precio." };
+})();
+if (typeof module !== "undefined") module.exports = { RESULTADO };
+
+const TALLER={"slug": "precios-ftth", "titulo": "¿Subo el precio, y cuánto?", "datos": {"clientes": {"v": 9000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "cuota": {"v": 25, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "margen": {"v": 60, "tipo": "pct", "min": 1, "max": 100, "entero": false}, "aumento": {"v": 3, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}, "prueba": {"v": 1000, "tipo": "num", "min": 1, "max": 1000000000, "entero": false}, "bajas_nuevo": {"v": 120, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "bajas_igual": {"v": 60, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "p1_nombre": {"v": "Pequeño", "tipo": "texto", "min": null, "max": null, "entero": false}, "p1_aumento": {"v": 1, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p1_extra": {"v": 1, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "p2_nombre": {"v": "Mediano", "tipo": "texto", "min": null, "max": null, "entero": false}, "p2_aumento": {"v": 3, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p2_extra": {"v": 6, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "p3_nombre": {"v": "Grande", "tipo": "texto", "min": null, "max": null, "entero": false}, "p3_aumento": {"v": 6, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "p3_extra": {"v": 22, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g1_nombre": {"v": "Menos de 1 año", "tipo": "texto", "min": null, "max": null, "entero": false}, "g1_clientes": {"v": 2000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g1_extra": {"v": 18, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g2_nombre": {"v": "De 1 a 3 años", "tipo": "texto", "min": null, "max": null, "entero": false}, "g2_clientes": {"v": 3000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g2_extra": {"v": 4, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "g3_nombre": {"v": "Más de 3 años", "tipo": "texto", "min": null, "max": null, "entero": false}, "g3_clientes": {"v": 4000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "g3_extra": {"v": 1.5, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "mej_ofreces": {"v": 2000, "tipo": "num", "min": 0, "max": 1000000000, "entero": false}, "mej_parte": {"v": 25, "tipo": "pct", "min": 0, "max": 100, "entero": false}, "mej_precio": {"v": 5, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "mej_costo": {"v": 1, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "mej_cambio": {"v": 12, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}, "rebaja": {"v": 3, "tipo": "dinero", "min": 0.01, "max": 1000000, "entero": false}}, "pasos": [{"id": "hoy", "titulo": "Lo que te queda hoy", "corto": "Lo que queda hoy", "formula": "Lo que queda al mes = clientes × cuota × parte que queda", "resultado": 2, "decision": "¿Qué gasto por cliente no estás contando? Anota uno para averiguarlo.", "ejercicios": [{"tipo": null, "respuesta": "queda", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "queda_total", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "aumento", "titulo": "Lo que ganas si nadie se va", "corto": "Si nadie se va", "formula": "Lo que ganas de más al mes = clientes × aumento", "resultado": 1, "decision": "¿Cuándo subiste el precio por última vez y cuánto subieron tus costos desde entonces?", "ejercicios": [{"tipo": null, "respuesta": "nadie", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "queda_sube", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "aguante", "titulo": "Cuántas bajas aguanta", "corto": "Bajas que aguanta", "formula": "Bajas que aguanta = clientes × aumento entre lo que te quedará de cada cliente", "resultado": 1, "decision": "Antes de esta cuenta, ¿cuántas bajas creías que aguantaba? Anota la diferencia.", "ejercicios": [{"tipo": null, "respuesta": "aguanta", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "aguanta_pct", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "prueba", "titulo": "Lo que la gente hace de verdad", "corto": "Lo que hace la gente", "formula": "Elasticidad = porcentaje de clientes que se fue por el aumento entre porcentaje que subió el precio", "resultado": 1, "decision": "¿A cuántos clientes sortearías para la prueba, y qué le dirías a quien pregunte por qué paga más?", "ejercicios": [{"tipo": null, "respuesta": "elasticidad", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "prueba_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "cuanto", "titulo": "Cuánto subir", "corto": "Cuánto subir", "formula": "Ganancia = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que queda hoy", "resultado": 1, "decision": "¿Cuál de los tres te atreverías a probar primero, y por qué?", "ejercicios": [{"tipo": null, "respuesta": "p3_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "precio_mejor", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "grupos", "titulo": "A quién subirle", "corto": "A quién subirle", "formula": "Ganancia del grupo = clientes que se quedan × lo que queda de cada uno con el precio nuevo − lo que ese grupo deja hoy", "resultado": 1, "decision": "¿Qué le darías a un cliente de muchos años junto con el aumento? Por ejemplo, un equipo nuevo o más velocidad.", "ejercicios": [{"tipo": null, "respuesta": "g1_ganancia", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "grupos_convienen", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "mejora", "titulo": "Vender más velocidad", "corto": "Vender más velocidad", "formula": "Ganancia al mes = clientes a los que ofreces × parte que acepta × (lo que pagan de más − lo que te cuesta de más)", "resultado": 1, "decision": "¿Qué ofrecerías además de velocidad? Por ejemplo, mejor wifi en toda la casa.", "ejercicios": [{"tipo": null, "respuesta": "mej_mes", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "mej_meses", "formato": "meses", "sin_solucion": "Con tus datos, el plan mejor te cuesta igual o más de lo que cobras de más: el cambio no se recupera nunca. Sube la diferencia de precio o baja el costo.", "tolerancia": null}]}, {"id": "rebaja", "titulo": "Qué pasa si bajas el precio", "corto": "Bajar el precio", "formula": "Clientes nuevos para empatar = clientes × rebaja entre lo que te quedará de cada uno", "resultado": 1, "decision": "¿Qué podrías ofrecer solo a quien piensa irse, en lugar de bajarles el precio a todos?", "ejercicios": [{"tipo": null, "respuesta": "faltan", "formato": "num", "sin_solucion": "Con esa rebaja no te queda nada de cada cliente: ninguna cantidad de clientes nuevos lo arregla. Prueba con una rebaja menor.", "tolerancia": null}, {"tipo": "eleccion", "respuesta": "baja_resultado", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "anual", "titulo": "Tu límite de bajas y tu meta", "corto": "Límite y meta", "formula": "Ganancia del año = 12 × (ganancia mensual del aumento + ganancia mensual de la mejora) − costo de los cambios de plan", "resultado": 2, "decision": "¿Quién va a mirar las bajas cada semana y quién puede detener el aumento?", "ejercicios": [{"tipo": null, "respuesta": "limite", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "plan_anual", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}]};
+/* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
+(() => {
+  const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
+  let E = inicial(), D = {}, R = {};
+
+  /* ---------- Estado ---------- */
+  function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
+    const e = inicial(); if (!o || typeof o !== "object") return e;
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const p of TALLER.pasos) {
+      p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
+      const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
+    }
+    if (typeof o.moneda === "string" && o.moneda.trim()) e.moneda = o.moneda.trim().slice(0, 5);
+    return e;
+  }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
+  function error(k, v) {
+    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
+    if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
+    if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
+    if (c.entero && !Number.isInteger(Number(v))) return "Usa un número entero.";
+    return "";
+  }
+
+  /* ---------- Pintar ---------- */
+  const hecho = p => p.ejercicios.every((_, i) => E.hechos[p.id + "-" + (i + 1)]);
+  const valor = k => k in R ? R[k] : D[k];
+  function calcularTodo() {
+    MONEDA = E.moneda; D = {};
+    for (const k in TALLER.datos) D[k] = TALLER.datos[k].tipo === "pct" ? E.datos[k] / 100 : E.datos[k];
+    R = calcular(D);
+  }
+  function pintar() {
+    calcularTodo();
+    $$("[data-v]").forEach(e => { const t = F[e.dataset.f](valor(e.dataset.v)); if (e.textContent !== t) e.textContent = t; });
+    $$(".moneda").forEach(e => { e.textContent = E.moneda; });
+    let n = 0;
+    for (const p of TALLER.pasos) {
+      const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
+      sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
+      a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
+      const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
+      inc.textContent = E.hechos[p.id + "-" + p.resultado] ? F[x.formato](valor(x.respuesta)) : "?";
+      if (ok) { G_paso(p); $(".lectura", sec).textContent = RESULTADO.lecturas[p.id](D, R, F); }
+    }
+    $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
+    $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
+    const faltan = TALLER.pasos.length - n;
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
+    $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
+  function llenar() { // campos <- estado
+    $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
+    $$("small.mal").forEach(m => { m.hidden = true; });
+    $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
+  }
+
+  /* ---------- Datos y notas ---------- */
+  document.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.dataset.dato) {
+      const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
+      t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
+      aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
+      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+    } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
+    else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
+  });
+
+  /* ---------- Ejercicios ---------- */
+  function lecturasDe(texto) { // «1.500» puede ser mil quinientos o uno y medio: se prueban las dos
+    const t = texto.replace(/[^\d.,-]/g, ""); if (!/\d/.test(t)) return [];
+    return [...new Set([t.replace(/\./g, "").replace(",", "."), t.replace(/,/g, "")].map(Number).filter(isFinite))];
+  }
+  const cerca = (a, b, t = .015) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, .006);
+  function decir(ej, bien, texto) { const v = $(".veredicto", ej); v.hidden = false; v.classList.toggle("bien", bien); v.textContent = texto; }
+  const ejercicioDe = el => { const caja = el.closest("[data-ej]"), id = caja.dataset.ej, c = id.lastIndexOf("-"), p = TALLER.pasos.find(q => q.id === id.slice(0, c)); return { caja, id, p, x: p.ejercicios[id.slice(c + 1) - 1] }; };
+  function marcar(id, como) { if (E.hechos[id] !== "propio") E.hechos[id] = como; guardar(); pintar(); }
+
+  function comprobar({ caja, id, p, x }) {
+    const meta = valor(x.respuesta);
+    if (!isFinite(meta)) { decir(caja, false, x.sin_solucion || "Con estos datos la cuenta no tiene resultado. Revisa los datos."); marcar(id, "ayuda"); return; }
+    const lect = lecturasDe($("[data-resp]", caja).value), esperado = x.formato === "pct" ? meta * 100 : meta;
+    if (!lect.length) return decir(caja, false, "Escribe tu resultado con números.");
+    if (lect.some(v => cerca(v, esperado, x.tolerancia))) { decir(caja, true, "Correcto: " + F[x.formato](meta) + "."); marcar(id, "propio"); return; }
+    const propio = RESULTADO.errores[id], pista = propio && lect.map(v => propio(v, D, R, cerca)).find(Boolean);
+    if (pista) return decir(caja, false, pista);
+    if (lect.some(v => cerca(v * 100, esperado) || cerca(v / 100, esperado))) return decir(caja, false, "Casi: el resultado está corrido cien veces. Revisa cómo escribiste el porcentaje (2 % es 0,02).");
+    if (lect.some(v => cerca(-v, esperado))) return decir(caja, false, "El número es correcto, pero el signo no.");
+    decir(caja, false, lect.every(v => v < esperado) ? "Todavía no: te dio menos de lo que es. Revisa la fórmula con tus números." : "Todavía no: te dio más de lo que es. Revisa la fórmula con tus números.");
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    else if (b.dataset.op) {
+      const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
+      $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      decir(q.caja, bien, RESULTADO.elecciones[q.id](b.dataset.op, D, R, F)); if (bien) marcar(q.id, "propio");
+    } else if (b.hasAttribute("data-solucion")) {
+      const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
+      if (!s.hidden) marcar(q.id, "ayuda");
+    } else if (b.hasAttribute("data-repetir")) {
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
+      $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
+      guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
+    } else if (b.dataset.bajar) bajar(b.dataset.bajar);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("[data-resp]")) comprobar(ejercicioDe(ev.target)); });
+
+  /* ---------- Empezar de nuevo ---------- */
+  const avisoIni = t => { $(".aviso-arranque").textContent = t; };
+  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  let seguro = 0;
+  $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
+    const b = ev.currentTarget; clearTimeout(seguro);
+    if (b.dataset.listo) { delete b.dataset.listo; b.textContent = "Empezar de cero"; E = inicial(); guardar(); llenar(); pintar(); avisoIni("Listo: datos, avance y notas en blanco."); return; }
+    b.dataset.listo = "1"; b.textContent = "Toca otra vez para borrar todo"; seguro = setTimeout(() => { delete b.dataset.listo; b.textContent = "Empezar de cero"; }, 5000);
+  });
+
+  /* ---------- Descargas ---------- */
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function archivo(datos, tipo, ext) {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([datos], { type: tipo }));
+    a.href = u; a.download = "taller-" + TALLER.slug + "-" + hoy() + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    $(".aviso-final").textContent = "Descargado: " + a.download;
+  }
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function informe() {
+    const estado = p => !hecho(p) ? "Sin resolver" : p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda") ? "Resuelto con ayuda" : "Resuelto por tu cuenta";
+    const pasos = TALLER.pasos.map((p, i) => `<section><h2>${i + 1}. ${x(p.titulo)}</h2><p class="g">${x(p.formula)} <small>(${estado(p)})</small></p><table>${RESULTADO.filas[p.id](D, R, F).map(([a, b]) => `<tr><td>${x(a)}</td><td class="n">${x(b)}</td></tr>`).join("")}</table><p>${x(RESULTADO.lecturas[p.id](D, R, F))}</p>${E.notas[p.id] ? `<p class="nota"><b>Tu decisión:</b> ${x(E.notas[p.id]).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("");
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${x(TALLER.titulo)} · ${hoy()}</title><style>
+body{font:16px/1.5 Georgia,serif;color:#172036;max-width:760px;margin:0 auto;padding:32px 20px}h1,h2,.k b,.k span,th{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}.g{color:#56607a;margin:0 0 8px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.k div{border:1px solid #d2d9e6;border-radius:8px;padding:10px 12px}.k span{display:block;font-size:13px;color:#56607a}.k b{font-size:21px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #d2d9e6;padding:5px 4px}.n{text-align:right;font-variant-numeric:tabular-nums}.nota{background:#e4eaff;padding:10px 12px;border-radius:8px}section{break-inside:avoid}li{margin-bottom:6px}footer{margin-top:32px;font-size:13px;color:#56607a}@media print{body{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+<h1>${x(TALLER.titulo)}</h1><p class="g">Resultado del taller, ${hoy()}</p><div class="k">${RESULTADO.kpis(D, R, F).map(([t, v]) => `<div><span>${x(t)}</span><b>${x(v)}</b></div>`).join("")}</div>
+<h2>El plan</h2><ol>${RESULTADO.plan(D, R, F).map(t => `<li>${x(t)}</li>`).join("")}</ol>${pasos}<footer>${x(RESULTADO.aviso)} Hecho con el taller de https://aaramirez.github.io/talleres/${TALLER.slug}/ (CC BY-SA 4.0).</footer></body></html>`;
+  }
+  function bajar(que) {
+    if (que === "excel") { const l = RESULTADO.excel(D, R, F, TALLER, E); archivo(XLSX_MINI(l.hojas, l.nombres, E.moneda), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"); }
+    else if (que === "informe") archivo(informe(), "text/html;charset=utf-8", ".html");
+    else if (que === "copia") archivo(JSON.stringify({ taller: TALLER.slug, ...E }, null, 1), "application/json", ".json");
+    else if (que === "pdf") {
+      const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = () => { f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500); f.contentWindow.focus(); f.contentWindow.print(); };
+      f.srcdoc = informe(); document.body.append(f); $(".aviso-final").textContent = "En la ventana de impresión, elige «Guardar como PDF».";
+    }
+  }
+  $("#abrir").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return; const aviso = $(".aviso-final");
+    try { const o = JSON.parse(await f.text()); if (!o || o.taller !== TALLER.slug) throw 0; E = limpiar(o); guardar(); llenar(); pintar(); aviso.textContent = "Copia abierta: seguiste donde estabas."; }
+    catch (_) { aviso.textContent = "Ese archivo no es una copia de este taller. Usa el .json que descargaste aquí."; }
+    ev.target.value = "";
+  });
+
+  /* ---------- Ruta de pasos ---------- */
+  const ruta = $(".toc .ruta"), angosto = matchMedia("(max-width:900px)");
+  const MENU = "talleres-menu"; // en escritorio, plegar el menú le da su espacio al contenido, y se recuerda
+  const cerrado = () => { try { return localStorage.getItem(MENU) === "0"; } catch (_) { return false; } };
+  const plegar = () => { ruta.open = !angosto.matches && !cerrado(); acomodar(); };
+  function acomodar() { // cambia el ancho del contenido: hay que volver a dibujar las gráficas
+    const c = $(".layout"), antes = c.classList.contains("toc-cerrada"), ahora = !angosto.matches && !ruta.open;
+    if (antes !== ahora) { c.classList.toggle("toc-cerrada", ahora); pintar(); }
+  }
+  ruta.addEventListener("toggle", acomodar);
+  $("summary", ruta).addEventListener("click", () => { // solo se recuerda lo que elige la persona; aquí todavía no cambió
+    if (!angosto.matches) try { localStorage.setItem(MENU, ruta.open ? "0" : "1"); } catch (_) { /* sin almacenamiento */ }
+  });
+  angosto.addEventListener("change", plegar);
+  $$(".toc a").forEach(a => a.addEventListener("click", () => { if (angosto.matches) ruta.open = false; }));
+  const secciones = [...TALLER.pasos.map(p => document.getElementById(p.id)), $("#resultado")];
+  function aqui() {
+    let k = -1; secciones.forEach((q, i) => { if (q.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    $$(".toc a").forEach((a, i) => { a.classList.toggle("active", i === k); i === k ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    $(".aqui").textContent = k < 0 ? "Inicio" : k < TALLER.pasos.length ? k + 1 + ". " + TALLER.pasos[k].corto : "Tu resultado";
+  }
+  let pend = 0; addEventListener("scroll", () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; aqui(); }); }, { passive: true });
+  let ancho = innerWidth, espera = 0; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 150); } });
+
+  try { E = limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch (_) { E = inicial(); }
+  llenar(); pintar(); plegar(); aqui();
+})();
+
+</script>
+</body>
+</html>
