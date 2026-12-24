@@ -1,0 +1,1566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>¿Cuántas cuadrillas necesito? · Taller</title>
+<meta name="description" content="Calcula cuántas horas de trabajo te llegan, cuántas cuadrillas piden, por qué la espera se dispara cuando todas van llenas y cuánto rinde evitar visitas repetidas antes de contratar. Diez pasos, con tus números y un Excel con las fórmulas para descargar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Cuaderno cuadriculado: índice lateral fijo (ruta de aprendizaje) + columna de lectura con laboratorios interactivos */
+:root{
+  --paper:#f4f6fa; --card:#ffffff; --ink:#172036; --muted:#56607a; --line:#d2d9e6; --grid:#e2e7f0;
+  --accent:#2a4fd6; --accent-soft:#e4eaff; --warm:#d4492f; --warm-soft:#fde7e1; --good:#16845a; --good-soft:#dff3ea;
+  --mark:rgba(255,206,46,.5);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+    --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+    --mark:rgba(240,196,40,.32); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0e1422; --card:#151d2f; --ink:#e5eaf6; --muted:#9ba6c3; --line:#2b3651; --grid:#1b2438;
+  --accent:#8aa4ff; --accent-soft:#1e2a4d; --warm:#ff8166; --warm-soft:#3a2026; --good:#55cf98; --good-soft:#163328;
+  --mark:rgba(240,196,40,.32); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;background-color:var(--paper);color:var(--ink);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  font:400 17px/1.62 var(--f-body);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.18rem;font-weight:700}
+p{margin:0}
+var,.v{font-family:var(--f-body);font-style:italic}
+.bf{font-weight:700;font-style:normal}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code,pre,.mono{font-variant-ligatures:none}
+blockquote{margin:0;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.hl{background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 .1em}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:grid;gap:18px;padding-block:12px 34px}
+.hero .lede{font-size:1.15rem;color:var(--ink)}
+.eq-hero{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px;margin-top:8px;padding:22px 20px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.eq-hero .op{font:400 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--muted);padding-top:2px}
+.tk{display:grid;justify-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:2px 6px 6px;border-radius:8px;transition:background .15s}
+.tk:hover{background:var(--accent-soft)}
+.tk .sym{font:italic 600 clamp(2rem,6vw,3.4rem)/1 var(--f-body);color:var(--accent)}
+.tk .sym.bf{font-style:normal}
+.tk .lab{font:600 .72rem/1.2 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;border-top:2px solid var(--accent);padding-top:5px}
+.eq-hero .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+
+/* Layout */
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;align-items:start}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:14px;font-family:var(--f-display)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:500}
+.toc a:hover{background:var(--card)}
+.toc a.active{background:var(--card);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.toc .ck{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line)}
+.toc a.done .ck{background:var(--good);border-color:var(--good)}
+.prog{display:grid;gap:6px;font-size:.82rem;color:var(--muted)}
+.prog .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  .toc{top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px;border-bottom:1px solid var(--line)}
+  .toc .ruta>summary{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:4px 0}
+  .toc .ruta>summary .aqui{min-width:0;font-size:.92rem;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toc .ruta>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+  .toc .ruta[open]>summary::after{content:"▴"}
+  .toc .ruta[open]{max-height:72vh;overflow-y:auto;padding-bottom:8px}
+}
+
+/* Secciones */
+main{display:grid;gap:30px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px);display:grid;gap:18px;min-width:0}
+.sec-head{display:grid;gap:6px}
+.sec-head .num{font:600 .8rem var(--f-mono);color:var(--accent)}
+.prose{display:grid;gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;background:var(--paper)}
+.fact h3{font-size:1rem}
+.fact .ex{font-family:var(--f-mono);font-size:.85rem;color:var(--accent)}
+.fact p{font-size:.94rem}
+.eq{font-size:1.25rem;padding:12px 16px;background:var(--paper);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.eq small{font-size:.8rem;color:var(--muted);font-family:var(--f-display);margin-left:10px;white-space:normal}
+.ml{border-left:4px solid var(--good);background:var(--good-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.ml>b{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--good)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.82rem;letter-spacing:.02em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td .sym{font-size:1.2rem}
+
+/* Laboratorios */
+.lab{border:1.5px solid var(--accent);border-radius:12px;padding:16px;display:grid;gap:14px;min-width:0}
+.lab-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lab-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.lab-title h3{font-size:1.05rem}
+.lab canvas{width:100%;display:block;border-radius:8px;background:var(--card)}
+.lab .hint{font-size:.9rem;color:var(--muted)}
+.ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 18px}
+.ctl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;font:500 .86rem var(--f-display)}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.ctl output{font-family:var(--f-mono);font-size:.85rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 .86rem var(--f-display);border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:7px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--card);border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.readout{font-family:var(--f-mono);font-size:.88rem;background:var(--paper);border-radius:8px;padding:10px 12px;display:grid;gap:3px;font-variant-numeric:tabular-nums;overflow-x:auto}
+.readout .big{font-size:1.05rem;color:var(--accent);font-weight:600}
+.readout .warn{color:var(--warm);font-weight:600}
+.readout .ok{color:var(--good);font-weight:600}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:640px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* Fracción */
+.fbar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--line);gap:2px;background:var(--line)}
+.fbar span{flex:1;background:var(--card)}
+.fbar span.on{background:var(--accent)}
+.trio{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;font-family:var(--f-mono);font-size:1.25rem}
+.trio em{font-style:normal;font-family:var(--f-display);font-size:.75rem;color:var(--muted);display:block;letter-spacing:.06em;text-transform:uppercase}
+
+/* Matriz de confusión */
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;font-family:var(--f-display);font-size:.82rem;max-width:380px}
+.cm .h{color:var(--muted);text-align:center;align-self:end;padding:4px}
+.cm .rh{color:var(--muted);align-self:center;padding-right:6px;text-align:right}
+.cm label{display:grid;gap:2px;padding:8px;border-radius:8px;font-weight:600}
+.cm label.t{background:var(--good-soft)} .cm label.f{background:var(--warm-soft)}
+.cm input{width:100%;font:600 1rem var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+.meters{display:grid;gap:8px}
+.meter{display:grid;grid-template-columns:110px 1fr 58px;gap:8px;align-items:center;font-size:.86rem;font-family:var(--f-display)}
+.meter .track{height:10px;background:var(--paper);border-radius:5px;overflow:hidden;border:1px solid var(--line)}
+.meter .track i{display:block;height:100%;background:var(--accent)}
+.meter output{font-family:var(--f-mono);text-align:right;font-variant-numeric:tabular-nums}
+
+/* Multiplicación de matrices */
+.mm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-mono);overflow-x:auto}
+.mat{display:grid;gap:3px;padding:6px 8px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px}
+.mat span{min-width:36px;text-align:center;padding:5px 4px;border-radius:5px;font-variant-numeric:tabular-nums}
+.mat span.row{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.mat span.col{background:var(--warm-soft);color:var(--warm);font-weight:600}
+.mat span.cell{background:var(--good-soft);color:var(--good);font-weight:600}
+.mat span.q{color:var(--muted)}
+.mm .x{font-size:1.3rem;color:var(--muted)}
+.mm .dim{display:block;text-align:center;font-size:.72rem;color:var(--muted)}
+
+/* Cadena */
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:.9rem}
+.chain .box{border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--card);text-align:center}
+.chain .box small{display:block;font-family:var(--f-display);color:var(--muted);font-size:.72rem}
+.chain .arr{color:var(--muted);text-align:center;font-size:.8rem}
+.chain .arr b{display:block;color:var(--warm);font-weight:600}
+
+/* Neurona */
+.neuron svg{width:100%;height:auto;display:block}
+.neuron text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.neuron .lbl{font-family:var(--f-display);font-size:11px;fill:var(--muted);letter-spacing:.05em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:500 .82rem var(--f-display);color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+
+/* Softmax */
+.sm{display:grid;gap:8px}
+.sm-row{display:grid;grid-template-columns:70px 1fr 64px;gap:10px;align-items:center;font:500 .9rem var(--f-display)}
+.sm-row .track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.sm-row .track i{display:block;height:100%;background:var(--accent);transition:width .15s}
+.sm-row output{font-family:var(--f-mono);text-align:right}
+
+/* Pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.steps li::before{content:counter(st);font:700 .9rem var(--f-mono);color:var(--card);background:var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+
+/* Quiz */
+.quiz{display:grid;gap:8px}
+.quiz h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+details{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px;color:var(--good);font-family:var(--f-mono);font-size:.9rem}
+
+/* Videos */
+.vids{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vids>span{font:600 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.vid{display:inline-flex;align-items:center;gap:7px;font:500 .86rem var(--f-display);text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 9px;background:var(--paper)}
+.vid::before{content:"";width:0;height:0;border-left:8px solid var(--warm);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid:hover{border-color:var(--warm)}
+.vid small{color:var(--muted);font-size:.74rem}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.chan a{display:grid;gap:4px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper)}
+.chan a:hover{border-color:var(--warm)}
+.chan b{font-family:var(--f-display);font-size:1.02rem}
+.chan .lang{font:600 .7rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.chan p{font-size:.9rem;color:var(--muted)}
+
+.got{display:flex;align-items:center;gap:10px;font:600 .92rem var(--f-display);border-top:1px solid var(--line);padding-top:14px;cursor:pointer}
+.got input{width:20px;height:20px;accent-color:var(--good)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+/* ---- Sitio de varias páginas ---- */
+.topbar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.topbar .al-sitio{font:600 .8rem var(--f-display);color:var(--accent);text-decoration:none;white-space:nowrap}
+.topbar .al-sitio:hover{text-decoration:underline}
+.brand{font:800 1.3rem var(--f-display);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.layout{margin-top:26px}
+.toc ol{position:relative}
+.toc details{border:0;border-radius:0;padding:0;background:none}
+.toc summary{color:inherit;font-weight:inherit}
+.toc{grid-template-columns:minmax(0,1fr)}
+.toc .ruta{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0}
+.toc summary{list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc .ruta>summary{display:flex;align-items:baseline}
+@media (min-width:901px){.toc .ruta>summary{cursor:pointer;padding-bottom:4px;gap:8px}.toc .ruta>summary .aqui{display:none}.toc .ruta>summary::after{content:"«";color:var(--muted);font:600 .9rem var(--f-mono)}.toc .ruta:not([open])>summary::after{content:"»"}.toc .ruta>summary:hover .eyebrow{color:var(--accent)}.layout.toc-cerrada{grid-template-columns:auto minmax(0,1fr)}}
+.toc .etapa>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-radius:7px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.toc .etapa>summary::before{content:"▸";display:inline-block;width:12px;transition:transform .15s}
+.toc .etapa[open]>summary::before{transform:rotate(90deg)}
+.toc .etapa>summary>span:first-child{flex:1}
+.toc .etapa>summary:hover{background:var(--card);color:var(--ink)}
+.toc .etapa[open]>summary{color:var(--ink)}
+.toc .etapa .cuenta{font:500 .72rem var(--f-mono);color:var(--muted)}
+.toc .etapa>ol{padding-left:6px;margin-bottom:6px}
+@media (prefers-reduced-motion: reduce){.toc .etapa>summary::before{transition:none}}
+.page-head{display:grid;gap:10px;padding-block:2px 4px}
+.page-head .num{font:600 .8rem var(--f-mono);color:var(--accent);letter-spacing:.06em}
+.page-head .lede{font-size:1.12rem}
+/* Descargas en Markdown, para leer el curso con un asistente de IA */
+.descargas{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 0;font:500 .82rem var(--f-mono);color:var(--muted)}
+.descargas a{color:var(--accent);text-decoration:none;border-bottom:1px dashed currentColor;overflow-wrap:anywhere}
+.descargas a:hover{border-bottom-style:solid}
+.descargas.para-ia{margin-top:14px}
+main section>h2{font-size:clamp(1.3rem,2.6vw,1.65rem)}
+figure{margin:0}
+.fig{display:grid;gap:6px;min-width:0}
+.cap{font:600 .8rem/1.35 var(--f-display);letter-spacing:.02em;color:var(--muted)}
+.cap .fa{color:var(--accent)} .cap .fw{color:var(--warm)}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:640px){.twin{grid-template-columns:minmax(0,1fr)}}
+.got{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:var(--card)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pager a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font:700 1rem var(--f-display)}
+.pager a small{font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.pager a.next{grid-column:2;text-align:right}
+.pager a:hover{border-color:var(--accent)}
+.stage{display:grid;gap:12px}
+details.stage{display:block;border:0;border-radius:0;padding:0;background:none}
+details.stage>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+details.stage>summary::-webkit-details-marker{display:none}
+details.stage>summary::before{content:"▸";color:var(--accent);font-size:1rem;transition:transform .15s}
+details.stage[open]>summary::before{transform:rotate(90deg)}
+details.stage>summary>h2{flex:1;min-width:0;font-size:1.25rem}
+details.stage>summary:hover h2{color:var(--accent)}
+details.stage .cuenta{font:500 .8rem var(--f-mono);color:var(--muted)}
+details.stage>.mods{margin-top:14px}
+details.stage+details.stage{margin-top:-20px}
+@media (prefers-reduced-motion: reduce){details.stage>summary::before{transition:none}}
+.stage>h2{font-size:1.25rem}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.mod{display:grid;gap:6px;align-content:start;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);text-decoration:none;color:var(--ink);position:relative}
+.mod:hover{border-color:var(--accent)}
+.mod .n{font:600 .8rem var(--f-mono);color:var(--accent)}
+.mod b{font:700 1.08rem var(--f-display)}
+.mod p{font-size:.92rem;color:var(--muted)}
+.mod.done{border-color:var(--good)}
+.mod.done::after{content:"Lo tengo claro";position:absolute;top:15px;right:16px;font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--good)}
+.ref3b{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ref3b-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline;padding:10px 14px;background:var(--accent-soft)}
+.ref3b-h b{font:700 .95rem var(--f-display);color:var(--accent)}
+.ref3b-h span{font:500 .78rem var(--f-display);color:var(--muted)}
+.ref3b ul{list-style:none;margin:0;padding:0}
+.ref3b li{display:grid;gap:2px;padding:10px 14px;border-top:1px solid var(--line)}
+.ref3b li a{font:600 .95rem var(--f-display);text-decoration:none}
+.ref3b li a:hover{text-decoration:underline}
+.ref3b li span{font-size:.9rem;color:var(--muted)}
+.compare td:first-child{font-family:var(--f-display);font-weight:600;color:var(--muted);font-size:.85rem}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+
+/* ---- Ejercicios resueltos ---- */
+.ej-item{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:16px 18px;display:grid;gap:12px;min-width:0}
+.ej-q{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.ej-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:.85rem}
+.ej-q>div{min-width:0}
+.ej-q>div>b{display:block;font-family:var(--f-display);margin-bottom:4px}
+.ej-sol{background:var(--card)}
+.ej-sol p{color:inherit;font-family:var(--f-body);font-size:1rem}
+.ej-steps{margin:10px 0 0 1.3em;display:grid;gap:8px}
+.ej-steps .eq{font-size:1.05rem;margin-top:6px;white-space:normal}
+.ej-sol p.ej-res{font-family:var(--f-mono);color:var(--good);font-weight:600;font-size:.95rem}
+.ej-sol p.ej-ml{border-left:3px solid var(--warm);padding-left:10px;color:var(--muted)}
+
+/* Curso telco: el viaje de un clic y capítulos en preparación */
+.trip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.hop{display:grid;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px;background:var(--paper);text-align:center;transition:background .15s,border-color .15s}
+.hop:hover{background:var(--accent-soft);border-color:var(--accent)}
+.hop b{font:700 1rem var(--f-display)}
+.hop small{font:500 .72rem var(--f-display);color:var(--muted)}
+.trip .arr{color:var(--accent);font:600 1.1rem var(--f-mono)}
+.trip .train{flex-basis:100%;font-size:.98rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin:6px 0 0}
+.stage h2 .pn{display:block;font:600 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.stage{scroll-margin-top:72px}
+.mod.soon .n::after{content:" · En preparación";font:600 .66rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.toc .soon{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;gap:6px;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:.95rem;font-weight:500;cursor:default}
+.toc .soon .n{font:600 .78rem var(--f-mono)}
+.toc .soon .ck{visibility:hidden}
+@media (max-width:900px){.toc .soon{grid-template-columns:auto auto 12px;white-space:nowrap;padding:6px 10px;font-size:.88rem}}
+
+/* ===== Biblioteca visual del libro (ver docs/biblioteca-visual.md) ===== */
+:root{
+  --c-fis:#b86a00; --c-fis-s:#fff0d4; --c-enl:#13804f; --c-enl-s:#dcf2e7; --c-red:#2a4fd6; --c-red-s:#e4eaff;
+  --c-tra:#7a3fc4; --c-tra-s:#efe5fb; --c-apl:#c2185b; --c-apl-s:#fbe3ee;
+  --d-casa:#0b7f86; --d-casa-s:#d9f1f2; --d-oper:#2a4fd6; --d-oper-s:#e4eaff; --d-inet:#56607a; --d-inet-s:#e8ebf2;
+  --d-sis:#b8461f; --d-sis-s:#fbe6dc;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+    --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+    --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+    --d-sis:#ff9a73; --d-sis-s:#3a2219;
+  }
+}
+:root[data-theme="dark"]{
+  --c-fis:#f0a742; --c-fis-s:#3a2a12; --c-enl:#55cf98; --c-enl-s:#163328; --c-red:#8aa4ff; --c-red-s:#1e2a4d;
+  --c-tra:#b98cf2; --c-tra-s:#2c2140; --c-apl:#f27aa8; --c-apl-s:#3a1c2a;
+  --d-casa:#4fc9cf; --d-casa-s:#123236; --d-oper:#8aa4ff; --d-oper-s:#1e2a4d; --d-inet:#9ba6c3; --d-inet-s:#222b40;
+  --d-sis:#ff9a73; --d-sis-s:#3a2219;
+}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.analogia{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.analogia>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.caso{border-left:4px solid var(--warm);background:var(--warm-soft);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:4px}
+.caso>b:first-child{font-family:var(--f-display);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
+.analogia p,.caso p,.ml p{margin:0}
+.fig{margin:0;display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+/* Buena práctica: la figura se reduce al ancho de la pantalla, nunca se desliza de lado dentro de su recuadro.
+   Anula el min-width que traen en línea las figuras antiguas. */
+.fig .lienzo{overflow:hidden}
+.fig .lienzo svg:not(.katex svg){min-width:0 !important;max-width:100%}
+/* :not(.katex svg): las fórmulas de los pies de figura dibujan la raíz con SVG propio de KaTeX */
+.fig svg:not(.katex svg){display:block;width:100%;height:auto;font-family:var(--f-display)}
+.fig figcaption{font-size:.9rem;color:var(--muted);line-height:1.45}
+.fig .falta{color:var(--muted);font-style:italic}
+.fig .t{fill:var(--ink);font-size:13px}
+.fig .t-b{font-weight:700}
+.fig .t-m{fill:var(--muted)}
+.fig .t-s{font-size:11px}
+.fig .t-xs{font-size:10px;letter-spacing:.06em}
+.fig .t-mono{font-family:var(--f-mono);font-variant-ligatures:none}
+.fig .caja{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.fig .ln{stroke:var(--muted);stroke-width:1.4;fill:none}
+.fig .ln-d{stroke-dasharray:4 4}
+.fig .ico{color:var(--ink)}
+.fig .fl-muted{fill:var(--muted)}
+.fig .vida{stroke:var(--line);stroke-width:1.4;stroke-dasharray:3 5}
+.fig a:hover .caja,.fig a:focus .caja{stroke:var(--accent);stroke-width:2}
+.fig .pkt{fill:var(--warm)}
+@media (prefers-reduced-motion: reduce){.fig .pkt{display:none}}
+.fig .c-fis{fill:var(--c-fis-s);stroke:var(--c-fis)} .fig .k-fis{fill:var(--c-fis)} .fig .s-fis{stroke:var(--c-fis)}
+.fig .c-enl{fill:var(--c-enl-s);stroke:var(--c-enl)} .fig .k-enl{fill:var(--c-enl)} .fig .s-enl{stroke:var(--c-enl)}
+.fig .c-red{fill:var(--c-red-s);stroke:var(--c-red)} .fig .k-red{fill:var(--c-red)} .fig .s-red{stroke:var(--c-red)}
+.fig .c-tra{fill:var(--c-tra-s);stroke:var(--c-tra)} .fig .k-tra{fill:var(--c-tra)} .fig .s-tra{stroke:var(--c-tra)}
+.fig .c-apl{fill:var(--c-apl-s);stroke:var(--c-apl)} .fig .k-apl{fill:var(--c-apl)} .fig .s-apl{stroke:var(--c-apl)}
+.fig .d-casa{fill:var(--d-casa-s);stroke:var(--d-casa)} .fig .k-casa{fill:var(--d-casa)}
+.fig .d-oper{fill:var(--d-oper-s);stroke:var(--d-oper)} .fig .k-oper{fill:var(--d-oper)}
+.fig .d-inet{fill:var(--d-inet-s);stroke:var(--d-inet)} .fig .k-inet{fill:var(--d-inet)}
+.fig .d-sis{fill:var(--d-sis-s);stroke:var(--d-sis)} .fig .k-sis{fill:var(--d-sis)}
+.fig .apagado{opacity:.28}
+/* Lab cronómetro del clic */
+.crono-bar{display:flex;height:38px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+.crono-bar i{display:block;height:100%;transition:width .3s ease;min-width:2px}
+@media (prefers-reduced-motion: reduce){.crono-bar i{transition:none}}
+.crono-ley{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 14px;font:500 .86rem var(--f-display)}
+.crono-ley span{display:flex;align-items:center;gap:8px}
+.crono-ley i{width:12px;height:12px;border-radius:3px;flex:none}
+.crono-ley b{margin-left:auto;font-family:var(--f-mono);font-weight:600;white-space:nowrap}
+.crono-total{font:700 1.6rem var(--f-display)}
+.crono-total small{font:500 .9rem var(--f-body);color:var(--muted);display:block}
+.lab select{font:500 .92rem var(--f-display);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.lab .opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.lab .opciones label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+section{grid-template-columns:minmax(0,1fr)}
+.fig{grid-template-columns:minmax(0,1fr)}
+.fig .lienzo{min-width:0}
+.lab{grid-template-columns:minmax(0,1fr)}
+.lab select{width:100%}
+.lab .opciones label{min-width:0}
+.prose code,.practica code,.investiga code,.pruebate code,.analogia code,.caso code,.ml code,.analogia a,.caso a,.ml a,.practica a,.investiga a,.pruebate a{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.lab>*{min-width:0}
+.fig .k-warm{fill:var(--warm)} .fig .s-warm{stroke:var(--warm)}
+.readout.texto{font-family:var(--f-body);white-space:normal}
+
+/* ---- Prácticas y preguntas para investigar ---- */
+.practica{border:1.5px dashed var(--good);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.practica-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.practica-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--good);color:var(--card);padding:3px 8px;border-radius:4px}
+.practica-title h3{font-size:1.05rem}
+.practica pre{max-width:100%;overflow-x:auto}
+.practica ol.steps,.practica ul{margin:0}
+.investiga{display:grid;gap:8px;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.investiga h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.investiga ol{margin:0;padding-left:1.4em;display:grid;gap:8px}
+.investiga li small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+/* ---- Comandos: pestañas por sistema y copiar por línea ---- */
+.cmds{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper);min-width:0}
+.cmd-tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);background:var(--card);padding:4px 6px 0}
+.cmd-tabs [role="tab"]{font:600 .8rem var(--f-display);padding:8px 12px;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);cursor:pointer;border-radius:6px 6px 0 0}
+.cmd-tabs [role="tab"]:hover{color:var(--ink)}
+.cmd-tabs [role="tab"][aria-selected="true"]{color:var(--ink);border-bottom-color:var(--good)}
+.cmd-panel{display:grid;gap:6px;padding:10px 12px;min-width:0}
+.cmd-panel[hidden]{display:none}
+.cmd-nota{font-size:.82rem;color:var(--muted);margin:0}
+.cmd-l{display:flex;align-items:center;gap:8px;min-width:0}
+.cmd-l code{flex:1;min-width:0;overflow-x:auto;white-space:pre;font-size:.85rem;padding:7px 9px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.cmd-c{font:.8rem var(--f-mono);color:var(--muted);padding:2px 2px 0;overflow-wrap:anywhere;font-variant-ligatures:none}
+.copiar{flex:none;font:600 .74rem var(--f-display);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);cursor:pointer}
+.copiar:hover,.copiar:focus-visible{border-color:var(--good)}
+.copiar.ok{background:var(--good);border-color:var(--good);color:var(--card)}
+.code-copia{position:relative;min-width:0}
+.code-copia pre{max-width:100%;overflow-x:auto}
+.code-copia .copiar-todo{position:static;display:block;width:fit-content;margin:0 0 6px auto}
+.code-lineas{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 6px}
+.code-lineas pre{flex:1 0 100%;margin:0;font-size:.86em;line-height:1.5;max-height:calc(30em + 18px);overflow-x:auto;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;padding:8px 12px 8px 4px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.code-lineas pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.code-lineas pre::-webkit-scrollbar{width:8px;height:8px}
+.code-lineas pre::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+.code-lineas.abierto pre{max-height:none}
+.code-lineas code{font-size:1em;counter-reset:ln}
+.code-lineas .copiar-todo{margin:0}
+.code-lineas .ver-todo{font-size:.78rem}
+.code-lineas .ln{counter-increment:ln}
+.code-lineas .ln::before{content:counter(ln);display:inline-block;width:3ch;margin-right:1.5ch;text-align:right;color:var(--muted);opacity:.7;user-select:none;-webkit-user-select:none}
+
+/* ---- Libros de matemática: fórmulas, enunciados, demostraciones, ejercicios y prompts ---- */
+.math-display{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:6px 2px;margin:4px 0;text-align:center}
+.math-display .katex-display{margin:0}
+.math-display.con-numero{display:flex;align-items:center;gap:10px;overflow:visible;padding:6px 0}
+.math-display.con-numero .formula{flex:1 1 0;width:0;min-width:0;overflow-x:auto;overflow-y:hidden}
+.math-display.con-numero .eq-num{flex:none;font:500 .92rem var(--f-mono);color:var(--muted)}
+.math-display:not([data-tex]),.math:not([data-tex]){font-family:var(--f-mono);font-size:.92em}
+.enunciado{border-left:4px solid var(--accent);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+.enunciado-definicion{border-left-color:var(--good)}
+.enunciado-ejemplo{border-left-color:var(--warm)}
+.enunciado-observacion{border-left-color:var(--line)}
+.enunciado-teorema,.enunciado-proposicion,.enunciado-corolario,.enunciado-lema{background:var(--accent-soft)}
+.enunciado p,.ejercicio p{margin:0}
+.enunciado-t{font-family:var(--f-display)}
+.enunciado-t b{font-weight:700}
+.enunciado-t .nombre,.enunciado-t .nivel{color:var(--muted);font-weight:500}
+.enunciado-t .nivel{letter-spacing:.1em}
+.ejercicio{border:1px solid var(--line);border-radius:10px;padding:12px 16px;background:var(--card);display:grid;gap:6px;min-width:0;scroll-margin-top:24px}
+details.demostracion,details.pista,details.solucion{background:var(--card);border-style:solid}
+details.demostracion summary,details.pista summary,details.solucion summary{cursor:pointer;font:600 .95rem var(--f-display)}
+details.demostracion p,details.pista p,details.solucion p{color:var(--ink);font-family:var(--f-body);font-size:1rem;margin-top:8px}
+details.demostracion .qed{text-align:right;color:var(--muted)}
+details.pista,details.solucion{margin-top:-8px}
+.ref{white-space:nowrap}
+.ref.falta{color:var(--warm);font-family:var(--f-mono);font-size:.9em}
+.prompt{border:1.5px dashed var(--accent);border-radius:12px;padding:16px;display:grid;gap:10px;min-width:0;background:var(--card)}
+.prompt-title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prompt-title .tag{font:700 .7rem var(--f-display);letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:var(--card);padding:3px 8px;border-radius:4px}
+.prompt pre{white-space:pre-wrap}
+.indice-enunciados{list-style:none;padding:0;display:grid;gap:4px}
+.indice-enunciados a{text-decoration:none}
+
+/* ---- Aviso del curso (por ejemplo, material en proceso de curado) ---- */
+.aviso-curado{margin:0 0 16px;padding:10px 14px;border:1px solid var(--warm);border-left:4px solid var(--warm);border-radius:8px;background:var(--card);font:500 .92rem var(--f-display);color:var(--ink)}
+
+/* ===== Talleres: una página, paso a paso (se suma a curso.css del motor) ===== */
+:root{--s1:#2a4fd6;--s2:#d4492f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--s1:#6d8cf5;--s2:#e8654a}}
+:root[data-theme="dark"]{--s1:#6d8cf5;--s2:#e8654a}
+[hidden]{display:none!important}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+section{grid-template-columns:minmax(0,1fr)}
+.fact ul{margin:0;padding-left:1.1em;font-size:.94rem}
+.toc a.visto .ck{border-color:var(--good);background:linear-gradient(90deg,var(--good) 50%,transparent 50%)}
+.pregunta{font-size:1.1rem;color:var(--muted)}
+.prose ul{margin:0;padding-left:1.2em}
+
+/* Fórmula en tres niveles: palabras, símbolos, tus números */
+.formula{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.rot{font:700 .74rem var(--f-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.palabras{font:600 1.08rem/1.4 var(--f-display)}
+.simbolos{font-size:1.5rem;font-style:italic;text-align:center;padding:4px 0;overflow-x:auto}
+.simbolos sub{font-size:.6em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .15em}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}
+.frac>span:last-child{padding:0 .3em}
+.formula dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:6px 18px;font-size:.93rem}
+.formula dl div{display:flex;gap:8px;align-items:baseline}
+.formula dt{font-style:italic;font-weight:600;color:var(--accent);flex:none}
+.formula dd{margin:0}
+.numeros{border-top:1px dashed var(--line);padding-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.cuenta-viva{font-family:var(--f-mono);font-size:1rem}
+.incognita{font-weight:600;color:var(--accent)}
+
+/* Tu turno */
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 18px}
+.dato{display:grid;gap:4px;align-content:start}
+.dato label{font:600 .92rem var(--f-display)}
+.dato small,.hint{color:var(--muted);font-size:.86rem;line-height:1.4}
+small.mal{color:var(--warm)!important;font-weight:600}
+.campo{display:inline-flex;align-items:center;gap:6px;font:500 .92rem var(--f-display);color:var(--muted)}
+input[type=number],input[type=text]{font:600 1rem var(--f-mono);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%;max-width:170px;min-height:42px}
+#moneda{width:5.5em}
+input[aria-invalid=true]{border-color:var(--warm)}
+textarea{font:400 1rem/1.5 var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;resize:vertical}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.trae{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:500 .88rem var(--f-display);color:var(--muted)}
+.ficha{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:4px 10px}
+.tabla-datos td input{max-width:none}
+.tabla-datos td .campo{width:100%}
+.tabla-datos td{vertical-align:middle;padding-inline:5px}
+.tabla-datos th{padding-inline:5px;vertical-align:bottom}
+.tabla-datos th .moneda{white-space:nowrap}
+.tabla-datos input{padding-inline:8px}
+.tabla-datos input[type=text]{min-width:148px;font-family:var(--f-display)}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+@media (min-width:761px){.tabla-datos td .moneda{display:none}}
+.tabla-datos td.res .vivo{font-family:var(--f-mono);white-space:nowrap}
+.paso:not(.hecho) .res{display:none}
+@media (max-width:760px){
+  .tabla-datos thead{display:none}
+  .tabla-datos input[type=text]{min-width:0}
+  .tabla-datos table,.tabla-datos tbody{display:grid;gap:12px}
+  .tabla-datos tr{display:grid;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+  .tabla-datos td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:10px;border:0;padding:4px 0}
+  .paso:not(.hecho) .tabla-datos td.res{display:none}
+  .tabla-datos td::before{content:attr(data-t);font:500 .86rem var(--f-display);color:var(--muted)}
+}
+.cuenta-ej{display:grid;gap:10px;justify-items:start;border-top:1px dashed var(--line);padding-top:14px}
+.consigna{font:600 1.05rem/1.45 var(--f-display)}
+.responder{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.boton,.boton-archivo{min-height:42px;padding:9px 16px}
+.toc button{min-height:0}
+.boton{font:600 .95rem/1.5 var(--f-display);background:var(--accent);color:var(--card);border-radius:7px;text-decoration:none}
+.boton-archivo{font:600 .86rem/1.7 var(--f-display);border:1px solid var(--line);background:var(--paper);border-radius:7px;cursor:pointer}
+.boton-archivo:hover{border-color:var(--accent)}
+.boton-archivo:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.boton-archivo input{position:absolute;width:1px;height:1px;opacity:0}
+button.enlace{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.veredicto{padding:8px 14px;border-radius:8px;background:var(--warm-soft)}
+.veredicto.bien{background:var(--good-soft)}
+.solucion{display:grid;gap:8px;width:100%;background:var(--paper);border-radius:8px;padding:14px}
+.solucion>b{font-family:var(--f-display)}
+.revelado{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.sigue{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font:600 1rem var(--f-display)}
+.decision{display:grid;gap:8px}
+.limite{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.limite summary{cursor:pointer;font:600 .95rem var(--f-display)}
+.limite p{margin-top:8px}
+.arranque{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.arranque label{display:flex;align-items:center;gap:8px;font:600 .92rem var(--f-display)}
+
+/* Gráficas */
+.grafica{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grafica figcaption{font:600 1.02rem var(--f-display)}
+.dibujo{position:relative;min-width:0;display:grid;gap:12px}
+.dibujo svg{display:block;width:100%}
+.dibujo svg text{font:500 12px var(--f-display);fill:var(--muted)}
+.dibujo svg text.fuerte{fill:var(--ink);font-weight:700}
+.leyenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:500 .86rem var(--f-display)}
+.leyenda i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+.leyenda i.raya{height:3px;vertical-align:middle}
+.globo{position:absolute;pointer-events:none;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 .84rem/1.4 var(--f-display);box-shadow:0 4px 14px rgba(0,0,0,.14);width:max-content;max-width:220px}
+.globo b{display:block}
+.barras{display:grid;gap:12px}
+.barra{display:grid;gap:4px;font:500 .9rem var(--f-display);border-radius:6px}
+.barra .via{position:relative;height:20px;display:flex;align-items:center;gap:8px}
+.barra .via i{display:block;height:20px;min-width:2px;border-radius:0 4px 4px 0}
+.barra .via b{font-family:var(--f-mono);font-size:.88rem;white-space:nowrap}
+.barra:hover i,.barra:focus-visible i{filter:brightness(1.15)}
+.barra small{color:var(--muted)}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.dos h4{margin:0 0 10px;font:600 .92rem var(--f-display)}
+.partida{display:flex;gap:2px;height:48px}
+.partida span{display:block;border-radius:4px;min-width:2px}
+.casas{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:560px}
+.casas svg{aspect-ratio:1}
+.datos-grafica{font-size:.88rem}
+.datos-grafica summary{cursor:pointer;color:var(--muted);font:500 .86rem var(--f-display)}
+
+/* Resultado */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--paper);display:grid;gap:2px;align-content:start}
+.kpi span{font:600 .84rem var(--f-display);color:var(--muted)}
+.kpi b{font:800 1.5rem var(--f-display);overflow-wrap:anywhere}
+.descargar{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px 10px}.kpi b{font-size:1.1rem}.casas{gap:2px}.simbolos{font-size:1.25rem}}
+.toc a[data-ir="resultado"] .ck{display:none}
+.page-head+main{margin-top:20px}
+.topbar+.page-head{padding-top:24px}
+.rangos{list-style:none;margin:0 0 10px;padding:0;font:500 .92rem var(--f-display)}
+.rangos li{margin:0 0 4px}
+.rangos i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header class="topbar"><a class="brand" href="#inicio">Taller · <b>Cuadrillas de campo</b></a><span class="eyebrow">Telco</span><a class="al-sitio" href="../">← Todos los talleres</a></header>
+<div class="layout">
+<nav class="toc" aria-label="Pasos del taller"><details class="ruta" open><summary><span class="eyebrow">Pasos</span><span class="aqui"></span></summary>
+<div class="prog"><span class="avance">0 de 10 pasos resueltos</span><div class="bar"><i></i></div></div>
+<ol><li><a href="#trabajo" data-ir="trabajo"><span class="n">01</span><span>El trabajo que llega</span><span class="ck"></span></a></li><li><a href="#horas" data-ir="horas"><span class="n">02</span><span>Las horas que pide</span><span class="ck"></span></a></li><li><a href="#utiles" data-ir="utiles"><span class="n">03</span><span>Las horas útiles</span><span class="ck"></span></a></li><li><a href="#minimo" data-ir="minimo"><span class="n">04</span><span>Las cuadrillas mínimas</span><span class="ck"></span></a></li><li><a href="#espera" data-ir="espera"><span class="n">05</span><span>La espera se dispara</span><span class="ck"></span></a></li><li><a href="#aire" data-ir="aire"><span class="n">06</span><span>Dejar aire</span><span class="ck"></span></a></li><li><a href="#repetidas" data-ir="repetidas"><span class="n">07</span><span>Visitas repetidas</span><span class="ck"></span></a></li><li><a href="#zonas" data-ir="zonas"><span class="n">08</span><span>Agrupar por zona</span><span class="ck"></span></a></li><li><a href="#numero" data-ir="numero"><span class="n">09</span><span>Tu número</span><span class="ck"></span></a></li><li><a href="#temporada" data-ir="temporada"><span class="n">10</span><span>Los meses fuertes</span><span class="ck"></span></a></li><li><a href="#resultado" data-ir="resultado"><span class="n">★</span><span>Tu resultado</span><span class="ck"></span></a></li></ol></details></nav>
+<main>
+<header class="page-head" id="inicio"><span class="num">TALLER · 10 PASOS · 60 MINUTOS</span><h1>¿Cuántas cuadrillas necesito?</h1><p class="lede">Vas a decidir, con tus propios números, cuántas cuadrillas necesitas para instalar y reparar a tiempo. También sabrás qué arreglar antes de contratar y cómo cubrir los meses fuertes.</p></header>
+<section>
+<div class="cards">
+<div class="fact"><h3>Qué te llevas</h3><p>Tu número de cuadrillas, un plan en seis puntos, un informe con tus decisiones y un Excel que se recalcula solo.</p></div>
+<div class="fact"><h3>Qué necesitas</h3><ul><li>Sumar, restar, multiplicar y dividir. Nada más.</li><li>Las instalaciones y reparaciones de un mes, y cuánto dura cada una. Si no las tienes, usa las del ejemplo.</li><li>Una calculadora.</li></ul></div>
+<div class="fact"><h3>Cómo se hace</h3><p>En cada paso lees la idea, miras la fórmula, haces la cuenta (sirve la calculadora del teléfono) y anotas una decisión.</p></div>
+</div>
+<p>Los campos ya traen los datos de un operador pequeño inventado, el mismo del taller de <a href="../captacion-ftth/">captación</a>. <b>Haz primero el recorrido con ellos</b> y después cámbialos por los tuyos: todo se recalcula.</p>
+<div class="arranque"><label>Moneda <input type="text" id="moneda" maxlength="5" size="5" value="US$"></label>
+<a class="boton" href="#trabajo">Empezar</a>
+<button type="button" id="ejemplo">Volver a los datos del ejemplo</button>
+<button type="button" id="borrar">Empezar de cero</button>
+<span class="aviso-arranque hint" role="status" aria-live="polite"></span></div>
+<p class="hint">Tus números se guardan solo en este navegador. La página no los envía a ningún sitio.</p>
+</section>
+
+<section class="paso" id="trabajo" data-paso="trabajo">
+<div class="sec-head"><span class="num">PASO 1 DE 10</span><h2>El trabajo que llega cada día</h2><p class="pregunta">¿Cuántas casas hay que visitar mañana?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Antes de decidir cuántos cocineros contratas, cuentas cuántos platos te piden. Si empiezas por los cocineros, estás adivinando.</p></div>
+<div class="prose"><p>Una <b>cuadrilla</b> (<i>field crew</i>) es el grupo que sale junto en un vehículo; casi siempre, dos técnicos.</p><p>A las cuadrillas les llegan dos clases de trabajo. Las <b>instalaciones</b> las decide ventas. Las <b>reparaciones</b> las decide la red, y crecen con cada cliente nuevo. Juntas son la <b>demanda</b> (<i>demand</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Trabajos al día = (instalaciones + reparaciones del mes) entre días de trabajo</p>
+<p class="simbolos">V = <span class="frac"><span>I + R</span><span class="oculto"> entre </span><span>d</span></span></p>
+<dl><div><dt>I</dt><dd>instalaciones al mes</dd></div><div><dt>R</dt><dd>reparaciones al mes</dd></div><div><dt>d</dt><dd>días de trabajo al mes</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="inst" data-f="num">…</span> + <span class="vivo" data-v="rep" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="dias" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-inst">Instalaciones al mes</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-inst" data-dato="inst" value="300" min="0" max="100000000" aria-label="Instalaciones al mes"></span><small>Las órdenes de alta del último mes. Suma los traslados, si los haces.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-rep">Reparaciones al mes</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-rep" data-dato="rep" value="400" min="1" max="100000000" aria-label="Reparaciones al mes"></span><small>Todas las visitas por averías, también las segundas visitas a la misma casa.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-dias">Días de trabajo al mes</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-dias" data-dato="dias" value="25" min="1" max="31" aria-label="Días de trabajo al mes"></span><small>De lunes a sábado son unos 25. De lunes a viernes, unos 21.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="trabajo-1"><p class="consigna">¿Cuántos trabajos llegan al día?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">trabajos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Suma los del mes: <span class="vivo" data-v="inst" data-f="num">…</span> + <span class="vivo" data-v="rep" data-f="num">…</span> = <span class="vivo" data-v="trabajos_mes" data-f="num">…</span>.</span></li><li><span>Divide entre <span class="vivo" data-v="dias" data-f="num">…</span> días: <b><span class="vivo" data-v="trabajos" data-f="num">…</span></b> trabajos al día.</span></li></ol></div></div><div class="cuenta-ej" data-ej="trabajo-2"><p class="consigna">¿Qué parte de los trabajos son reparaciones?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="rep" data-f="num">…</span> entre <span class="vivo" data-v="trabajos_mes" data-f="num">…</span> = <b><span class="vivo" data-v="parte_rep" data-f="pct">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Tu trabajo del mes</figcaption><div class="dibujo" data-grafica="trabajo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="trabajo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Es un promedio. Un lunes o un día de tormenta llega mucho más. En el paso 5 verás por qué eso importa tanto, y en el 10 qué hacer con los meses fuertes.</p></details>
+<div class="decision"><label for="n-trabajo"><b>Tu decisión</b> ¿Quién te avisa cuando ventas va a lanzar una campaña? Anota cómo te vas a enterar antes.</label>
+<textarea id="n-trabajo" data-nota="trabajo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#horas">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="horas" data-paso="horas">
+<div class="sec-head"><span class="num">PASO 2 DE 10</span><h2>Las horas que pide ese trabajo</h2><p class="pregunta">¿Cuánto tiempo se come cada visita, desde que sube al vehículo?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Ir al supermercado son veinte minutos de compra. Pero sumas el camino y el estacionamiento, y se fue una hora.</p></div>
+<div class="prose"><p>Contar trabajos no basta: una instalación pide más tiempo que una reparación. Por eso se pasa todo a horas.</p><p>Cada visita tiene dos partes: el tiempo en la casa y el <b>traslado</b> (<i>travel time</i>). El traslado se paga igual, aunque nadie lo vea. La suma de todo es la <b>carga de trabajo</b> (<i>workload</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Horas al día = instalaciones × (tiempo en casa + traslado) + reparaciones × (tiempo en casa + traslado)</p>
+<p class="simbolos">H = V<sub>i</sub> × (t<sub>i</sub> + v) + V<sub>r</sub> × (t<sub>r</sub> + v)</p>
+<dl><div><dt>V<sub>i</sub>, V<sub>r</sub></dt><dd>instalaciones y reparaciones al día (paso 1, entre los días del mes)</dd></div><div><dt>t<sub>i</sub>, t<sub>r</sub></dt><dd>horas en la casa en cada una</dd></div><div><dt>v</dt><dd>horas de traslado por visita</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="inst_dia" data-f="num">…</span> × (<span class="vivo" data-v="t_inst" data-f="num">…</span> + <span class="vivo" data-v="traslado" data-f="num">…</span>) + <span class="vivo" data-v="rep_dia" data-f="num">…</span> × (<span class="vivo" data-v="t_rep" data-f="num">…</span> + <span class="vivo" data-v="traslado" data-f="num">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Instalaciones al día: <span class="vivo" data-v="inst_dia" data-f="num">…</span></span><span class="ficha">Reparaciones al día: <span class="vivo" data-v="rep_dia" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-t_inst">Horas en casa, instalación</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-t_inst" data-dato="t_inst" value="1.5" min="0.05" max="24" aria-label="Horas en casa, instalación"></span><small>Escribe horas: una hora y media es 1,5. Mide veinte órdenes, no lo preguntes de memoria.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-t_rep">Horas en casa, reparación</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-t_rep" data-dato="t_rep" value="0.75" min="0.05" max="24" aria-label="Horas en casa, reparación"></span><small>Tres cuartos de hora son 0,75. Para pasar minutos a horas, divide entre 60.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-traslado">Horas de traslado por visita</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-traslado" data-dato="traslado" value="0.5" min="0" max="24" aria-label="Horas de traslado por visita"></span><small>De una casa a la siguiente, con estacionar. El GPS del vehículo suele tenerlo.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="horas-1"><p class="consigna">¿Cuántas horas de cuadrilla pide un día?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Instalaciones: <span class="vivo" data-v="inst_dia" data-f="num">…</span> × <span class="vivo" data-v="inst_total" data-f="num">…</span> horas = <span class="vivo" data-v="inst_horas" data-f="num">…</span>.</span></li><li><span>Reparaciones: <span class="vivo" data-v="rep_dia" data-f="num">…</span> × <span class="vivo" data-v="rep_total" data-f="num">…</span> horas = <span class="vivo" data-v="rep_horas" data-f="num">…</span>.</span></li><li><span>En total, <b><span class="vivo" data-v="horas" data-f="num">…</span></b> horas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="horas-2"><p class="consigna">De esas horas, ¿cuántas se van en el camino?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Cada trabajo tiene un traslado: <span class="vivo" data-v="trabajos" data-f="num">…</span> × <span class="vivo" data-v="traslado" data-f="num">…</span> = <b><span class="vivo" data-v="camino" data-f="num">…</span></b> horas.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>En qué se van las horas del día</figcaption><div class="dibujo" data-grafica="horas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="horas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Usa tiempos promedio. Una instalación en un edificio sin ductos puede tomar el triple. Si tienes muchas así, calcula su propio promedio.</p></details>
+<div class="decision"><label for="n-horas"><b>Tu decisión</b> ¿Cómo vas a medir los tiempos reales? Por ejemplo, con la hora de llegada y la de salida en cada orden.</label>
+<textarea id="n-horas" data-nota="horas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#utiles">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="utiles" data-paso="utiles">
+<div class="sec-head"><span class="num">PASO 3 DE 10</span><h2>Las horas útiles de una cuadrilla</h2><p class="pregunta">Pagas una jornada completa. ¿Cuánto de ella llega a la calle?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Compras un kilo de naranjas, pero no te comes un kilo: quitas la cáscara y alguna que salió mala. Lo que comes es lo que cuenta.</p></div>
+<div class="prose"><p>De la jornada hay que quitar dos cosas. Primero, el rato diario sin visitas: recoger material, cargar el vehículo, la reunión de la mañana. Después, los días en que la cuadrilla no sale: vacaciones, enfermedad, cursos, el vehículo en el taller.</p><p>Lo que queda son las <b>horas útiles</b> (<i>productive hours</i>). La parte que se pierde por ausencias se llama <b>reductor</b> (<i>shrinkage</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Horas útiles = (jornada − horas sin visitas) × (1 − ausencias)</p>
+<p class="simbolos">u = (j − s) × (1 − f)</p>
+<dl><div><dt>j</dt><dd>horas de la jornada</dd></div><div><dt>s</dt><dd>horas del día sin visitas</dd></div><div><dt>f</dt><dd>parte de los días en que la cuadrilla no sale</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">(<span class="vivo" data-v="jornada" data-f="num">…</span> − <span class="vivo" data-v="sin_visitas" data-f="num">…</span>) × (1 − <span class="vivo" data-v="ausencia" data-f="pct">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<div class="datos"><div class="dato"><label for="d-jornada">Horas de la jornada</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-jornada" data-dato="jornada" value="8" min="4" max="24" aria-label="Horas de la jornada"></span><small>Las que pagas, sin la hora de almuerzo si no se paga.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-sin_visitas">Horas al día sin visitas</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-sin_visitas" data-dato="sin_visitas" value="0.5" min="0" max="3.5" aria-label="Horas al día sin visitas"></span><small>Almacén, carga, reunión y papeles. Media hora es 0,5.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-ausencia">Días en que no sale</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-ausencia" data-dato="ausencia" value="12" min="0" max="95" aria-label="Días en que no sale">%</span><small>De los días de trabajo del año, qué parte faltó por vacaciones, enfermedad, cursos o taller.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="utiles-1"><p class="consigna">¿Cuántas horas útiles al día te da una cuadrilla, en promedio?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Un día que sale: <span class="vivo" data-v="jornada" data-f="num">…</span> − <span class="vivo" data-v="sin_visitas" data-f="num">…</span> = <span class="vivo" data-v="en_calle" data-f="num">…</span> horas.</span></li><li><span>Quita las ausencias: <span class="vivo" data-v="en_calle" data-f="num">…</span> × (100 % − <span class="vivo" data-v="ausencia" data-f="pct">…</span>) = <b><span class="vivo" data-v="util" data-f="num">…</span></b> horas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="utiles-2"><p class="consigna">¿Qué parte de la jornada que pagas es útil?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="util" data-f="num">…</span> entre <span class="vivo" data-v="jornada" data-f="num">…</span> = <b><span class="vivo" data-v="util_pct" data-f="pct">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>De la jornada que pagas a las horas útiles</figcaption><div class="dibujo" data-grafica="utiles"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="utiles"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>El promedio reparte las ausencias por igual en todo el año. En la realidad se juntan: en vacaciones pueden faltar dos cuadrillas a la vez.</p></details>
+<div class="decision"><label for="n-utiles"><b>Tu decisión</b> ¿Qué parte del rato sin visitas podrías recortar? Por ejemplo, dejar el material listo la noche anterior.</label>
+<textarea id="n-utiles" data-nota="utiles" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#minimo">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="minimo" data-paso="minimo">
+<div class="sec-head"><span class="num">PASO 4 DE 10</span><h2>El mínimo para dar abasto</h2><p class="pregunta">¿Con cuántas cuadrillas alcanza, justo?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Para mudarte tienes veinte cajas y en el auto caben seis. Con tres viajes no alcanza; hacen falta cuatro, aunque el último vaya casi vacío.</p></div>
+<div class="prose"><p>Si divides las horas que pide el trabajo entre las horas que da una cuadrilla, sale el <b>mínimo</b> de cuadrillas. Como no existe media cuadrilla, se redondea hacia arriba.</p><p>La misma división, hecha con las cuadrillas que ya tienes, da la <b>ocupación</b> (<i>utilization</i>): qué parte de su tiempo útil está comprometida.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Cuadrillas mínimas = horas que pide el trabajo entre horas útiles de una cuadrilla</p>
+<p class="simbolos">C<sub>mín</sub> = <span class="frac"><span>H</span><span class="oculto"> entre </span><span>u</span></span></p>
+<dl><div><dt>H</dt><dd>horas que pide un día (paso 2)</dd></div><div><dt>u</dt><dd>horas útiles de una cuadrilla (paso 3)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="horas" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="util" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Horas que pide un día: <span class="vivo" data-v="horas" data-f="num">…</span></span><span class="ficha">Horas útiles por cuadrilla: <span class="vivo" data-v="util" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-cuadrillas">Cuadrillas que tienes hoy</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-cuadrillas" data-dato="cuadrillas" value="7" min="1" max="1000000" aria-label="Cuadrillas que tienes hoy"></span><small>Las que pagas, aunque hoy alguna esté de vacaciones: las ausencias ya se descontaron.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="minimo-1"><p class="consigna">¿Cuántas cuadrillas hacen falta como mínimo? Escribe el resultado con dos decimales, sin redondear.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">cuadrillas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span><span class="vivo" data-v="horas" data-f="num">…</span> entre <span class="vivo" data-v="util" data-f="num">…</span> = <b><span class="vivo" data-v="minimo" data-f="num">…</span></b>. En la práctica se redondea hacia arriba.</span></li></ol></div></div><div class="cuenta-ej" data-ej="minimo-2"><p class="consigna">Con las <span class="vivo" data-v="cuadrillas" data-f="num">…</span> que tienes, ¿qué ocupación llevan?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">%</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Horas que tienes: <span class="vivo" data-v="cuadrillas" data-f="num">…</span> × <span class="vivo" data-v="util" data-f="num">…</span> = <span class="vivo" data-v="tienes" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="horas" data-f="num">…</span> entre <span class="vivo" data-v="tienes" data-f="num">…</span> = <b><span class="vivo" data-v="ocupacion" data-f="pct">…</span></b>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Las horas que pide el trabajo y las que tienes</figcaption><div class="dibujo" data-grafica="minimo"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="minimo"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Dice si el trabajo cabe en el mes, no si llegas a tiempo. Para eso falta el paso siguiente, que es el más importante del taller.</p></details>
+<div class="decision"><label for="n-minimo"><b>Tu decisión</b> Antes de seguir, escribe qué ocupación te parece buena para una cuadrilla. Después compárala con el paso 5.</label>
+<textarea id="n-minimo" data-nota="minimo" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#espera">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="espera" data-paso="espera">
+<div class="sec-head"><span class="num">PASO 5 DE 10</span><h2>Por qué la espera se dispara</h2><p class="pregunta">Si todos van casi llenos, ¿no es eso ser eficiente?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Una avenida medio vacía aguanta un frenazo: los demás lo esquivan y nadie se entera. Casi llena, el mismo frenazo traba la avenida entera.</p></div>
+<div class="prose"><p>El trabajo no llega parejo. Hay días flojos y días pesados, y visitas que se alargan. Con tiempo libre, la cuadrilla absorbe el golpe. Sin tiempo libre, el atraso de hoy pasa a mañana.</p><p>Así se forma la <b>fila</b> (<i>queue</i>): trabajos que esperan porque todas las cuadrillas están ocupadas. No crece poco a poco. Cerca del 100 % de ocupación, se dispara.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Trabajos en fila, cuando todas están ocupadas = ocupación entre (1 − ocupación)</p>
+<p class="simbolos">F = <span class="frac"><span>o</span><span class="oculto"> entre </span><span>1 − o</span></span></p>
+<dl><div><dt>o</dt><dd>ocupación (paso 4): 95 % se escribe 0,95</dd></div><div><dt>1 − o</dt><dd>la parte de tiempo que queda libre</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="ocupacion" data-f="pct">…</span></span><span class="oculto"> entre </span><span>1 − <span class="vivo" data-v="ocupacion" data-f="pct">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Ocupación: <span class="vivo" data-v="ocupacion" data-f="pct">…</span></span><span class="ficha">Horas que pide un día: <span class="vivo" data-v="horas" data-f="num">…</span></span><span class="ficha">Horas que tienes: <span class="vivo" data-v="tienes" data-f="num">…</span></span><span class="ficha">Cuadrillas: <span class="vivo" data-v="cuadrillas" data-f="num">…</span></span></p>
+<div class="cuenta-ej" data-ej="espera-1"><p class="consigna">¿Cuántos trabajos hay en fila, en promedio, cuando todas están ocupadas? Vale una respuesta aproximada.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">trabajos</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Tiempo libre: 100 % − <span class="vivo" data-v="ocupacion" data-f="pct">…</span> = <span class="vivo" data-v="libre" data-f="pct">…</span>.</span></li><li><span><span class="vivo" data-v="ocupacion" data-f="pct">…</span> entre <span class="vivo" data-v="libre" data-f="pct">…</span> = <b><span class="vivo" data-v="fila" data-f="num1">…</span></b> trabajos.</span></li><li><span>Para más precisión, divide <span class="vivo" data-v="horas" data-f="num">…</span> entre las horas que sobran: <span class="vivo" data-v="tienes" data-f="num">…</span> − <span class="vivo" data-v="horas" data-f="num">…</span>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="espera-2"><p class="consigna">Agregas una sola cuadrilla: de <span class="vivo" data-v="cuadrillas" data-f="num">…</span> a <span class="vivo" data-v="cuad_mas" data-f="num">…</span>. ¿Qué pasa con la fila?</p><div class="btns opciones-ej"><button type="button" data-op="poco" aria-pressed="false">Baja un poco: queda en más de la mitad</button><button type="button" data-op="mucho" aria-pressed="false">Baja a la mitad o menos</button><button type="button" data-op="nada" aria-pressed="false">Sigue creciendo sin fin</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Ocupación nueva: <span class="vivo" data-v="horas" data-f="num">…</span> entre (<span class="vivo" data-v="cuad_mas" data-f="num">…</span> × <span class="vivo" data-v="util" data-f="num">…</span>) = <span class="vivo" data-v="ocupacion_mas" data-f="pct">…</span>.</span></li><li><span>Fila nueva: <span class="vivo" data-v="ocupacion_mas" data-f="pct">…</span> entre lo que queda libre = <span class="vivo" data-v="fila_mas" data-f="num1">…</span> trabajos.</span></li><li><span>Compárala con la de hoy: <span class="vivo" data-v="fila" data-f="num1">…</span>.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>La fila, según la ocupación</figcaption><div class="dibujo" data-grafica="espera"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="espera"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Supone que los trabajos llegan al azar, que las visitas duran distinto y que cualquier cuadrilla puede hacer cualquier trabajo. Con citas bien repartidas la fila es menor. Con lunes cargados o cuadrillas que solo hacen una cosa, es mayor. La forma de la curva no cambia.</p></details>
+<div class="decision"><label for="n-espera"><b>Tu decisión</b> ¿Cuántos días puede esperar un cliente sin Internet antes de pensar en irse? Ese es tu límite.</label>
+<textarea id="n-espera" data-nota="espera" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#aire">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="aire" data-paso="aire">
+<div class="sec-head"><span class="num">PASO 6 DE 10</span><h2>Cuántas necesitas para llegar a tiempo</h2><p class="pregunta">¿Cuánto tiempo libre hay que dejar a propósito?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Si sales al aeropuerto con el tiempo exacto, un semáforo te hace perder el vuelo. Por eso sales antes. Ese rato no se pierde: es lo que te hace llegar.</p></div>
+<div class="prose"><p>El tiempo libre de una cuadrilla no es pereza: es lo que evita la fila. Se fija una <b>ocupación máxima</b> (<i>target utilization</i>) por debajo del 100 % y se calculan las cuadrillas con ella.</p><p>Un 85 % es un punto de partida común, no una ley. Si prometes reparar el mismo día, necesitas más aire. Si tus clientes pueden esperar una semana, menos.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Cuadrillas que necesitas = horas que pide el trabajo entre (horas útiles × ocupación máxima)</p>
+<p class="simbolos">C = <span class="frac"><span>H</span><span class="oculto"> entre </span><span>u × m</span></span></p>
+<dl><div><dt>H</dt><dd>horas que pide un día (paso 2)</dd></div><div><dt>u</dt><dd>horas útiles de una cuadrilla (paso 3)</dd></div><div><dt>m</dt><dd>ocupación máxima que aceptas</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="horas" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="util" data-f="num">…</span> × <span class="vivo" data-v="meta" data-f="pct">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Horas que pide un día: <span class="vivo" data-v="horas" data-f="num">…</span></span><span class="ficha">Horas útiles por cuadrilla: <span class="vivo" data-v="util" data-f="num">…</span></span><span class="ficha">Cuadrillas hoy: <span class="vivo" data-v="cuadrillas" data-f="num">…</span></span></p><div class="datos"><div class="dato"><label for="d-meta">Ocupación máxima que aceptas</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-meta" data-dato="meta" value="85" min="10" max="99" aria-label="Ocupación máxima que aceptas">%</span><small>Empieza con 85 y mira en la curva del paso 5 qué fila te deja.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-costo_cuad">Costo mensual de una cuadrilla</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-costo_cuad" data-dato="costo_cuad" value="2450" min="1" max="100000000" aria-label="Costo mensual de una cuadrilla"></span><small>Sueldos con sus cargas, vehículo, combustible, herramientas y seguro.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="aire-1"><p class="consigna">¿Cuántas cuadrillas necesitas? Escribe el resultado con dos decimales, sin redondear.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">cuadrillas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Horas que le puedes cargar a cada una: <span class="vivo" data-v="util" data-f="num">…</span> × <span class="vivo" data-v="meta" data-f="pct">…</span> = <span class="vivo" data-v="sana" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="horas" data-f="num">…</span> entre <span class="vivo" data-v="sana" data-f="num">…</span> = <b><span class="vivo" data-v="necesita" data-f="num">…</span></b>. Redondeando hacia arriba, <span class="vivo" data-v="necesita_n" data-f="num">…</span>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="aire-2"><p class="consigna">¿Cuánto cuesta al mes contratar las que te faltan? Si no falta ninguna, escribe 0.</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Necesitas <span class="vivo" data-v="necesita_n" data-f="num">…</span> y tienes <span class="vivo" data-v="cuadrillas" data-f="num">…</span>: faltan <span class="vivo" data-v="faltan" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="faltan" data-f="num">…</span> × <span class="vivo" data-v="costo_cuad" data-f="dinero">…</span> = <b><span class="vivo" data-v="faltan_costo" data-f="dinero">…</span></b> al mes.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>La fila, según cuántas cuadrillas tengas</figcaption><div class="dibujo" data-grafica="aire"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="aire"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Cuenta el costo de contratar, pero no el de hacer esperar: instalaciones canceladas y clientes que se van. Para ponerle precio a eso, usa el taller de <a href="../retencion-ftth/">retención</a>.</p></details>
+<div class="decision"><label for="n-aire"><b>Tu decisión</b> ¿Qué ocupación máxima aceptas, y a quién se la vas a explicar para que no la vea como tiempo perdido?</label>
+<textarea id="n-aire" data-nota="aire" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#repetidas">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="repetidas" data-paso="repetidas">
+<div class="sec-head"><span class="num">PASO 7 DE 10</span><h2>Las visitas que no debieron existir</h2><p class="pregunta">¿Cuántas veces vuelves a la misma casa?</p></div>
+<div class="analogia"><b>Para empezar</b><p>El plomero cambia la llave y a los tres días gotea otra vez. Vuelve gratis, pero ese rato se lo quitó a otro cliente.</p></div>
+<div class="prose"><p>Una <b>visita repetida</b> (<i>repeat visit</i>) es volver a una casa por algo que debió quedar resuelto. Pasa cuando faltaba una pieza, quedó un conector sucio o no había nadie en la casa.</p><p>Lo contrario se mide con la <b>solución en la primera visita</b> (<i>first-time fix rate</i>). Mejorarla devuelve horas de cuadrilla sin contratar a nadie.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Horas que recuperas al día = visitas repetidas × parte que evitas × (tiempo en casa + traslado) entre días del mes</p>
+<p class="simbolos">A = <span class="frac"><span>R<sub>2</sub> × e × (t<sub>r</sub> + v)</span><span class="oculto"> entre </span><span>d</span></span></p>
+<dl><div><dt>R<sub>2</sub></dt><dd>visitas repetidas al mes</dd></div><div><dt>e</dt><dd>parte de ellas que puedes evitar</dd></div><div><dt>t<sub>r</sub> + v</dt><dd>horas de una reparación, con traslado (paso 2)</dd></div><div><dt>d</dt><dd>días de trabajo al mes (paso 1)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="repetidas" data-f="num">…</span> × <span class="vivo" data-v="evita" data-f="pct">…</span> × (<span class="vivo" data-v="t_rep" data-f="num">…</span> + <span class="vivo" data-v="traslado" data-f="num">…</span>)</span><span class="oculto"> entre </span><span><span class="vivo" data-v="dias" data-f="num">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Días al mes: <span class="vivo" data-v="dias" data-f="num">…</span></span><span class="ficha">Horas por reparación, con traslado: <span class="vivo" data-v="rep_total" data-f="num">…</span></span><span class="ficha">Horas que le cargas a una cuadrilla: <span class="vivo" data-v="sana" data-f="num">…</span></span><span class="ficha">Una cuadrilla cuesta: <span class="vivo" data-v="costo_cuad" data-f="dinero">…</span></span></p><div class="datos"><div class="dato"><label for="d-repetidas">Visitas repetidas al mes</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-repetidas" data-dato="repetidas" value="200" min="0" max="100000000" aria-label="Visitas repetidas al mes"></span><small>Reparaciones en una casa que ya visitaste en los últimos 30 días. Ya están contadas en las reparaciones del paso 1.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-evita">Parte que puedes evitar</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-evita" data-dato="evita" value="55" min="0" max="95" aria-label="Parte que puedes evitar">%</span><small>Revisa treinta órdenes repetidas y marca las que se evitaban con la pieza correcta, una medición al salir o una llamada antes de ir.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-rep_costo">Costo mensual de evitarlas</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-rep_costo" data-dato="rep_costo" value="600" min="0" max="100000000" aria-label="Costo mensual de evitarlas"></span><small>Capacitación, medidores, piezas de más en el vehículo y quien llama para confirmar la cita.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="repetidas-1"><p class="consigna">¿Cuántas horas al día recuperas?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Evitas <span class="vivo" data-v="repetidas" data-f="num">…</span> × <span class="vivo" data-v="evita" data-f="pct">…</span> = <span class="vivo" data-v="evitas" data-f="num">…</span> visitas al mes. Son <span class="vivo" data-v="evitas_dia" data-f="num">…</span> al día.</span></li><li><span>Cada una toma <span class="vivo" data-v="rep_total" data-f="num">…</span> horas: <span class="vivo" data-v="evitas_dia" data-f="num">…</span> × <span class="vivo" data-v="rep_total" data-f="num">…</span> = <b><span class="vivo" data-v="rep_libera" data-f="num">…</span></b> horas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="repetidas-2"><p class="consigna">¿A cuántas cuadrillas equivale? Usa las horas que le cargas a cada una con tu ocupación máxima.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">cuadrillas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>A cada una le cargas <span class="vivo" data-v="util" data-f="num">…</span> × <span class="vivo" data-v="meta" data-f="pct">…</span> = <span class="vivo" data-v="sana" data-f="num">…</span> horas al día.</span></li><li><span><span class="vivo" data-v="rep_libera" data-f="num">…</span> entre <span class="vivo" data-v="sana" data-f="num">…</span> = <b><span class="vivo" data-v="rep_equivale" data-f="num">…</span></b> cuadrillas.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>La fila: hoy, con una cuadrilla más y con menos repetidas</figcaption><div class="dibujo" data-grafica="repetidas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="repetidas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>La mejora no llega el primer día: medir y capacitar toma unos meses. Y si presionas a los técnicos para que no haya repetidas, algunos dejarán de anotarlas. Mide por dirección, no por lo que dice la orden.</p></details>
+<div class="decision"><label for="n-repetidas"><b>Tu decisión</b> ¿Cuál es la causa más común de tus visitas repetidas, y qué vas a cambiar para quitarla?</label>
+<textarea id="n-repetidas" data-nota="repetidas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#zonas">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="zonas" data-paso="zonas">
+<div class="sec-head"><span class="num">PASO 8 DE 10</span><h2>Menos camino, más casas</h2><p class="pregunta">¿Por qué tu cuadrilla cruza la ciudad cuatro veces al día?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Quien reparte el pan no va a la primera calle, luego a la última y vuelve a la primera. Recorre una calle entera y pasa a la siguiente.</p></div>
+<div class="prose"><p>Cuando las visitas se dan en el orden en que llaman los clientes, el camino se alarga. <b>Agrupar por zona</b> (<i>route clustering</i>) es darle a cada cuadrilla un sector y llenar su día con casas cercanas.</p><p>El ahorro por visita parece poca cosa. Pero se repite en todas las visitas de todos los días.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Horas que recuperas al día = visitas al día × (traslado de hoy − traslado agrupado)</p>
+<p class="simbolos">A<sub>z</sub> = V × (v − v<sub>z</sub>)</p>
+<dl><div><dt>V</dt><dd>visitas al día que quedan después del paso 7</dd></div><div><dt>v</dt><dd>horas de traslado de hoy (paso 2)</dd></div><div><dt>v<sub>z</sub></dt><dd>horas de traslado si agrupas por zona</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="vivo" data-v="visitas" data-f="num">…</span> × (<span class="vivo" data-v="traslado" data-f="num">…</span> − <span class="vivo" data-v="traslado_nuevo" data-f="num">…</span>) = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Visitas al día que quedan: <span class="vivo" data-v="visitas" data-f="num">…</span></span><span class="ficha">Traslado de hoy: <span class="vivo" data-v="traslado" data-f="num">…</span> horas</span><span class="ficha">Menos repetidas recupera: <span class="vivo" data-v="rep_libera" data-f="num">…</span> horas</span><span class="ficha">Cuadrillas: <span class="vivo" data-v="cuadrillas" data-f="num">…</span></span><span class="ficha">Ausencias: <span class="vivo" data-v="ausencia" data-f="pct">…</span></span></p><div class="datos"><div class="dato"><label for="d-traslado_nuevo">Horas de traslado, agrupando</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-traslado_nuevo" data-dato="traslado_nuevo" value="0.4" min="0" max="24" aria-label="Horas de traslado, agrupando"></span><small>Prueba una semana con dos cuadrillas y mide. 24 minutos son 0,4 horas.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="zonas-1"><p class="consigna">¿Cuántas horas al día recuperas agrupando?</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Ahorro por visita: <span class="vivo" data-v="traslado" data-f="num">…</span> − <span class="vivo" data-v="traslado_nuevo" data-f="num">…</span> = <span class="vivo" data-v="ahorro_viaje" data-f="num">…</span> horas.</span></li><li><span><span class="vivo" data-v="visitas" data-f="num">…</span> × <span class="vivo" data-v="ahorro_viaje" data-f="num">…</span> = <b><span class="vivo" data-v="zona_libera" data-f="num">…</span></b> horas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="zonas-2"><p class="consigna">Tienes tres caminos. ¿Cuál te da más horas al día?</p><div class="btns opciones-ej"><button type="button" data-op="extra" aria-pressed="false">Que todas las cuadrillas trabajen media hora más</button><button type="button" data-op="zonas" aria-pressed="false">Agrupar por zona</button><button type="button" data-op="repetidas" aria-pressed="false">Evitar visitas repetidas</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Media hora más: <span class="vivo" data-v="cuadrillas" data-f="num">…</span> × 0,5 × (100 % − <span class="vivo" data-v="ausencia" data-f="pct">…</span>) = <span class="vivo" data-v="extra_libera" data-f="num">…</span> horas.</span></li><li><span>Agrupar por zona: <span class="vivo" data-v="zona_libera" data-f="num">…</span> horas.</span></li><li><span>Evitar repetidas, del paso 7: <span class="vivo" data-v="rep_libera" data-f="num">…</span> horas.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Horas al día que recupera cada camino</figcaption><div class="dibujo" data-grafica="zonas"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="zonas"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>Agrupar puede hacer esperar a quien vive en una zona con pocas visitas. Deja siempre un hueco para urgencias, como un negocio sin servicio.</p></details>
+<div class="decision"><label for="n-zonas"><b>Tu decisión</b> ¿Qué días atenderías cada zona, y qué trabajos no pueden esperar a su día?</label>
+<textarea id="n-zonas" data-nota="zonas" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#numero">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="numero" data-paso="numero">
+<div class="sec-head"><span class="num">PASO 9 DE 10</span><h2>Tu número de cuadrillas</h2><p class="pregunta">Con el trabajo ya ordenado, ¿todavía hay que contratar?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Antes de comprar un armario más grande, sacas la ropa que ya no usas. A veces, el armario que tienes alcanza.</p></div>
+<div class="prose"><p>Ahora repite la cuenta del paso 6, pero con las horas que quedan después de las mejoras que convienen.</p><p>Contratar primero y ordenar después sale más caro: pagas una cuadrilla para hacer visitas que no debieron existir. Este cálculo se llama <b>dimensionamiento</b> (<i>workforce sizing</i>).</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Cuadrillas con el plan = (horas de hoy − horas recuperadas) entre (horas útiles × ocupación máxima)</p>
+<p class="simbolos">C<sub>plan</sub> = <span class="frac"><span>H − A − A<sub>z</sub></span><span class="oculto"> entre </span><span>u × m</span></span></p>
+<dl><div><dt>H</dt><dd>horas que pide un día (paso 2)</dd></div><div><dt>A</dt><dd>horas recuperadas con menos repetidas (paso 7), si se paga</dd></div><div><dt>A<sub>z</sub></dt><dd>horas recuperadas por zona (paso 8), si hay ahorro</dd></div><div><dt>u × m</dt><dd>horas que le cargas a cada cuadrilla (paso 6)</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva"><span class="frac"><span><span class="vivo" data-v="horas" data-f="num">…</span> − <span class="vivo" data-v="quita_rep" data-f="num">…</span> − <span class="vivo" data-v="quita_zona" data-f="num">…</span></span><span class="oculto"> entre </span><span><span class="vivo" data-v="util" data-f="num">…</span> × <span class="vivo" data-v="meta" data-f="pct">…</span></span></span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Horas de hoy: <span class="vivo" data-v="horas" data-f="num">…</span></span><span class="ficha">Recuperadas con menos repetidas: <span class="vivo" data-v="quita_rep" data-f="num">…</span></span><span class="ficha">Recuperadas por zona: <span class="vivo" data-v="quita_zona" data-f="num">…</span></span><span class="ficha">Horas por cuadrilla: <span class="vivo" data-v="sana" data-f="num">…</span></span><span class="ficha">Cuadrillas hoy: <span class="vivo" data-v="cuadrillas" data-f="num">…</span></span></p>
+<div class="cuenta-ej" data-ej="numero-1"><p class="consigna">¿Cuántas cuadrillas necesitas con el plan? Escribe el resultado con dos decimales, sin redondear.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">cuadrillas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Horas que quedan: <span class="vivo" data-v="horas" data-f="num">…</span> − <span class="vivo" data-v="quita_rep" data-f="num">…</span> − <span class="vivo" data-v="quita_zona" data-f="num">…</span> = <span class="vivo" data-v="horas_plan" data-f="num">…</span>.</span></li><li><span><span class="vivo" data-v="horas_plan" data-f="num">…</span> entre <span class="vivo" data-v="sana" data-f="num">…</span> = <b><span class="vivo" data-v="necesita_plan" data-f="num">…</span></b>. Redondeando hacia arriba, <span class="vivo" data-v="plan_n" data-f="num">…</span>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="numero-2"><p class="consigna">Tienes <span class="vivo" data-v="cuadrillas" data-f="num">…</span>. ¿Qué haces?</p><div class="btns opciones-ej"><button type="button" data-op="contratar" aria-pressed="false">Hay que contratar</button><button type="button" data-op="igual" aria-pressed="false">Alcanza con las que tengo</button><button type="button" data-op="sobran" aria-pressed="false">Alcanza con menos</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Redondea <span class="vivo" data-v="necesita_plan" data-f="num">…</span> hacia arriba: <span class="vivo" data-v="plan_n" data-f="num">…</span>.</span></li><li><span>Compáralo con las <span class="vivo" data-v="cuadrillas" data-f="num">…</span> de hoy.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Hoy y con el plan</figcaption><div class="dibujo" data-grafica="numero"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="numero"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>El número sirve para el volumen de hoy. Si ventas suma clientes, las reparaciones suben con ellos: repite la cuenta cada tres meses.</p></details>
+<div class="decision"><label for="n-numero"><b>Tu decisión</b> ¿En qué fecha vas a revisar si las horas recuperadas aparecieron de verdad?</label>
+<textarea id="n-numero" data-nota="numero" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#temporada">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section class="paso" id="temporada" data-paso="temporada">
+<div class="sec-head"><span class="num">PASO 10 DE 10</span><h2>Los meses fuertes: propia o contratada</h2><p class="pregunta">En la temporada de lluvias llega más trabajo. ¿Contratas a alguien para todo el año?</p></div>
+<div class="analogia"><b>Para empezar</b><p>Si una vez al año vienen veinte personas a cenar, no compras veinte sillas: las alquilas. Cada silla alquilada sale cara, pero solo la pagas esa noche.</p></div>
+<div class="prose"><p>Una cuadrilla propia cuesta lo mismo cada mes, trabaje mucho o poco: es un <b>costo fijo</b> (<i>fixed cost</i>). Un contratista cobra por trabajo: es un <b>costo variable</b> (<i>variable cost</i>).</p><p>Por eso el precio por trabajo engaña. Lo que se compara es el costo del año completo.</p></div>
+<div class="formula"><span class="rot">La fórmula</span>
+<p class="palabras">Costo del contratista en la temporada = trabajos que no alcanzas al mes × precio por trabajo × meses</p>
+<p class="simbolos">K = T × p × n</p>
+<dl><div><dt>T</dt><dd>trabajos al mes que tus cuadrillas no alcanzan a hacer: horas que faltan al día × días del mes, entre las horas de un trabajo</dd></div><div><dt>p</dt><dd>precio del contratista por trabajo</dd></div><div><dt>n</dt><dd>meses que dura la temporada</dd></div></dl>
+<p class="numeros"><span class="rot">Con tus números</span> <span class="cuenta-viva">(<span class="vivo" data-v="horas_plan" data-f="num">…</span> × (1 + <span class="vivo" data-v="pico" data-f="pct">…</span>) − <span class="vivo" data-v="plan_n" data-f="num">…</span> × <span class="vivo" data-v="sana" data-f="num">…</span>) × <span class="vivo" data-v="dias" data-f="num">…</span> ÷ <span class="vivo" data-v="por_trabajo" data-f="num">…</span> × <span class="vivo" data-v="precio" data-f="dinero">…</span> × <span class="vivo" data-v="pico_meses" data-f="num">…</span> = <span class="incognita">?</span></span></p></div>
+<div class="lab turno"><div class="lab-title"><span class="tag">Tu turno</span><h3>Pon tus datos y haz la cuenta</h3></div>
+<p class="trae"><span>Traes de antes:</span><span class="ficha">Horas al día con el plan: <span class="vivo" data-v="horas_plan" data-f="num">…</span></span><span class="ficha">Cuadrillas del plan: <span class="vivo" data-v="plan_n" data-f="num">…</span></span><span class="ficha">Horas por cuadrilla: <span class="vivo" data-v="sana" data-f="num">…</span></span><span class="ficha">Horas por trabajo, en promedio: <span class="vivo" data-v="por_trabajo" data-f="num">…</span></span><span class="ficha">Días al mes: <span class="vivo" data-v="dias" data-f="num">…</span></span><span class="ficha">Una cuadrilla cuesta: <span class="vivo" data-v="costo_cuad" data-f="dinero">…</span> al mes</span></p><div class="datos"><div class="dato"><label for="d-pico">Trabajo de más en la temporada</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-pico" data-dato="pico" value="20" min="0" max="500" aria-label="Trabajo de más en la temporada">%</span><small>Compara tus meses más cargados del año pasado con un mes normal.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-pico_meses">Meses que dura</label><span class="campo"><input type="number" inputmode="decimal" step="any" id="d-pico_meses" data-dato="pico_meses" value="3" min="0" max="12" aria-label="Meses que dura"></span><small>Lluvias, regreso a clases, campañas grandes.</small><small class="mal" hidden></small></div><div class="dato"><label for="d-precio">Precio del contratista por trabajo</label><span class="campo"><span class="moneda">US$</span><input type="number" inputmode="decimal" step="any" id="d-precio" data-dato="precio" value="45" min="0" max="1000000" aria-label="Precio del contratista por trabajo"></span><small>Pide el precio con materiales y garantía: quién paga si hay que volver.</small><small class="mal" hidden></small></div></div>
+<div class="cuenta-ej" data-ej="temporada-1"><p class="consigna">En la temporada, ¿cuántas horas al día te faltan? Si no falta ninguna, escribe 0.</p><div class="responder"><label class="campo"><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta">horas</label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>El trabajo sube a <span class="vivo" data-v="horas_plan" data-f="num">…</span> × (100 % + <span class="vivo" data-v="pico" data-f="pct">…</span>) = <span class="vivo" data-v="pico_horas" data-f="num">…</span> horas.</span></li><li><span>Tus cuadrillas cubren <span class="vivo" data-v="plan_n" data-f="num">…</span> × <span class="vivo" data-v="sana" data-f="num">…</span> = <span class="vivo" data-v="capacidad_plan" data-f="num">…</span>.</span></li><li><span>Resta. Si sale negativo, no te falta nada: <b><span class="vivo" data-v="pico_falta" data-f="num">…</span></b> horas.</span></li></ol></div></div><div class="cuenta-ej" data-ej="temporada-2"><p class="consigna">¿Cuánto cuesta cubrirlas con un contratista toda la temporada?</p><div class="responder"><label class="campo"><span class="moneda">US$</span><input type="text" inputmode="decimal" autocomplete="off" data-resp aria-label="Tu respuesta"></label><button type="button" class="primary" data-comprobar>Comprobar</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Horas al mes: <span class="vivo" data-v="pico_falta" data-f="num">…</span> × <span class="vivo" data-v="dias" data-f="num">…</span>. Entre <span class="vivo" data-v="por_trabajo" data-f="num">…</span> horas por trabajo, son <span class="vivo" data-v="pico_trabajos" data-f="num">…</span> trabajos.</span></li><li><span>Al mes: <span class="vivo" data-v="pico_trabajos" data-f="num">…</span> × <span class="vivo" data-v="precio" data-f="dinero">…</span> = <span class="vivo" data-v="contratista_mes" data-f="dinero">…</span>.</span></li><li><span>Por <span class="vivo" data-v="pico_meses" data-f="num">…</span> meses: <b><span class="vivo" data-v="contratista" data-f="dinero">…</span></b>.</span></li></ol></div></div><div class="cuenta-ej" data-ej="temporada-3"><p class="consigna">Contratar cuadrillas propias para cubrir esas horas se paga los doce meses. ¿Qué cuesta menos en el año?</p><div class="btns opciones-ej"><button type="button" data-op="propia" aria-pressed="false">Cuadrillas propias</button><button type="button" data-op="contratista" aria-pressed="false">El contratista</button><button type="button" data-op="nada" aria-pressed="false">No hace falta ninguno</button></div><p class="veredicto" role="status" aria-live="polite" hidden></p><button type="button" class="enlace" data-solucion>Ver cómo se hace</button><div class="solucion" hidden><b>Paso a paso</b><ol class="steps"><li><span>Cuadrillas propias que harían falta: <span class="vivo" data-v="pico_n" data-f="num">…</span>. En el año: <span class="vivo" data-v="pico_n" data-f="num">…</span> × <span class="vivo" data-v="costo_cuad" data-f="dinero">…</span> × 12 = <span class="vivo" data-v="propia" data-f="dinero">…</span>.</span></li><li><span>Contratista: <span class="vivo" data-v="contratista" data-f="dinero">…</span>.</span></li><li><span>Si las horas que faltan son 0, no hace falta ninguno.</span></li></ol></div></div></div>
+<div class="revelado" hidden>
+<figure class="grafica"><figcaption>Lo que cuesta cubrir la temporada, en un año</figcaption><div class="dibujo" data-grafica="temporada"></div></figure>
+<div class="ml"><b>Qué te dice</b><p class="lectura" data-lectura="temporada"></p></div>
+<details class="limite"><summary>Qué no ve esta cuenta</summary><p>El contratista también puede dejar visitas repetidas, y ese costo es tuyo. Mídelo igual que a tus cuadrillas y págale el trabajo cuando queda bien, no cuando se cierra la orden.</p></details>
+<div class="decision"><label for="n-temporada"><b>Tu decisión</b> ¿Con cuántas semanas de anticipación tienes que avisarle al contratista? Anota la fecha.</label>
+<textarea id="n-temporada" data-nota="temporada" rows="2" maxlength="600" placeholder="Se guarda sola y sale en tu informe"></textarea></div>
+<p class="sigue"><a href="#resultado">Siguiente →</a><button type="button" class="enlace" data-repetir>Repetir este ejercicio</button></p>
+</div>
+<p class="tapado hint">La gráfica y lo que significa aparecen cuando resuelvas la cuenta o mires cómo se hace.</p>
+</section>
+<section id="resultado" class="final"><div class="sec-head"><span class="num">RESULTADO</span><h2>Tu resultado</h2><p class="pregunta estado-final"></p></div>
+<div class="kpis"></div>
+<div class="prose"><h3>Tu plan, según tus números</h3><ol class="steps plan"></ol></div>
+<div class="descargar"><h3>Llévatelo</h3>
+<div class="btns"><button type="button" class="primary" data-bajar="excel">Descargar Excel</button>
+<button type="button" data-bajar="informe">Descargar informe</button>
+<button type="button" data-bajar="pdf">Imprimir o guardar en PDF</button>
+<button type="button" data-bajar="copia">Guardar copia para seguir luego</button>
+<label class="boton-archivo">Abrir una copia<input type="file" id="abrir" accept=".json,application/json"></label></div>
+<p class="hint">El Excel lleva las fórmulas: si cambias un dato, se recalcula. El informe reúne tus cálculos, tus decisiones y el plan.</p>
+<p class="aviso-final hint" role="status" aria-live="polite"></p></div>
+</section>
+</main>
+</div>
+
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script>
+/* Escribe un .xlsx mínimo sin bibliotecas: hojas con texto, números y fórmulas vivas, y nombres definidos.
+   XLSX_MINI([{nombre, anchos:[..], filas:[[celda, ...], ...]}], {nombre_definido:"'Hoja'!$B$3"}, moneda) -> Uint8Array
+   celda: null, un texto, o {v: valor, f: "fórmula sin =", s: estilo}. Los estilos están en ESTILOS. */
+const XLSX_MINI = (() => {
+  const ESTILOS = ["normal", "titulo", "cabeza", "texto", "dinero", "pct", "num", "num1",
+    "in_texto", "in_dinero", "in_pct", "in_num", "nota", "res_dinero", "res_pct", "res_num", "res_num1"];
+  const x = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const col = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
+  const CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
+  const M = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"';
+  const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+
+  function estilos(moneda) {
+    const f = [["normal", 0, 0, 0], ["titulo", 0, 1, 0], ["cabeza", 0, 2, 2], ["texto", 0, 0, 0],
+      ["dinero", 164, 0, 0], ["pct", 165, 0, 0], ["num", 166, 0, 0], ["num1", 167, 0, 0],
+      ["in_texto", 0, 3, 3], ["in_dinero", 164, 3, 3], ["in_pct", 165, 3, 3], ["in_num", 166, 3, 3],
+      ["nota", 0, 4, 0], ["res_dinero", 164, 5, 4], ["res_pct", 165, 5, 4], ["res_num", 166, 5, 4], ["res_num1", 167, 5, 4]];
+    const m = x('"' + moneda.replace(/"/g, "") + '"');
+    const letra = (extra, color) => `<font>${extra}<sz val="11"/><color rgb="FF${color}"/><name val="Calibri"/></font>`;
+    const relleno = c => `<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/></patternFill></fill>`;
+    return `${CAB}<styleSheet ${M}><numFmts count="4"><numFmt numFmtId="164" formatCode="${m}#,##0.00"/><numFmt numFmtId="165" formatCode="0.0%"/><numFmt numFmtId="166" formatCode="#,##0"/><numFmt numFmtId="167" formatCode="#,##0.0"/></numFmts>`
+      + `<fonts count="6">${letra("", "172036")}<font><b/><sz val="16"/><color rgb="FF172036"/><name val="Calibri"/></font>${letra("<b/>", "FFFFFF")}${letra("", "1F3FB0")}${letra("<i/>", "56607A")}${letra("<b/>", "172036")}</fonts>`
+      + `<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${relleno("2A4FD6")}${relleno("FFF6D6")}${relleno("DFF3EA")}</fills>`
+      + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+      + `<cellXfs count="${f.length}">` + f.map(([, n, l, r]) => `<xf numFmtId="${n}" fontId="${l}" fillId="${r}" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="top"${n || l === 1 ? "" : ' wrapText="1"'}/></xf>`).join("") + '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  }
+
+  function hoja(h) {
+    const filas = h.filas.map((fila, i) => `<row r="${i + 1}">` + fila.map((c, j) => {
+      if (c === null || c === undefined || c === "") return "";
+      if (typeof c !== "object") c = { v: c };
+      const s = Math.max(0, ESTILOS.indexOf(c.s || "normal")), ref = col(j) + (i + 1);
+      if (c.f) {
+        const v = c.v, num = typeof v === "number" && isFinite(v);
+        return `<c r="${ref}" s="${s}"${num ? "" : ' t="str"'}><f>${x(c.f)}</f><v>${num ? v : x(typeof v === "string" ? v : "")}</v></c>`;
+      }
+      if (typeof c.v === "number") return isFinite(c.v) ? `<c r="${ref}" s="${s}"><v>${c.v}</v></c>` : "";
+      return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${x(c.v)}</t></is></c>`;
+    }).join("") + "</row>").join("");
+    const cols = (h.anchos || []).map((a, i) => `<col min="${i + 1}" max="${i + 1}" width="${a}" customWidth="1"/>`).join("");
+    return `${CAB}<worksheet ${M}><sheetViews><sheetView workbookViewId="0" showGridLines="0"/></sheetViews>${cols ? `<cols>${cols}</cols>` : ""}<sheetData>${filas}</sheetData></worksheet>`;
+  }
+
+  const TABLA = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+  const crc = b => { let c = 0xFFFFFFFF; for (const y of b) c = TABLA[(c ^ y) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+
+  function zip(archivos) {
+    const partes = [], centro = []; let pos = 0;
+    const cab = (firma, campos) => { // campos: [bytes, valor]
+      const b = new Uint8Array(4 + campos.reduce((s, c) => s + c[0], 0)), v = new DataView(b.buffer);
+      v.setUint32(0, firma, true); let p = 4;
+      for (const [n, k] of campos) { n === 2 ? v.setUint16(p, k, true) : v.setUint32(p, k, true); p += n; }
+      return b;
+    };
+    for (const [nombre, texto] of archivos) {
+      const n = new TextEncoder().encode(nombre), d = new TextEncoder().encode(texto), c = crc(d);
+      const comun = [[2, 20], [2, 0x800], [2, 0], [2, 0], [2, 33], [4, c], [4, d.length], [4, d.length], [2, n.length], [2, 0]];
+      const local = cab(0x04034b50, comun);
+      centro.push(cab(0x02014b50, [[2, 20], ...comun, [2, 0], [2, 0], [2, 0], [4, 0], [4, pos]]), n);
+      partes.push(local, n, d); pos += local.length + n.length + d.length;
+    }
+    const largo = centro.reduce((s, b) => s + b.length, 0);
+    const fin = cab(0x06054b50, [[2, 0], [2, 0], [2, archivos.length], [2, archivos.length], [4, largo], [4, pos], [2, 0]]);
+    const todo = [...partes, ...centro, fin], r = new Uint8Array(pos + largo + fin.length); let p = 0;
+    for (const b of todo) { r.set(b, p); p += b.length; }
+    return r;
+  }
+
+  return (hojas, nombres, moneda) => {
+    const T = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+    return zip([
+      ["[Content_Types].xml", `${CAB}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${T}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${T}styles+xml"/>${hojas.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="${T}worksheet+xml"/>`).join("")}</Types>`],
+      ["_rels/.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+      ["xl/workbook.xml", `${CAB}<workbook ${M} xmlns:r="${R}"><sheets>${hojas.map((h, i) => `<sheet name="${x(h.nombre)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join("")}</sheets><definedNames>${Object.entries(nombres).sort().map(([n, r]) => `<definedName name="${x(n)}">${x(r)}</definedName>`).join("")}</definedNames><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>`],
+      ["xl/_rels/workbook.xml.rels", `${CAB}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${hojas.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${R}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join("")}<Relationship Id="rId${hojas.length + 1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+      ["xl/styles.xml", estilos(moneda)],
+      ...hojas.map((h, i) => [`xl/worksheets/sheet${i + 1}.xml`, hoja(h)]),
+    ]);
+  };
+})();
+
+/* Todas las cuentas del taller, sin tocar la página. Los porcentajes llegan como fracción (2 % = 0.02).
+   Cada resultado tiene su fórmula gemela en el Excel (resultado.js); scripts/verificar.py comprueba que coinciden. */
+const MEDIA_HORA = 0.5;
+// Trabajos en espera cuando todas las cuadrillas están ocupadas. Exacto si los trabajos llegan al azar (cola M/M/c).
+const fila = o => o < 1 ? o / (1 - o) : Infinity;
+const arriba = x => x > 1e-9 ? Math.ceil(x - 1e-9) : 0; // sin subir uno por un error de redondeo
+function calcular(d) {
+  const r = {};
+  r.trabajos_mes = d.inst + d.rep;
+  r.trabajos = r.trabajos_mes / d.dias;
+  r.parte_rep = d.rep / r.trabajos_mes;
+  r.inst_dia = d.inst / d.dias;
+  r.rep_dia = d.rep / d.dias;
+  r.inst_total = d.t_inst + d.traslado;
+  r.rep_total = d.t_rep + d.traslado;
+  r.inst_horas = r.inst_dia * r.inst_total;
+  r.rep_horas = r.rep_dia * r.rep_total;
+  r.horas = r.inst_horas + r.rep_horas;
+  r.camino = r.trabajos * d.traslado;
+  r.en_casa = r.horas - r.camino;
+  r.en_calle = d.jornada - d.sin_visitas;
+  r.util = r.en_calle * (1 - d.ausencia);
+  r.util_pct = r.util / d.jornada;
+  r.minimo = r.horas / r.util;
+  r.tienes = d.cuadrillas * r.util;
+  r.ocupacion = r.horas / r.tienes;
+  r.libre = 1 - r.ocupacion;
+  r.fila = fila(r.ocupacion);
+  r.espera = r.fila / r.trabajos;
+  r.cuad_mas = d.cuadrillas + 1;
+  r.ocupacion_mas = r.horas / (r.cuad_mas * r.util);
+  r.fila_mas = fila(r.ocupacion_mas);
+  r.una_mas = !isFinite(r.fila_mas) ? "nada" : r.fila_mas <= r.fila / 2 ? "mucho" : "poco";
+  r.sana = r.util * d.meta; // horas al día que se le pueden cargar a una cuadrilla sin pasar de la ocupación máxima
+  r.necesita = r.horas / r.sana;
+  r.necesita_n = arriba(r.necesita);
+  r.faltan = Math.max(0, r.necesita_n - d.cuadrillas);
+  r.faltan_costo = r.faltan * d.costo_cuad;
+  r.repetidas = Math.min(d.repetidas, d.rep); // una visita repetida se cuenta como reparación
+  r.rep_parte = r.repetidas / r.trabajos_mes;
+  r.evitas = r.repetidas * d.evita;
+  r.evitas_dia = r.evitas / d.dias;
+  r.rep_libera = r.evitas_dia * r.rep_total;
+  r.rep_equivale = r.rep_libera / r.sana;
+  r.rep_vale = r.rep_equivale * d.costo_cuad;
+  r.rep_si = r.rep_vale > d.rep_costo;
+  r.fila_rep = fila((r.horas - r.rep_libera) / r.tienes);
+  r.visitas = r.trabajos - (r.rep_si ? r.evitas_dia : 0);
+  r.ahorro_viaje = d.traslado - d.traslado_nuevo;
+  r.zona_libera = r.visitas * r.ahorro_viaje;
+  r.extra_libera = d.cuadrillas * MEDIA_HORA * (1 - d.ausencia);
+  const libera = { repetidas: r.rep_libera, zonas: r.zona_libera, extra: r.extra_libera };
+  r.libera_mas = Object.keys(libera).reduce((a, b) => libera[b] > libera[a] ? b : a);
+  r.quita_rep = r.rep_si ? r.rep_libera : 0;
+  r.quita_zona = Math.max(0, r.zona_libera);
+  r.horas_plan = r.horas - r.quita_rep - r.quita_zona;
+  r.necesita_plan = r.horas_plan / r.sana;
+  r.plan_n = arriba(r.necesita_plan);
+  r.veredicto = r.plan_n > d.cuadrillas ? "contratar" : r.plan_n < d.cuadrillas ? "sobran" : "igual";
+  r.plan_dif = Math.abs(r.plan_n - d.cuadrillas);
+  r.ocupacion_plan = r.horas_plan / (r.plan_n * r.util);
+  r.fila_plan = fila(r.ocupacion_plan);
+  r.ahorro_n = r.necesita_n - r.plan_n;
+  r.ahorro_mes = r.ahorro_n * d.costo_cuad - (r.rep_si ? d.rep_costo : 0);
+  r.ahorro_anual = r.ahorro_mes * 12;
+  r.capacidad_plan = r.plan_n * r.sana;
+  r.pico_horas = r.horas_plan * (1 + d.pico);
+  const falta = r.pico_horas - r.capacidad_plan;
+  r.pico_falta = falta > 1e-9 ? falta : 0;
+  r.por_trabajo = r.horas_plan / r.visitas;
+  r.pico_trabajos = r.pico_falta * d.dias / r.por_trabajo;
+  r.contratista_mes = r.pico_trabajos * d.precio;
+  r.contratista = r.contratista_mes * d.pico_meses;
+  r.pico_n = arriba(r.pico_falta / r.sana);
+  r.propia = r.pico_n * d.costo_cuad * 12;
+  r.cubrir = r.pico_falta === 0 ? "nada" : r.contratista <= r.propia ? "contratista" : "propia";
+  r.empate_meses = r.contratista_mes > 0 ? r.propia / r.contratista_mes : Infinity;
+  return r;
+}
+if (typeof module !== "undefined") module.exports = { calcular, fila };
+
+/* Formatos y gráficas comunes. Cada función de G dibuja dentro de `el`. Textos siempre con textContent. */
+let MONEDA = "US$";
+const F = (() => {
+  const n = (x, d) => x.toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d }).replace(/^-/, "−");
+  const seguro = f => x => typeof x === "number" && isFinite(x) ? f(x) : "—";
+  const limpio = (x, d) => { // sin decimales si no hacen falta
+    const r = Math.round(x * 10 ** d) / 10 ** d;
+    return n(r, Number.isInteger(r) ? 0 : d);
+  };
+  return {
+    dinero: seguro(x => (x < 0 ? "−" : "") + MONEDA + (Math.abs(x) >= 1000 ? n(Math.abs(x), 0) : limpio(Math.abs(x), 2))),
+    pct: seguro(x => limpio(x * 100, 1) + "\u00a0%"),
+    num: seguro(x => limpio(x, Math.abs(x) < 100 ? 2 : 0)),
+    num1: seguro(x => limpio(x, 1)),
+    veces: seguro(x => limpio(x, 1) + " veces"),
+    meses: seguro(x => { const t = limpio(x, 1); return t + (t === "1" ? " mes" : " meses"); }),
+    texto: x => String(x ?? ""),
+  };
+})();
+
+const G = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const h = (tag, atr = {}, texto) => { const e = document.createElement(tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+  const s = (tag, atr = {}, texto) => { const e = document.createElementNS(NS, tag); for (const k in atr) e.setAttribute(k, atr[k]); if (texto !== undefined) e.textContent = texto; return e; };
+
+  function bonitos(a, b, n) { // marcas redondas de un eje
+    const bruto = (b - a) / n || 1, p = 10 ** Math.floor(Math.log10(bruto)), paso = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= bruto);
+    const r = []; for (let v = Math.ceil(a / paso) * paso; v <= b + paso * 1e-6; v += paso) r.push(Math.abs(v) < paso * 1e-6 ? 0 : v); return r;
+  }
+  function leyenda(items, raya) {
+    const l = h("div", { class: "leyenda" });
+    for (const [t, c] of items) { const sp = h("span"); sp.append(h("i", { style: `background:${c}`, class: raya ? "raya" : "" }), t); l.append(sp); }
+    return l;
+  }
+  function tabla(cab, filas) {
+    const d = h("details", { class: "datos-grafica" }); d.append(h("summary", {}, "Ver los datos en una tabla"));
+    const c = h("div", { class: "tbl" }), t = h("table"), tr = h("tr");
+    cab.forEach(x => tr.append(h("th", {}, x))); const th = h("thead"); th.append(tr); const tb = h("tbody");
+    filas.forEach(f => { const r = h("tr"); f.forEach(x => r.append(h("td", {}, x))); tb.append(r); });
+    t.append(th, tb); c.append(t); d.append(c); return d;
+  }
+
+  /* o: {series:[{nombre,color,puntos:[[x,y],...]}], fx, fy, ejeX, guias:[{y,texto}], hitos:[{x,y,texto}], cada} */
+  function lineas(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), H = Math.min(320, Math.max(230, W * .5)), der = 18, arr = 26, aba = 42;
+    const xs = o.series[0].puntos.map(p => p[0]), ys = o.series.flatMap(q => q.puntos.map(p => p[1])).concat((o.guias || []).map(g => g.y));
+    let y0 = Math.min(0, ...ys), y1 = Math.max(...ys); if (y1 === y0) y1 = y0 + 1; y1 += (y1 - y0) * .08;
+    const izq = Math.max(48, 16 + 6.8 * Math.max(...bonitos(y0, y1, 4).map(v => o.fy(v).length))); // que quepa el número más largo
+    const x0 = xs[0], x1 = xs[xs.length - 1], X = v => izq + (v - x0) / (x1 - x0 || 1) * (W - izq - der), Y = v => H - aba - (v - y0) / (y1 - y0) * (H - arr - aba);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", tabindex: "0", "aria-label": o.aria });
+    for (const v of bonitos(y0, y1, 4)) g.append(s("line", { x1: izq, x2: W - der, y1: Y(v), y2: Y(v), stroke: v === 0 ? "var(--muted)" : "var(--line)" }), s("text", { x: izq - 8, y: Y(v) + 4, "text-anchor": "end" }, o.fy(v)));
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (x1 - x0 < 4 || Number.isInteger(v)) g.append(s("text", { x: X(v), y: H - aba + 18, "text-anchor": "middle" }, String(v).replace(".", ",")));
+    g.append(s("text", { x: (izq + W - der) / 2, y: H - 6, "text-anchor": "middle" }, o.ejeX));
+    for (const q of o.guias || []) g.append(s("line", { x1: izq, x2: W - der, y1: Y(q.y), y2: Y(q.y), stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: W - der, y: Y(q.y) - 6, "text-anchor": "end", class: "fuerte" }, q.texto));
+    for (const q of o.series) g.append(s("polyline", { points: q.puntos.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(" "), fill: "none", stroke: q.color, "stroke-width": 2, "stroke-linejoin": "round" }));
+    for (const m of o.hitos || []) if (m.x >= x0 && m.x <= x1) {
+      const derecha = !m.debajo && X(m.x) > W * .6, p = o.series[0].puntos, baja = p[p.length - 1][1] < p[0][1];
+      g.append(s("circle", { cx: X(m.x), cy: Y(m.y), r: 5, fill: m.color || "var(--s1)", stroke: "var(--card)", "stroke-width": 2 }),
+        s("text", { x: X(m.x) + (derecha ? -10 : 10), y: Y(m.y) + (!m.debajo && baja !== derecha ? -10 : 18), "text-anchor": derecha ? "end" : "start", class: "fuerte" }, m.texto));
+    }
+    const cruz = s("line", { y1: arr - 10, y2: H - aba, stroke: "var(--muted)", visibility: "hidden" }), globo = h("div", { class: "globo", hidden: "" });
+    g.append(cruz); let i = -1;
+    const ver = k => {
+      i = Math.max(0, Math.min(xs.length - 1, k)); const px = X(xs[i]);
+      cruz.setAttribute("x1", px); cruz.setAttribute("x2", px); cruz.setAttribute("visibility", "visible");
+      globo.replaceChildren(h("span", {}, o.fx(xs[i])));
+      for (const q of o.series) { globo.append(h("b", {}, o.fy(q.puntos[i][1]))); if (o.series.length > 1) { const n = h("span"); n.append(h("i", { style: `display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle;background:${q.color}` }), q.nombre); globo.append(n); } }
+      globo.hidden = false; globo.style.top = "8px";
+      const a = el.clientWidth / W, izqda = px * a > el.clientWidth / 2;
+      globo.style.left = izqda ? "auto" : px * a + 12 + "px"; globo.style.right = izqda ? el.clientWidth - px * a + 12 + "px" : "auto";
+    };
+    const fuera = () => { cruz.setAttribute("visibility", "hidden"); globo.hidden = true; };
+    g.addEventListener("pointermove", ev => { const r = g.getBoundingClientRect(), v = x0 + ((ev.clientX - r.left) / r.width * W - izq) / (W - izq - der) * (x1 - x0); let m = 0; xs.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(xs[m] - v)) m = k; }); ver(m); });
+    g.addEventListener("pointerleave", fuera); g.addEventListener("blur", fuera); g.addEventListener("focus", () => ver(i < 0 ? xs.length - 1 : i));
+    g.addEventListener("keydown", ev => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); ver(i + d); } });
+    if (o.series.length > 1) el.append(leyenda(o.series.map(q => [q.nombre, q.color]), true));
+    const paso = Math.max(1, Math.round(xs.length / 12));
+    el.append(g, globo, tabla([o.ejeX, ...o.series.map(q => q.nombre)], xs.map((x, k) => [String(x), ...o.series.map(q => o.fy(q.puntos[k][1]))]).filter((_, k) => k % paso === 0 || k === xs.length - 1)));
+  }
+
+  /* filas: [{nombre, valor, color, detalle}]; el detalle se ve siempre bajo la barra */
+  function barras(el, filas, f, vaciar = true) {
+    if (vaciar) el.replaceChildren();
+    const max = Math.max(...filas.map(b => isFinite(b.valor) ? Math.abs(b.valor) : 0), 1e-9), c = h("div", { class: "barras" });
+    for (const b of filas) {
+      const d = h("div", { class: "barra" }), v = h("div", { class: "via" });
+      v.append(h("i", { style: `width:${(isFinite(b.valor) ? Math.abs(b.valor) : 0) / max * 68}%;background:${b.color || "var(--s1)"}` }), h("b", {}, f(b.valor)));
+      d.append(h("span", {}, b.nombre), v); if (b.detalle) d.append(h("small", {}, b.detalle)); c.append(d);
+    }
+    el.append(c);
+  }
+  function dos(el, a, b) { // dos grupos de barras, cada uno con su escala
+    el.replaceChildren(); const c = h("div", { class: "dos" });
+    for (const q of [a, b]) { const d = h("div"); d.append(h("h4", {}, q.titulo)); barras(d, q.filas, q.f, false); c.append(d); }
+    el.append(c);
+  }
+  function partida(el, partes, f) { // un total repartido en trozos
+    el.replaceChildren(); const c = h("div", { class: "partida", role: "img", "aria-label": partes.map(p => p.nombre + ": " + f(p.valor)).join("; ") });
+    for (const p of partes) c.append(h("span", { style: `flex:${Math.max(p.valor, 0)} 1 0;background:${p.color}` }));
+    el.append(c, leyenda(partes.map(p => [p.nombre + ": " + f(p.valor), p.color])));
+  }
+  function casas(el, llenas, meta, textos) { // 100 casas: conectadas, las que faltan para la meta y el resto
+    el.replaceChildren(); const c = h("div", { class: "casas", role: "img", "aria-label": textos.aria });
+    for (let i = 0; i < 100; i++) {
+      const on = i < llenas, falta = !on && i < meta, g = s("svg", { viewBox: "0 0 20 20" });
+      g.append(s("path", { d: "M10 2 L19 10 H16 V18 H4 V10 H1 Z", "stroke-width": 1.5, fill: on ? "var(--s1)" : falta ? "var(--s2)" : "none", stroke: on ? "var(--s1)" : falta ? "var(--s2)" : "var(--line)" })); c.append(g);
+    }
+    el.append(c, leyenda(textos.leyenda));
+  }
+  /* Rangos con su valor central. filas: [{nombre, bajo, medio, alto, color}]; marcas: [{x, texto}] son líneas verticales de referencia */
+  function rangos(el, o) {
+    el.replaceChildren();
+    const W = Math.max(260, Math.round(el.clientWidth || 640)), arr = 8 + 16 * o.marcas.length, fila = 46, base = arr + fila * o.filas.length + 6, H = base + 40, m = 16;
+    const vs = o.filas.flatMap(q => [q.bajo, q.alto]).concat(o.marcas.map(q => q.x)), a = Math.min(...vs), b = Math.max(...vs), aire = (b - a || 1) * .05;
+    const x0 = a - aire, x1 = b + aire, X = v => m + (v - x0) / (x1 - x0) * (W - 2 * m);
+    const g = s("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": o.aria });
+    for (const v of bonitos(x0, x1, W < 420 ? 4 : 8)) if (v >= x0 && v <= x1) g.append(s("line", { x1: X(v), x2: X(v), y1: arr, y2: base, stroke: "var(--line)" }), s("text", { x: X(v), y: base + 16, "text-anchor": "middle" }, o.f(v)));
+    g.append(s("text", { x: W / 2, y: H - 6, "text-anchor": "middle" }, o.eje));
+    o.marcas.forEach((q, i) => {
+      const der = X(q.x) > W / 2;
+      g.append(s("line", { x1: X(q.x), x2: X(q.x), y1: 6 + 16 * i, y2: base, stroke: "var(--muted)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }), s("text", { x: X(q.x) + (der ? -6 : 6), y: 14 + 16 * i, "text-anchor": der ? "end" : "start", class: "fuerte" }, q.texto));
+    });
+    o.filas.forEach((q, i) => {
+      const y = arr + fila * i + 32;
+      g.append(s("line", { x1: X(q.bajo), x2: X(q.alto), y1: y, y2: y, stroke: q.color, "stroke-width": 6, "stroke-linecap": "round" }), s("circle", { cx: X(q.medio), cy: y, r: 7, fill: q.color, stroke: "var(--card)", "stroke-width": 2 }));
+    });
+    const l = h("ul", { class: "rangos" });
+    o.filas.forEach(q => { const li = h("li"); li.append(h("i", { style: `background:${q.color}` }), h("b", {}, q.nombre + ": " + o.f(q.medio)), ` (entre ${o.f(q.bajo)} y ${o.f(q.alto)})`); l.append(li); });
+    el.append(l, g);
+  }
+  return { lineas, barras, dos, partida, casas, rangos, h };
+})();
+
+/* Lo propio de este taller: gráficas, lecturas, pistas de error, plan, informe y Excel. */
+const RESULTADO = (() => {
+  const A = "var(--s1)", B = "var(--s2)", SIN_FIN = "Crece sin fin";
+  const uni = (t, uno, varios) => t + " " + (t === "1" ? uno : varios);
+  const hor = (F, x) => uni(F.num1(x), "hora", "horas");
+  const cua = (F, n) => uni(F.num(n), "cuadrilla", "cuadrillas");
+  const tra = (F, x) => uni(F.num1(x), "trabajo", "trabajos");
+  const enFila = F => x => isFinite(x) ? F.num1(x) : "crece sin fin";
+  const CAMINOS = { repetidas: "evitar visitas repetidas", zonas: "agrupar por zona", extra: "trabajar media hora más" };
+  const CAMPO = { repetidas: "rep_libera", zonas: "zona_libera", extra: "extra_libera" };
+  const filaCon = (d, r, n) => fila(r.horas / (n * r.util));
+
+  const graficas = {
+    trabajo: (el, d, r, F, G) => G.partida(el, [{ nombre: "Instalaciones", valor: d.inst, color: A }, { nombre: "Reparaciones", valor: d.rep, color: B }], F.num),
+    horas: (el, d, r, F, G) => G.partida(el, [{ nombre: "En la casa", valor: r.en_casa, color: A }, { nombre: "En el camino", valor: r.camino, color: B }], x => hor(F, x)),
+    utiles: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Jornada que pagas", valor: d.jornada, color: B },
+      { nombre: "Menos el rato sin visitas", valor: r.en_calle, color: B, detalle: `Quitas ${hor(F, d.sin_visitas)} al día` },
+      { nombre: "Menos las ausencias: horas útiles", valor: r.util, color: A, detalle: `Quitas el ${F.pct(d.ausencia)} de los días` }], F.num),
+    minimo: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Horas que pide el trabajo", valor: r.horas, color: B },
+      { nombre: "Horas que tienes", valor: r.tienes, color: A, detalle: `${cua(F, d.cuadrillas)} × ${hor(F, r.util)}` }], x => F.num1(x)),
+    espera: (el, d, r, F, G) => {
+      const o = r.ocupacion * 100, cabe = o >= 10 && o <= 97;
+      G.lineas(el, { series: [{ nombre: "Trabajos en fila", color: A, puntos: Array.from({ length: 88 }, (_, i) => [i + 10, fila((i + 10) / 100)]) }],
+        fx: x => "Ocupación del " + x + " %", fy: F.num1, ejeX: "Ocupación de las cuadrillas, en %", hitos: cabe ? [{ x: o, y: r.fila, texto: "Hoy: " + F.num1(r.fila) }] : [],
+        aria: "Trabajos en fila según la ocupación. Con 50 % hay 1, con 80 % hay 4, con 90 % hay 9 y con 95 % hay 19" + (cabe ? `. Hoy: ${F.num1(r.fila)}` : "") });
+    },
+    aire: (el, d, r, F, G) => G.barras(el, [r.necesita_n - 1, r.necesita_n, r.necesita_n + 1].filter(n => n > 0).map(n => ({ nombre: cua(F, n) + (n === d.cuadrillas ? ", hoy" : ""), valor: filaCon(d, r, n), color: n === r.necesita_n ? A : B, detalle: `Ocupación: ${F.pct(r.horas / (n * r.util))}` })), x => isFinite(x) ? F.num1(x) + " en fila" : "crece sin fin"),
+    repetidas: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Hoy", valor: r.fila, color: B, detalle: cua(F, d.cuadrillas) },
+      { nombre: "Con una cuadrilla más", valor: r.fila_mas, color: A, detalle: `Cuesta ${F.dinero(d.costo_cuad)} al mes` },
+      { nombre: "Con menos repetidas", valor: r.fila_rep, color: A, detalle: `Cuesta ${F.dinero(d.rep_costo)} al mes` }], x => isFinite(x) ? F.num1(x) + " en fila" : "crece sin fin"),
+    zonas: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Evitar visitas repetidas", valor: r.rep_libera, color: A },
+      { nombre: "Media hora más cada día", valor: r.extra_libera, color: B, detalle: "Para todas las cuadrillas" },
+      { nombre: "Agrupar por zona", valor: r.zona_libera, color: A }], x => hor(F, x)),
+    numero: (el, d, r, F, G) => G.dos(el,
+      { titulo: "Cuadrillas que necesitas", filas: [{ nombre: "Sin mejoras", valor: r.necesita_n, color: B }, { nombre: "Con el plan", valor: r.plan_n, color: A }], f: F.num },
+      { titulo: "Trabajos en fila", filas: [{ nombre: "Hoy", valor: r.fila, color: B }, { nombre: "Con el plan", valor: r.fila_plan, color: A }], f: enFila(F) }),
+    temporada: (el, d, r, F, G) => G.barras(el, [
+      { nombre: "Contratista", valor: r.contratista, color: r.cubrir === "propia" ? B : A, detalle: `${uni(F.num(d.pico_meses), "mes", "meses")}, solo los trabajos que faltan` },
+      { nombre: "Propia", valor: r.propia, color: r.cubrir === "propia" ? A : B, detalle: `${cua(F, r.pico_n)}, doce meses` }], F.dinero),
+  };
+
+  const lecturas = {
+    trabajo: (d, r, F) => `Cada día llegan ${tra(F, r.trabajos)}. ` + (r.parte_rep > .5 ? `El ${F.pct(r.parte_rep)} son reparaciones: tus cuadrillas salen más veces a arreglar que a instalar.` : `El ${F.pct(r.parte_rep)} son reparaciones. Esa parte sube con cada cliente nuevo.`),
+    horas: (d, r, F) => `Un día pide ${hor(F, r.horas)} de cuadrilla. ` + (r.camino > 0 ? `De ellas, ${hor(F, r.camino)} son camino, el ${F.pct(r.camino / r.horas)}.` : "No cuentas nada de camino: revisa ese dato, casi nunca es cero."),
+    utiles: (d, r, F) => `Pagas ${hor(F, d.jornada)} y recibes ${F.num(r.util)} útiles. Si haces la cuenta con la jornada completa, te faltarán cuadrillas y no sabrás por qué.`,
+    minimo: (d, r, F) => r.ocupacion > 1 ? `El trabajo pide ${hor(F, r.horas)} y tienes ${F.num1(r.tienes)}. No alcanza: cada día se queda trabajo sin hacer.`
+      : `Con ${cua(F, d.cuadrillas)} el trabajo ${r.ocupacion > .9 ? "cabe, pero muy justo" : "cabe"}: la ocupación es del ${F.pct(r.ocupacion)}. ` + (r.ocupacion > .9 ? "En el papel parece perfecto. El paso siguiente muestra el problema." : "Queda tiempo libre para los días pesados."),
+    espera: (d, r, F) => {
+      if (!isFinite(r.fila)) return "Llega más trabajo del que las cuadrillas pueden hacer. La fila crece cada día y no se arregla sola. " + (isFinite(r.fila_mas) ? `Con una cuadrilla más se detiene: quedarían ${F.num1(r.fila_mas)} en fila.` : "Ni siquiera alcanza con una cuadrilla más.");
+      return `Cuando todas están ocupadas hay ${tra(F, r.fila)} en fila. Un cliente que llama en ese momento espera, en promedio, ${uni(F.num(r.espera), "jornada", "jornadas")} de trabajo hasta que lo atienden. Con una cuadrilla más, la ocupación baja de ${F.pct(r.ocupacion)} a ${F.pct(r.ocupacion_mas)} y la fila, de ${F.num1(r.fila)} a ${F.num1(r.fila_mas)}.`;
+    },
+    aire: (d, r, F) => `Para no pasar del ${F.pct(d.meta)} de ocupación necesitas ${cua(F, r.necesita_n)}. ` + (r.faltan > 0 ? `Tienes ${F.num(d.cuadrillas)}: contratar ${r.faltan === 1 ? "la que falta" : "las " + F.num(r.faltan) + " que faltan"} cuesta ${F.dinero(r.faltan_costo)} al mes. Antes de hacerlo, mira los dos pasos siguientes.` : `Tienes ${F.num(d.cuadrillas)}, así que ya cumples. Los dos pasos siguientes te dan todavía más aire.`),
+    repetidas: (d, r, F) => (d.repetidas > d.rep ? "Aviso: pusiste más visitas repetidas que reparaciones en el paso 1; se usan solo las que caben. " : "")
+      + (r.rep_libera <= 0 ? "Con estos datos no evitas ninguna visita, así que no recuperas horas."
+        : `Recuperas ${hor(F, r.rep_libera)} al día, lo mismo que ${F.num(r.rep_equivale)} cuadrillas. Conseguir esas horas contratando costaría ${F.dinero(r.rep_vale)} al mes; así cuestan ${F.dinero(d.rep_costo)}. ` + (r.rep_si ? "Conviene, y además el cliente no tiene que llamar dos veces." : "Así no conviene: busca una forma más barata de evitarlas.")),
+    zonas: (d, r, F) => (r.zona_libera <= 0 ? "Con estos datos, agrupar no acorta el camino: no recuperas horas. " : `Agrupar recupera ${hor(F, r.zona_libera)} al día. `)
+      + (r[CAMPO[r.libera_mas]] <= 0 ? "Ninguno de los tres caminos recupera horas." : `De los tres caminos, el que más horas da es ${CAMINOS[r.libera_mas]}: ${hor(F, r[CAMPO[r.libera_mas]])}.` + (r.libera_mas === "extra" ? " Pero esas horas se pagan, y el cansancio trae más visitas repetidas." : " Y nadie tiene que trabajar más tiempo.")),
+    numero: (d, r, F) => `Con el plan necesitas ${cua(F, r.plan_n)}` + (r.ahorro_n > 0 ? `; sin él, ${F.num(r.necesita_n)}. ` : ", las mismas que sin él: las horas recuperadas no llegan a una cuadrilla entera, pero acortan la fila. ")
+      + { contratar: `Tienes ${F.num(d.cuadrillas)}: ${r.plan_dif === 1 ? "falta una" : "faltan " + F.num(r.plan_dif)}. `, igual: "Son las que ya tienes: no hace falta contratar. ", sobran: `Tienes ${F.num(d.cuadrillas)}: te queda capacidad para crecer. ` }[r.veredicto]
+      + (isFinite(r.fila) ? `La fila pasa de ${F.num1(r.fila)} a ${tra(F, r.fila_plan)}.` : `La fila deja de crecer y queda en ${tra(F, r.fila_plan)}.`),
+    temporada: (d, r, F) => r.cubrir === "nada" ? "Con el plan, tus cuadrillas alcanzan también en la temporada. No necesitas a nadie más."
+      : `En la temporada te faltan ${hor(F, r.pico_falta)} al día, unos ${F.num(Math.round(r.pico_trabajos))} trabajos al mes. `
+        + (r.cubrir === "contratista" ? `Con contratista pagas ${F.dinero(r.contratista)}; con ${r.pico_n === 1 ? "una cuadrilla propia" : F.num(r.pico_n) + " cuadrillas propias"}, ${F.dinero(r.propia)} en el año.` : `Lo propio cuesta ${F.dinero(r.propia)} en el año y el contratista, ${F.dinero(r.contratista)}: aquí conviene contratar.`)
+        + (isFinite(r.empate_meses) ? (r.empate_meses <= 12 ? ` Lo propio conviene si la temporada dura más de ${F.meses(r.empate_meses)}.` : " Aunque la temporada durara todo el año, el contratista saldría más barato.") : ""),
+  };
+
+  const errores = {
+    "trabajo-1": (v, d, r, c) => c(v, r.trabajos_mes) ? "Esos son los del mes. Divide entre los días de trabajo." : c(v, r.inst_dia) || c(v, r.rep_dia) ? "Contaste solo una clase de trabajo. Suma instalaciones y reparaciones." : c(v, r.trabajos_mes / 30) ? "Divide entre los días que se trabaja, no entre los 30 del mes." : "",
+    "trabajo-2": (v, d, r, c) => c(v, 100 - r.parte_rep * 100) ? "Esas son las instalaciones. Busca las reparaciones." : c(v, d.rep / d.inst * 100) ? "Dividiste entre las instalaciones. Divide entre el total de trabajos." : "",
+    "horas-1": (v, d, r, c) => c(v, r.en_casa) ? "Falta el traslado: se suma en cada visita." : c(v, r.en_casa + d.traslado) ? "Sumaste un solo traslado. Hay uno por cada visita." : c(v, r.horas * d.dias) ? "Esas son las horas del mes. Busca las de un día." : c(v, r.inst_horas) || c(v, r.rep_horas) ? "Esa es solo una clase de trabajo. Suma las dos." : "",
+    "horas-2": (v, d, r, c) => c(v, r.en_casa) ? "Esas son las horas dentro de las casas. Busca las del camino." : c(v, d.traslado) ? "Ese es un solo traslado. Multiplícalo por los trabajos del día." : "",
+    "utiles-1": (v, d, r, c) => c(v, r.en_calle) ? "Falta descontar los días en que no sale." : c(v, d.jornada * (1 - d.ausencia)) ? "Falta quitar el rato diario sin visitas." : c(v, d.jornada * (1 - d.ausencia) - d.sin_visitas) ? "El orden importa: primero quita el rato sin visitas y después las ausencias. El día que no sale tampoco pasa por el almacén." : c(v, r.en_calle * d.ausencia) ? "Esas son las horas que pierdes por ausencias. Busca las que quedan." : "",
+    "utiles-2": (v, d, r, c) => c(v, 100 - r.util_pct * 100) ? "Esa es la parte que se pierde. Busca la útil." : c(v, d.jornada / r.util * 100) ? "Está al revés: divide las útiles entre la jornada." : "",
+    "minimo-1": (v, d, r, c) => c(v, r.horas / d.jornada) ? "Dividiste entre la jornada completa. Usa las horas útiles." : c(v, r.util / r.horas) ? "Está al revés: divide las horas de trabajo entre las de una cuadrilla." : c(v, Math.ceil(r.minimo)) ? "Ese es el número redondeado. Escríbelo con dos decimales, para usarlo después." : c(v, r.trabajos / r.util) ? "Dividiste trabajos entre horas. Usa las horas que pide el trabajo." : "",
+    "minimo-2": (v, d, r, c) => c(v, r.tienes / r.horas * 100) ? "Está al revés: divide las horas que pide el trabajo entre las que tienes." : c(v, r.horas / (d.cuadrillas * d.jornada) * 100) ? "Usaste la jornada completa. Usa las horas útiles." : c(v, r.libre * 100) ? "Esa es la parte libre. Busca la ocupada." : "",
+    "espera-1": (v, d, r, c) => c(v, 1 / r.libre) ? "Dividiste 1 entre el tiempo libre. Arriba va la ocupación." : c(v, r.libre / r.ocupacion) ? "Está al revés: la ocupación va arriba." : c(v, r.tienes - r.horas) ? "Esas son las horas que sobran. Divide las horas de trabajo entre ellas." : "",
+    "aire-1": (v, d, r, c) => c(v, r.minimo) ? "Ese es el mínimo, sin aire. Multiplica las horas útiles por la ocupación máxima." : c(v, r.minimo * d.meta) ? "Multiplicaste por la ocupación máxima. Dejar aire pide más cuadrillas, no menos: divide." : c(v, r.necesita_n) ? "Ese es el número redondeado. Escríbelo con dos decimales." : c(v, r.minimo * (2 - d.meta)) ? "Sumaste el aire como porcentaje. Divide entre la ocupación máxima." : "",
+    "aire-2": (v, d, r, c) => c(v, r.necesita_n * d.costo_cuad) ? "Eso cuestan todas. Paga solo las que faltan." : c(v, (r.necesita - d.cuadrillas) * d.costo_cuad) ? "No existe una parte de cuadrilla: redondea hacia arriba y después resta." : "",
+    "repetidas-1": (v, d, r, c) => c(v, r.repetidas / d.dias * r.rep_total) ? "No vas a evitar todas. Multiplica por la parte que puedes evitar." : c(v, r.evitas_dia * d.t_rep) ? "Falta el traslado: cada visita que evitas también te ahorra el camino." : c(v, r.evitas * r.rep_total) ? "Esas son las horas del mes. Divide entre los días." : c(v, r.evitas_dia) ? "Esas son las visitas que evitas al día. Multiplícalas por lo que dura cada una." : c(v, r.repetidas * (1 - d.evita) / d.dias * r.rep_total) ? "Esas son las horas que se siguen perdiendo. Busca las que recuperas." : "",
+    "repetidas-2": (v, d, r, c) => c(v, r.rep_libera / r.util) ? "Dividiste entre todas las horas útiles. Usa solo las que le cargas, con tu ocupación máxima." : c(v, r.sana / r.rep_libera) ? "Está al revés: divide las horas que recuperas entre las de una cuadrilla." : c(v, r.rep_libera / d.jornada) ? "Dividiste entre la jornada. Usa las horas que le cargas a cada cuadrilla." : "",
+    "zonas-1": (v, d, r, c) => c(v, r.visitas * d.traslado_nuevo) ? "Ese es el camino que queda. Busca lo que te ahorras." : c(v, r.ahorro_viaje) ? "Eso ahorras en una visita. Multiplica por las visitas del día." : c(v, r.trabajos * r.ahorro_viaje) ? "Usaste las visitas de hoy. Las que evitaste en el paso 7 ya no tienen camino." : "",
+    "numero-1": (v, d, r, c) => c(v, r.necesita) ? "Ese es el número sin mejoras. Resta antes las horas recuperadas." : c(v, r.horas_plan / r.util) ? "Falta dejar aire: multiplica las horas útiles por la ocupación máxima." : c(v, (r.quita_rep + r.quita_zona) / r.sana) ? "Eso equivale a lo que recuperas. Divide las horas que quedan." : c(v, r.plan_n) ? "Ese es el número redondeado. Escríbelo con dos decimales." : "",
+    "temporada-1": (v, d, r, c) => c(v, r.horas_plan * d.pico) ? "Ese es todo el trabajo de más. Tus cuadrillas todavía tienen un poco de espacio: réstalo." : c(v, r.pico_horas) ? "Ese es todo el trabajo de la temporada. Resta lo que cubren tus cuadrillas." : c(v, r.pico_horas - r.plan_n * r.util) ? "Usaste todas las horas útiles. Cárgale a cada cuadrilla solo hasta tu ocupación máxima." : "",
+    "temporada-2": (v, d, r, c) => c(v, r.contratista_mes) ? "Ese es el costo de un mes. Multiplica por los meses de la temporada." : c(v, r.pico_falta * d.dias * d.precio * d.pico_meses) ? "Multiplicaste horas por precio. El contratista cobra por trabajo: divide antes entre las horas de cada uno." : c(v, r.pico_falta / r.por_trabajo * d.precio * d.pico_meses) ? "Contaste los trabajos de un solo día. Multiplica por los días del mes." : c(v, r.contratista_mes * 12) ? "Al contratista solo le pagas la temporada, no los doce meses." : "",
+  };
+  const elecciones = {
+    "espera-2": (o, d, r, F) => o === r.una_mas ? { nada: "Correcto: ni con una más alcanza para el trabajo que llega.", poco: `Correcto: pasa de ${F.num1(r.fila)} a ${F.num1(r.fila_mas)}. Ya tenías aire, así que una más cambia poco.`, mucho: isFinite(r.fila) ? `Correcto: pasa de ${F.num1(r.fila)} a ${F.num1(r.fila_mas)}. Cerca del límite, una cuadrilla cambia mucho.` : `Correcto: deja de crecer y queda en ${F.num1(r.fila_mas)}.` }[o]
+      : o === "nada" ? "No: con una más, las horas que tienes superan a las que pide el trabajo. Calcula la ocupación nueva." : "Calcula la ocupación nueva y usa otra vez la fórmula. La fila no baja al mismo ritmo que la ocupación.",
+    "zonas-2": (o, d, r, F) => o === r.libera_mas ? `Correcto: da ${hor(F, r[CAMPO[o]])} al día.` : o === "extra" ? "Es lo primero que se le ocurre a casi todos, pero otra opción da más horas. Haz la cuenta de las tres." : "Otra opción da más horas. Haz la cuenta de las tres.",
+    "numero-2": (o, d, r, F) => o === r.veredicto ? { contratar: `Correcto: necesitas ${F.num(r.plan_n)} y tienes ${F.num(d.cuadrillas)}.`, igual: `Correcto: ${F.num(r.plan_n)} alcanzan, y ya las tienes.`, sobran: `Correcto: alcanza con ${F.num(r.plan_n)}. El tiempo que sobra sirve para crecer o para mantenimiento.` }[o] : "Todavía no. Redondea tu resultado hacia arriba y compáralo con las cuadrillas de hoy.",
+    "temporada-3": (o, d, r, F) => o === r.cubrir ? { nada: "Correcto: tus cuadrillas alcanzan.", contratista: `Correcto: ${F.dinero(r.contratista)} contra ${F.dinero(r.propia)}.`, propia: `Correcto: ${F.dinero(r.propia)} contra ${F.dinero(r.contratista)}.` }[o]
+      : r.cubrir === "nada" ? "Mira tu primera respuesta: ¿falta alguna hora?" : o === "nada" ? "En la temporada sí te faltan horas. Compara los dos costos." : o === "propia" ? "La propia puede salir más barata por trabajo, pero la pagas también los meses en que no hace falta. Compara el año completo." : "Al contratista le pagas menos meses, pero mira el total: con tus datos sale más caro que lo propio.",
+  };
+
+  const filas = {
+    trabajo: (d, r, F) => [["Instalaciones al mes", F.num(d.inst)], ["Reparaciones al mes", `${F.num(d.rep)} (${F.pct(r.parte_rep)})`], ["Trabajos al día", F.num(r.trabajos)]],
+    horas: (d, r, F) => [["Horas que pide un día", F.num(r.horas)], ["De ellas, en el camino", F.num(r.camino)]],
+    utiles: (d, r, F) => [["Jornada", hor(F, d.jornada)], ["Horas útiles por cuadrilla", `${F.num(r.util)} (${F.pct(r.util_pct)})`]],
+    minimo: (d, r, F) => [["Cuadrillas mínimas", F.num(r.minimo)], ["Cuadrillas de hoy", F.num(d.cuadrillas)], ["Ocupación", F.pct(r.ocupacion)]],
+    espera: (d, r, F) => [["Trabajos en fila, hoy", enFila(F)(r.fila)], ["Con una cuadrilla más", enFila(F)(r.fila_mas)]],
+    aire: (d, r, F) => [["Ocupación máxima", F.pct(d.meta)], ["Cuadrillas que necesitas", `${F.num(r.necesita)}, es decir, ${F.num(r.necesita_n)}`], ["Costo mensual de las que faltan", F.dinero(r.faltan_costo)]],
+    repetidas: (d, r, F) => [["Visitas repetidas al mes", `${F.num(r.repetidas)} (${F.pct(r.rep_parte)} de los trabajos)`], ["Horas que recuperas al día", F.num(r.rep_libera)], ["Equivale a", `${F.num(r.rep_equivale)} cuadrillas`], ["Costo mensual", F.dinero(d.rep_costo)]],
+    zonas: (d, r, F) => [["Agrupar por zona, horas al día", F.num(r.zona_libera)], ["Media hora más cada día, horas al día", F.num(r.extra_libera)]],
+    numero: (d, r, F) => [["Horas que quedan al día", F.num(r.horas_plan)], ["Cuadrillas con el plan", `${F.num(r.necesita_plan)}, es decir, ${F.num(r.plan_n)}`], ["Ocupación con el plan", F.pct(r.ocupacion_plan)], ["Trabajos en fila con el plan", enFila(F)(r.fila_plan)]],
+    temporada: (d, r, F) => [["Horas que faltan al día", F.num(r.pico_falta)], ["Contratista, toda la temporada", F.dinero(r.contratista)], ["Cuadrillas propias, todo el año", F.dinero(r.propia)]],
+  };
+
+  const kpis = (d, r, F) => [["Cuadrillas hoy", F.num(d.cuadrillas)], ["Sin mejoras necesitas", F.num(r.necesita_n)], ["Con el plan necesitas", F.num(r.plan_n)], ["En fila, hoy", enFila(F)(r.fila)], ["En fila, con el plan", enFila(F)(r.fila_plan)], ["Ahorro al año con las mejoras", r.ahorro_n > 0 ? F.dinero(r.ahorro_anual) : "—"]];
+
+  function plan(d, r, F) {
+    return [
+      { contratar: `Contrata ${r.plan_dif === 1 ? "una cuadrilla" : F.num(r.plan_dif) + " cuadrillas"}: necesitas ${F.num(r.plan_n)} y tienes ${F.num(d.cuadrillas)}.` + (r.rep_si || r.quita_zona > 0 ? " Es el número con las mejoras ya hechas; empieza por ellas." : ""),
+        igual: `Quédate con ${cua(F, r.plan_n)}.` + (r.ahorro_n > 0 ? ` Sin las mejoras necesitarías ${F.num(r.necesita_n)}.` : ""),
+        sobran: `Te alcanza con ${cua(F, r.plan_n)} y tienes ${F.num(d.cuadrillas)}. Usa el tiempo que sobra para mantenimiento de la red o para instalar más.` }[r.veredicto],
+      r.rep_si ? `Baja las visitas repetidas de ${F.num(r.repetidas)} a ${F.num(Math.round(r.repetidas - r.evitas))} al mes. Recuperas ${hor(F, r.rep_libera)} al día por ${F.dinero(d.rep_costo)} al mes.` : "Todavía no pagues el programa contra visitas repetidas: con estos datos cuesta más de lo que devuelve. Empieza por lo gratuito: llamar antes de ir.",
+      r.quita_zona > 0 ? `Dale una zona a cada cuadrilla y baja el traslado de ${F.num(d.traslado)} a ${F.num(d.traslado_nuevo)} horas por visita. Recuperas ${hor(F, r.zona_libera)} al día.` : "No cambies las rutas todavía: con tus datos no se acorta el camino.",
+      `No llenes la agenda por encima del ${F.pct(d.meta)}: son ${hor(F, r.sana)} de trabajo al día por cuadrilla, en promedio. Lo que queda libre es para averías y retrasos.`,
+      r.cubrir === "nada" ? "En la temporada alta no necesitas ayuda: tus cuadrillas alcanzan." : r.cubrir === "contratista" ? `Para la temporada alta, contrata por trabajo: unos ${F.num(Math.round(r.pico_trabajos))} al mes durante ${uni(F.num(d.pico_meses), "mes", "meses")}, ${F.dinero(r.contratista)} en total. Pide garantía por escrito.` : `Para la temporada alta, conviene sumar ${r.pico_n === 1 ? "una cuadrilla propia" : F.num(r.pico_n) + " cuadrillas propias"}: ${F.dinero(r.propia)} al año, contra ${F.dinero(r.contratista)} del contratista.`,
+      `Cada semana mira tres números: ocupación (hoy ${F.pct(r.ocupacion)}, meta ${F.pct(d.meta)} o menos), visitas repetidas y trabajos en espera. Repite este taller cada tres meses.`,
+    ];
+  }
+
+  function excel(d, r, F, T, E) {
+    const nombres = {}, q = s => "'" + s + "'!", cab = xs => xs.map(v => ({ v, s: "cabeza" }));
+    const H1 = "Datos", H2 = "Cálculos", H3 = "Fila";
+    const datos = [[{ v: T.titulo, s: "titulo" }], [{ v: "Cambia las celdas amarillas. Lo demás se recalcula solo.", s: "nota" }], [], cab(["Dato", "Valor"])];
+    [["Instalaciones al mes", "inst", "in_num"], ["Reparaciones al mes", "rep", "in_num"], ["Días de trabajo al mes", "dias", "in_num"], ["Horas en casa, instalación", "t_inst", "in_num"], ["Horas en casa, reparación", "t_rep", "in_num"], ["Horas de traslado por visita", "traslado", "in_num"], ["Horas de la jornada", "jornada", "in_num"], ["Horas al día sin visitas", "sin_visitas", "in_num"], ["Días en que no sale", "ausencia", "in_pct"], ["Cuadrillas que tienes hoy", "cuadrillas", "in_num"], ["Ocupación máxima que aceptas", "meta", "in_pct"], ["Costo mensual de una cuadrilla", "costo_cuad", "in_dinero"], ["Visitas repetidas al mes", "repetidas", "in_num"], ["Parte de las repetidas que puedes evitar", "evita", "in_pct"], ["Costo mensual de evitarlas", "rep_costo", "in_dinero"], ["Horas de traslado, agrupando", "traslado_nuevo", "in_num"], ["Trabajo de más en la temporada", "pico", "in_pct"], ["Meses que dura la temporada", "pico_meses", "in_num"], ["Precio del contratista por trabajo", "precio", "in_dinero"]]
+      .forEach(([t, k, s]) => { datos.push([t, { v: d[k], s }]); nombres[k] = q(H1) + "$B$" + datos.length; });
+
+    const calc = [[{ v: "Los cálculos, paso a paso", s: "titulo" }], [], cab(["Paso", "Resultado", "Valor", "Cómo se calcula"])];
+    const cuenta = (p, t, n, f, v, s, como) => { calc.push([p, t, { f, v: isFinite(v) ? v : SIN_FIN, s: "res_" + s }, { v: como, s: "nota" }]); nombres[n] = q(H2) + "$C$" + calc.length; };
+    const filaDe = o => `IF(${o}<1,${o}/(1-${o}),"${SIN_FIN}")`, arribaDe = x => `IF(${x}>0.000000001,ROUNDUP(${x}-0.000000001,0),0)`;
+    cuenta(1, "Trabajos al día", "trabajos", "(inst+rep)/dias", r.trabajos, "num1", "Instalaciones y reparaciones entre días de trabajo");
+    cuenta(1, "Parte que son reparaciones", "parte_rep", "rep/(inst+rep)", r.parte_rep, "pct", "Reparaciones entre todos los trabajos");
+    cuenta(2, "Horas que pide un día", "horas_dia", "inst/dias*(t_inst+traslado)+rep/dias*(t_rep+traslado)", r.horas, "num1", "Trabajos de cada clase × (tiempo en casa + traslado)");
+    cuenta(2, "De ellas, en el camino", "camino", "trabajos*traslado", r.camino, "num1", "Trabajos al día × traslado");
+    cuenta(3, "Horas útiles por cuadrilla", "util", "(jornada-sin_visitas)*(1-ausencia)", r.util, "num1", "(Jornada − horas sin visitas) × (1 − ausencias)");
+    cuenta(4, "Cuadrillas mínimas", "minimo", "horas_dia/util", r.minimo, "num1", "Horas que pide un día entre horas útiles");
+    cuenta(4, "Ocupación de hoy", "ocupacion", "horas_dia/(cuadrillas*util)", r.ocupacion, "pct", "Horas que pide un día entre las que tienes");
+    cuenta(5, "Trabajos en fila, hoy", "fila_hoy", filaDe("ocupacion"), r.fila, "num1", "Ocupación entre (1 − ocupación), cuando todas están ocupadas");
+    cuenta(6, "Horas que le cargas a cada cuadrilla", "sana", "util*meta", r.sana, "num1", "Horas útiles × ocupación máxima");
+    cuenta(6, "Cuadrillas que necesitas", "necesita", "horas_dia/sana", r.necesita, "num1", "Horas que pide un día entre horas por cuadrilla");
+    cuenta(6, "Redondeado hacia arriba", "necesita_entero", arribaDe("necesita"), r.necesita_n, "num1", "No existe media cuadrilla");
+    cuenta(6, "Costo mensual de las que faltan", "faltan_costo", "IF(necesita_entero>cuadrillas,necesita_entero-cuadrillas,0)*costo_cuad", r.faltan_costo, "dinero", "Cuadrillas que faltan × costo de cada una");
+    cuenta(7, "Visitas repetidas que evitas al mes", "evitas", "IF(repetidas>rep,rep,repetidas)*evita", r.evitas, "num1", "Visitas repetidas × parte que evitas");
+    cuenta(7, "Horas que recuperas al día", "rep_libera", "evitas/dias*(t_rep+traslado)", r.rep_libera, "num1", "Visitas evitadas al día × (tiempo en casa + traslado)");
+    cuenta(7, "Equivale a tantas cuadrillas", "rep_equivale", "rep_libera/sana", r.rep_equivale, "num1", "Horas recuperadas entre horas por cuadrilla");
+    cuenta(7, "Horas recuperadas, si se paga", "quita_rep", "IF(rep_equivale*costo_cuad>rep_costo,rep_libera,0)", r.quita_rep, "num1", "Solo si contratar esas horas costaría más");
+    cuenta(8, "Visitas al día que quedan", "visitas", "trabajos-IF(rep_equivale*costo_cuad>rep_costo,evitas/dias,0)", r.visitas, "num1", "Trabajos al día − visitas evitadas");
+    cuenta(8, "Horas que recuperas agrupando", "zona_libera", "visitas*(traslado-traslado_nuevo)", r.zona_libera, "num1", "Visitas × lo que se acorta el traslado");
+    cuenta(8, "Horas con media hora más de jornada", "extra_libera", "cuadrillas*0.5*(1-ausencia)", r.extra_libera, "num1", "Para comparar");
+    cuenta(9, "Horas que quedan al día", "horas_plan", "horas_dia-quita_rep-IF(zona_libera>0,zona_libera,0)", r.horas_plan, "num1", "Horas de hoy − horas recuperadas");
+    cuenta(9, "Cuadrillas con el plan", "necesita_plan", "horas_plan/sana", r.necesita_plan, "num1", "Horas que quedan entre horas por cuadrilla");
+    cuenta(9, "Redondeado hacia arriba", "plan_entero", arribaDe("necesita_plan"), r.plan_n, "num1", "Tu número de cuadrillas");
+    cuenta(9, "Ocupación con el plan", "ocupacion_plan", "horas_plan/(plan_entero*util)", r.ocupacion_plan, "pct", "Horas que quedan entre las que tendrás");
+    cuenta(9, "Trabajos en fila con el plan", "fila_plan", filaDe("ocupacion_plan"), r.fila_plan, "num1", "Ocupación entre (1 − ocupación)");
+    cuenta(9, "Ahorro en un año contra no mejorar", "ahorro_anual", "((necesita_entero-plan_entero)*costo_cuad-IF(quita_rep>0,rep_costo,0))*12", r.ahorro_anual, "dinero", "Cuadrillas que no contratas − costo de evitar repetidas, por 12");
+    cuenta(10, "Horas que faltan al día en la temporada", "pico_falta", "IF(horas_plan*(1+pico)-plan_entero*sana>0.000000001,horas_plan*(1+pico)-plan_entero*sana,0)", r.pico_falta, "num1", "Horas de la temporada − horas que cubren tus cuadrillas");
+    cuenta(10, "Trabajos que faltan al mes", "pico_trabajos", "pico_falta*dias/(horas_plan/visitas)", r.pico_trabajos, "num1", "Horas que faltan al mes entre horas por trabajo");
+    cuenta(10, "Contratista, toda la temporada", "contratista", "pico_trabajos*precio*pico_meses", r.contratista, "dinero", "Trabajos × precio × meses");
+    cuenta(10, "Cuadrillas propias que harían falta", "pico_entero", arribaDe("pico_falta/sana"), r.pico_n, "num1", "Horas que faltan entre horas por cuadrilla, hacia arriba");
+    cuenta(10, "Cuadrillas propias, todo el año", "propia", "pico_entero*costo_cuad*12", r.propia, "dinero", "Cuadrillas × costo mensual × 12");
+
+    const cola = [[{ v: "La fila, según cuántas cuadrillas tengas", s: "titulo" }], [{ v: "Con el trabajo de hoy, sin mejoras. La primera fila es lo que tienes ahora.", s: "nota" }], [], cab(["Cuadrillas", "Ocupación", "Trabajos en fila", "Costo al mes"])];
+    [0, 1, 2, 3].forEach(k => { const i = cola.length + 1, n = d.cuadrillas + k, o = r.horas / (n * r.util), f = fila(o); cola.push([{ f: `cuadrillas+${k}`, v: n, s: "num1" }, { f: `horas_dia/(A${i}*util)`, v: o, s: "pct" }, { f: filaDe("B" + i), v: isFinite(f) ? f : SIN_FIN, s: "res_num1" }, { f: `A${i}*costo_cuad`, v: n * d.costo_cuad, s: "dinero" }]); });
+
+    const fin = [[{ v: "Tu plan y tus decisiones", s: "titulo" }], [{ v: "Este texto es una foto del momento en que lo descargaste: no cambia con las fórmulas.", s: "nota" }], [], cab(["El plan", ""])];
+    plan(d, r, F).forEach((t, i) => fin.push([i + 1, { v: t, s: "texto" }]));
+    fin.push([], cab(["Paso", "Tu decisión"]));
+    T.pasos.forEach((p, i) => fin.push([{ v: (i + 1) + ". " + p.corto, s: "texto" }, { v: E.notas[p.id] || "(sin anotar)", s: "texto" }]));
+    fin.push([], [null, { v: RESULTADO.aviso, s: "nota" }]);
+    return { nombres, hojas: [{ nombre: H1, anchos: [42, 18], filas: datos }, { nombre: H2, anchos: [8, 46, 20, 64], filas: calc }, { nombre: H3, anchos: [16, 14, 20, 18], filas: cola }, { nombre: "Plan", anchos: [28, 100], filas: fin }] };
+  }
+  return { graficas, lecturas, errores, elecciones, filas, kpis, plan, excel, aviso: "Son estimaciones con promedios. Mide los tiempos reales durante un mes y revisa las normas de jornada y contratación de tu país antes de decidir." };
+})();
+if (typeof module !== "undefined") module.exports = { RESULTADO };
+
+const TALLER={"slug": "cuadrillas-ftth", "titulo": "¿Cuántas cuadrillas necesito?", "datos": {"inst": {"v": 300, "tipo": "num", "min": 0, "max": 100000000, "entero": false}, "rep": {"v": 400, "tipo": "num", "min": 1, "max": 100000000, "entero": false}, "dias": {"v": 25, "tipo": "num", "min": 1, "max": 31, "entero": false}, "t_inst": {"v": 1.5, "tipo": "num", "min": 0.05, "max": 24, "entero": false}, "t_rep": {"v": 0.75, "tipo": "num", "min": 0.05, "max": 24, "entero": false}, "traslado": {"v": 0.5, "tipo": "num", "min": 0, "max": 24, "entero": false}, "jornada": {"v": 8, "tipo": "num", "min": 4, "max": 24, "entero": false}, "sin_visitas": {"v": 0.5, "tipo": "num", "min": 0, "max": 3.5, "entero": false}, "ausencia": {"v": 12, "tipo": "pct", "min": 0, "max": 95, "entero": false}, "cuadrillas": {"v": 7, "tipo": "num", "min": 1, "max": 1000000, "entero": true}, "meta": {"v": 85, "tipo": "pct", "min": 10, "max": 99, "entero": false}, "costo_cuad": {"v": 2450, "tipo": "dinero", "min": 1, "max": 100000000, "entero": false}, "repetidas": {"v": 200, "tipo": "num", "min": 0, "max": 100000000, "entero": false}, "evita": {"v": 55, "tipo": "pct", "min": 0, "max": 95, "entero": false}, "rep_costo": {"v": 600, "tipo": "dinero", "min": 0, "max": 100000000, "entero": false}, "traslado_nuevo": {"v": 0.4, "tipo": "num", "min": 0, "max": 24, "entero": false}, "pico": {"v": 20, "tipo": "pct", "min": 0, "max": 500, "entero": false}, "pico_meses": {"v": 3, "tipo": "num", "min": 0, "max": 12, "entero": false}, "precio": {"v": 45, "tipo": "dinero", "min": 0, "max": 1000000, "entero": false}}, "pasos": [{"id": "trabajo", "titulo": "El trabajo que llega cada día", "corto": "El trabajo que llega", "formula": "Trabajos al día = (instalaciones + reparaciones del mes) entre días de trabajo", "resultado": 1, "decision": "¿Quién te avisa cuando ventas va a lanzar una campaña? Anota cómo te vas a enterar antes.", "ejercicios": [{"tipo": null, "respuesta": "trabajos", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "parte_rep", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "horas", "titulo": "Las horas que pide ese trabajo", "corto": "Las horas que pide", "formula": "Horas al día = instalaciones × (tiempo en casa + traslado) + reparaciones × (tiempo en casa + traslado)", "resultado": 1, "decision": "¿Cómo vas a medir los tiempos reales? Por ejemplo, con la hora de llegada y la de salida en cada orden.", "ejercicios": [{"tipo": null, "respuesta": "horas", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "camino", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "utiles", "titulo": "Las horas útiles de una cuadrilla", "corto": "Las horas útiles", "formula": "Horas útiles = (jornada − horas sin visitas) × (1 − ausencias)", "resultado": 1, "decision": "¿Qué parte del rato sin visitas podrías recortar? Por ejemplo, dejar el material listo la noche anterior.", "ejercicios": [{"tipo": null, "respuesta": "util", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "util_pct", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "minimo", "titulo": "El mínimo para dar abasto", "corto": "Las cuadrillas mínimas", "formula": "Cuadrillas mínimas = horas que pide el trabajo entre horas útiles de una cuadrilla", "resultado": 1, "decision": "Antes de seguir, escribe qué ocupación te parece buena para una cuadrilla. Después compárala con el paso 5.", "ejercicios": [{"tipo": null, "respuesta": "minimo", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "ocupacion", "formato": "pct", "sin_solucion": null, "tolerancia": null}]}, {"id": "espera", "titulo": "Por qué la espera se dispara", "corto": "La espera se dispara", "formula": "Trabajos en fila, cuando todas están ocupadas = ocupación entre (1 − ocupación)", "resultado": 1, "decision": "¿Cuántos días puede esperar un cliente sin Internet antes de pensar en irse? Ese es tu límite.", "ejercicios": [{"tipo": null, "respuesta": "fila", "formato": "num1", "sin_solucion": "Con tus datos llega más trabajo del que las cuadrillas pueden hacer: la fila crece cada día y no tiene un promedio. Necesitas más horas, menos trabajo o las dos cosas.", "tolerancia": 0.1}, {"tipo": "eleccion", "respuesta": "una_mas", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "aire", "titulo": "Cuántas necesitas para llegar a tiempo", "corto": "Dejar aire", "formula": "Cuadrillas que necesitas = horas que pide el trabajo entre (horas útiles × ocupación máxima)", "resultado": 1, "decision": "¿Qué ocupación máxima aceptas, y a quién se la vas a explicar para que no la vea como tiempo perdido?", "ejercicios": [{"tipo": null, "respuesta": "necesita", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "faltan_costo", "formato": "dinero", "sin_solucion": null, "tolerancia": null}]}, {"id": "repetidas", "titulo": "Las visitas que no debieron existir", "corto": "Visitas repetidas", "formula": "Horas que recuperas al día = visitas repetidas × parte que evitas × (tiempo en casa + traslado) entre días del mes", "resultado": 1, "decision": "¿Cuál es la causa más común de tus visitas repetidas, y qué vas a cambiar para quitarla?", "ejercicios": [{"tipo": null, "respuesta": "rep_libera", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "rep_equivale", "formato": "num", "sin_solucion": null, "tolerancia": null}]}, {"id": "zonas", "titulo": "Menos camino, más casas", "corto": "Agrupar por zona", "formula": "Horas que recuperas al día = visitas al día × (traslado de hoy − traslado agrupado)", "resultado": 1, "decision": "¿Qué días atenderías cada zona, y qué trabajos no pueden esperar a su día?", "ejercicios": [{"tipo": null, "respuesta": "zona_libera", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "libera_mas", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "numero", "titulo": "Tu número de cuadrillas", "corto": "Tu número", "formula": "Cuadrillas con el plan = (horas de hoy − horas recuperadas) entre (horas útiles × ocupación máxima)", "resultado": 1, "decision": "¿En qué fecha vas a revisar si las horas recuperadas aparecieron de verdad?", "ejercicios": [{"tipo": null, "respuesta": "necesita_plan", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "veredicto", "formato": null, "sin_solucion": null, "tolerancia": null}]}, {"id": "temporada", "titulo": "Los meses fuertes: propia o contratada", "corto": "Los meses fuertes", "formula": "Costo del contratista en la temporada = trabajos que no alcanzas al mes × precio por trabajo × meses", "resultado": 2, "decision": "¿Con cuántas semanas de anticipación tienes que avisarle al contratista? Anota la fecha.", "ejercicios": [{"tipo": null, "respuesta": "pico_falta", "formato": "num", "sin_solucion": null, "tolerancia": null}, {"tipo": null, "respuesta": "contratista", "formato": "dinero", "sin_solucion": null, "tolerancia": null}, {"tipo": "eleccion", "respuesta": "cubrir", "formato": null, "sin_solucion": null, "tolerancia": null}]}]};
+/* Programa común de los talleres. Usa TALLER (de taller.yml), calcular (calculo.js) y RESULTADO (resultado.js). */
+(() => {
+  const CLAVE = "taller-" + TALLER.slug + "-v1", $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => [...e.querySelectorAll(q)];
+  const inicial = () => ({ datos: Object.fromEntries(Object.entries(TALLER.datos).map(([k, c]) => [k, c.v])), hechos: {}, notas: {}, moneda: "US$" });
+  let E = inicial(), D = {}, R = {};
+
+  /* ---------- Estado ---------- */
+  function limpiar(o) { // un estado leído de fuera: solo entra lo que tiene la forma esperada
+    const e = inicial(); if (!o || typeof o !== "object") return e;
+    for (const k in TALLER.datos) { const v = o.datos && o.datos[k]; if (v !== undefined && !error(k, v)) e.datos[k] = TALLER.datos[k].tipo === "texto" ? String(v).slice(0, 40) : Number(v); }
+    for (const p of TALLER.pasos) {
+      p.ejercicios.forEach((_, i) => { const id = p.id + "-" + (i + 1), h = o.hechos && o.hechos[id]; if (h === "propio" || h === "ayuda") e.hechos[id] = h; });
+      const n = o.notas && o.notas[p.id]; if (typeof n === "string") e.notas[p.id] = n.slice(0, 600);
+    }
+    if (typeof o.moneda === "string" && o.moneda.trim()) e.moneda = o.moneda.trim().slice(0, 5);
+    return e;
+  }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(E)); } catch (_) { /* sin almacenamiento: el taller funciona igual */ } };
+  function error(k, v) {
+    const c = TALLER.datos[k]; if (c.tipo === "texto") return String(v).trim() ? "" : "Escribe un nombre.";
+    if (v === "" || v === null || !isFinite(Number(v))) return "Escribe un número.";
+    if (c.min != null && Number(v) < c.min) return "El mínimo es " + F.num(c.min) + ".";
+    if (c.max != null && Number(v) > c.max) return "El máximo es " + F.num(c.max) + ".";
+    if (c.entero && !Number.isInteger(Number(v))) return "Usa un número entero.";
+    return "";
+  }
+
+  /* ---------- Pintar ---------- */
+  const hecho = p => p.ejercicios.every((_, i) => E.hechos[p.id + "-" + (i + 1)]);
+  const valor = k => k in R ? R[k] : D[k];
+  function calcularTodo() {
+    MONEDA = E.moneda; D = {};
+    for (const k in TALLER.datos) D[k] = TALLER.datos[k].tipo === "pct" ? E.datos[k] / 100 : E.datos[k];
+    R = calcular(D);
+  }
+  function pintar() {
+    calcularTodo();
+    $$("[data-v]").forEach(e => { const t = F[e.dataset.f](valor(e.dataset.v)); if (e.textContent !== t) e.textContent = t; });
+    $$(".moneda").forEach(e => { e.textContent = E.moneda; });
+    let n = 0;
+    for (const p of TALLER.pasos) {
+      const sec = document.getElementById(p.id), ok = hecho(p); n += ok;
+      sec.classList.toggle("hecho", ok); $(".revelado", sec).hidden = !ok; $(".tapado", sec).hidden = ok;
+      const a = $(`[data-ir="${p.id}"]`), ayuda = p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda");
+      a.classList.toggle("done", ok && !ayuda); a.classList.toggle("visto", ok && ayuda);
+      const x = p.ejercicios[p.resultado - 1], inc = $(".incognita", sec);
+      inc.textContent = E.hechos[p.id + "-" + p.resultado] ? F[x.formato](valor(x.respuesta)) : "?";
+      if (ok) { G_paso(p); $(".lectura", sec).textContent = RESULTADO.lecturas[p.id](D, R, F); }
+    }
+    $(".avance").textContent = n + " de " + TALLER.pasos.length + " pasos resueltos";
+    $(".prog .bar i").style.width = n / TALLER.pasos.length * 100 + "%";
+    const faltan = TALLER.pasos.length - n;
+    $(".estado-final").textContent = faltan ? (faltan === 1 ? "Te falta 1 paso por resolver." : "Te faltan " + faltan + " pasos por resolver.") + " El resultado ya usa tus datos y, donde no los cambiaste, los del ejemplo." : "Resolviste todos los pasos. Este es tu punto de partida para decidir.";
+    $(".kpis").replaceChildren(...RESULTADO.kpis(D, R, F).map(([t, v]) => { const d = G.h("div", { class: "kpi" }); d.append(G.h("span", {}, t), G.h("b", {}, v)); return d; }));
+    $(".plan").replaceChildren(...RESULTADO.plan(D, R, F).map(t => { const l = G.h("li"); l.append(G.h("span", {}, t)); return l; }));
+  }
+  function G_paso(p) { RESULTADO.graficas[p.id]($(`[data-grafica="${p.id}"]`), D, R, F, G); }
+  function llenar() { // campos <- estado
+    $$("[data-dato]").forEach(i => { i.value = E.datos[i.dataset.dato]; i.removeAttribute("aria-invalid"); });
+    $$("small.mal").forEach(m => { m.hidden = true; });
+    $$("[data-nota]").forEach(t => { t.value = E.notas[t.dataset.nota] || ""; });
+    $$("[data-resp]").forEach(i => { i.value = ""; }); $$(".veredicto,.solucion").forEach(v => { v.hidden = true; });
+    $$("[data-op]").forEach(b => b.setAttribute("aria-pressed", "false")); $("#moneda").value = E.moneda;
+  }
+
+  /* ---------- Datos y notas ---------- */
+  document.addEventListener("input", ev => {
+    const t = ev.target;
+    if (t.dataset.dato) {
+      const k = t.dataset.dato, m = error(k, t.value), aviso = $("small.mal", t.closest(".dato") || t.closest(".turno"));
+      t.toggleAttribute("aria-invalid", false); if (m) t.setAttribute("aria-invalid", "true");
+      aviso.hidden = !m; aviso.textContent = m ? m + " Mientras tanto se usa el último valor válido." : "";
+      if (!m) { E.datos[k] = TALLER.datos[k].tipo === "texto" ? t.value : Number(t.value); guardar(); pintar(); }
+    } else if (t.dataset.nota) { E.notas[t.dataset.nota] = t.value; guardar(); }
+    else if (t.id === "moneda" && t.value.trim()) { E.moneda = t.value.trim().slice(0, 5); guardar(); pintar(); }
+  });
+
+  /* ---------- Ejercicios ---------- */
+  function lecturasDe(texto) { // «1.500» puede ser mil quinientos o uno y medio: se prueban las dos
+    const t = texto.replace(/[^\d.,-]/g, ""); if (!/\d/.test(t)) return [];
+    return [...new Set([t.replace(/\./g, "").replace(",", "."), t.replace(/,/g, "")].map(Number).filter(isFinite))];
+  }
+  const cerca = (a, b, t = .015) => Math.abs(a - b) <= Math.max(Math.abs(b) * t, .006);
+  function decir(ej, bien, texto) { const v = $(".veredicto", ej); v.hidden = false; v.classList.toggle("bien", bien); v.textContent = texto; }
+  const ejercicioDe = el => { const caja = el.closest("[data-ej]"), id = caja.dataset.ej, c = id.lastIndexOf("-"), p = TALLER.pasos.find(q => q.id === id.slice(0, c)); return { caja, id, p, x: p.ejercicios[id.slice(c + 1) - 1] }; };
+  function marcar(id, como) { if (E.hechos[id] !== "propio") E.hechos[id] = como; guardar(); pintar(); }
+
+  function comprobar({ caja, id, p, x }) {
+    const meta = valor(x.respuesta);
+    if (!isFinite(meta)) { decir(caja, false, x.sin_solucion || "Con estos datos la cuenta no tiene resultado. Revisa los datos."); marcar(id, "ayuda"); return; }
+    const lect = lecturasDe($("[data-resp]", caja).value), esperado = x.formato === "pct" ? meta * 100 : meta;
+    if (!lect.length) return decir(caja, false, "Escribe tu resultado con números.");
+    if (lect.some(v => cerca(v, esperado, x.tolerancia))) { decir(caja, true, "Correcto: " + F[x.formato](meta) + "."); marcar(id, "propio"); return; }
+    const propio = RESULTADO.errores[id], pista = propio && lect.map(v => propio(v, D, R, cerca)).find(Boolean);
+    if (pista) return decir(caja, false, pista);
+    if (lect.some(v => cerca(v * 100, esperado) || cerca(v / 100, esperado))) return decir(caja, false, "Casi: el resultado está corrido cien veces. Revisa cómo escribiste el porcentaje (2 % es 0,02).");
+    if (lect.some(v => cerca(-v, esperado))) return decir(caja, false, "El número es correcto, pero el signo no.");
+    decir(caja, false, lect.every(v => v < esperado) ? "Todavía no: te dio menos de lo que es. Revisa la fórmula con tus números." : "Todavía no: te dio más de lo que es. Revisa la fórmula con tus números.");
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-comprobar")) comprobar(ejercicioDe(b));
+    else if (b.dataset.op) {
+      const q = ejercicioDe(b), bien = b.dataset.op === R[q.x.respuesta];
+      $$("[data-op]", q.caja).forEach(o => o.setAttribute("aria-pressed", String(o === b)));
+      decir(q.caja, bien, RESULTADO.elecciones[q.id](b.dataset.op, D, R, F)); if (bien) marcar(q.id, "propio");
+    } else if (b.hasAttribute("data-solucion")) {
+      const q = ejercicioDe(b), s = $(".solucion", q.caja); s.hidden = !s.hidden; b.textContent = s.hidden ? "Ver cómo se hace" : "Ocultar";
+      if (!s.hidden) marcar(q.id, "ayuda");
+    } else if (b.hasAttribute("data-repetir")) {
+      const p = b.closest(".paso"); TALLER.pasos.find(q => q.id === p.id).ejercicios.forEach((_, i) => delete E.hechos[p.id + "-" + (i + 1)]);
+      $$("[data-resp]", p).forEach(i => { i.value = ""; }); $$(".veredicto,.solucion", p).forEach(v => { v.hidden = true; });
+      $$("[data-solucion]", p).forEach(q => { q.textContent = "Ver cómo se hace"; }); $$("[data-op]", p).forEach(o => o.setAttribute("aria-pressed", "false"));
+      guardar(); pintar(); $(".turno", p).scrollIntoView({ block: "start" });
+    } else if (b.dataset.bajar) bajar(b.dataset.bajar);
+  });
+  document.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.matches("[data-resp]")) comprobar(ejercicioDe(ev.target)); });
+
+  /* ---------- Empezar de nuevo ---------- */
+  const avisoIni = t => { $(".aviso-arranque").textContent = t; };
+  $("#ejemplo").addEventListener("click", () => { E.datos = inicial().datos; guardar(); llenar(); pintar(); avisoIni("Volvieron los datos del ejemplo. Tus notas y tu avance siguen."); });
+  let seguro = 0;
+  $("#borrar").addEventListener("click", ev => { // dos toques, para no borrar por accidente
+    const b = ev.currentTarget; clearTimeout(seguro);
+    if (b.dataset.listo) { delete b.dataset.listo; b.textContent = "Empezar de cero"; E = inicial(); guardar(); llenar(); pintar(); avisoIni("Listo: datos, avance y notas en blanco."); return; }
+    b.dataset.listo = "1"; b.textContent = "Toca otra vez para borrar todo"; seguro = setTimeout(() => { delete b.dataset.listo; b.textContent = "Empezar de cero"; }, 5000);
+  });
+
+  /* ---------- Descargas ---------- */
+  const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function archivo(datos, tipo, ext) {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([datos], { type: tipo }));
+    a.href = u; a.download = "taller-" + TALLER.slug + "-" + hoy() + ext; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
+    $(".aviso-final").textContent = "Descargado: " + a.download;
+  }
+  const x = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function informe() {
+    const estado = p => !hecho(p) ? "Sin resolver" : p.ejercicios.some((_, i) => E.hechos[p.id + "-" + (i + 1)] === "ayuda") ? "Resuelto con ayuda" : "Resuelto por tu cuenta";
+    const pasos = TALLER.pasos.map((p, i) => `<section><h2>${i + 1}. ${x(p.titulo)}</h2><p class="g">${x(p.formula)} <small>(${estado(p)})</small></p><table>${RESULTADO.filas[p.id](D, R, F).map(([a, b]) => `<tr><td>${x(a)}</td><td class="n">${x(b)}</td></tr>`).join("")}</table><p>${x(RESULTADO.lecturas[p.id](D, R, F))}</p>${E.notas[p.id] ? `<p class="nota"><b>Tu decisión:</b> ${x(E.notas[p.id]).replace(/\n/g, "<br>")}</p>` : ""}</section>`).join("");
+    return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${x(TALLER.titulo)} · ${hoy()}</title><style>
+body{font:16px/1.5 Georgia,serif;color:#172036;max-width:760px;margin:0 auto;padding:32px 20px}h1,h2,.k b,.k span,th{font-family:"Segoe UI",system-ui,sans-serif;line-height:1.2}h1{font-size:28px;margin:0 0 4px}h2{font-size:19px;margin:28px 0 6px}.g{color:#56607a;margin:0 0 8px}.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}.k div{border:1px solid #d2d9e6;border-radius:8px;padding:10px 12px}.k span{display:block;font-size:13px;color:#56607a}.k b{font-size:21px}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #d2d9e6;padding:5px 4px}.n{text-align:right;font-variant-numeric:tabular-nums}.nota{background:#e4eaff;padding:10px 12px;border-radius:8px}section{break-inside:avoid}li{margin-bottom:6px}footer{margin-top:32px;font-size:13px;color:#56607a}@media print{body{padding:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>
+<h1>${x(TALLER.titulo)}</h1><p class="g">Resultado del taller, ${hoy()}</p><div class="k">${RESULTADO.kpis(D, R, F).map(([t, v]) => `<div><span>${x(t)}</span><b>${x(v)}</b></div>`).join("")}</div>
+<h2>El plan</h2><ol>${RESULTADO.plan(D, R, F).map(t => `<li>${x(t)}</li>`).join("")}</ol>${pasos}<footer>${x(RESULTADO.aviso)} Hecho con el taller de https://aaramirez.github.io/talleres/${TALLER.slug}/ (CC BY-SA 4.0).</footer></body></html>`;
+  }
+  function bajar(que) {
+    if (que === "excel") { const l = RESULTADO.excel(D, R, F, TALLER, E); archivo(XLSX_MINI(l.hojas, l.nombres, E.moneda), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".xlsx"); }
+    else if (que === "informe") archivo(informe(), "text/html;charset=utf-8", ".html");
+    else if (que === "copia") archivo(JSON.stringify({ taller: TALLER.slug, ...E }, null, 1), "application/json", ".json");
+    else if (que === "pdf") {
+      const f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = () => { f.contentWindow.onafterprint = () => setTimeout(() => f.remove(), 500); f.contentWindow.focus(); f.contentWindow.print(); };
+      f.srcdoc = informe(); document.body.append(f); $(".aviso-final").textContent = "En la ventana de impresión, elige «Guardar como PDF».";
+    }
+  }
+  $("#abrir").addEventListener("change", async ev => {
+    const f = ev.target.files[0]; if (!f) return; const aviso = $(".aviso-final");
+    try { const o = JSON.parse(await f.text()); if (!o || o.taller !== TALLER.slug) throw 0; E = limpiar(o); guardar(); llenar(); pintar(); aviso.textContent = "Copia abierta: seguiste donde estabas."; }
+    catch (_) { aviso.textContent = "Ese archivo no es una copia de este taller. Usa el .json que descargaste aquí."; }
+    ev.target.value = "";
+  });
+
+  /* ---------- Ruta de pasos ---------- */
+  const ruta = $(".toc .ruta"), angosto = matchMedia("(max-width:900px)");
+  const MENU = "talleres-menu"; // en escritorio, plegar el menú le da su espacio al contenido, y se recuerda
+  const cerrado = () => { try { return localStorage.getItem(MENU) === "0"; } catch (_) { return false; } };
+  const plegar = () => { ruta.open = !angosto.matches && !cerrado(); acomodar(); };
+  function acomodar() { // cambia el ancho del contenido: hay que volver a dibujar las gráficas
+    const c = $(".layout"), antes = c.classList.contains("toc-cerrada"), ahora = !angosto.matches && !ruta.open;
+    if (antes !== ahora) { c.classList.toggle("toc-cerrada", ahora); pintar(); }
+  }
+  ruta.addEventListener("toggle", acomodar);
+  $("summary", ruta).addEventListener("click", () => { // solo se recuerda lo que elige la persona; aquí todavía no cambió
+    if (!angosto.matches) try { localStorage.setItem(MENU, ruta.open ? "0" : "1"); } catch (_) { /* sin almacenamiento */ }
+  });
+  angosto.addEventListener("change", plegar);
+  $$(".toc a").forEach(a => a.addEventListener("click", () => { if (angosto.matches) ruta.open = false; }));
+  const secciones = [...TALLER.pasos.map(p => document.getElementById(p.id)), $("#resultado")];
+  function aqui() {
+    let k = -1; secciones.forEach((q, i) => { if (q.getBoundingClientRect().top < innerHeight * .35) k = i; });
+    $$(".toc a").forEach((a, i) => { a.classList.toggle("active", i === k); i === k ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    $(".aqui").textContent = k < 0 ? "Inicio" : k < TALLER.pasos.length ? k + 1 + ". " + TALLER.pasos[k].corto : "Tu resultado";
+  }
+  let pend = 0; addEventListener("scroll", () => { if (!pend) pend = requestAnimationFrame(() => { pend = 0; aqui(); }); }, { passive: true });
+  let ancho = innerWidth, espera = 0; addEventListener("resize", () => { if (innerWidth !== ancho) { ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintar, 150); } });
+
+  try { E = limpiar(JSON.parse(localStorage.getItem(CLAVE))); } catch (_) { E = inicial(); }
+  llenar(); pintar(); plegar(); aqui();
+})();
+
+</script>
+</body>
+</html>
